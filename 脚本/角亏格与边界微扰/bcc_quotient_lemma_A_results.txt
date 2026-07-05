@@ -1,0 +1,187 @@
+BCC Lemma A: fixed-point-freeness + exact integer quotient identity
+(formalizing the image-method construction of bcc_image_method_test.py / bcc_image_method_highprec.py -- no new conventions introduced)
+========================================================================================
+PART (a): fixed-point-freeness of the Z2^3 mirror action on faces
+========================================================================================
+
+Window: BC indices i,j,k in [-2, 2] (125 BCs, 2500 faces)
+(fixed faces can only occur near the mirror-plane intersection at corner-coord=0 on the relevant axes, so this window is generous margin)
+  total faces enumerated: 2500 (bc-touching=1500, corner-only=1000)
+  S=(0,): faces fixed as a set = 0
+  S=(1,): faces fixed as a set = 0
+  S=(2,): faces fixed as a set = 0
+  S=(0, 1): faces fixed as a set = 0
+  S=(0, 2): faces fixed as a set = 0
+  S=(1, 2): faces fixed as a set = 0
+  S=(0, 1, 2): faces fixed as a set = 0
+
+  TOTAL fixed faces over all 7 nontrivial group elements: 0
+  Of which bc-touching faces fixed: 0 (expect 0)
+  Of which corner-only faces fixed: 0 (expect 0)
+
+  VERDICT (a): FIXED-POINT-FREE -- confirmed exhaustively in window. PASS
+
+========================================================================================
+PART (b): exact integer quotient identity at L=3
+========================================================================================
+
+[1] Building open-BC (cut) face adjacency, octant i,j,k in [0,2]...
+  n_open = 540, nnz = 5184
+
+[2] Building periodic torus face lattice, N=6 per axis (=2*L, per task spec)...
+    torus N=6: canonical faces = 4320 (expect 4320)
+  torus faces = 4320, elapsed so far 0.1s
+
+[3] Symmetrizing: A_quot[i,j] = sum over 8 group elements g (incl. identity) of A_periodic(canon(face_i), g.canon(face_j))
+  A_quot built. elapsed so far 0.2s
+
+[4] Exact comparison A_quot vs A_open (540x540 = 291600 entries)
+  mismatching entries: 908
+
+  VERDICT (b) at L=3: MISMATCH -- 908 entries differ. Detail (up to 40):
+    A_open[0,0]=0  A_quot[0,0]=1  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[0,6]=1  A_quot[0,6]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[0,7]=1  A_quot[0,7]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[1,1]=0  A_quot[1,1]=1  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[1,6]=1  A_quot[1,6]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[1,8]=1  A_quot[1,8]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[2,2]=0  A_quot[2,2]=1  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[2,7]=1  A_quot[2,7]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[2,8]=1  A_quot[2,8]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[6,0]=1  A_quot[6,0]=2  (diff=+1)  bc(face_i)=None
+    A_open[6,1]=1  A_quot[6,1]=2  (diff=+1)  bc(face_i)=None
+    A_open[6,6]=0  A_quot[6,6]=2  (diff=+2)  bc(face_i)=None
+    A_open[6,7]=1  A_quot[6,7]=2  (diff=+1)  bc(face_i)=None
+    A_open[6,8]=1  A_quot[6,8]=2  (diff=+1)  bc(face_i)=None
+    A_open[7,0]=1  A_quot[7,0]=2  (diff=+1)  bc(face_i)=None
+    A_open[7,2]=1  A_quot[7,2]=2  (diff=+1)  bc(face_i)=None
+    A_open[7,6]=1  A_quot[7,6]=2  (diff=+1)  bc(face_i)=None
+    A_open[7,7]=0  A_quot[7,7]=2  (diff=+2)  bc(face_i)=None
+    A_open[7,8]=1  A_quot[7,8]=2  (diff=+1)  bc(face_i)=None
+    A_open[8,1]=1  A_quot[8,1]=2  (diff=+1)  bc(face_i)=None
+    A_open[8,2]=1  A_quot[8,2]=2  (diff=+1)  bc(face_i)=None
+    A_open[8,6]=1  A_quot[8,6]=2  (diff=+1)  bc(face_i)=None
+    A_open[8,7]=1  A_quot[8,7]=2  (diff=+1)  bc(face_i)=None
+    A_open[8,8]=0  A_quot[8,8]=2  (diff=+2)  bc(face_i)=None
+    A_open[10,10]=0  A_quot[10,10]=1  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[10,16]=1  A_quot[10,16]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[10,17]=1  A_quot[10,17]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[11,11]=0  A_quot[11,11]=1  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[11,16]=1  A_quot[11,16]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[11,18]=1  A_quot[11,18]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[13,13]=0  A_quot[13,13]=1  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[13,16]=1  A_quot[13,16]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[13,19]=1  A_quot[13,19]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[16,10]=1  A_quot[16,10]=2  (diff=+1)  bc(face_i)=None
+    A_open[16,11]=1  A_quot[16,11]=2  (diff=+1)  bc(face_i)=None
+    A_open[16,13]=1  A_quot[16,13]=2  (diff=+1)  bc(face_i)=None
+    A_open[16,16]=0  A_quot[16,16]=3  (diff=+3)  bc(face_i)=None
+    A_open[16,17]=1  A_quot[16,17]=2  (diff=+1)  bc(face_i)=None
+    A_open[16,18]=1  A_quot[16,18]=2  (diff=+1)  bc(face_i)=None
+    A_open[16,19]=1  A_quot[16,19]=2  (diff=+1)  bc(face_i)=None
+  mismatch rows grouped by owning-BC grid position (top 15):
+    bc=None: 584 mismatching entries in its rows
+    bc=(0, 0, 0): 18 mismatching entries in its rows
+    bc=(0, 0, 2): 18 mismatching entries in its rows
+    bc=(0, 2, 0): 18 mismatching entries in its rows
+    bc=(0, 2, 2): 18 mismatching entries in its rows
+    bc=(2, 0, 0): 18 mismatching entries in its rows
+    bc=(2, 0, 2): 18 mismatching entries in its rows
+    bc=(2, 2, 0): 18 mismatching entries in its rows
+    bc=(2, 2, 2): 18 mismatching entries in its rows
+    bc=(0, 0, 1): 12 mismatching entries in its rows
+    bc=(0, 1, 0): 12 mismatching entries in its rows
+    bc=(0, 1, 2): 12 mismatching entries in its rows
+    bc=(0, 2, 1): 12 mismatching entries in its rows
+    bc=(1, 0, 0): 12 mismatching entries in its rows
+    bc=(1, 0, 2): 12 mismatching entries in its rows
+
+  total elapsed for L=3: 0.2s
+
+========================================================================================
+PART (b): exact integer quotient identity at L=4
+========================================================================================
+
+[1] Building open-BC (cut) face adjacency, octant i,j,k in [0,3]...
+  n_open = 1280, nnz = 12864
+
+[2] Building periodic torus face lattice, N=8 per axis (=2*L, per task spec)...
+    torus N=8: canonical faces = 10240 (expect 10240)
+  torus faces = 10240, elapsed so far 0.3s
+
+[3] Symmetrizing: A_quot[i,j] = sum over 8 group elements g (incl. identity) of A_periodic(canon(face_i), g.canon(face_j))
+  A_quot built. elapsed so far 0.7s
+
+[4] Exact comparison A_quot vs A_open (1280x1280 = 1638400 entries)
+  mismatching entries: 1640
+
+  VERDICT (b) at L=4: MISMATCH -- 1640 entries differ. Detail (up to 40):
+    A_open[0,0]=0  A_quot[0,0]=1  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[0,6]=1  A_quot[0,6]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[0,7]=1  A_quot[0,7]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[1,1]=0  A_quot[1,1]=1  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[1,6]=1  A_quot[1,6]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[1,8]=1  A_quot[1,8]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[2,2]=0  A_quot[2,2]=1  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[2,7]=1  A_quot[2,7]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[2,8]=1  A_quot[2,8]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[6,0]=1  A_quot[6,0]=2  (diff=+1)  bc(face_i)=None
+    A_open[6,1]=1  A_quot[6,1]=2  (diff=+1)  bc(face_i)=None
+    A_open[6,6]=0  A_quot[6,6]=2  (diff=+2)  bc(face_i)=None
+    A_open[6,7]=1  A_quot[6,7]=2  (diff=+1)  bc(face_i)=None
+    A_open[6,8]=1  A_quot[6,8]=2  (diff=+1)  bc(face_i)=None
+    A_open[7,0]=1  A_quot[7,0]=2  (diff=+1)  bc(face_i)=None
+    A_open[7,2]=1  A_quot[7,2]=2  (diff=+1)  bc(face_i)=None
+    A_open[7,6]=1  A_quot[7,6]=2  (diff=+1)  bc(face_i)=None
+    A_open[7,7]=0  A_quot[7,7]=2  (diff=+2)  bc(face_i)=None
+    A_open[7,8]=1  A_quot[7,8]=2  (diff=+1)  bc(face_i)=None
+    A_open[8,1]=1  A_quot[8,1]=2  (diff=+1)  bc(face_i)=None
+    A_open[8,2]=1  A_quot[8,2]=2  (diff=+1)  bc(face_i)=None
+    A_open[8,6]=1  A_quot[8,6]=2  (diff=+1)  bc(face_i)=None
+    A_open[8,7]=1  A_quot[8,7]=2  (diff=+1)  bc(face_i)=None
+    A_open[8,8]=0  A_quot[8,8]=2  (diff=+2)  bc(face_i)=None
+    A_open[10,10]=0  A_quot[10,10]=1  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[10,16]=1  A_quot[10,16]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[10,17]=1  A_quot[10,17]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[11,11]=0  A_quot[11,11]=1  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[11,16]=1  A_quot[11,16]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[11,18]=1  A_quot[11,18]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[13,13]=0  A_quot[13,13]=1  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[13,16]=1  A_quot[13,16]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[13,19]=1  A_quot[13,19]=2  (diff=+1)  bc(face_i)=(0, 0, 0)
+    A_open[16,10]=1  A_quot[16,10]=2  (diff=+1)  bc(face_i)=None
+    A_open[16,11]=1  A_quot[16,11]=2  (diff=+1)  bc(face_i)=None
+    A_open[16,13]=1  A_quot[16,13]=2  (diff=+1)  bc(face_i)=None
+    A_open[16,16]=0  A_quot[16,16]=3  (diff=+3)  bc(face_i)=None
+    A_open[16,17]=1  A_quot[16,17]=2  (diff=+1)  bc(face_i)=None
+    A_open[16,18]=1  A_quot[16,18]=2  (diff=+1)  bc(face_i)=None
+    A_open[16,19]=1  A_quot[16,19]=2  (diff=+1)  bc(face_i)=None
+  mismatch rows grouped by owning-BC grid position (top 15):
+    bc=None: 1064 mismatching entries in its rows
+    bc=(0, 0, 0): 18 mismatching entries in its rows
+    bc=(0, 0, 3): 18 mismatching entries in its rows
+    bc=(0, 3, 0): 18 mismatching entries in its rows
+    bc=(0, 3, 3): 18 mismatching entries in its rows
+    bc=(3, 0, 0): 18 mismatching entries in its rows
+    bc=(3, 0, 3): 18 mismatching entries in its rows
+    bc=(3, 3, 0): 18 mismatching entries in its rows
+    bc=(3, 3, 3): 18 mismatching entries in its rows
+    bc=(0, 0, 1): 12 mismatching entries in its rows
+    bc=(0, 0, 2): 12 mismatching entries in its rows
+    bc=(0, 1, 0): 12 mismatching entries in its rows
+    bc=(0, 1, 3): 12 mismatching entries in its rows
+    bc=(0, 2, 0): 12 mismatching entries in its rows
+    bc=(0, 2, 3): 12 mismatching entries in its rows
+
+  total elapsed for L=4: 0.7s
+
+========================================================================================
+LEMMA A SUMMARY
+========================================================================================
+  Part (a) fixed-point-freeness: PASS
+  Part (b) L=3 exact quotient identity: FAIL
+  Part (b) L=4 exact quotient identity: FAIL
+
+  Total elapsed: 0.9s
+
+=== DONE ===

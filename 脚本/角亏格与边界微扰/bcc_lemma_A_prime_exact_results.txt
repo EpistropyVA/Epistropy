@@ -1,0 +1,37 @@
+========================================================================================
+LEMMA A' EXACT: rational-arithmetic proof that M annihilates the flat band, L=3
+========================================================================================
+
+[1] Building A_open (L=3) and per-group-element torus contributions B_S...
+  identity-element torus term == A_open exactly?  True
+  M = sum of 7 nontrivial B_S: nnz(M) = 908 (expect 908), range [0,3]
+
+[2] Exact QQ nullspace of (A_open + 3I)  [flat band]...
+  nullspace dim = 108 (expect 108), computed in 1.1s
+
+[3] Exact product M . V over QQ...
+  M.V computed in 0.2s
+  M.V == 0 EXACTLY (every entry a rational zero)?  True
+
+[4] Wall-locality: per-group-element exact check B_S . V = 0 and support
+           S |   nnz | rows touched |  row strata (wall-count histogram) | B_S.V==0 exactly
+        (0,) |   324 |          108 |                w1:12, w2:48, w3:48 | True
+        (1,) |   324 |          108 |                w1:12, w2:48, w3:48 | True
+        (2,) |   324 |          108 |                w1:12, w2:48, w3:48 | True
+      (0, 1) |     0 |            0 |                                    | True
+      (0, 2) |     0 |            0 |                                    | True
+      (1, 2) |     0 |            0 |                                    | True
+   (0, 1, 2) |     0 |            0 |                                    | True
+
+[5] VERDICT:
+  M . V = 0 EXACTLY over QQ -- Lemma A' is EXACT at L=3: the mismatch
+  operator annihilates the flat band identically in integer/rational
+  arithmetic. The image formula's exactness is proven arithmetic, not
+  numerics. PASS
+  WALL-LOCALITY: every per-group-element contribution B_S annihilates V
+  separately (B_S . V = 0 exactly for each of the 7 nontrivial S). The
+  cancellation is wall-local, as a general-L induction proof requires.
+
+  Total elapsed: 2.7s
+
+=== DONE ===

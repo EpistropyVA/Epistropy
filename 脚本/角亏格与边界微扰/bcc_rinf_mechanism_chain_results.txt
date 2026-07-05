@@ -1,0 +1,11 @@
+[J1] inversion intertwiner J: permutation with T_a^T = J T_a J
+  J = fixed-point-free involutive permutation, pairs [(0, 15), (1, 14), (2, 12), (3, 13), (4, 11), (5, 10), (6, 19), (7, 18), (8, 17), (9, 16)]
+  exact: T_a^T = J T_a J for a=x,y,z (hence all six letters)
+[J2] Q(rev(w)) == J Q(w)^T J, all repeat-free words L<=5, full alphabet
+  words 4680, failures 0 -> PASS
+[J3/J4] windows v=isi: R-inf <-> Q(v)J symmetric <-> P'_i K P'_i = 0
+  windows 19530, J3 failures 0, J4 (T_i K T_i^T != 0) failures 0 -> PASS
+[J5] control: random non-path integer M -> is T_i K T_i^T generically 0?
+  50 random M: nonzero compressions 47 (expect ~50 if path-specific)
+
+total 2.1s

@@ -1,0 +1,8 @@
+[stage 0] projector + rational resolvent inverse  0.0s
+[stage 1] symbolic N1, M2raw built  0.1s
+[stage 2] ker(N1): dim 1 over Q(x,y,z)  0.1s
+  flat vector (cleared denominators): Matrix([[-x*z, x*y, -x*y, x*z, y*z]])
+[stage 3] identity 3*e2*(w'M2 w) + (xyz)^2*(w'G w) == 0 : PROVED  (0.0s)
+
+[VERDICT] m_flat = -(xyz)^2 / (3(x^2y^2+y^2z^2+z^2x^2)) : THEOREM (symbolic, all directions)
+total 0.2s

@@ -1,0 +1,123 @@
+==============================================================================
+BCC S3 path-operator Gram matrix: exact irrep decomposition,
+volume-form (A1) and diagonal-channel (D1) spectral pinning,
+and 6-step-walk midpoint-fracture quantification
+Reuses T_x,T_y,T_z,T0 verbatim from bcc_diagonal_channel_composition.py
+(itself built on bcc_image_method_test.py). No model reinvention.
+==============================================================================
+
+[Setup] Loaded T_x,T_y,T_z,T0 as exact-integer 20x20 blocks (object dtype, Python big-int arithmetic), reused verbatim.
+
+  6 path operators P_sigma built for sigma in S3 (orderings: ['xyz', 'xzy', 'yxz', 'yzx', 'zxy', 'zyx'])
+
+==============================================================================
+[Task 1] Exact 6x6 Gram matrix G_{sigma,tau} = Tr(P_sigma^T P_tau)
+==============================================================================
+
+  Full Gram matrix (rows=sigma, cols=tau, entry=Tr(P_sigma^T P_tau)):
+             xyz    xzy    yxz    yzx    zxy    zyx
+     xyz      18      6      6      2      2      2
+     xzy       6     18      2      2      6      2
+     yxz       6      2     18      6      2      2
+     yzx       2      2      6     18      2      6
+     zxy       2      6      2      2     18      6
+     zyx       2      2      2      6      6     18
+
+  Diagonal entries (all sigma): [18, 18, 18, 18, 18, 18]
+  All diagonal entries == 18? True
+
+  [Left-invariance test] value of G_(sigma,tau) grouped by h := sigma^-1 * tau
+  Constant on each of the 6 group elements h=sigma^-1*tau? True
+    h=xyz  (class=e): values seen = [18]  [CONSTANT]
+    h=xzy  (class=t): values seen = [6]  [CONSTANT]
+    h=yxz  (class=t): values seen = [6]  [CONSTANT]
+    h=yzx  (class=c): values seen = [2]  [CONSTANT]
+    h=zxy  (class=c): values seen = [2]  [CONSTANT]
+    h=zyx  (class=t): values seen = [2]  [CONSTANT]
+
+  Constant on each conjugacy CLASS of h? False
+    class values NOT constant -- reporting raw sets: {'e': {18}, 't': {2, 6}, 'c': {2}}
+
+  ABORTING irrep-parametrized analysis (Tasks 2-3a use a,b) since left-invariance-by-class FAILED -- reporting this as a NEGATIVE result.
+
+  ||D1||^2 = ||sum_sigma P_sigma||^2 = 216  (independent check, should be 216 per prior script)
+
+==============================================================================
+[Task 2] S3 irrep spectral decomposition of G (triv dim1, sign dim1, std dim2 -> regular rep = triv+sign+2*std)
+==============================================================================
+
+  SKIPPED: left-invariance-by-class failed in Task 1; irrep formula (which assumes G is a class-function convolution operator) does not apply as derived. Reporting this negative result instead of forcing the formula.
+
+==============================================================================
+[Task 3] Volume form A1 = sum sgn(sigma) P_sigma; D1 spectral pin
+==============================================================================
+
+  ||A1||^2 (exact integer) = 48
+
+  A1 is nonzero. Computing exact rank and singular-value spectrum of A1 via A1^T A1 (sympy exact rational eigen-structure, NOT float SVD).
+    exact rank(A1) = 4
+    Tr(A1^T A1) = 48  (should equal ||A1||^2 = 48: PASS)
+
+  -- exact eigen-structure of A1^T A1 (20x20) --
+    lambda =      0: rank(M-lambda*I) =  4  ->  multiplicity = 16
+    Sum of candidate multiplicities = 16 (matrix dimension = 20)
+    UNACCOUNTED dimension = 4 -- candidate eigenvalue list is INCOMPLETE; computing full exact characteristic polynomial to find the rest.
+    Exact characteristic polynomial factorization (elapsed 0.04s):
+      det(A1^T A1 - lambda*I) = lambda_x**16*(lambda_x - 12)**4
+
+  --- D1^T D1 exact spectral pin (target: singular values {10,10,2,2,2,2}, i.e. eigenvalues {100,100,4,4,4,4} + zeros) ---
+    Tr(D1^T D1) = 216  (should equal ||D1||^2 = 216: PASS)
+
+  -- exact eigen-structure of D1^T D1 (20x20) --
+    lambda =    100: rank(M-lambda*I) = 18  ->  multiplicity = 2
+    lambda =      4: rank(M-lambda*I) = 16  ->  multiplicity = 4
+    lambda =      0: rank(M-lambda*I) =  6  ->  multiplicity = 14
+    Sum of candidate multiplicities = 20 (matrix dimension = 20)
+    Exact characteristic polynomial factorization (elapsed 0.00s):
+      det(D1^T D1 - lambda*I) = lambda_x**14*(lambda_x - 100)**2*(lambda_x - 4)**4
+
+  Target multiplicities {100:2, 4:4, 0:14} exactly matched? PASS
+
+==============================================================================
+[Task 4] 6-step walk (xxyyzz) to (2,2,2): midpoint-fracture decomposition
+==============================================================================
+
+  Enumerated all distinct orderings of xxyyzz (multinomial coeff 90): seen=90, zero=60, nonzero=30  (elapsed 0.02s)
+
+  ||D1^2||^2 (matrix product D1@D1, midpoint forced to (1,1,1))   = 3216
+  ||W6 - D1^2||^2 (remaining paths, midpoint NOT (1,1,1))         = 216
+  ||W6||^2 (full 90-ordering 6-step walk sum)                     = 5064
+  Tr((D1^2)^T (W6-D1^2)) (exact cross term)                       = 816
+
+  Consistency identity: ||D1^2||^2 + ||W6-D1^2||^2 + 2*cross = 3216 + 216 + 2*816 = 5064  (should equal ||W6||^2=5064: PASS)
+
+  Survived amplitude ratio ||D1^2|| / ||W6|| (float64, labeled non-exact) = 0.7969134771
+  Squared-norm component shares of ||W6||^2 (exact rationals, decimal shown):
+    D1^2 (diagonal-midpoint) share      = 3216/5064 = 0.6350710900
+    remainder (off-diagonal-midpoint) share = 216/5064 = 0.0426540284
+    cross-term share (2*cross/||W6||^2)     = 1632/5064 = 0.3222748815
+
+  Combinatorial sanity: D1^2 covers 6*6=36 of the 90 total xxyyzz orderings (those whose first-3 AND last-3 steps are each a permutation of {x,y,z}); remainder covers the other 90-36=54 orderings (midpoint displacement type (2,1,0)).
+
+==============================================================================
+[Summary]
+==============================================================================
+
+  -- Task 1: Gram matrix invariants --
+  diag == 18 for all sigma: True
+  left-invariant by group element h: True
+  left-invariant by conjugacy class: False
+
+  -- Task 3: A1 / D1 spectral pins --
+  ||A1||^2 = 48
+  D1^T D1 exact eigenvalue multiplicities: [(100, 2), (4, 4), (0, 14)]  (target {100:2,4:4,0:14}: MATCH)
+
+  -- Task 4: midpoint-fracture decomposition --
+  ||D1^2||^2=3216, ||W6-D1^2||^2=216, ||W6||^2=5064, cross=816
+  survived amplitude ratio ||D1^2||/||W6|| = 0.796913, squared-norm share = 0.635071
+
+CONCLUSION: Gram diag=18:True | left-invariant-by-class:False | D1^TD1 spectrum{100:2,4:4,0:14}:True | W6 identity closes:True
+
+  Total elapsed: 0.2s
+
+=== DONE ===

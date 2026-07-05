@@ -1,0 +1,12 @@
+[S] trace=20/7
+    eigenvalues: {'58/21': 2, '-2/3': 4}
+    charpoly: (3*lam + 2)**4*(21*lam - 58)**2/35721
+[M] trace=20/7
+    eigenvalues: {'58/21': 2, '-2/3': 4}
+    charpoly: (3*lam + 2)**4*(21*lam - 58)**2/35721
+[D] trace=-40/7
+    eigenvalues: {'15/7': 2, '-5/3': 6}
+    charpoly: (3*lam + 5)**6*(7*lam - 15)**2/35721
+
+ledger: t_S + t_M + t_D = 0   (must equal Tr(T0) = 0)
+S-block and M-block isospectral (inversion twins): True

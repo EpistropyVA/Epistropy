@@ -1,0 +1,52 @@
+[setup] 0.0s
+dir (1, 2, 3)   PRED flat mass = -9/686
+  slope 0 (mult 1): masses [(-6/343, 1)]
+  slope -sqrt(2)/2 (mult 1): masses [(337/1372, 1)]
+  slope sqrt(2)/2 (mult 1): masses [(337/1372, 1)]
+  slope -sqrt(6)/6 (mult 1): masses [(2887/37044, 1)]
+  slope sqrt(6)/6 (mult 1): masses [(2887/37044, 1)]
+  -> flat-branch masses [-6/343] vs PRED -9/686 : REFUTED
+  (0.4s)
+dir (2, 1, 1)   PRED flat mass = -1/54
+  slope 0 (mult 1): masses [(-2/81, 1)]
+  slope -sqrt(2)/2 (mult 1): masses [(79/324, 1)]
+  slope sqrt(2)/2 (mult 1): masses [(79/324, 1)]
+  slope -sqrt(6)/6 (mult 1): masses [(1/12, 1)]
+  slope sqrt(6)/6 (mult 1): masses [(1/12, 1)]
+  -> flat-branch masses [-2/81] vs PRED -1/54 : REFUTED
+  (0.1s)
+dir (1, 1, 3)   PRED flat mass = -1857/161051
+  slope 0 (mult 1): masses [(-3/209, 1)]
+  slope -sqrt(11)/11 (mult 1): masses [(1/22, 1)]
+  slope sqrt(11)/11 (mult 1): masses [(1/22, 1)]
+  slope -sqrt(627)/33 (mult 1): masses [(3121/11286, 1)]
+  slope sqrt(627)/33 (mult 1): masses [(3121/11286, 1)]
+  -> flat-branch masses [-3/209] vs PRED -1857/161051 : REFUTED
+  (0.1s)
+dir (1, 2, 2)   PRED flat mass = -496/19683
+  slope -2/3 (mult 1): masses [(2/9, 1)]
+  slope 0 (mult 1): masses [(-2/81, 1)]
+  slope 2/3 (mult 1): masses [(2/9, 1)]
+  slope -sqrt(2)/3 (mult 1): masses [(17/162, 1)]
+  slope sqrt(2)/3 (mult 1): masses [(17/162, 1)]
+  -> flat-branch masses [-2/81] vs PRED -496/19683 : REFUTED
+  (0.1s)
+dir (1, 3, 5)   PRED flat mass = -15/1813
+  slope 0 (mult 1): masses [(-15/1813, 1)]
+  slope -sqrt(3675 - 840*sqrt(7))/105 (mult 1): masses [(15613/97902 - 9388*sqrt(7)/244755, 1)]
+  slope sqrt(3675 - 840*sqrt(7))/105 (mult 1): masses [(15613/97902 - 9388*sqrt(7)/244755, 1)]
+  slope -sqrt(840*sqrt(7) + 3675)/105 (mult 1): masses [(9388*sqrt(7)/244755 + 15613/97902, 1)]
+  slope sqrt(840*sqrt(7) + 3675)/105 (mult 1): masses [(9388*sqrt(7)/244755 + 15613/97902, 1)]
+  -> flat-branch masses [-15/1813] vs PRED -15/1813 : EXACT-CONFIRMED
+  (1.5s)
+dir (2, 3, 4)   PRED flat mass = -48/1769
+  slope 0 (mult 1): masses [(-48/1769, 1)]
+  slope -sqrt(2523 - 87*sqrt(109))/87 (mult 1): masses [(31369/191052 - 120101*sqrt(109)/20824668, 1)]
+  slope sqrt(2523 - 87*sqrt(109))/87 (mult 1): masses [(31369/191052 - 120101*sqrt(109)/20824668, 1)]
+  slope -sqrt(87*sqrt(109) + 2523)/87 (mult 1): masses [(120101*sqrt(109)/20824668 + 31369/191052, 1)]
+  slope sqrt(87*sqrt(109) + 2523)/87 (mult 1): masses [(120101*sqrt(109)/20824668 + 31369/191052, 1)]
+  -> flat-branch masses [-48/1769] vs PRED -48/1769 : EXACT-CONFIRMED
+  (1.5s)
+
+[VERDICT] m_flat = -(u_x u_y u_z)^2 : REFUTED/INCOMPLETE
+total 3.8s

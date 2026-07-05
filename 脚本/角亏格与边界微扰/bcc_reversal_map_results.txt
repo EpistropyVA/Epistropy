@@ -1,0 +1,48 @@
+========================================================================
+[P1] Frobenius Gram <A,B> = Tr(A^T B), operators {T0, x,y,z,X,Y,Z}
+             0      x      y      z      X      Y      Z
+     0     120      0      0      0      0      0      0
+     x       0     18      2      2      0      2      2
+     y       0      2     18      2      2      0      2
+     z       0      2      2     18      2      2      0
+     X       0      0      2      2     18      2      2
+     Y       0      2      0      2      2     18      2
+     Z       0      2      2      0      2      2     18
+
+[P2] Length-2 selection rules: ||T_a T_b||^2 (36 products)
+             x      y      z      X      Y      Z
+     x       0     18     18    162     18     18
+     y      18      0     18     18    162     18
+     z      18     18      0     18     18    162
+     X     162     18     18      0     18     18
+     Y      18    162     18     18      0     18
+     Z      18     18    162     18     18      0
+
+[P3] Bounce anatomy: B_i = T_i T_{rev(i)}
+  B_x = T_xT_X: ||B||^2=162, <B,T0>=36, <B,T0^2>=216, <B,I>=18, B symmetric: True
+  B'_x = T_XT_x: ||B'||^2=162, <B',T0>=36, <B',I>=18, B' == B: False
+  B_y = T_yT_Y: ||B||^2=162, <B,T0>=36, <B,T0^2>=216, <B,I>=18, B symmetric: True
+  B'_y = T_YT_y: ||B'||^2=162, <B',T0>=36, <B',I>=18, B' == B: False
+  B_z = T_zT_Z: ||B||^2=162, <B,T0>=36, <B,T0^2>=216, <B,I>=18, B symmetric: True
+  B'_z = T_ZT_z: ||B'||^2=162, <B',T0>=36, <B',I>=18, B' == B: False
+  B_x == B_y: False, B_x == B_z: False
+  sum B_x+B_y+B_z: ||.||^2=594, <.,T0>=108, <.,T0^2>=648, <.,I>=54
+  T_x T_X T_x: ||.||^2=1458   (revives straight run? nonzero=True)
+  T_x T_0 T_x: ||.||^2=288   <T_xT_XT_x, T_xT_0T_x>=0
+  T_x T_X T_x == c*T_x? <A1,T_x>=162, ||T_x||^2=18
+
+[P4] Third-axis mediation: nonzero words with both i and rev(i)
+  L=2: words with some axis appearing in both signs: 6, nonzero: 6, NONZERO-with-unmediated-reversal: 6
+    counterexamples (V's claim FAILS here): ['xX', 'yY', 'zZ', 'Xx', 'Yy', 'Zz']
+  L=3: words with some axis appearing in both signs: 90, nonzero: 78, NONZERO-with-unmediated-reversal: 54
+    counterexamples (V's claim FAILS here): ['xyY', 'xzZ', 'xXx', 'xXy', 'xXz', 'xXY', 'xXZ', 'xYy', 'xZz', 'yxX', 'yzZ', 'yXx']
+  L=4: words with some axis appearing in both signs: 834, nonzero: 582, NONZERO-with-unmediated-reversal: 366
+    counterexamples (V's claim FAILS here): ['xyxX', 'xyzZ', 'xyXx', 'xyYx', 'xyYy', 'xyYz', 'xyYX', 'xyYZ', 'xyZz', 'xzxX', 'xzyY', 'xzXx']
+  [P4] VERDICT at L<=4: FAIL -- see counterexamples
+
+[P5] Extended endpoint-law probe at L=4, mixed-sign alphabet
+  nonzero L=4 words over 6-letter alphabet: 750
+  norm^2 spectrum: [(18, 384), (162, 288), (1458, 72), (13122, 6)]
+  distinct Gram values within norm^2=18 class (first 120 words): [(0, 1206), (2, 2416), (6, 2956), (18, 562)]
+
+========================================================================

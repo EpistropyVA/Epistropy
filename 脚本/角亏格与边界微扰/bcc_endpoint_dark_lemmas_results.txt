@@ -1,0 +1,8 @@
+[L2] T_{-i} == T_i^T : True
+[L4a] T_i T_i^T T_i == 9 T_i : True
+[L4b] P'_i P'_j P'_i == (1/9) P'_i (i!=j) : True
+[L4b'] final planes isoclinic 1/9 too : True
+[L4c] S_rev (S_rev-6)(S_rev-15) == 0 : True
+[L4c'] S (S-6)(S-15) == 0 : True
+[rank] rank S_rev = 6, rank D1 = 6  (both 6 -> dimension count closes)
+[trace] Tr(S_rev)=54, Tr(S_rev^2)=594  (15a+6b=54, 225a+36b=594 -> a=2,b=4 -> rank 6)

@@ -1,0 +1,21 @@
+========================================================================
+(2,4,14) shared-eigenspace test: S = B_x+B_y+B_z  vs  M = D1^T D1
+========================================================================
+
+[P0] spectra (exact): S -> {0: 14, 15: 2, 6: 4}   M -> {100: 2, 4: 4, 0: 14}
+     matches recorded {15^2,6^4,0^14} / {100^2,4^4,0^14}: PASS
+
+[P1] pre-registered interpolation identity  3*M == 2*S^2 - 10*S
+     (p(x)=(2x^2-10x)/3 is the unique quadratic with p(15)=100,
+      p(6)=4, p(0)=0; identity holds iff eigenspaces are shared)
+     FAILS at 152 entries; first: (0,0), residual=24
+
+[P2] [S, M] == 0 exactly: FAIL  (nonzero at 132 entries)
+
+[P3] eigenspace intersections (exact rank arithmetic):
+     V_15(S) [dim 2]  &  V_100(M) [dim 2]  ->  intersection dim = 0  (target 2: FAIL)
+     V_6(S) [dim 4]  &  V_4(M) [dim 4]  ->  intersection dim = 0  (target 4: FAIL)
+     V_0(S) [dim 14]  &  V_0(M) [dim 14]  ->  intersection dim = 8  (target 14: FAIL)
+
+========================================================================
+[VERDICT] P0 spectra:PASS | P1 3M=2S^2-10S:FAIL | P2 commute:FAIL | P3 eigenspaces equal:FAIL | OVERALL:FAIL

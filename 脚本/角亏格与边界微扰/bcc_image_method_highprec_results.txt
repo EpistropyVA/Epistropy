@@ -1,0 +1,48 @@
+========================================================================================
+BCC image-method corner prediction: high-precision k-grid convergence ladder
+========================================================================================
+
+[Setup] Build 7 bulk hopping blocks T(R) and mirror permutations
+  ||T(1, 0, 0) - T(-1, 0, 0)^T|| = 0.000e+00 (expect 0, Hermiticity precondition)
+  ||T(0, 1, 0) - T(0, -1, 0)^T|| = 0.000e+00 (expect 0, Hermiticity precondition)
+  ||T(0, 0, 1) - T(0, 0, -1)^T|| = 0.000e+00 (expect 0, Hermiticity precondition)
+  All mirror-permutation involution/commutation checks passed.
+
+[Convergence ladder] corner_pred = 3*(1+S1) + 3*D2 + T3  (uniform s=+1 convention)
+  Reference delta_inf = 0.013861472502  (+/- 1.0e-10)
+
+    N_k |               S1 |               D2 |               T3 |      corner_pred | elapsed(s)
+  ----------------------------------------------------------------------------------------------
+     32 |  -0.997421930635 |   0.001550141381 |   0.001476840289 |   0.013861472526 |        1.9
+        (max |flat eigval - (-3)| over this grid = 1.643e-14, S1 axis-spread = 2.220e-16, D2 axis-spread = 7.720e-17)
+     48 |  -0.997421930635 |   0.001550141381 |   0.001476840289 |   0.013861472526 |        6.3
+        (max |flat eigval - (-3)| over this grid = 1.865e-14, S1 axis-spread = 6.661e-16, D2 axis-spread = 7.546e-17)
+     64 |  -0.997421930635 |   0.001550141381 |   0.001476840289 |   0.013861472526 |       14.9
+        (max |flat eigval - (-3)| over this grid = 1.688e-14, S1 axis-spread = 4.441e-16, D2 axis-spread = 1.726e-16)
+     96 |  -0.997421930635 |   0.001550141381 |   0.001476840289 |   0.013861472526 |       52.5
+        (max |flat eigval - (-3)| over this grid = 1.865e-14, S1 axis-spread = 6.661e-16, D2 axis-spread = 4.875e-16)
+    128 |  -0.997421930635 |   0.001550141381 |   0.001476840289 |   0.013861472526 |      134.4
+        (max |flat eigval - (-3)| over this grid = 1.821e-14, S1 axis-spread = 7.772e-16, D2 axis-spread = 2.255e-16)
+
+========================================================================================
+[Digit-stabilization analysis]
+========================================================================================
+  Largest two grids: N_k=96 -> N_k=128
+    corner_pred(N_k=96) = 0.013861472526
+    corner_pred(N_k=128) = 0.013861472526
+    movement (last - prev)    = -1.894e-15
+    matching leading characters (incl. '0.') = 14 -> ~12 stable decimal digits
+
+  Converged value: 0.013861472526  (error bar = last-digit movement = 1.894e-15)
+
+[Comparison to delta_inf]
+  delta_inf              = 0.013861472502  (+/- 1.0e-10)
+  corner_pred (converged)= 0.013861472526  (+/- 1.894e-15)
+  difference              = +2.377e-11
+  combined uncertainty    = 1.000e-10
+
+  VERDICT: PASS (agreement at the 2.38e-11 level)
+
+  Total elapsed: 209.9s
+
+=== DONE ===

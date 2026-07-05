@@ -1,0 +1,31 @@
+========================================================================================
+LEMMA A': bridge lemma -- is the quotient mismatch M invisible to the flat band?
+========================================================================================
+
+[1] Rebuilding A_open and A_quot at L=3 (identical construction to bcc_quotient_lemma_A.py)...
+  n = 540, nnz(A_open) = 5184, nnz(M) = 908  (expect 908)
+  M symmetric: True
+  M entries range: [0, 3]
+
+[2] Flat-band projector P of A_open at lambda = -3 (eigh, tol 1e-8)...
+  flat-band dimension = 108  (expected 108)
+  max |eigval - (-3)| within band = 6.217e-15
+
+[3] Norms at machine precision:
+  ||M||_F    = 3.340658617698013e+01
+  ||P||_F    = 1.039230484541327e+01   (expect sqrt(108) = 1.039230484541326e+01)
+  ||M P||_F  = 2.453487034366727e-14
+  ||P M P||_F= 1.603536512311509e-16
+  max |(M P)_ij|   = 6.160e-16
+  max |(P M P)_ij| = 1.022e-17
+
+[4] VERDICT:
+  M P = 0 at machine precision -- STRONG form holds: open flat states are
+  annihilated by the mismatch terms, hence lift directly to the symmetrized
+  system. Exact bridge lemma established (strong form). PASS
+
+  verdict = M*P = 0 (strong)
+
+  Total elapsed: 0.3s
+
+=== DONE ===

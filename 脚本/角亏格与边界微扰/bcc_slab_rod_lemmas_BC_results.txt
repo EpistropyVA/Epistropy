@@ -1,0 +1,38 @@
+============================================================================================
+LEMMA B (slab) and LEMMA C (rod): direct open-geometry flat-band tests
+(no method of images used in this script -- genuinely open Hamiltonians)
+============================================================================================
+
+[Setup] Build 7 bulk hopping blocks T(R) and mirror permutations
+
+[Reference] Fresh high-precision recompute of S1, D2 (N_k=96 bulk k-grid)
+  S1 = -0.997421930635
+  D2 = 0.001550141381
+  max |flat eigval - (-3)| over bulk k-grid = 1.865e-14
+  face_pred (image formula) = 1 + S1        = 0.002578069365
+  edge_pred (image formula) = 2*(1+S1) + D2  = 0.006706280111
+
+============================================================================================
+LEMMA B: SLAB TEST (open x, periodic y,z)
+============================================================================================
+  W=  8 grid= 32^2: proj_mean=5.002578069365  dev_face=0.002578069365  max_flat_dev=1.24e-14  elapsed=16.4s
+  W=  8 grid= 64^2: proj_mean=5.002578069365  dev_face=0.002578069365  max_flat_dev=1.24e-14  elapsed=55.4s
+  W= 12 grid= 32^2: proj_mean=5.002578069365  dev_face=0.002578069365  max_flat_dev=1.20e-14  elapsed=33.0s
+  W= 12 grid= 64^2: proj_mean=5.002578069365  dev_face=0.002578069365  max_flat_dev=1.29e-14  elapsed=134.2s
+  W= 16 grid= 32^2: proj_mean=5.002578069365  dev_face=0.002578069365  max_flat_dev=1.33e-14  elapsed=59.1s
+  W= 16 grid= 64^2: proj_mean=5.002578069365  dev_face=0.002578069365  max_flat_dev=1.42e-14  elapsed=236.6s
+
+  Reference (image-method prediction): face_pred = 1+S1 = 0.002578069365
+     W |   grid |    dev_face (computed) |   diff vs pred | agree-digits
+     8 |     32 |         0.002578069365 |     -7.772e-16 | ~10 digits
+     8 |     64 |         0.002578069365 |     +1.255e-14 | ~10 digits
+    12 |     32 |         0.002578069365 |     -7.772e-16 | ~10 digits
+    12 |     64 |         0.002578069365 |     +1.166e-14 | ~10 digits
+    16 |     32 |         0.002578069365 |     -7.772e-16 | ~10 digits
+    16 |     64 |         0.002578069365 |     +1.255e-14 | ~10 digits
+
+============================================================================================
+LEMMA C: ROD TEST (open x,y WxW cross-section, periodic z)
+============================================================================================
+  W=  8 grid_kz=  32: proj_mean=4.006706280111  dev_edge=0.006706280111  max_flat_dev=1.87e-14  elapsed=22.5s
+  W=  8 grid_kz=  64: proj_mean=4.006706280111  dev_edge=0.006706280111  max_flat_dev=1.87e-14  elapsed=45.5s

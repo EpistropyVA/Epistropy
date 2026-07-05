@@ -1,0 +1,573 @@
+==============================================================================
+BCC 6-step (xxyyzz) Wilson-loop area-law test: exact integer Gram
+matrix, flip-distance area classification, reversal-pair anomaly,
+and controlled multiplicative (1/3, 1/9) verification
+Reuses T_x,T_y,T_z verbatim from bcc_diagonal_channel_composition.py
+(itself built on bcc_image_method_test.py). No model reinvention.
+==============================================================================
+
+[Setup] Loaded T_x,T_y,T_z as exact-integer 20x20 blocks (object dtype, Python big-int arithmetic), reused verbatim.
+
+==============================================================================
+[Setup] Enumerate all distinct orderings of xxyyzz (multinomial 90)
+==============================================================================
+
+  Total distinct orderings: 90
+  Nonzero path operators:   30
+  Zero path operators:      60
+
+==============================================================================
+[Task 1] Norms ||Q_w||^2 and exact 30x30 Gram matrix
+==============================================================================
+
+  30 norm values ||Q_w||^2:
+  All equal? True
+    ||Q_w||^2 =     18  (count=30): ['xyxzyz', 'xyzxyz', 'xyzxzy', 'xyzyxz', 'xyzyzx', 'xzxyzy', 'xzyxyz', 'xzyxzy', 'xzyzxy', 'xzyzyx', 'yxyzxz', 'yxzxyz', 'yxzxzy', 'yxzyxz', 'yxzyzx', 'yzxyxz', 'yzxyzx', 'yzxzxy', 'yzxzyx', 'yzyxzx', 'zxyxyz', 'zxyxzy', 'zxyzxy', 'zxyzyx', 'zxzyxy', 'zyxyxz', 'zyxyzx', 'zyxzxy', 'zyxzyx', 'zyzxyx']
+
+  Full 30x30 Gram matrix (rows/cols in enumeration order):
+             xyxzyz  xyzxyz  xyzxzy  xyzyxz  xyzyzx  xzxyzy  xzyxyz  xzyxzy  xzyzxy  xzyzyx  yxyzxz  yxzxyz  yxzxzy  yxzyxz  yxzyzx  yzxyxz  yzxyzx  yzxzxy  yzxzyx  yzyxzx  zxyxyz  zxyxzy  zxyzxy  zxyzyx  zxzyxy  zyxyxz  zyxyzx  zyxzxy  zyxzyx  zyzxyx
+    xyxzyz       18      18       6      18       6       6      18       6       6       6       6       6       2       6       2       6       2       2       2       2       6       2       2       2       2       6       2       2       2       2
+    xyzxyz       18      18       6      18       6       6      18       6       6       6       6       6       2       6       2       6       2       2       2       2       6       2       2       2       2       6       2       2       2       2
+    xyzxzy        6       6      18       6       6      18       6      18      18       6       2       2       6       2       2       2       2       6       2       2       2       6       6       2       6       2       2       6       2       2
+    xyzyxz       18      18       6      18       6       6      18       6       6       6       6       6       2       6       2       6       2       2       2       2       6       2       2       2       2       6       2       2       2       2
+    xyzyzx        6       6       6       6      18       6       6       6       6      18       2       2       2       2       6       2       6       2       6       6       2       2       2       6       2       2       6       2       6       6
+    xzxyzy        6       6      18       6       6      18       6      18      18       6       2       2       6       2       2       2       2       6       2       2       2       6       6       2       6       2       2       6       2       2
+    xzyxyz       18      18       6      18       6       6      18       6       6       6       6       6       2       6       2       6       2       2       2       2       6       2       2       2       2       6       2       2       2       2
+    xzyxzy        6       6      18       6       6      18       6      18      18       6       2       2       6       2       2       2       2       6       2       2       2       6       6       2       6       2       2       6       2       2
+    xzyzxy        6       6      18       6       6      18       6      18      18       6       2       2       6       2       2       2       2       6       2       2       2       6       6       2       6       2       2       6       2       2
+    xzyzyx        6       6       6       6      18       6       6       6       6      18       2       2       2       2       6       2       6       2       6       6       2       2       2       6       2       2       6       2       6       6
+    yxyzxz        6       6       2       6       2       2       6       2       2       2      18      18       6      18       6      18       6       6       6       6       6       2       2       2       2       6       2       2       2       2
+    yxzxyz        6       6       2       6       2       2       6       2       2       2      18      18       6      18       6      18       6       6       6       6       6       2       2       2       2       6       2       2       2       2
+    yxzxzy        2       2       6       2       2       6       2       6       6       2       6       6      18       6       6       6       6      18       6       6       2       6       6       2       6       2       2       6       2       2
+    yxzyxz        6       6       2       6       2       2       6       2       2       2      18      18       6      18       6      18       6       6       6       6       6       2       2       2       2       6       2       2       2       2
+    yxzyzx        2       2       2       2       6       2       2       2       2       6       6       6       6       6      18       6      18       6      18      18       2       2       2       6       2       2       6       2       6       6
+    yzxyxz        6       6       2       6       2       2       6       2       2       2      18      18       6      18       6      18       6       6       6       6       6       2       2       2       2       6       2       2       2       2
+    yzxyzx        2       2       2       2       6       2       2       2       2       6       6       6       6       6      18       6      18       6      18      18       2       2       2       6       2       2       6       2       6       6
+    yzxzxy        2       2       6       2       2       6       2       6       6       2       6       6      18       6       6       6       6      18       6       6       2       6       6       2       6       2       2       6       2       2
+    yzxzyx        2       2       2       2       6       2       2       2       2       6       6       6       6       6      18       6      18       6      18      18       2       2       2       6       2       2       6       2       6       6
+    yzyxzx        2       2       2       2       6       2       2       2       2       6       6       6       6       6      18       6      18       6      18      18       2       2       2       6       2       2       6       2       6       6
+    zxyxyz        6       6       2       6       2       2       6       2       2       2       6       6       2       6       2       6       2       2       2       2      18       6       6       6       6      18       6       6       6       6
+    zxyxzy        2       2       6       2       2       6       2       6       6       2       2       2       6       2       2       2       2       6       2       2       6      18      18       6      18       6       6      18       6       6
+    zxyzxy        2       2       6       2       2       6       2       6       6       2       2       2       6       2       2       2       2       6       2       2       6      18      18       6      18       6       6      18       6       6
+    zxyzyx        2       2       2       2       6       2       2       2       2       6       2       2       2       2       6       2       6       2       6       6       6       6       6      18       6       6      18       6      18      18
+    zxzyxy        2       2       6       2       2       6       2       6       6       2       2       2       6       2       2       2       2       6       2       2       6      18      18       6      18       6       6      18       6       6
+    zyxyxz        6       6       2       6       2       2       6       2       2       2       6       6       2       6       2       6       2       2       2       2      18       6       6       6       6      18       6       6       6       6
+    zyxyzx        2       2       2       2       6       2       2       2       2       6       2       2       2       2       6       2       6       2       6       6       6       6       6      18       6       6      18       6      18      18
+    zyxzxy        2       2       6       2       2       6       2       6       6       2       2       2       6       2       2       2       2       6       2       2       6      18      18       6      18       6       6      18       6       6
+    zyxzyx        2       2       2       2       6       2       2       2       2       6       2       2       2       2       6       2       6       2       6       6       6       6       6      18       6       6      18       6      18      18
+    zyzxyx        2       2       2       2       6       2       2       2       2       6       2       2       2       2       6       2       6       2       6       6       6       6       6      18       6       6      18       6      18      18
+
+==============================================================================
+[Task 2] Adjacent-plaquette-flip distance graph + area-law test
+==============================================================================
+
+  Method: build the graph over ALL 90 distinct orderings of xxyyzz (nodes = combinatorial rearrangements of the multiset, including the zero-operator ones as pass-through nodes). Edge: two orderings differ by swapping one adjacent pair of UNEQUAL letters (one plaquette flip). d_flip(w,w') := BFS shortest-path distance in this full 90-node graph. LIMITATION (stated per instructions): this is a combinatorial lower-bound proxy for the true minimal enclosed-plaquette area; d_flip counts elementary adjacent transpositions, which need not coincide exactly with the true minimal-plaquette count if some flips are 'free' (do not enclose area) or if geodesics in the physical sense differ from geodesics in the transposition graph. Reported as-is.
+
+  -- Task 2a: area-law test g(w,w') vs N*(1/3)^d_flip, by d_flip layer --
+  (N := ||Q_w||^2; tested only where norms of w,w' allow a clean N; since Task 1 norms may not all be equal, each pair uses sqrt(||Q_w||^2 * ||Q_w'||^2) is NOT exact-integer in general -- instead we report predicted = ||Q_w||^2 * (1/3)^d as the natural diagonal-anchored prediction (w fixed as the 'reference' loop), exact Fraction arithmetic, and separately show g symmetric or not.
+
+  d_flip = 1  (42 non-reversal pairs)
+    hits (g matches N_w*(1/3)^d for at least one endpoint norm): 24
+    misses: 18
+      xyxzyz - xyzxyz: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [MISS]
+      xyzxyz - xyzxzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      xyzxyz - xyzyxz: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [MISS]
+      xyzxyz - xzyxyz: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [MISS]
+      xyzxyz - yxzxyz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      xyzxzy - xzyxzy: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [MISS]
+      xyzxzy - yxzxzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      xyzyxz - xyzyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      xyzyxz - yxzyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      xyzyzx - yxzyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      xzxyzy - xzyxzy: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [MISS]
+      xzyxyz - xzyxzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      xzyxyz - zxyxyz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      xzyxzy - xzyzxy: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [MISS]
+      xzyxzy - zxyxzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      xzyzxy - xzyzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      xzyzxy - zxyzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      xzyzyx - zxyzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      yxyzxz - yxzyxz: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [MISS]
+      yxzxyz - yxzxzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      yxzxyz - yxzyxz: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [MISS]
+      yxzyxz - yxzyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      yxzyxz - yzxyxz: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [MISS]
+      yxzyzx - yzxyzx: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [MISS]
+      yzxyxz - yzxyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      yzxyxz - zyxyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      yzxyzx - yzxzyx: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [MISS]
+      yzxyzx - yzyxzx: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [MISS]
+      yzxyzx - zyxyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      yzxzxy - yzxzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      yzxzxy - zyxzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      yzxzyx - zyxzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      zxyxyz - zxyxzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      zxyxzy - zxyzxy: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [MISS]
+      zxyzxy - zxyzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      zxyzxy - zxzyxy: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [MISS]
+      zxyzxy - zyxzxy: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [MISS]
+      zxyzyx - zyxzyx: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [MISS]
+      zyxyxz - zyxyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      zyxyzx - zyxzyx: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [MISS]
+      zyxzxy - zyxzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [HIT]
+      zyxzyx - zyzxyx: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       6 pred(N_w')=       6  [MISS]
+
+  d_flip = 2  (78 non-reversal pairs)
+    hits (g matches N_w*(1/3)^d for at least one endpoint norm): 12
+    misses: 66
+      xyxzyz - xyzxzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xyxzyz - xyzyxz: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xyxzyz - xzyxyz: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xyxzyz - yxzxyz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xyzxyz - xyzyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xyzxyz - xzyxzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xyzxyz - yxzxzy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [HIT]
+      xyzxyz - yxzyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xyzxyz - zxyxyz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xyzxzy - xyzyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xyzxzy - xzxyzy: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xyzxzy - xzyxyz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xyzxzy - xzyzxy: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xyzxzy - yxzxyz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [HIT]
+      xyzxzy - zxyxzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xyzyxz - xzyxyz: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xyzyxz - yxyzxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xyzyxz - yxzxyz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xyzyxz - yxzyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [HIT]
+      xyzyxz - yzxyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xyzyzx - yxzyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [HIT]
+      xyzyzx - yzxyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xzxyzy - xzyxyz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xzxyzy - xzyzxy: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xzxyzy - zxyxzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xzyxyz - xzyzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xzyxyz - yxzxyz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xzyxyz - zxyxzy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [HIT]
+      xzyxzy - xzyzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xzyxzy - yxzxzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xzyxzy - zxyxyz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [HIT]
+      xzyxzy - zxyzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xzyzxy - zxyxzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xzyzxy - zxyzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [HIT]
+      xzyzxy - zxzyxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xzyzxy - zyxzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      xzyzyx - zxyzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [HIT]
+      xzyzyx - zyxzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yxyzxz - yxzxyz: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yxyzxz - yxzyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yxyzxz - yzxyxz: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yxzxyz - yxzyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yxzxyz - yzxyxz: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yxzxzy - yxzyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yxzyxz - yzxyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yxzyxz - zyxyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yxzyzx - yzxyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yxzyzx - yzxzyx: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yxzyzx - yzyxzx: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yxzyzx - zyxyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yzxyxz - yzxzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yzxyxz - yzyxzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yzxyxz - zyxyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [HIT]
+      yzxyzx - yzxzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yzxyzx - zyxyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [HIT]
+      yzxyzx - zyxzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yzxzxy - zxyzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yzxzxy - zyxzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [HIT]
+      yzxzyx - yzyxzx: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yzxzyx - zxyzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yzxzyx - zyxyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yzxzyx - zyxzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [HIT]
+      yzxzyx - zyzxyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      yzyxzx - zyxyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      zxyxyz - zxyzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      zxyxzy - zxyzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      zxyxzy - zxzyxy: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      zxyxzy - zyxzxy: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      zxyzxy - zyxzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      zxyzyx - zxzyxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      zxyzyx - zyxyzx: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      zxyzyx - zyxzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      zxyzyx - zyzxyx: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      zxzyxy - zyxzxy: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      zyxyxz - zyxzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      zyxyzx - zyxzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      zyxyzx - zyzxyx: g=    18  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+      zyxzxy - zyzxyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=       2 pred(N_w')=       2  [MISS]
+
+  d_flip = 3  (102 non-reversal pairs)
+    hits (g matches N_w*(1/3)^d for at least one endpoint norm): 0
+    misses: 102
+      xyxzyz - xyzyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyxzyz - xzyxzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyxzyz - yxzxzy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyxzyz - yxzyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyxzyz - zxyxyz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzxyz - xzxyzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzxyz - xzyzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzxyz - yxyzxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzxyz - yxzyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzxyz - yzxyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzxyz - zxyxzy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzxzy - xyzyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzxzy - xzyzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzxzy - yxzyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzxzy - yzxzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzxzy - zxyxyz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzxzy - zxyzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzyxz - xzyxzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzyxz - xzyzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzyxz - yxzxzy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzyxz - yzxyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzyxz - zxyxyz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzyxz - zyxyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzyzx - xzyxyz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzyzx - xzyzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzyzx - yxyzxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzyzx - yxzxyz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzyzx - yzxyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzyzx - yzxzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzyzx - yzyxzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzyzx - zxyzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xyzyzx - zyxyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzxyzy - xzyzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzxyzy - yxzxzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzxyzy - zxyxyz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzxyzy - zxyzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzyxyz - xzyzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzyxyz - yxzxzy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzyxyz - yxzyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzyxyz - zxyzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzyxyz - zyxyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzyxzy - yxzxyz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzyxzy - zxyzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzyxzy - zxzyxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzyxzy - zyxzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzyzxy - yxzxzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzyzxy - yzxzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzyzxy - zxyxyz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzyzxy - zyxzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzyzyx - yxzyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzyzyx - yzxzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzyzyx - zxyxzy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzyzyx - zxzyxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzyzyx - zyxyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzyzyx - zyxzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      xzyzyx - zyzxyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yxyzxz - yxzxzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yxyzxz - yzxyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yxyzxz - zyxyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yxzxyz - yzxyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yxzxyz - yzxzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yxzxyz - zxyxyz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yxzxyz - zyxyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yxzxzy - yxzyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yxzxzy - yzxyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yxzxzy - yzxzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yxzxzy - zxyxzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yxzxzy - zyxzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yxzyxz - yzxzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yxzyxz - yzyxzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yxzyxz - zyxyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yxzyzx - yzxzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yxzyzx - zyxyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yxzyzx - zyxzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yzxyxz - yzxzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yzxyxz - zxyxyz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yzxyxz - zyxzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yzxyzx - zxyzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yzxyzx - zyxzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yzxyzx - zyzxyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yzxzxy - yzyxzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yzxzxy - zxyxzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yzxzxy - zxyzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yzxzxy - zxzyxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yzxzxy - zyxyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yzxzxy - zyzxyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yzxzyx - zxyzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yzxzyx - zyxyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yzyxzx - zyxyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      yzyxzx - zyxzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      zxyxyz - zxyzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      zxyxyz - zxzyxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      zxyxyz - zyxyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      zxyxyz - zyxzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      zxyxzy - zyxyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      zxyxzy - zyxzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      zxyzxy - zyxyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      zxyzxy - zyzxyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      zxyzyx - zyxyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      zxzyxy - zyxzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      zyxyxz - zyxzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+      zyxyxz - zyzxyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/3 pred(N_w')=     2/3  [MISS]
+
+  d_flip = 4  (90 non-reversal pairs)
+    hits (g matches N_w*(1/3)^d for at least one endpoint norm): 0
+    misses: 90
+      xyxzyz - xzxyzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyxzyz - xzyzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyxzyz - yxyzxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyxzyz - yxzyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyxzyz - yzxyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyxzyz - zxyxzy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzxyz - xzyzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzxyz - yzxyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzxyz - yzxzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzxyz - zxyzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzxyz - zyxyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzxzy - yxyzxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzxzy - yxzyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzxzy - yzxyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzxzy - zxyzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzxzy - zxzyxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzxzy - zyxzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzyxz - xzxyzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzyxz - xzyzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzyxz - yzxzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzyxz - yzyxzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzyxz - zxyxzy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzyxz - zyxyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzyzx - xzyxzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzyzx - yxzxzy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzyzx - yzxzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzyzx - zxyxyz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzyzx - zxyzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzyzx - zyxyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xyzyzx - zyxzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzxyzy - yxzxyz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzxyzy - zxyzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzxyzy - zxzyxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzxyzy - zyxzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzyxyz - yxyzxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzyxyz - yxzyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzyxyz - yzxyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzyxyz - zxyzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzyxyz - zxzyxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzyxyz - zyxzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzyxzy - yxzyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzyxzy - yzxzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzyxzy - zyxyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzyxzy - zyxzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzyzxy - yxzxyz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzyzxy - yzxzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzyzxy - zyxyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzyzxy - zyzxyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzyzyx - yxzxzy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzyzyx - yxzyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzyzyx - yzxyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzyzyx - yzxzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzyzyx - zxyxyz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      xzyzyx - zyxyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yxyzxz - yzxzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yxyzxz - yzyxzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yxyzxz - zyxyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yxzxyz - yzxzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yxzxyz - yzyxzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yxzxyz - zxyxzy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yxzxyz - zyxyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yxzxzy - yzxyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yxzxzy - zxyxyz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yxzxzy - zxyzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yxzxzy - zyxyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yxzxzy - zyxzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yxzyxz - yzxzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yxzyxz - zxyxyz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yxzyxz - zyxzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yxzyzx - zxyzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yxzyzx - zyxzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yxzyzx - zyzxyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yzxyxz - zxyzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yzxyxz - zyxzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yzxyxz - zyzxyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yzxyzx - zxyxyz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yzxyzx - zxyzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yzxzxy - zxyxyz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yzxzxy - zyxyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yzxzyx - zxyxzy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yzxzyx - zxzyxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yzyxzx - zxyzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yzyxzx - zyxzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      yzyxzx - zyzxyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      zxyxyz - zyxzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      zxyxzy - zyxyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      zxyxzy - zyzxyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      zxyzxy - zyxyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      zxzyxy - zyxyzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+      zxzyxy - zyzxyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=     2/9 pred(N_w')=     2/9  [MISS]
+
+  d_flip = 5  (66 non-reversal pairs)
+    hits (g matches N_w*(1/3)^d for at least one endpoint norm): 0
+    misses: 66
+      xyxzyz - xzyzyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xyxzyz - yzxyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xyxzyz - yzxzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xyxzyz - zxyzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xyxzyz - zyxyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xyzxyz - yzxzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xyzxyz - yzyxzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xyzxyz - zxyzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xyzxyz - zxzyxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xyzxyz - zyxyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xyzxyz - zyxzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xyzxzy - yzxyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xyzxzy - zyxyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xyzxzy - zyxzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xyzyxz - yzxzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xyzyxz - zxyzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xyzyxz - zyxzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xyzyzx - xzxyzy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xyzyzx - zxyxzy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xyzyzx - zxzyxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xyzyzx - zyxzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xyzyzx - zyzxyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xzxyzy - yxzyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xzxyzy - yzxzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xzxyzy - zyxyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xzxyzy - zyxzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xzyxyz - yzxyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xzyxyz - yzxzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xzyxyz - zyxzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xzyxzy - yxyzxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xzyxzy - yxzyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xzyxzy - yzxyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xzyxzy - yzxzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xzyxzy - zyxyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xzyxzy - zyzxyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xzyzxy - yxzyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xzyzxy - yzxyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xzyzxy - zyxyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xzyzyx - yxyzxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xzyzyx - yxzxyz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xzyzyx - yzxyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      xzyzyx - yzyxzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yxyzxz - yzxzxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yxyzxz - zxyxyz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yxyzxz - zyxzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yxzxyz - zxyzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yxzxyz - zyxzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yxzxzy - yzyxzx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yxzxzy - zxyzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yxzxzy - zxzyxy: g=     6  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yxzxzy - zyxyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yxzxzy - zyzxyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yxzyxz - zxyxzy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yxzyxz - zxyzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yxzyxz - zyxzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yxzyxz - zyzxyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yxzyzx - zxyxyz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yxzyzx - zxyzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yzxyxz - zxyzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yzxyzx - zxyxzy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yzxyzx - zxzyxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yzxzyx - zxyxyz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yzyxzx - zxyxyz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      yzyxzx - zxyzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      zxyxyz - zyzxyx: g=     6  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+      zxzyxy - zyxyxz: g=     6  N_w=  18 N_w'=  18  pred(N_w)=    2/27 pred(N_w')=    2/27  [MISS]
+
+  d_flip = 6  (36 non-reversal pairs)
+    hits (g matches N_w*(1/3)^d for at least one endpoint norm): 0
+    misses: 36
+      xyxzyz - yzxzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xyxzyz - yzyxzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xyxzyz - zxyzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xyxzyz - zxzyxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xyxzyz - zyxyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xyxzyz - zyxzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xyzxzy - yzyxzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xyzxzy - zyxyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xyzxzy - zyzxyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xyzyxz - zxzyxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xyzyxz - zyxzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xyzyxz - zyzxyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xzxyzy - yxyzxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xzxyzy - yxzyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xzxyzy - yzxyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xzxyzy - yzxzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xzxyzy - zyxyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xzxyzy - zyzxyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xzyxyz - yzxzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xzyxyz - yzyxzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xzyxyz - zyzxyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xzyzxy - yxyzxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xzyzxy - yzxyxz: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      xzyzxy - yzyxzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      yxyzxz - zxyxzy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      yxyzxz - zxyzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      yxyzxz - zyxzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      yxyzxz - zyzxyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      yxzxyz - zxyzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      yxzxyz - zxzyxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      yxzxyz - zyzxyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      yxzyzx - zxyxzy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      yxzyzx - zxzyxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      yzxyxz - zxzyxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      yzyxzx - zxyxzy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+      yzyxzx - zxzyxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=    2/81 pred(N_w')=    2/81  [MISS]
+
+  d_flip = 7  (6 non-reversal pairs)
+    hits (g matches N_w*(1/3)^d for at least one endpoint norm): 0
+    misses: 6
+      xyxzyz - zyxzyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=   2/243 pred(N_w')=   2/243  [MISS]
+      xyzxyz - zyzxyx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=   2/243 pred(N_w')=   2/243  [MISS]
+      xzxyzy - yzxyzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=   2/243 pred(N_w')=   2/243  [MISS]
+      xzyxzy - yzyxzx: g=     2  N_w=  18 N_w'=  18  pred(N_w)=   2/243 pred(N_w')=   2/243  [MISS]
+      yxyzxz - zxyzxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=   2/243 pred(N_w')=   2/243  [MISS]
+      yxzyxz - zxzyxy: g=     2  N_w=  18 N_w'=  18  pred(N_w)=   2/243 pred(N_w')=   2/243  [MISS]
+
+  -- Task 2b: full-order-reversal pairs (w, reverse(w)) --
+  (precedent: 3-letter case had a single reversal pair with anomalous value 2 instead of the area-law-predicted 2/3; testing whether an analogous enhancement appears here)
+
+  Number of distinct reversal pairs among the 30 nonzero paths: 15
+    xyxzyz <-> zyzxyx: d_flip=8, g=2, N_w=18, area-law-predicted=2/729  (ANOMALOUS (deviates from area law))
+    xyzxyz <-> zyxzyx: d_flip=6, g=2, N_w=18, area-law-predicted=2/81  (ANOMALOUS (deviates from area law))
+    xyzxzy <-> yzxzyx: d_flip=4, g=2, N_w=18, area-law-predicted=2/9  (ANOMALOUS (deviates from area law))
+    xyzyxz <-> zxyzyx: d_flip=4, g=2, N_w=18, area-law-predicted=2/9  (ANOMALOUS (deviates from area law))
+    xyzyzx <-> xzyzyx: d_flip=2, g=18, N_w=18, area-law-predicted=2  (ANOMALOUS (deviates from area law))
+    xzxyzy <-> yzyxzx: d_flip=8, g=2, N_w=18, area-law-predicted=2/729  (ANOMALOUS (deviates from area law))
+    xzyxyz <-> zyxyzx: d_flip=4, g=2, N_w=18, area-law-predicted=2/9  (ANOMALOUS (deviates from area law))
+    xzyxzy <-> yzxyzx: d_flip=6, g=2, N_w=18, area-law-predicted=2/81  (ANOMALOUS (deviates from area law))
+    xzyzxy <-> yxzyzx: d_flip=4, g=2, N_w=18, area-law-predicted=2/9  (ANOMALOUS (deviates from area law))
+    yxyzxz <-> zxzyxy: d_flip=8, g=2, N_w=18, area-law-predicted=2/729  (ANOMALOUS (deviates from area law))
+    yxzxyz <-> zyxzxy: d_flip=4, g=2, N_w=18, area-law-predicted=2/9  (ANOMALOUS (deviates from area law))
+    yxzxzy <-> yzxzxy: d_flip=2, g=18, N_w=18, area-law-predicted=2  (ANOMALOUS (deviates from area law))
+    yxzyxz <-> zxyzxy: d_flip=6, g=2, N_w=18, area-law-predicted=2/81  (ANOMALOUS (deviates from area law))
+    yzxyxz <-> zxyxzy: d_flip=4, g=2, N_w=18, area-law-predicted=2/9  (ANOMALOUS (deviates from area law))
+    zxyxyz <-> zyxyxz: d_flip=2, g=18, N_w=18, area-law-predicted=2  (ANOMALOUS (deviates from area law))
+
+==============================================================================
+[Task 3] Controlled multiplicative test: disjoint single-plaquette flips
+==============================================================================
+
+  Reference path w0 = xyzxyz, ||Q_w0||^2 = 18
+  Pair A: w0=xyzxyz vs wA=yxzxyz (single flip, positions 0-1, first triplet only)
+    d_flip(w0,wA) = 1
+    g(w0,wA) = 6
+    g(w0,wA)/||Q_w0||^2 = 6/18 = 1/3  (predicted 1/3: PASS)
+
+  Pair B: w0=xyzxyz vs wB=yxzyxz (two disjoint flips: positions 0-1 in first triplet, positions 3-4 in second triplet)
+    d_flip(w0,wB) = 2
+    g(w0,wB) = 6
+    g(w0,wB)/||Q_w0||^2 = 6/18 = 1/3  (predicted 1/9: FAIL -- deviates as reported)
+
+==============================================================================
+[Summary]
+==============================================================================
+
+  Task 1: 30 nonzero paths out of 90 orderings; norms all equal: True (1 distinct value(s))
+  d_flip=1: 24/42 pairs match area law
+  d_flip=2: 12/78 pairs match area law
+  d_flip=3: 0/102 pairs match area law
+  d_flip=4: 0/90 pairs match area law
+  d_flip=5: 0/66 pairs match area law
+  d_flip=6: 0/36 pairs match area law
+  d_flip=7: 0/6 pairs match area law
+  Overall (non-reversal): 36/420 pairs match area law
+  Reversal pairs: 15 total, 15 anomalous (deviate from area-law prediction)
+
+  Task 3: ratio_A=1/3 (pred 1/3, PASS); ratio_B=1/3 (pred 1/9, FAIL)
+
+CONCLUSION: nonzero_paths=30_check:True | norms_all_equal:True | area_law_hits:36/420 | reversal_pairs_anomalous:15/15 | pairA(1/3):True | pairB(1/9):False
+
+  Total elapsed: 0.0s
+
+=== DONE ===

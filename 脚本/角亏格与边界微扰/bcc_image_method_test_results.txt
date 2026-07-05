@@ -1,0 +1,175 @@
+==============================================================================
+BCC method-of-images test for open-BC corner/edge/face deviations
+using ONLY the bulk (periodic) flat-band projector kernel
+==============================================================================
+
+[Step 1] Build 7 bulk hopping blocks T(R): self + 6 axis directions
+  T(0, 0, 0): ||.||_F = 10.954451, row-sum range=(6,6)
+  T(1, 0, 0): ||.||_F = 4.242641, row-sum range=(0,3)
+  T(-1, 0, 0): ||.||_F = 4.242641, row-sum range=(0,3)
+  T(0, 1, 0): ||.||_F = 4.242641, row-sum range=(0,3)
+  T(0, -1, 0): ||.||_F = 4.242641, row-sum range=(0,3)
+  T(0, 0, 1): ||.||_F = 4.242641, row-sum range=(0,3)
+  T(0, 0, -1): ||.||_F = 4.242641, row-sum range=(0,3)
+  ||T(1, 0, 0) - T(-1, 0, 0)^T|| = 0.000e+00 (expect 0)
+  ||T(0, 1, 0) - T(0, -1, 0)^T|| = 0.000e+00 (expect 0)
+  ||T(0, 0, 1) - T(0, 0, -1)^T|| = 0.000e+00 (expect 0)
+
+[Step 2] Build mirror permutations on the 20 local face indices
+  pi_x = [15, 11, 13, 12, 14, 10, 18, 19, 16, 17, 5, 1, 3, 2, 4, 0, 8, 9, 6, 7]
+  pi_y = [10, 14, 13, 12, 11, 15, 17, 16, 19, 18, 0, 4, 3, 2, 1, 5, 7, 6, 9, 8]
+  pi_z = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  pi_x squares to identity? True
+  pi_y squares to identity? True
+  pi_z squares to identity? True
+  pi_x o pi_y == pi_y o pi_x (commute)? True
+  triple mirror composition order-independent? True
+  pi_xy squares to identity? True
+  pi_xz squares to identity? True
+  pi_yz squares to identity? True
+  pi_xyz squares to identity? True
+
+[Step 3] Bulk flat-band projector kernel via 24^3 k-grid
+  Elapsed: 1.3s
+  Max |flat eigenvalue - (-3)| over all k: 1.421e-14
+  Tr[P_bulk(0,0,0)] = 6.000000  (expect exactly 6, bulk deg=6)
+
+  Kernel decay (Frobenius norm of 20x20 block vs lattice distance):
+    dR=(1, 0, 0)  |dR|=1.0000  ||P(dR)||_F = 6.539034e-01
+    dR=(1, 1, 0)  |dR|=1.4142  ||P(dR)||_F = 1.279254e-01
+    dR=(1, 1, 1)  |dR|=1.7321  ||P(dR)||_F = 2.951734e-02
+    dR=(-2, 0, 0)  |dR|=2.0000  ||P(dR)||_F = 2.057781e-02
+    dR=(-2, -2, 0)  |dR|=2.8284  ||P(dR)||_F = 2.957532e-03
+    dR=(-2, -2, -2)  |dR|=3.4641  ||P(dR)||_F = 2.684467e-04
+  ||P(110)||/||P(100)|| = 0.1956   (sqrt(2)~1.414 if isotropic-radial)
+  ||P(111)||/||P(100)|| = 0.0451   (sqrt(3)~1.732 if isotropic-radial)
+  ||P(-2,0,0)||/||P(1,0,0)|| = 0.0315  (decay base over 1 extra NN step)
+
+[Step 4] Universal image-trace constants (this N_k)
+  S1_x = Tr[pi_x^T P(-1,0,0)]  = -0.997422
+  S1_y = Tr[pi_y^T P(0,-1,0)]  = -0.997422
+  S1_z = Tr[pi_z^T P(0,0,-1)]  = -0.997422
+  D2_xy = Tr[pi_xy^T P(-1,-1,0)] = 0.001550
+  D2_xz = Tr[pi_xz^T P(-1,0,-1)] = 0.001550
+  D2_yz = Tr[pi_yz^T P(0,-1,-1)] = 0.001550
+  T3 = Tr[pi_xyz^T P(-1,-1,-1)] = 0.001477
+
+  Symmetry check (should agree across equivalent axes):
+    S1 spread: max-min = 3.220e-15, mean S1 = -0.997422
+    D2 spread: max-min = 4.961e-16, mean D2 = 0.001550
+
+[Step 5] Predicted vs actual deviations (N_k=24)
+
+  --- sign convention: alternating (Dirichlet-like) ---
+   stratum |    predicted |       actual |    abs err |    rel err
+  ---------+--------------+--------------+------------+-----------
+      face |     1.997422 |    -0.000773 |   1.998195 | -258498.7%
+      edge |     3.996394 |     0.004418 |   3.991976 |   90357.1%
+    corner |     5.995439 |     0.013861 |   5.981578 |   43154.0%
+
+  --- sign convention: uniform (Neumann-like) ---
+   stratum |    predicted |       actual |    abs err |    rel err
+  ---------+--------------+--------------+------------+-----------
+      face |     0.002578 |    -0.000773 |   0.003351 |    -433.5%
+      edge |     0.006706 |     0.004418 |   0.002288 |      51.8%
+    corner |     0.013861 |     0.013861 |   0.000000 |       0.0%
+
+[Step 3] Bulk flat-band projector kernel via 32^3 k-grid
+  Elapsed: 3.1s
+  Max |flat eigenvalue - (-3)| over all k: 1.643e-14
+  Tr[P_bulk(0,0,0)] = 6.000000  (expect exactly 6, bulk deg=6)
+
+  Kernel decay (Frobenius norm of 20x20 block vs lattice distance):
+    dR=(1, 0, 0)  |dR|=1.0000  ||P(dR)||_F = 6.539034e-01
+    dR=(1, 1, 0)  |dR|=1.4142  ||P(dR)||_F = 1.279254e-01
+    dR=(1, 1, 1)  |dR|=1.7321  ||P(dR)||_F = 2.951734e-02
+    dR=(-2, 0, 0)  |dR|=2.0000  ||P(dR)||_F = 2.057781e-02
+    dR=(-2, -2, 0)  |dR|=2.8284  ||P(dR)||_F = 2.957532e-03
+    dR=(-2, -2, -2)  |dR|=3.4641  ||P(dR)||_F = 2.684467e-04
+  ||P(110)||/||P(100)|| = 0.1956   (sqrt(2)~1.414 if isotropic-radial)
+  ||P(111)||/||P(100)|| = 0.0451   (sqrt(3)~1.732 if isotropic-radial)
+  ||P(-2,0,0)||/||P(1,0,0)|| = 0.0315  (decay base over 1 extra NN step)
+
+[Step 4] Universal image-trace constants (this N_k)
+  S1_x = Tr[pi_x^T P(-1,0,0)]  = -0.997422
+  S1_y = Tr[pi_y^T P(0,-1,0)]  = -0.997422
+  S1_z = Tr[pi_z^T P(0,0,-1)]  = -0.997422
+  D2_xy = Tr[pi_xy^T P(-1,-1,0)] = 0.001550
+  D2_xz = Tr[pi_xz^T P(-1,0,-1)] = 0.001550
+  D2_yz = Tr[pi_yz^T P(0,-1,-1)] = 0.001550
+  T3 = Tr[pi_xyz^T P(-1,-1,-1)] = 0.001477
+
+  Symmetry check (should agree across equivalent axes):
+    S1 spread: max-min = 2.331e-15, mean S1 = -0.997422
+    D2 spread: max-min = 5.603e-16, mean D2 = 0.001550
+
+[Step 5] Predicted vs actual deviations (N_k=32)
+
+  --- sign convention: alternating (Dirichlet-like) ---
+   stratum |    predicted |       actual |    abs err |    rel err
+  ---------+--------------+--------------+------------+-----------
+      face |     1.997422 |    -0.000773 |   1.998195 | -258498.7%
+      edge |     3.996394 |     0.004418 |   3.991976 |   90357.1%
+    corner |     5.995439 |     0.013861 |   5.981578 |   43154.0%
+
+  --- sign convention: uniform (Neumann-like) ---
+   stratum |    predicted |       actual |    abs err |    rel err
+  ---------+--------------+--------------+------------+-----------
+      face |     0.002578 |    -0.000773 |   0.003351 |    -433.5%
+      edge |     0.006706 |     0.004418 |   0.002288 |      51.8%
+    corner |     0.013861 |     0.013861 |   0.000000 |       0.0%
+
+[Step 3] Bulk flat-band projector kernel via 48^3 k-grid
+  Elapsed: 10.7s
+  Max |flat eigenvalue - (-3)| over all k: 1.865e-14
+  Tr[P_bulk(0,0,0)] = 6.000000  (expect exactly 6, bulk deg=6)
+
+  Kernel decay (Frobenius norm of 20x20 block vs lattice distance):
+    dR=(1, 0, 0)  |dR|=1.0000  ||P(dR)||_F = 6.539034e-01
+    dR=(1, 1, 0)  |dR|=1.4142  ||P(dR)||_F = 1.279254e-01
+    dR=(1, 1, 1)  |dR|=1.7321  ||P(dR)||_F = 2.951734e-02
+    dR=(-2, 0, 0)  |dR|=2.0000  ||P(dR)||_F = 2.057781e-02
+    dR=(-2, -2, 0)  |dR|=2.8284  ||P(dR)||_F = 2.957532e-03
+    dR=(-2, -2, -2)  |dR|=3.4641  ||P(dR)||_F = 2.684467e-04
+  ||P(110)||/||P(100)|| = 0.1956   (sqrt(2)~1.414 if isotropic-radial)
+  ||P(111)||/||P(100)|| = 0.0451   (sqrt(3)~1.732 if isotropic-radial)
+  ||P(-2,0,0)||/||P(1,0,0)|| = 0.0315  (decay base over 1 extra NN step)
+
+[Step 4] Universal image-trace constants (this N_k)
+  S1_x = Tr[pi_x^T P(-1,0,0)]  = -0.997422
+  S1_y = Tr[pi_y^T P(0,-1,0)]  = -0.997422
+  S1_z = Tr[pi_z^T P(0,0,-1)]  = -0.997422
+  D2_xy = Tr[pi_xy^T P(-1,-1,0)] = 0.001550
+  D2_xz = Tr[pi_xz^T P(-1,0,-1)] = 0.001550
+  D2_yz = Tr[pi_yz^T P(0,-1,-1)] = 0.001550
+  T3 = Tr[pi_xyz^T P(-1,-1,-1)] = 0.001477
+
+  Symmetry check (should agree across equivalent axes):
+    S1 spread: max-min = 1.232e-14, mean S1 = -0.997422
+    D2 spread: max-min = 8.847e-17, mean D2 = 0.001550
+
+[Step 5] Predicted vs actual deviations (N_k=48)
+
+  --- sign convention: alternating (Dirichlet-like) ---
+   stratum |    predicted |       actual |    abs err |    rel err
+  ---------+--------------+--------------+------------+-----------
+      face |     1.997422 |    -0.000773 |   1.998195 | -258498.7%
+      edge |     3.996394 |     0.004418 |   3.991976 |   90357.1%
+    corner |     5.995439 |     0.013861 |   5.981578 |   43154.0%
+
+  --- sign convention: uniform (Neumann-like) ---
+   stratum |    predicted |       actual |    abs err |    rel err
+  ---------+--------------+--------------+------------+-----------
+      face |     0.002578 |    -0.000773 |   0.003351 |    -433.5%
+      edge |     0.006706 |     0.004418 |   0.002288 |      51.8%
+    corner |     0.013861 |     0.013861 |   0.000000 |       0.0%
+
+[Note] 'center' stratum (-0.003887) is NOT predicted by this leading-order
+  single-near-wall image model (a bulk BC deep in a finite L=6 box still sees six
+  faint wall images plus finite-size corrections beyond the octant truncation used
+  here); it is reported only as context, consistent with the sum-rule that the total
+  projected weight over all BCs must equal 6*N exactly regardless of shell.
+
+  Total elapsed: 15.1s
+
+=== DONE ===

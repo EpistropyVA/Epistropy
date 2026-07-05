@@ -1,0 +1,141 @@
+==============================================================================
+BCC L=3 -- EXACT characteristic polynomial + q(0) factorization
+==============================================================================
+Testing: reduced-denominator primes of delta(3) = numerator of q(0),
+i.e. do 17 and 41 arise from irrational (non-Bloch, boundary-induced)
+eigenvalues of A?
+
+[1] Building BCC lattice L=3...
+  VERIFY OK: all 540 faces distinct (unique=540)
+  Body centers: 27
+  Simplices:    54
+  Faces total:  540
+
+[2] Building integer adjacency matrix (540x540)...
+  n = 540
+  Adjacent pairs: 2592
+  symmetric: True
+  integral (0/1 entries): True, max entry = 1, min = 0
+  max row degree (graph max-degree bound on spectral radius): 15
+
+[3] Computing EXACT characteristic polynomial of A via python-flint fmpz_mat...
+  built flint.fmpz_mat in 0.01s
+  charpoly() computed in 7.12s
+  charpoly degree: 540
+  leading coeff: 1, constant term: 189420280504596805898748632657682563421319446772662829951954546835034291148123842204562294768764100726177959965693293541152911738544224347357184
+  converted to sympy Poly(ZZ) in 0.00s
+
+  Sanity check: trace(A) should equal -[coeff of x^(n-1)] = sum of eigenvalues
+    trace(A) = 0, -coeff(x^(n-1)) = 0, match: True
+
+[4] Factoring char(A) over QQ (sympy factor_list)...
+  factor_list() completed in 0.01s
+  content = 1
+  number of distinct irreducible factors: 11
+
+  Distinct irreducible factors of char(A) (factor, multiplicity, degree):
+    deg=  1  mult= 16  [LINEAR, root = 1]   poly=x - 1
+    deg=  1  mult= 56  [LINEAR, root = -2]   poly=x + 2
+    deg=  1  mult=108  [LINEAR, root = -3]   poly=x + 3
+    deg=  2  mult= 16  [irrational family]   poly=x**2 - 2
+    deg=  3  mult= 16  [irrational family]   poly=x**3 - x**2 - 6*x - 2
+    deg=  4  mult=  2  [irrational family]   poly=x**4 - 15*x**3 + 43*x**2 + 33*x - 126
+    deg=  4  mult=  2  [irrational family]   poly=x**4 - 7*x**3 - 9*x**2 + 37*x + 42
+    deg=  7  mult= 12  [irrational family]   poly=x**7 - 8*x**6 - 3*x**5 + 66*x**4 + 8*x**3 - 136*x**2 - 24*x + 32
+    deg=  8  mult=  6  [irrational family]   poly=x**8 - 14*x**7 + 40*x**6 + 102*x**5 - 325*x**4 - 160*x**3 + 620*x**2 - 88*x - 48
+    deg= 11  mult=  6  [irrational family]   poly=x**11 - 15*x**10 + 37*x**9 + 217*x**8 - 607*x**7 - 1499*x**6 + 2819*x**5 + 5767*x**4 - 3242*x**3 - 8750*x**2 - 2976*x + 56
+    deg= 11  mult=  6  [irrational family]   poly=x**11 - 15*x**10 + 42*x**9 + 202*x**8 - 653*x**7 - 1301*x**6 + 3034*x**5 + 4762*x**4 - 4432*x**3 - 7320*x**2 + 16*x + 1568
+
+  sum(deg*mult) = 540  (should equal n = 540): match = True
+
+[5] Identifying eigenvalue -3 factor (expected linear, multiplicity 108)...
+  FOUND: factor x + 3, root=-3, multiplicity=108
+  Expected multiplicity from prior exact-rational nullspace computation: 108
+  Match: True
+
+  All linear (integer-eigenvalue) factors found:
+    eigenvalue = 1, multiplicity = 16
+    eigenvalue = -2, multiplicity = 56
+    eigenvalue = -3, multiplicity = 108
+
+  All higher-degree (irrational-eigenvalue-family) factors found:
+    degree = 2, multiplicity = 16, poly = x**2 - 2
+    degree = 3, multiplicity = 16, poly = x**3 - x**2 - 6*x - 2
+    degree = 4, multiplicity = 2, poly = x**4 - 15*x**3 + 43*x**2 + 33*x - 126
+    degree = 4, multiplicity = 2, poly = x**4 - 7*x**3 - 9*x**2 + 37*x + 42
+    degree = 7, multiplicity = 12, poly = x**7 - 8*x**6 - 3*x**5 + 66*x**4 + 8*x**3 - 136*x**2 - 24*x + 32
+    degree = 8, multiplicity = 6, poly = x**8 - 14*x**7 + 40*x**6 + 102*x**5 - 325*x**4 - 160*x**3 + 620*x**2 - 88*x - 48
+    degree = 11, multiplicity = 6, poly = x**11 - 15*x**10 + 37*x**9 + 217*x**8 - 607*x**7 - 1499*x**6 + 2819*x**5 + 5767*x**4 - 3242*x**3 - 8750*x**2 - 2976*x + 56
+    degree = 11, multiplicity = 6, poly = x**11 - 15*x**10 + 42*x**9 + 202*x**8 - 653*x**7 - 1301*x**6 + 3034*x**5 + 4762*x**4 - 4432*x**3 - 7320*x**2 + 16*x + 1568
+
+[6] Evaluating f(-3) for every distinct irreducible factor f != (x+3) factor...
+    deg=  1  charpoly_mult= 16  f(-3) = -4
+    deg=  1  charpoly_mult= 56  f(-3) = -1
+    deg=  2  charpoly_mult= 16  f(-3) = 7
+    deg=  3  charpoly_mult= 16  f(-3) = -20
+    deg=  4  charpoly_mult=  2  f(-3) = 648
+    deg=  4  charpoly_mult=  2  f(-3) = 120
+    deg=  7  charpoly_mult= 12  f(-3) = -3280
+    deg=  8  charpoly_mult=  6  f(-3) = 25344
+    deg= 11  charpoly_mult=  6  f(-3) = -332800
+    deg= 11  charpoly_mult=  6  f(-3) = -380800
+
+  Product of all f(-3) over distinct factors (this is q(0) up to sign):
+  q(0) = 458747319741925294080000000
+  |q(0)| = 458747319741925294080000000
+
+  Prime factorization of |q(0)|:
+    2^39
+    3^7
+    5^7
+    7^2
+    11^1
+    13^1
+    17^1
+    41^1
+
+[7] Reduced denominator of delta(3) = 753512760
+  Its prime factorization: {2: 3, 3: 3, 5: 1, 7: 1, 11: 1, 13: 1, 17: 1, 41: 1}
+
+  VERDICT TABLE -- for each denominator prime, is it in q(0)? which factor supplies it?
+   prime |  in reduced denom? |   in q(0)? |                supplying factor (deg, mult, f(-3))
+       5 |               True |       True | deg=3,mult=16,f(-3)=-20; deg=4,mult=2,f(-3)=120; deg=7,mult=12,f(-3)=-3280; deg=11,mult=6,f(-3)=-332800; deg=11,mult=6,f(-3)=-380800
+       7 |               True |       True | deg=2,mult=16,f(-3)=7; deg=11,mult=6,f(-3)=-380800
+      11 |               True |       True | deg=8,mult=6,f(-3)=25344
+      13 |               True |       True | deg=11,mult=6,f(-3)=-332800
+      17 |               True |       True | deg=11,mult=6,f(-3)=-380800
+      41 |               True |       True | deg=7,mult=12,f(-3)=-3280
+
+  Primes required by reduced denominator but ABSENT from q(0): []
+  No mismatches: every reduced-denominator prime found in q(0). Theorem premise holds
+  for divisibility (denominator | q(0)).
+
+  Reverse check -- primes in q(0) NOT appearing in the reduced denominator (cancelled):
+    (none)
+
+[8] Boundary-induced classification (heuristic by degree):
+  All degree>1 irreducible factors are, by construction, families of irrational eigenvalues
+  that cannot come from a single small-period Bloch momentum sampled at rational points
+  (periodic 20-atom cell integer/simple-radical spectrum) -- these degree>1 factors are the
+  boundary-induced (open-BC-only) eigenvalue families supplying the large primes.
+    degree-2 factor (mult 16) f(-3)=7  supplies large primes: [7]
+    degree-3 factor (mult 16) f(-3)=-20  supplies large primes: [5]
+    degree-4 factor (mult 2) f(-3)=120  supplies large primes: [5]
+    degree-7 factor (mult 12) f(-3)=-3280  supplies large primes: [5, 41]
+    degree-8 factor (mult 6) f(-3)=25344  supplies large primes: [11]
+    degree-11 factor (mult 6) f(-3)=-332800  supplies large primes: [5, 13]
+    degree-11 factor (mult 6) f(-3)=-380800  supplies large primes: [5, 7, 17]
+
+[9] Summary
+  n = 540, char(A) degree = 540
+  number of distinct irreducible factors = 11
+  number of LINEAR (integer eigenvalue) factors = 3
+  number of degree>1 (irrational family) factors = 8
+  eigenvalue -3 multiplicity (from charpoly) = 108
+  q(0) (product of f(-3) over factors != (x+3)) = 458747319741925294080000000
+  |q(0)| prime factorization = {2: 39, 3: 7, 5: 7, 7: 2, 11: 1, 13: 1, 17: 1, 41: 1}
+  reduced denominator 753512760 prime factorization = {2: 3, 3: 3, 5: 1, 7: 1, 11: 1, 13: 1, 17: 1, 41: 1}
+  mismatches (denominator prime absent from q(0)) = []
+  cancelled primes (in q(0), not in reduced denominator) = []
+
+Total wall time: 7.25s

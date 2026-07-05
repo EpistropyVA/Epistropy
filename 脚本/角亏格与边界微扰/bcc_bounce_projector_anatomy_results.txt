@@ -1,0 +1,33 @@
+========================================================================
+[A1] Eigenstructure of B_x (sympy exact)
+  eigenvalues: {0: 18, 9: 2}
+  rank(B_x) = 2
+  image basis vector 0: support (face_index, coeff) = [(5, 3), (8, 3), (9, 3)]
+  image basis vector 1: support (face_index, coeff) = [(15, 3), (18, 3), (19, 3)]
+
+[A2] PREDICTION rank(B_x+B_y+B_z) = 6
+  rank(B_x+B_y+B_z) = 6  -> PREDICTION PASS
+  S^2 proportional to S: False  (ratios: [Fraction(9, 1), Fraction(12, 1), Fraction(15, 1), Fraction(18, 1)])
+  eigenvalues of S: {'0': 14, '15': 2, '6': 4}
+
+[A3] Plane overlaps
+  <B_x, B_y> = 18   (cos^2-scale: 1/9)
+  <B_x, B_z> = 18   (cos^2-scale: 1/9)
+  <B_y, B_z> = 18   (cos^2-scale: 1/9)
+
+[A4] Compression test: P = B_x/9, g_c(a,b) = Tr((P T_a P)^T (P T_b P))
+                   x           y           z           X           Y           Z
+      x            0           0           0           0           0           0
+      y            0         2/9         2/9           0         2/9         2/9
+      z            0         2/9         2/9           0         2/9         2/9
+      X            0           0           0           0           0           0
+      Y            0         2/9         2/9           0         2/9         2/9
+      Z            0         2/9         2/9           0         2/9         2/9
+  distinct compressed values: [Fraction(0, 1), Fraction(2, 9)]
+  full-space single-letter values: [Fraction(0, 1), Fraction(2, 1), Fraction(18, 1)]
+  zero-pattern: compressed zeros 20, full zeros 6, compressed keeps all full zeros: False, new zeros: ['XX', 'XY', 'XZ', 'Xy', 'Xz', 'YX', 'Yx', 'ZX', 'Zx', 'xY', 'xZ', 'xx']
+
+[A5] Tick content of the plane
+  Tr(P T0 P) = 4    [reference: Tr(T0) = 0, 20D->2D fair share would be Tr(T0)/10]
+
+========================================================================

@@ -1,0 +1,50 @@
+[setup] 0.0s
+[T1] E=3 (nondegenerate, rational)
+  E=3            (100)  PRED [-1] -> EXACT-CONFIRMED
+    (0.0s)
+  E=3            (111)  PRED [-1] -> EXACT-CONFIRMED
+    (0.0s)
+[T2/T3] E=7±2sqrt7 (nondegenerate, r=7, minpoly x^2-14x+21)
+  E=7+2*sqrt7    (100)  PRED [-7*sqrt(7)/54 - 17/54] -> EXACT-CONFIRMED
+    (0.2s)
+  E=7-2*sqrt7    (100)  PRED [-17/54 + 7*sqrt(7)/54] -> EXACT-CONFIRMED
+    (0.2s)
+[T4/T5] E=1±2sqrt2 (3-fold, r=2, minpoly x^2-2x-7): spectrum {0,0,a(dir)}
+  E=1+2*sqrt2    (100)  PRED [0, 0, sqrt(2)/4 + 1/2] -> EXACT-CONFIRMED
+    (0.2s)
+  E=1+2*sqrt2    (110)  PRED [0, 0, 7*sqrt(2)/16 + 3/4] -> REFUTED
+    found charpoly: lam*(128*lam**2 - 64*lam - 32*sqrt(2)*lam - 32*sqrt(2) - 45)/128
+    (0.2s)
+  E=1+2*sqrt2    (111)  PRED [0, 0, sqrt(2)/2 + 5/6] -> REFUTED
+    found charpoly: (1728*lam**3 - 864*lam**2 - 432*sqrt(2)*lam**2 - 576*sqrt(2)*lam - 810*lam - 157 - 111*sqrt(2))/1728
+    (0.2s)
+  E=1-2*sqrt2    (100)  PRED [0, 0, 1/2 - sqrt(2)/4] -> EXACT-CONFIRMED
+    (0.2s)
+  E=1-2*sqrt2    (110)  PRED [0, 0, 3/4 - 7*sqrt(2)/16] -> REFUTED
+    found charpoly: lam*(128*lam**2 - 64*lam + 32*sqrt(2)*lam - 45 + 32*sqrt(2))/128
+    (0.2s)
+  E=1-2*sqrt2    (111)  PRED [0, 0, 5/6 - sqrt(2)/2] -> REFUTED
+    found charpoly: (1728*lam**3 - 864*lam**2 + 432*sqrt(2)*lam**2 - 810*lam + 576*sqrt(2)*lam - 157 + 111*sqrt(2))/1728
+    (0.2s)
+[D] E=-1 Dirac point, second-order masses (lambda = t*nu, nu in spec(M1+t*M2))
+  dir (100)  (matrices built 0.0s)
+    nu0 (slope) = 0  (mult 3):  masses [(0, 3)]
+    nu0 (slope) = -sqrt(6)/3  (mult 1):  masses [(17/54, 1)]
+    nu0 (slope) = sqrt(6)/3  (mult 1):  masses [(17/54, 1)]
+    (eigen+compress 0.1s)
+  dir (110)  (matrices built 0.0s)
+    nu0 (slope) = -sqrt(2)/2  (mult 1):  masses [(1/4, 1)]
+    nu0 (slope) = 0  (mult 1):  masses [(0, 1)]
+    nu0 (slope) = sqrt(2)/2  (mult 1):  masses [(1/4, 1)]
+    nu0 (slope) = -sqrt(6)/6  (mult 1):  masses [(7/108, 1)]
+    nu0 (slope) = sqrt(6)/6  (mult 1):  masses [(7/108, 1)]
+    (eigen+compress 0.1s)
+  dir (111)  (matrices built 0.0s)
+    nu0 (slope) = -sqrt(3)/3  (mult 2):  masses [(1/6, 2)]
+    nu0 (slope) = 0  (mult 1):  masses [(-1/27, 1)]
+    nu0 (slope) = sqrt(3)/3  (mult 2):  masses [(1/6, 2)]
+    (eigen+compress 0.0s)
+
+[MASSIVE-BAND VERDICT] SOME REFUTED - see above
+[gates] D-gates G1/G2/G3: read masses table above; verdicts in summary below.
+total 2.0s

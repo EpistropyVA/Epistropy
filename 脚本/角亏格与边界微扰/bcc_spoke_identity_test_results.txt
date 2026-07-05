@@ -1,0 +1,25 @@
+======================================================================
+[S1] Global spoke identity Q(ijiki) == Q(ikiji), all i,j,k distinct
+  all 6 ordered (i,j,k) triples: exact matrix equality
+[S1] VERDICT: PASS
+
+[S2] Contextual spoke identity with 1-letter contexts (repeat-free)
+  contexts tested: 54, failures: 0
+[S2] VERDICT: PASS
+
+[S2b] Alternating-block identity Q(i(jk)^2 i) == Q(i(kj)^2 i)
+  all 6 ordered (i,j,k) triples: exact matrix equality
+[S2b] VERDICT: PASS
+
+[S3] Connectivity with swap + spoke-exchange edges
+  [L=5 exhaustive] classes: 33, split classes with swap+spoke edges: 0
+  [L=6 exhaustive] classes: 45, split classes with swap+spoke edges: 0
+  [L=9 xxxyyyzzz] repeat-free words: 174 (expect 174)
+  [L=9 xxxyyyzzz] classes: 9, split classes with swap+spoke edges: 0
+[S3] VERDICT: PASS
+
+======================================================================
+SUMMARY
+  S1 global spoke identity : PASS
+  S2 contextual spoke      : PASS
+  S3 swap+spoke connectivity: PASS

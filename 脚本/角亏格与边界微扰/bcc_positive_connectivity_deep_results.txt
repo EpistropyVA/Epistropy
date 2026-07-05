@@ -1,0 +1,19 @@
+[I5] R-inf on positive alphabet: Q(a. i s i .b) == Q(a. i rev(s) i .b)
+  |s|=2: context cases 54, failures 0 -> PASS (0.0s)
+  |s|=3: context cases 54, failures 0 -> PASS (0.0s)
+  |s|=4: context cases 270, failures 0 -> PASS (0.0s)
+  |s|=5: context cases 378, failures 0 -> PASS (0.0s)
+  |s|=6: context cases 1134, failures 0 -> PASS (0.1s)
+  |s|=7: context cases 1890, failures 0 -> PASS (0.2s)
+
+[C1] connectivity, positive alphabet, edge sets A=R1, B=R1+R2, C=R1+R-inf
+L= 5 words    48 classes   33 | splits A=3 B=0 C=0  (0.0s)
+L= 6 words    96 classes   45 | splits A=15 B=3 C=0  (0.0s)
+L= 7 words   192 classes   63 | splits A=30 B=0 C=0  (0.0s)
+L= 8 words   384 classes   78 | splits A=54 B=3 C=0  (0.0s)
+L= 9 words   768 classes  102 | splits A=72 B=0 C=0  (0.0s)
+L=10 words  1536 classes  120 | splits A=96 B=3 C=0  (0.0s)
+L=11 words  3072 classes  150 | splits A=120 B=0 C=0  (0.1s)
+L=12 words  6144 classes  171 | splits A=147 B=3 C=0  (0.2s)
+
+total 1.1s

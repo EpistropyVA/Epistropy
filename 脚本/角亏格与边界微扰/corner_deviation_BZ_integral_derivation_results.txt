@@ -1,0 +1,165 @@
+==============================================================================
+Continuum Brillouin-zone integral for the BCC 4-simplex flat-band
+corner-defect problem -- symbolic/analytic derivation + numeric check
+==============================================================================
+
+[Step 1] Rebuild exact T(R) hopping matrices
+  Nonzero T(R): 7 of 27 possible (mod-3 reps)
+    torus-distance 0: [(0, 0, 0)]
+    torus-distance 1: [(0, 0, 1), (0, 0, 2), (0, 1, 0), (0, 2, 0), (1, 0, 0), (2, 0, 0)]
+  CONFIRMED: strictly nearest-neighbor coupling only (self + 6 NN directions). This means the L->infinity continuum Bloch Hamiltonian below is EXACT (no approximation is needed to drop higher-distance terms -- there are none).
+  Unique matrix entries across all T(R): [0.0, 1.0]  (0/1 integer adjacency)
+  ||T0 - T0^T|| = 0.000e+00  (T0 symmetric: self-block)
+  ||T(-x) - T(+x)^T|| = 0.000e+00  (confirms Hermiticity relation)
+
+[Step 2] Verify flat band lambda=-3 (6-fold) at generic (irrational) k, and measure the spectral gap to dispersive bands across the BZ
+  k=(+0.3700,+1.9100,-2.4400): flat-band count @ -3 = 6 (expect 6)
+  k=(+0.0010,+0.0020,+0.0030): flat-band count @ -3 = 6 (expect 6)
+  k=(+1.0472,+0.6283,+0.4488): flat-band count @ -3 = 6 (expect 6)
+  k=(+0.8606,-1.4465,-2.8841): flat-band count @ -3 = 6 (expect 6)
+
+  Scanning BZ (41^3 grid) for spectral gap between flat band (-3) and the 14 dispersive bands...
+  Dispersive band range over full BZ: [-1.828427, 12.291503]
+  Minimum |E_disp(k) - (-3)| over BZ (spectral gap protecting flat band): 1.171573
+  --> Flat band is GAPPED from all dispersive bands everywhere in the BZ.
+      This means the resolvent (z=-3 - H(k))^-1, restricted to the dispersive subspace, is SMOOTH (no van Hove singularity, no pole) for every k in the BZ. There is no critical point in the integrand.
+
+[Step 3] Explicit continuum BZ integral for the bulk (dispersive-projected) Green's function blocks
+  Definition (in words): for lattice displacement R between unit cells,
+    G(R, z=-3) = (1/(2*pi)^3) * triple-integral over kx,ky,kz in [-pi,pi]
+                 of  e^{i k.R} * sum_{n=1..14 dispersive bands}
+                     [ v_n(k) v_n(k)^dagger ] / ( -3 - lambda_n(k) )   d^3k
+  This is a genuine 20x20-matrix-valued lattice Green's function integral:
+  the integrand at each k is built from the FULL eigendecomposition of the
+  20x20 Bloch Hamiltonian H(k), not a single scalar dispersion relation.
+  We evaluate G(R=0) [on-site block] and G(R=+x) [nearest-neighbor block]
+  by direct high-resolution numerical quadrature (independent of the
+  exact-diagonalization method used elsewhere in this project).
+  Grid: 24^3 = 13824 k-points (midpoint rule)
+  ||Im(G0)||_max = 2.609e-17  (should be ~0: G0 real symmetric)
+  ||G0 - G0^T||_max = 4.977e-17
+  G0 (on-site dispersive Green's function block) Frobenius norm = 1.572168
+  Gx (nearest-neighbor block) Frobenius norm = 0.377338
+  Gx complex? max|Im(Gx)| = 5.186e-17
+
+[Step 4] Leading dispersive-band ('Loewdin second-order' / first-order-in-V)
+  correction to the corner projector diagonal, assembled from the BZ-integral G above.
+  Formula (Dyson expansion to leading order in the bond-removal perturbation V,
+  restricted to the single defect site 0 with V connecting site 0 to its
+  3 removed-neighbor directions -e_x,-e_y,-e_z; using G(R=e_axis,-3) = G(-e_axis,-3)
+  by inversion symmetry of the bulk lattice):
+    delta_a^(disp,leading) = -2 * Re[ sum_{axis in x,y,z}
+                              ( G(e_axis,-3) . T_{+axis}^T . P_flat,00 )_{aa} ]
+  where P_flat,00 is the (bulk, unperturbed) flat-band projector diagonal block
+  at a single body-center (computed independently via the same BZ integral,
+  using the flat eigenvectors instead of the dispersive resolvent weight).
+  Pflat00 Frobenius norm = 1.795424, trace = 6.000000 (expect 6/20*20=6)
+
+  Leading dispersive-band correction, per corner face (20 values):
+    mean  = -0.0012997914
+    values = [ 0.01406765  0.00090603  0.00090603  0.00306336  0.00306336 -0.0035271
+ -0.00927462 -0.00927462 -0.00260275 -0.01032526  0.01406765  0.00090603
+  0.00306336  0.00090603  0.00306336 -0.0035271  -0.00188031 -0.01666892
+ -0.00646401 -0.00646401]
+
+  BZ-integral leading dispersive-band estimate (mean over 20 corner faces):
+    delta^(disp,leading) = -0.0012997914
+  Target (finite-size extrapolated) delta_inf              = 0.0138614725
+  Absolute difference                                       = 1.516126e-02
+  Ratio delta^(disp,leading) / delta_inf                    = -0.0938
+
+  EXPECTATION CHECK against prior evidence:
+  In bcc_corner_perturbation_results.txt (L=3 finite periodic supercell,
+  same physical defect), the analogous dispersive-band term (there computed
+  as delta_P1_corner_diag, i.e. G V P_flat + P_flat V G) was found to account
+  for only about 4.94% of the TOTAL corner deviation, and with a large
+  higher-order residual of the OPPOSITE sign structure (P_flat V P_flat had
+  Frobenius norm 4.726395 -- an O(1) intra-flat-band splitting, NOT small).
+  So the dispersive-band BZ-integral piece computed here is expected to be
+  only a SUBLEADING correction, not the whole of delta_inf.
+
+[Step 5] Structural classification of the BZ integral
+  Watson/Domb-type lattice Green's function integrals (the classical class
+  that reduces to elliptic integrals K(k) at singular moduli, producing
+  Gamma(1/4)-type constants) arise from a SCALAR single-band dispersion
+  E(k) = 2t*(cos kx + cos ky + cos kz) [simple cubic] or similar SEPARABLE
+  combinations, integrated against 1/(E0 - E(k)) where E0 sits AT A
+  VAN HOVE SINGULARITY (band edge or saddle point) of that scalar dispersion.
+  The elliptic/Gamma(1/4) structure comes specifically from that critical,
+  singular point of a 1-band problem.
+
+  This BCC-simplex problem is structurally different in TWO ways:
+    (a) It is a 20-BAND, non-separable MATRIX Green's function problem --
+        the integrand at each k requires the full eigendecomposition of a
+        20x20 Hermitian matrix, not a single scalar E(k). There is no known
+        closed-form catalog (Watson/Domb or otherwise) for multi-band matrix
+        lattice Green's functions of this kind in general.
+    (b) The evaluation point z=-3 is NOT a van Hove singularity of the
+        dispersive bands -- Step 2 showed the flat band is GAPPED from all
+        14 dispersive bands everywhere in the BZ (min gap computed above).
+        So even restricted to the dispersive-band piece, this integral has
+        a completely SMOOTH, non-singular integrand -- no elliptic-integral
+        mechanism is structurally available here at all.
+
+  CONCLUSION: this dispersive-band BZ integral is a generic (regular,
+  non-critical) matrix-valued trigonometric integral over a compact
+  3-torus. Generic integrals of this shape are not expected a priori to
+  reduce to any named-constant family -- there is no structural reason
+  (no singularity, no separability) for a Gamma(1/4)/elliptic-K reduction
+  to exist. This is consistent with, and explains, the PSLQ null results
+  against {ln2, pi, Gamma(1/4)^4/pi^3, gamma} reported as already exhausted.
+
+  MORE IMPORTANTLY: the numeric evidence in Step 4 (and the pre-existing
+  bcc_corner_perturbation_results.txt numbers) shows this BZ-integral piece
+  is only a MINOR part of delta_inf. The DOMINANT contribution to delta_inf
+  comes from degenerate first-order perturbation theory strictly WITHIN the
+  flat-band manifold (diagonalizing the local defect operator V restricted
+  to the local flat subspace) -- a FINITE-dimensional, local, combinatorial
+  linear-algebra problem, not a Brillouin-zone integral at all. That is the
+  more likely source of delta_inf's true analytic nature: if it comes from
+  the root of a finite-degree characteristic polynomial with small integer
+  coefficients (from a local cluster of flat-band / compact-localized-state
+  combinatorics), delta_inf would be an ALGEBRAIC number -- not a
+  transcendental lattice constant at all -- which would ALSO explain why
+  no PSLQ relation against transcendental constants (pi, ln2, Gamma(1/4), gamma)
+  was ever going to be found, structurally, regardless of precision.
+
+[Step 6] Quantitative test of the algebraic-number hypothesis for delta_inf
+  (PSLQ integer-relation search on powers of delta_inf, i.e. a poor-man's
+  algdep -- tests whether delta_inf is a ROOT OF A LOW-DEGREE INTEGER
+  POLYNOMIAL, as an alternative to the exhausted transcendental-constant
+  searches against {ln2, pi, Gamma(1/4)^4/pi^3, gamma_Euler}.)
+    degree 1: no integer relation found (maxcoeff=1e6)
+    degree 2: no integer relation found (maxcoeff=1e6)
+    degree 3: no integer relation found (maxcoeff=1e6)
+    degree 4: integer relation candidate [7190, -518290, -33606, 266264, 284415]  (residual = -2.81983e-25)
+    degree 5: integer relation candidate [-111, 8155, -10717, 7143, -4486, 3786]  (residual = 2.88728e-24)
+    degree 6: integer relation candidate [17, -1218, -573, -2494, 331, 251, 1768]  (residual = -5.14394e-24)
+
+  CAVEAT: delta_inf is known only to ~11-12 significant figures (from the
+  L=3..6 finite-size extrapolation in bcc_L6_corner_results.txt). This is
+  NOT enough precision to reliably certify (or exclude) an algebraic relation
+  of degree > 2-3 -- PSLQ can return spurious low-coefficient 'hits' by
+  chance at this precision, and can equally fail to find a TRUE relation
+  if its minimal polynomial has even moderately large coefficients. Any
+  'candidate found' above must be re-verified at much higher precision
+  (e.g. an exact rational-arithmetic diagonalization at larger L, or an
+  actual closed-form derivation) before being treated as established.
+
+==============================================================================
+SUMMARY
+==============================================================================
+  BZ integral (dispersive-band leading term) explicit numeric value: -0.0012997914
+  Target delta_inf:                                                  0.0138614725
+  Match to +/-1e-10?  NO
+  Structural class: regular (gapped, non-singular) 20-band matrix lattice
+  Green's function integral -- NOT the classical scalar Watson/Domb class,
+  and only a subleading piece of delta_inf besides.
+  Honest verdict: delta_inf is NOT well-modeled as a BZ-integral transcendental
+  constant of Watson/elliptic type. Its dominant mechanism is local/finite
+  degenerate perturbation theory within the flat-band manifold, making an
+  ALGEBRAIC-number origin (root of a finite integer/rational polynomial) at
+  least as plausible as any new transcendental, and more consistent with the
+  observed fast (near-immediate) convergence of delta(L) with L.
+
+=== DONE ===
