@@ -1,0 +1,16 @@
+[C1] distinct-operator census, positive alphabet, L = 1..12
+  total distinct operators across L=1..12: 18
+  E^1 vs E^3: 3/3 cells carry the SAME operator
+  E^2 vs E^4: 6/6 cells carry the SAME operator
+  E^3 vs E^5: 9/9 cells carry the SAME operator
+  E^4 vs E^6: 9/9 cells carry the SAME operator
+  cycle states s3 (odd) vs s4 (even): 0 common operators
+
+[C2] R1 seam-bounce conjecture, full alphabet, exhaustive L = 4..7
+  L=4: Db=0 eq 120 / neq 0 ; Db!=0 eq 0 / neq 120
+  L=5: Db=0 eq 1200 / neq 0 ; Db!=0 eq 0 / neq 1200
+  L=6: Db=0 eq 9000 / neq 0 ; Db!=0 eq 0 / neq 9000
+  L=7: Db=0 eq 60000 / neq 0 ; Db!=0 eq 0 / neq 60000
+  grand: Db=0 eq 70320 / neq 0 ; Db!=0 eq 0 / neq 70320 -> CONJECTURE HOLDS: R1 valid <=> seam bounce count unchanged
+
+total 4.7s
