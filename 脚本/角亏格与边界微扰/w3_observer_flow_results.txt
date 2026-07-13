@@ -1,0 +1,112 @@
+==============================================================================
+W3 observer-flow study: rhombic dodecahedron intrinsic face-Voronoi partition
+==============================================================================
+
+----- T0: build intrinsic partition in 3D, verify areas -----
+Expected pentagon area (S-corner): 0.883883476483
+Expected kite area (M-corner):     0.530330085890
+2D shoelace areas: S1=0.883883476483 S2=0.883883476483 M1=0.530330085890 M2=0.530330085890
+max |e_u|-1 err = 0.000e+00, max |e_v|-1 err = 1.110e-16, max e_u.e_v err = 0.000e+00
+max side-length err (vs sqrt3) = 0.000e+00
+max diagonal1 err (vs 2)       = 0.000e+00
+max diagonal2 err (vs 2sqrt2)  = 0.000e+00
+max pentagon(3D) area err = 0.000e+00
+max kite(3D) area err     = 1.110e-16
+total partition area = 33.941125496954  (expected 24*sqrt2 = 33.941125496954)
+T0 GATE: PASS
+
+----- T1: embedded (origin) center reading R0 -----
+# station regions = 24, # mid regions = 24
+total solid angle = 12.566370614359  (expected 4*pi = 12.566370614359)
+station omega values: min=0.355665724485 max=0.355665724485 spread=0.000e+00
+mid omega values:     min=0.167933051114 max=0.167933051114 spread=0.000e+00
+per-region station solid angle (each of 24, equal): 0.355665724485
+per-region mid solid angle (each of 24, equal):     0.167933051114
+R0 = station_sum/mid_sum = 2.117901878912
+known separate direction-Voronoi value (different construction): 1.45902
+R0 - known_value = 0.658882  -> NOT EQUAL (AS-IS; different partitions, no reconciliation expected)
+T1 GATE: PASS
+
+----- T2: outside observer, single-direction readings R(D, what) -----
+axis                              D  n_vis_faces    station_sum        mid_sum            R
+station_axis (1,1,1)/sqrt3     2.20            3     1.75703324     0.34549578   5.08554188
+station_axis (1,1,1)/sqrt3     2.50            3     1.27229057     0.37490033   3.39367688
+station_axis (1,1,1)/sqrt3     3.00            3     0.80763875     0.32642400   2.47420152
+station_axis (1,1,1)/sqrt3     4.00            3     0.40351634     0.20461824   1.97204485
+station_axis (1,1,1)/sqrt3     6.00            3     0.15824702     0.08975053   1.76318756
+station_axis (1,1,1)/sqrt3    10.00            3     0.05124312     0.03025416   1.69375484
+station_axis (1,1,1)/sqrt3    20.00            3     0.01179151     0.00705090   1.67234188
+station_axis (1,1,1)/sqrt3    50.00            3     0.00179280     0.00107515   1.66748632
+mid_axis (1,0,0)               2.20            4     0.28492542     1.50504573   0.18931346
+mid_axis (1,0,0)               2.50            4     0.45099916     0.97974006   0.46032532
+mid_axis (1,0,0)               3.00            4     0.45951966     0.55849405   0.82278344
+mid_axis (1,0,0)               4.00            4     0.31829244     0.25787601   1.23428482
+mid_axis (1,0,0)               6.00            4     0.15079879     0.09984056   1.51039603
+mid_axis (1,0,0)              10.00            4     0.05382406     0.03318001   1.62218310
+mid_axis (1,0,0)              20.00            4     0.01306317     0.00788062   1.65763177
+mid_axis (1,0,0)              50.00            4     0.00203858     0.00122408   1.66540369
+face_axis (1,1,0)/sqrt2        2.20            1     1.64774522     0.58038587   2.83905124
+face_axis (1,1,0)/sqrt2        2.50            1     1.06945011     0.45135626   2.36941459
+face_axis (1,1,0)/sqrt2        3.00            5     0.62849925     0.31200076   2.01441577
+face_axis (1,1,0)/sqrt2        4.00            5     0.34894155     0.19605619   1.77980378
+face_axis (1,1,0)/sqrt2        6.00            5     0.15400322     0.09071811   1.69760182
+face_axis (1,1,0)/sqrt2       10.00            5     0.05486370     0.03275874   1.67478050
+face_axis (1,1,0)/sqrt2       20.00            5     0.01352820     0.00810867   1.66836252
+face_axis (1,1,0)/sqrt2       50.00            5     0.00214023     0.00128395   1.66691658
+T2 GATE: PASS
+
+----- T3: direction-averaged flow Rbar(D), Monte Carlo N=3000 -----
+     D           Rbar       stderr       Rbar-5/3
+  2.50     1.84773787     1.47e-02     0.18107120
+  3.00     1.70993724     8.25e-03     0.04327057
+  4.00     1.66682228     3.69e-03     0.00015561
+  6.00     1.66304891     1.26e-03    -0.00361775
+ 10.00     1.66495121     3.47e-04    -0.00171546
+ 20.00     1.66618597     6.67e-05    -0.00048069
+ 50.00     1.66658463     8.79e-06    -0.00008204
+
+Fit (Rbar(D)-5/3) ~ c1 * (1/D):    c1 = 0.23001144, RSS = 1.487e-02
+Fit (Rbar(D)-5/3) ~ c2 * (1/D^2):  c2 = 0.78797381, RSS = 8.144e-03
+Better fit: 1/D^2
+T3 GATE: PASS
+
+----- T4: inside branch R(t, what) approaching each wall type -----
+axis                           t/exit          t    station_sum        mid_sum            R
+station_axis (1,1,1)/sqrt3       0.00   0.000000     8.53597739     4.03039323   2.11790188
+station_axis (1,1,1)/sqrt3       0.25   0.433013     8.56211526     4.00425536   2.13825406
+station_axis (1,1,1)/sqrt3       0.50   0.866025     8.91811027     3.64826035   2.44448296
+station_axis (1,1,1)/sqrt3       0.75   1.299038    10.03390011     2.53247050   3.96209950
+station_axis (1,1,1)/sqrt3       0.90   1.558846    10.86875547     1.69761515   6.40236717
+mid_axis (1,0,0)                 0.00   0.000000     8.53597739     4.03039323   2.11790188
+mid_axis (1,0,0)                 0.25   0.500000     8.46374622     4.10262440   2.06300782
+mid_axis (1,0,0)                 0.50   1.000000     7.38408231     5.18228831   1.42486907
+mid_axis (1,0,0)                 0.75   1.500000     4.03323393     8.53313668   0.47265549
+mid_axis (1,0,0)                 0.90   1.800000     2.15340015    10.41297047   0.20679979
+face_axis (1,1,0)/sqrt2          0.00   0.000000     8.53597739     4.03039323   2.11790188
+face_axis (1,1,0)/sqrt2          0.25   0.353553     8.54062292     4.02574769   2.12149980
+face_axis (1,1,0)/sqrt2          0.50   0.707107     8.61944681     3.94692381   2.18383917
+face_axis (1,1,0)/sqrt2          0.75   1.060660     9.04445656     3.52191406   2.56805147
+face_axis (1,1,0)/sqrt2          0.90   1.272792     9.71368959     2.85268103   3.40510891
+T4 GATE: PASS
+
+==============================================================================
+SUMMARY
+==============================================================================
+R0 (embedded center reading) = 2.117901878912
+Interval of readings encountered across T2-T4: [0.18931346, 6.40236717]
+Reference points: R0 = 2.11790188, R_face (intrinsic area ratio) = 1.66666667
+
+Rbar(D) table (direction-averaged, Monte Carlo N=3000, seed=20260712):
+  D=  2.50  Rbar=1.84773787  stderr=1.47e-02
+  D=  3.00  Rbar=1.70993724  stderr=8.25e-03
+  D=  4.00  Rbar=1.66682228  stderr=3.69e-03
+  D=  6.00  Rbar=1.66304891  stderr=1.26e-03
+  D= 10.00  Rbar=1.66495121  stderr=3.47e-04
+  D= 20.00  Rbar=1.66618597  stderr=6.67e-05
+  D= 50.00  Rbar=1.66658463  stderr=8.79e-06
+Fitted convergence power: better fit = 1/D^2 (c1=0.230011 RSS=1.487e-02 vs c2=0.787974 RSS=8.144e-03)
+
+Does the flow bracket [R0 ... 5/3] monotonically under direction averaging? NO (AS-IS)
+(Rbar(D) sequence monotonically approaches 5/3 as D grows: False; 5/3 lies within encountered interval: True)
+
+Overall gates: T0=PASS T1=PASS T2=PASS T3=PASS T4=PASS

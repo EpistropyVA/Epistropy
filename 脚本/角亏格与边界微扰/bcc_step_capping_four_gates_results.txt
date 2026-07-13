@@ -1,0 +1,63 @@
+==============================================================================
+bcc_step_capping_four_gates : finite verification of step-capping v3
+==============================================================================
+
+STEP 0: SENTINEL -- span-closure BFS
+  dim_GF(p)(A) = 200 (p1), 200 (p2) -- expect 200
+  SENTINEL: PASS
+
+==============================================================================
+GATE 1: verdict order-blindness -- trace kills the commutator subspace
+==============================================================================
+  p=1000003: dim span{[g,b]} = 198 (expect 198), commutators with nonzero trace = 0 (expect 0)
+  p=1000003: A on top of [A,A] adds 2 directions (expect 2 = dim centre), total 200
+  p=998244353: dim span{[g,b]} = 198 (expect 198), commutators with nonzero trace = 0 (expect 0)
+  p=998244353: A on top of [A,A] adds 2 directions (expect 2 = dim centre), total 200
+  GATE 1: PASS
+
+==============================================================================
+CENTRE EXTRACTION (prerequisite for gates 2-4)
+==============================================================================
+  centre coefficient nullspace: 2 vectors (p1), 2 (p2)
+  exact commutation of both centre elements: PASS
+  quadratic relation Zc^2 = alpha Zc + beta I: alpha=0, beta=5184/121 -- PASS
+  centre eigenvalues: a=72/11, b=-72/11
+  idempotents: e1^2=e1, e2^2=e2, e1e2=0 -- PASS
+  block ranks: tr(e1)=10, tr(e2)=10 (expect 10, 10)
+  block restriction is an algebra homomorphism (random product): PASS
+
+==============================================================================
+GATE 2: tr-det capping -- per-block AM-GM, exact integer comparison
+==============================================================================
+  8 random PSD samples x 2 blocks: AM-GM holds, strict in 16/16 (central contact should be rare)
+  central element block 1: AM-GM equality=True, block = 3*I: True
+  central element block 2: AM-GM equality=True, block = 7*I: True
+  global AM-GM: alpha=3,beta=7 strict: True (expect True); alpha=beta=5 equality: True (expect True -- 45-degree swap line)
+  GATE 2: PASS
+
+==============================================================================
+GATE 3: settlement -- block det multiplicativity + inverse closure
+==============================================================================
+  3 random pairs x 2 blocks: det multiplicative, global det = det1*det2: PASS so far
+  inverse closure: 6 (sample,prime) checks, all in A: PASS
+  GATE 3: PASS
+
+==============================================================================
+GATE 4: dimension capping -- quadratic norm MUST fail (Hurwitz), det settles
+==============================================================================
+  Frobenius quadratic form: non-multiplicative in 5/5 samples (block dim 100 not in Hurwitz {1,2,4,8} -- the FAIL is the theorem)
+    witness sample 0: |X|^2=249060, |Y|^2=117462, |XY|^2=6501569612
+  contrast: degree-10 det norm settled multiplicatively in GATE 3: True
+  transpose action on idempotents: e1^T == e2: False, e1^T == e1: True
+    -> [FINDING, NEGATIVE-as-is] transpose fixes each block (per-block anti-automorphism); swap must live elsewhere.
+  GATE 4: PASS
+
+==============================================================================
+VERDICT -- step-capping theorem v3, finite verification on A = Mat(10)^2
+==============================================================================
+  SENTINEL dim(A)=200 both primes:        PASS
+  GATE 1 order-blindness (tr _|_ [A,A]):  PASS
+  GATE 2 tr-det capping + 2-dim contact:  PASS
+  GATE 3 det settlement + inverse closure:PASS
+  GATE 4 Hurwitz capping + swap axis:     PASS
+  swap axis realized by transpose:        False

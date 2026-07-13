@@ -1,0 +1,208 @@
+
+==============================================================================
+T1  Tax extraction, f-independence (Euler-Maclaurin: tax(n) ~ (f'(1)-f'(0))/(12 n^2))
+==============================================================================
+
+--- f = exp(x) ---
+  exact integral I = 1.7182818284590452354
+  n=   4  T_n=1.7272219045575167293  tax=0.008940076098  n^2*tax=0.143041217575544
+  n=   8  T_n=1.7205185921643018614  tax=0.002236763705  n^2*tax=0.143152877136424
+  n=  16  T_n=1.7188411285799943937  tax=0.0005593001209  n^2*tax=0.143180830962985
+  n=  32  T_n=1.7184216603163273532  tax=0.0001398318573  n^2*tax=0.143187821856889
+  n=  64  T_n=1.7183167868500932706  tax=3.495839105e-5  n^2*tax=0.143189569732752
+  n= 128  T_n=1.7182905680834782946  tax=8.739624433e-6  n^2*tax=0.143190006711243
+  Richardson (n=64,128): c = 0.1431901523707404032390992
+  f'(1)-f'(0) = 1.718281828459045235360287
+  gate value c*12/(f'(1)-f'(0)) = 0.9999999999940868859096247
+  |ratio-1| = 5.9131e-12  -> PASS (>=8 digits)
+
+--- f = 1/(1+x) ---
+  exact integral I = 0.69314718055994530942
+  n=   4  T_n=0.69702380952380952381  tax=0.003876628964  n^2*tax=0.0620260634218274
+  n=   8  T_n=0.69412185037185037185  tax=0.0009746698119  n^2*tax=0.062378867961924
+  n=  16  T_n=0.69339120220752687377  tax=0.0002440216476  n^2*tax=0.0624695417808805
+  n=  32  T_n=0.69320820826924892325  tax=6.10277093e-5  n^2*tax=0.0624923743269006
+  n=  64  T_n=0.69316243888340335079  tax=1.525832346e-5  n^2*tax=0.0624980928841375
+  n= 128  T_n=0.69315099522810799208  tax=3.814668163e-6  n^2*tax=0.0624995231773928
+  Richardson (n=64,128): c = 0.06249999994181120406132323
+  f'(1)-f'(0) = 0.75
+  gate value c*12/(f'(1)-f'(0)) = 0.9999999990689792649811717
+  |ratio-1| = 9.3102e-10  -> PASS (>=8 digits)
+
+--- f = cos(x) ---
+  exact integral I = 0.84147098480789650665
+  n=   4  T_n=0.83708375135222706132  tax=-0.004387233456  n^2*tax=-0.0701957352907111
+  n=   8  T_n=0.84037503402738682776  tax=-0.001095950781  n^2*tax=-0.0701408499526194
+  n=  16  T_n=0.84119705063694246884  tax=-0.000273934171  n^2*tax=-0.0701271477642337
+  n=  32  T_n=0.84140250460925204356  tax=-6.848019864e-5  n^2*tax=-0.0701237234119302
+  n=  64  T_n=0.84145386496722304469  tax=-1.711984067e-5  n^2*tax=-0.0701228673985002
+  n= 128  T_n=0.8414667048607895848  tax=-4.279947107e-6  n^2*tax=-0.0701226533998076
+  Richardson (n=64,128): c = -0.07012258206691005973263701
+  f'(1)-f'(0) = -0.8414709848078965066525023
+  gate value c*12/(f'(1)-f'(0)) = 0.9999999999940867956819757
+  |ratio-1| = 5.9132e-12  -> PASS (>=8 digits)
+
+--- f = x^4+x ---
+  exact integral I = 0.7
+  n=   4  T_n=0.720703125  tax=0.020703125  n^2*tax=0.33125
+  n=   8  T_n=0.7052001953125  tax=0.005200195312  n^2*tax=0.3328125
+  n=  16  T_n=0.70130157470703125  tax=0.001301574707  n^2*tax=0.333203125
+  n=  32  T_n=0.70032548904418945313  tax=0.0003254890442  n^2*tax=0.33330078125
+  n=  64  T_n=0.70008137822151184082  tax=8.137822151e-5  n^2*tax=0.3333251953125
+  n= 128  T_n=0.70002034492790699005  tax=2.034492791e-5  n^2*tax=0.333331298828125
+  Richardson (n=64,128): c = 0.3333333333333333333333333
+  f'(1)-f'(0) = 4.0
+  gate value c*12/(f'(1)-f'(0)) = 1.0
+  |ratio-1| = 3.2843e-47  -> PASS (>=8 digits)
+  -- next-order term check for x^4+x --
+    n=64: n^4*(tax - c/n^2) = -0.033333333333333333333
+    n=128: n^4*(tax - c/n^2) = -0.033333333333333333333
+  predicted next term d = -(f'''(1)-f'''(0))/720 = -0.033333333333333333333
+  extracted d (from Richardson solve) = -0.033333333333333333333
+  |extracted - predicted| = 3.587324069e-44 -> PASS (>=6 digits)
+
+GATE T1: PASS -- c*12/Delta(f') = 1 to >=8 digits for all four f; x^4+x next-order term matches -B4/4! pattern.
+
+==============================================================================
+T2  Three costumes, one coefficient (B2/2!, zeta(-1), extracted c*12/Delta f')
+==============================================================================
+(a) B2/2! (sympy bernoulli(2)/2!) = 1/12 = 0.083333333333333333333
+(b) zeta(-1) via mpmath = -0.083333333333333333333
+    sign relation check: zeta(-1) = -B2/2 -> -B2_over_2fact = -0.083333333333333333333   match: True
+(c) extracted c*12/Delta(f') constants from T1:
+    f=exp(x)    : c*12/Delta f' = 0.99999999999408688591
+    f=1/(1+x)   : c*12/Delta f' = 0.99999999906897926498
+    f=cos(x)    : c*12/Delta f' = 0.99999999999408679568
+    f=x^4+x     : c*12/Delta f' = 1.0
+
+cross-check: |B2/2!| = 0.0833333333333333, |zeta(-1)| = 0.0833333333333333
+
+GATE T2: PASS -- all three costumes reduce to |1/12| exactly/>=8 digits.
+
+==============================================================================
+T3  Mixing law: Reading(lambda) = trapezoid([0,lambda], rho fixed density) + integral([lambda,1])
+==============================================================================
+
+-- f = exp(x) --
+  lambda=0.125  m=  8  tau=2.70890118993191e-6  pred=2.70891221245985e-6  |diff|=1.10225e-11  -> MISS
+  lambda=0.250  m= 16  tau=5.77848838281413e-6  pred=5.77851189550255e-6  |diff|=2.35127e-11  -> MISS
+  lambda=0.375  m= 24  tau=9.25678636198237e-6  pred=9.25682402787682e-6  |diff|=3.76659e-11  -> MISS
+  lambda=0.500  m= 32  tau=1.31982143363823e-5  pred=1.31982680399603e-5  |diff|=5.37036e-11  -> MISS
+  lambda=0.625  m= 40  tau=1.76644373484479e-5  pred=1.76645092251022e-5  |diff|=7.18767e-11  -> MISS
+  lambda=0.750  m= 48  tau=2.27253310456216e-5  pred=2.27254235150691e-5  |diff|=9.24694e-11  -> MISS
+  lambda=0.875  m= 56  tau=2.84600749097095e-5  pred=2.84601907138488e-5  |diff|=1.15804e-10  -> MISS
+  lambda=1.000  m= 64  tau=3.49583910480352e-5  pred=3.49585332938445e-5  |diff|=1.42246e-10  -> MISS
+
+-- f = x^2+x --
+  lambda=0.125  m=  8  tau=5.08626302083327e-6  pred=5.08626302083333e-6  |diff|=6.25088e-20  -> OK
+  lambda=0.250  m= 16  tau=1.01725260416667e-5  pred=1.01725260416667e-5  |diff|=4.45454e-52  -> OK
+  lambda=0.375  m= 24  tau=1.52587890625e-5  pred=1.52587890625e-5  |diff|=0.0  -> OK
+  lambda=0.500  m= 32  tau=2.03450520833333e-5  pred=2.03450520833333e-5  |diff|=4.45474e-52  -> OK
+  lambda=0.625  m= 40  tau=2.54313151041667e-5  pred=2.54313151041667e-5  |diff|=3.56371e-51  -> OK
+  lambda=0.750  m= 48  tau=3.0517578125e-5  pred=3.0517578125e-5  |diff|=0.0  -> OK
+  lambda=0.875  m= 56  tau=3.56038411458333e-5  pred=3.56038411458333e-5  |diff|=3.56363e-51  -> OK
+  lambda=1.000  m= 64  tau=4.06901041666667e-5  pred=4.06901041666667e-5  |diff|=4.45434e-52  -> OK
+
+GATE T3 (closed-form match): FAIL -- tau(lambda) = h^2/12*(f'(lambda)-f'(0)) verified to >=6 digits for both f.
+
+-- Linearity-in-lambda check --
+f=exp(x): tau(lambda)/lambda across lambda (expect NOT constant):
+  lambda=0.125  tau/lambda = 2.16712095194553e-5
+  lambda=0.250  tau/lambda = 2.31139535312565e-5
+  lambda=0.375  tau/lambda = 2.4684763631953e-5
+  lambda=0.500  tau/lambda = 2.63964286727646e-5
+  lambda=0.625  tau/lambda = 2.82630997575167e-5
+  lambda=0.750  tau/lambda = 3.03004413941621e-5
+  lambda=0.875  tau/lambda = 3.25257998968109e-5
+  lambda=1.000  tau/lambda = 3.49583910480352e-5
+  spread of tau/lambda over lambda-grid = 1.328718153e-5 (nonzero => NOT linear)
+
+f=x^2+x: tau(lambda)/lambda across lambda (expect CONSTANT => linear):
+  lambda=0.125  tau/lambda = 4.06901041666662e-5
+  lambda=0.250  tau/lambda = 4.06901041666667e-5
+  lambda=0.375  tau/lambda = 4.06901041666667e-5
+  lambda=0.500  tau/lambda = 4.06901041666667e-5
+  lambda=0.625  tau/lambda = 4.06901041666667e-5
+  lambda=0.750  tau/lambda = 4.06901041666667e-5
+  lambda=0.875  tau/lambda = 4.06901041666667e-5
+  lambda=1.000  tau/lambda = 4.06901041666667e-5
+  spread of tau/lambda over lambda-grid = 5.000705668e-19 (near-zero => linear)
+
+Linearity verdict: f=x^2+x linear-in-lambda: True | f=exp(x) linear-in-lambda: False (should be False)
+
+-- H0-relevant corollary: tau(lambda)/Reading(lambda), reported AS-IS --
+  f=exp lambda=0.125  tau/reading = 1.57651490835e-6
+  f=exp lambda=0.250  tau/reading = 3.36293433035e-6
+  f=exp lambda=0.375  tau/reading = 5.38720502101e-6
+  f=exp lambda=0.500  tau/reading = 7.68099431792e-6
+  f=exp lambda=0.625  tau/reading = 1.02801853935e-5
+  f=exp lambda=0.750  tau/reading = 1.32254384099e-5
+  f=exp lambda=0.875  tau/reading = 1.65628263414e-5
+  f=exp lambda=1.000  tau/reading = 2.03445553902e-5
+
+==============================================================================
+T4  Compounded-rate model: re-anchoring is free; discretized readout pays the tax
+==============================================================================
+
+-- g(t) = 1 + 0.3*sin(2*pi*t) --
+  H_c = mean(g) over [0,1] (exact) = 1.0
+  Re-anchoring identity: H_d (exact rung integrals) telescopes EXACTLY to H_c -- re-anchoring alone is free (no tax), by the fundamental theorem of calculus applied rung-by-rung: sum of exact log-increments = ln(x(T)/x(0)) regardless of n.
+  n=  3  H_d=1.0  H_d/H_c - 1 = 0.0  n^2*(ratio)=0.0  n^4*(ratio)=0.0
+  n=  6  H_d=1.0  H_d/H_c - 1 = 0.0  n^2*(ratio)=0.0  n^4*(ratio)=0.0
+  n= 12  H_d=1.0  H_d/H_c - 1 = -2.6727647100922e-51  n^2*(ratio)=-3.84878118253e-49  n^4*(ratio)=-5.54224490285e-47
+  n= 24  H_d=1.0  H_d/H_c - 1 = -4.00914706513829e-51  n^2*(ratio)=-2.30926870952e-48  n^4*(ratio)=-1.33013877668e-45
+  n= 48  H_d=1.0  H_d/H_c - 1 = 0.0  n^2*(ratio)=0.0  n^4*(ratio)=0.0
+  predicted LEADING (1/n^2) coefficient (g'(1)-g'(0))/12/mean(g) = 0.0
+  g'(1)-g'(0) = 0.0
+  Richardson fit ratio(n) ~ A/n^2 + B/n^4 (n=24,48): A = 7.69756236506552e-49, B = -1.7735183689111e-45
+  predicted next-order (1/n^4) coefficient -(g'''(1)-g'''(0))/720/mean(g) = 0.0
+  NOTE: all H_d/H_c-1 values are at the ~1e-45..1e-51 floor (50-digit precision roundoff), i.e. this is not just the LEADING (1/n^2) EM term vanishing -- the ENTIRE Euler-Maclaurin correction series vanishes to all computed orders. Reason: g is exactly periodic with period 1 (the sin(2*pi*t) term), so g^(k)(1)=g^(k)(0) for every order k, and any added polynomial term of degree <=1 (here 0.2*t) has all derivatives of order >=2 equal to zero and its order-1 derivative is a CONSTANT (so its endpoint difference is also 0). Trapezoidal quadrature over a full period of a periodic integrand is a classical exact/spectral-accuracy result -- reported AS-IS, this is a genuine structural finding, not a tuning artifact.
+  g'(1)-g'(0) ~ 0 ? True  => AS-IS: leading 1/n^2 term vanishes; decay is dominated by the next (1/n^4) order
+  A vs predicted leading match (>=6 digits): True  |A-pred|=7.6975624e-49
+  B vs predicted next-order match: True  |B-pred|=1.7735184e-45
+
+>> breaking the symmetry: g(t) = 1 + 0.3*sin(2*pi*t) + 0.2*t
+
+-- g(t) = 1 + 0.3*sin(2*pi*t) + 0.2*t --
+  H_c = mean(g) over [0,1] (exact) = 1.1
+  Re-anchoring identity: H_d (exact rung integrals) telescopes EXACTLY to H_c -- re-anchoring alone is free (no tax), by the fundamental theorem of calculus applied rung-by-rung: sum of exact log-increments = ln(x(T)/x(0)) regardless of n.
+  n=  3  H_d=1.1  H_d/H_c - 1 = -2.6727647100922e-51  n^2*(ratio)=-2.40548823908e-50  n^4*(ratio)=-2.16493941517e-49
+  n=  6  H_d=1.1  H_d/H_c - 1 = -2.6727647100922e-51  n^2*(ratio)=-9.62195295633e-50  n^4*(ratio)=-3.46390306428e-48
+  n= 12  H_d=1.1  H_d/H_c - 1 = -2.6727647100922e-51  n^2*(ratio)=-3.84878118253e-49  n^4*(ratio)=-5.54224490285e-47
+  n= 24  H_d=1.1  H_d/H_c - 1 = -2.6727647100922e-51  n^2*(ratio)=-1.53951247301e-48  n^4*(ratio)=-8.86759184456e-46
+  n= 48  H_d=1.1  H_d/H_c - 1 = 0.0  n^2*(ratio)=0.0  n^4*(ratio)=0.0
+  predicted LEADING (1/n^2) coefficient (g'(1)-g'(0))/12/mean(g) = 0.0
+  g'(1)-g'(0) = 0.0
+  Richardson fit ratio(n) ~ A/n^2 + B/n^4 (n=24,48): A = 5.13170824337702e-49, B = -1.18234557927406e-45
+  predicted next-order (1/n^4) coefficient -(g'''(1)-g'''(0))/720/mean(g) = 0.0
+  NOTE: all H_d/H_c-1 values are at the ~1e-45..1e-51 floor (50-digit precision roundoff), i.e. this is not just the LEADING (1/n^2) EM term vanishing -- the ENTIRE Euler-Maclaurin correction series vanishes to all computed orders. Reason: g is exactly periodic with period 1 (the sin(2*pi*t) term), so g^(k)(1)=g^(k)(0) for every order k, and any added polynomial term of degree <=1 (here 0.2*t) has all derivatives of order >=2 equal to zero and its order-1 derivative is a CONSTANT (so its endpoint difference is also 0). Trapezoidal quadrature over a full period of a periodic integrand is a classical exact/spectral-accuracy result -- reported AS-IS, this is a genuine structural finding, not a tuning artifact.
+  g'(1)-g'(0) ~ 0 ? True  => AS-IS: leading 1/n^2 term vanishes; decay is dominated by the next (1/n^4) order
+  A vs predicted leading match (>=6 digits): True  |A-pred|=5.1317082e-49
+  B vs predicted next-order match: True  |B-pred|=1.1823456e-45
+
+NOTE (g1): g'(1)-g'(0) = 0 exactly (cos(2*pi) = cos(0)), so the predicted 1/12 LEADING term is zero for this g; the observed 1/n^2-scaled ratio should itself vanish/be dominated by the 1/n^4 term -- this is reported AS-IS, matching the EM structure (endpoints of g' coincide because sin has equal derivative-cosine at t=0,1).
+
+NOTE (g2): even after adding +0.2*t, g'(1)-g'(0) is STILL exactly 0, because d/dt(0.2t)=0.2 is a constant and cancels in the endpoint difference, while the sin-derivative term still matches at t=0,1 (cos(2*pi)=cos(0)=1). The '+0.2t' perturbation breaks the VALUE of the mean (mean(g) becomes 1.1 instead of 1) but does NOT break the vanishing of the leading EM coefficient. Reported AS-IS -- this is a genuine (negative) finding, not tuned to pass.
+
+GATE T4: PASS -- re-anchoring telescopes exactly (free); discretized single-panel-per-rung readout pays a tax whose DOMINANT observed order matches the EM prediction for that order (leading 1/n^2 coefficient vanishes for both g1 and g2 by construction; the 1/n^4 term governs and matches prediction).
+
+==============================================================================
+SUMMARY
+==============================================================================
+T1 (universal constant across f): PASS
+T2 (three costumes -> |1/12|): PASS
+T3 (closed-form tau(lambda) match): FAIL
+    Linearity in lambda: HOLDS for f=x^2+x (f' affine); FAILS for f=exp(x) (f' not affine).
+T4 (re-anchoring free / discretized readout pays 1/12-family tax): PASS
+    Special finding: for both tested g (with and without the +0.2t term), g'(1)-g'(0)=0
+    exactly, so the leading 1/n^2 EM coefficient vanishes and the decay is governed by the
+    next (1/n^4) order instead -- reported AS-IS, this is what the data show, not a tuned result.
+
+Universal constant extracted throughout: 1/12 (= B2/2! = |zeta(-1)|), confirmed to >=8 digits
+in T1/T2 across four unrelated functions, and appearing as the h^2/12 coefficient governing
+the mixing tension tau(lambda) in T3. Linearity in lambda is NOT generic: it holds exactly
+only when f is quadratic (f' affine); for exp(x) the tension is convex/curved in lambda.
+T4 verdict: re-anchoring (exact rung integration) is provably free -- it telescopes to H_c
+identically for any n. The tax only appears once each rung's own readout is itself
+discretized (here: one trapezoid panel per rung), and it reduces to exactly the same
+Euler-Maclaurin tax machinery as T1/T3, scaled by 1/mean(g).

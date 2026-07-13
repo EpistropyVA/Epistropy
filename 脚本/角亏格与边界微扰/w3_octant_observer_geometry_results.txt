@@ -1,0 +1,154 @@
+======================================================================
+W3: Octant observer geometry — full exact computation
+======================================================================
+
+----------------------------------------------------------------------
+T1: Distance/shell law
+----------------------------------------------------------------------
+Observer v = (1, 1, 1)
+  w=(-1, -1, -1)   k(flips)=3  |v-w|^2=12  expected 4k=12  match=True
+  w=(-1, -1, 1)    k(flips)=2  |v-w|^2=8  expected 4k=8  match=True
+  w=(-1, 1, -1)    k(flips)=2  |v-w|^2=8  expected 4k=8  match=True
+  w=(-1, 1, 1)     k(flips)=1  |v-w|^2=4  expected 4k=4  match=True
+  w=(1, -1, -1)    k(flips)=2  |v-w|^2=8  expected 4k=8  match=True
+  w=(1, -1, 1)     k(flips)=1  |v-w|^2=4  expected 4k=4  match=True
+  w=(1, 1, -1)     k(flips)=1  |v-w|^2=4  expected 4k=4  match=True
+  w=(1, 1, 1)      k(flips)=0  |v-w|^2=0  expected 4k=0  match=True
+
+Shell sizes by k: {0: 1, 1: 3, 2: 3, 3: 1}  (expected 1,3,3,1 for k=0,1,2,3)
+Shell size check: True
+
+GATE: PASS
+
+----------------------------------------------------------------------
+T2: Kernel relation — 4 body-diagonal axes
+----------------------------------------------------------------------
+d1+d2+d3+d4 = [0, 0, 0]
+Sum == 0 exactly: True
+
+Pairwise cosines cos(di,dj) = (di.dj)/(|di||dj|):
+  cos(d1,d2) = -1/3  (angle = 109.4712206 deg)  match -1/3: True
+  cos(d1,d3) = -1/3  (angle = 109.4712206 deg)  match -1/3: True
+  cos(d1,d4) = -1/3  (angle = 109.4712206 deg)  match -1/3: True
+  cos(d2,d3) = -1/3  (angle = 109.4712206 deg)  match -1/3: True
+  cos(d2,d4) = -1/3  (angle = 109.4712206 deg)  match -1/3: True
+  cos(d3,d4) = -1/3  (angle = 109.4712206 deg)  match -1/3: True
+
+Sentinel arccos(-1/3) = 109.4712206 deg (expected ~109.4712)
+
+GATE: PASS
+
+----------------------------------------------------------------------
+T3: Single-observer 4D tilt vs 8-fold cancellation
+----------------------------------------------------------------------
+(a) Observer v=(1, 1, 1)
+    D(v) = [-sqrt(2) - 1 - sqrt(3)/3, -sqrt(2) - 1 - sqrt(3)/3, -sqrt(2) - 1 - sqrt(3)/3]
+    All three components equal: True
+    |D(v)| = 1 + sqrt(3) + sqrt(6)  (numeric: 5.181540550)
+    Preregistered P1 (D(v) parallel to (1,1,1), nonzero): PASS
+
+(b) Sum over all 8 observers v of D(v):
+    D(-1, -1, -1)   = [sqrt(3)/3 + 1 + sqrt(2), sqrt(3)/3 + 1 + sqrt(2), sqrt(3)/3 + 1 + sqrt(2)]
+    D(-1, -1, 1)    = [sqrt(3)/3 + 1 + sqrt(2), sqrt(3)/3 + 1 + sqrt(2), -sqrt(2) - 1 - sqrt(3)/3]
+    D(-1, 1, -1)    = [sqrt(3)/3 + 1 + sqrt(2), -sqrt(2) - 1 - sqrt(3)/3, sqrt(3)/3 + 1 + sqrt(2)]
+    D(-1, 1, 1)     = [sqrt(3)/3 + 1 + sqrt(2), -sqrt(2) - 1 - sqrt(3)/3, -sqrt(2) - 1 - sqrt(3)/3]
+    D(1, -1, -1)    = [-sqrt(2) - 1 - sqrt(3)/3, sqrt(3)/3 + 1 + sqrt(2), sqrt(3)/3 + 1 + sqrt(2)]
+    D(1, -1, 1)     = [-sqrt(2) - 1 - sqrt(3)/3, sqrt(3)/3 + 1 + sqrt(2), -sqrt(2) - 1 - sqrt(3)/3]
+    D(1, 1, -1)     = [-sqrt(2) - 1 - sqrt(3)/3, -sqrt(2) - 1 - sqrt(3)/3, sqrt(3)/3 + 1 + sqrt(2)]
+    D(1, 1, 1)      = [-sqrt(2) - 1 - sqrt(3)/3, -sqrt(2) - 1 - sqrt(3)/3, -sqrt(2) - 1 - sqrt(3)/3]
+
+  Sum_v D(v) = [0, 0, 0]
+  8-fold cancellation exact zero: True
+
+(c) Second moment tensor Q = sum_v sum_{w!=v} unit(w-v) (x) unit(w-v):
+  Q = 
+Matrix([[56/3, 0, 0], [0, 56/3, 0], [0, 0, 56/3]])
+  Diagonal entries equal: True, value c = 56/3  (numeric 18.66666667)
+  Off-diagonal all zero: True
+  Preregistered P2 (Q = c*I, isotropic rank-2): PASS
+
+  4th moment M4[a,b,c,d] = sum_v sum_{w!=v} u_a u_b u_c u_d, u=unit(w-v):
+  M4[0,0,0,0] = 116/9  (numeric 12.88888889)
+  M4[0,0,1,1] = 26/9  (numeric 2.888888889)
+  A = M4[0000] - 3*M4[0011] = 38/9  (numeric 4.222222222)
+  Preregistered P3 (A != 0, first non-canceling moment): PASS
+
+GATE: PASS
+
+----------------------------------------------------------------------
+T4: Gluing incidence of the 8 octant cubes
+----------------------------------------------------------------------
+Pairwise shared-corner counts, grouped by flip count k:
+
+  k=1 pairs (expected shared corners = 4):
+    v=(-1, -1, -1)   w=(-1, -1, 1)    shared_corners=4  match=True  corners=[(-1, -1, 0), (-1, 0, 0), (0, -1, 0), (0, 0, 0)]
+    v=(-1, -1, -1)   w=(-1, 1, -1)    shared_corners=4  match=True  corners=[(-1, 0, -1), (-1, 0, 0), (0, 0, -1), (0, 0, 0)]
+    v=(-1, -1, -1)   w=(1, -1, -1)    shared_corners=4  match=True  corners=[(0, -1, -1), (0, -1, 0), (0, 0, -1), (0, 0, 0)]
+    v=(-1, -1, 1)    w=(-1, 1, 1)     shared_corners=4  match=True  corners=[(-1, 0, 0), (-1, 0, 1), (0, 0, 0), (0, 0, 1)]
+    v=(-1, -1, 1)    w=(1, -1, 1)     shared_corners=4  match=True  corners=[(0, -1, 0), (0, -1, 1), (0, 0, 0), (0, 0, 1)]
+    v=(-1, 1, -1)    w=(-1, 1, 1)     shared_corners=4  match=True  corners=[(-1, 0, 0), (-1, 1, 0), (0, 0, 0), (0, 1, 0)]
+    v=(-1, 1, -1)    w=(1, 1, -1)     shared_corners=4  match=True  corners=[(0, 0, -1), (0, 0, 0), (0, 1, -1), (0, 1, 0)]
+    v=(-1, 1, 1)     w=(1, 1, 1)      shared_corners=4  match=True  corners=[(0, 0, 0), (0, 0, 1), (0, 1, 0), (0, 1, 1)]
+    v=(1, -1, -1)    w=(1, -1, 1)     shared_corners=4  match=True  corners=[(0, -1, 0), (0, 0, 0), (1, -1, 0), (1, 0, 0)]
+    v=(1, -1, -1)    w=(1, 1, -1)     shared_corners=4  match=True  corners=[(0, 0, -1), (0, 0, 0), (1, 0, -1), (1, 0, 0)]
+    v=(1, -1, 1)     w=(1, 1, 1)      shared_corners=4  match=True  corners=[(0, 0, 0), (0, 0, 1), (1, 0, 0), (1, 0, 1)]
+    v=(1, 1, -1)     w=(1, 1, 1)      shared_corners=4  match=True  corners=[(0, 0, 0), (0, 1, 0), (1, 0, 0), (1, 1, 0)]
+
+  k=2 pairs (expected shared corners = 2):
+    v=(-1, -1, -1)   w=(-1, 1, 1)     shared_corners=2  match=True  corners=[(-1, 0, 0), (0, 0, 0)]
+    v=(-1, -1, -1)   w=(1, -1, 1)     shared_corners=2  match=True  corners=[(0, -1, 0), (0, 0, 0)]
+    v=(-1, -1, -1)   w=(1, 1, -1)     shared_corners=2  match=True  corners=[(0, 0, -1), (0, 0, 0)]
+    v=(-1, -1, 1)    w=(-1, 1, -1)    shared_corners=2  match=True  corners=[(-1, 0, 0), (0, 0, 0)]
+    v=(-1, -1, 1)    w=(1, -1, -1)    shared_corners=2  match=True  corners=[(0, -1, 0), (0, 0, 0)]
+    v=(-1, -1, 1)    w=(1, 1, 1)      shared_corners=2  match=True  corners=[(0, 0, 0), (0, 0, 1)]
+    v=(-1, 1, -1)    w=(1, -1, -1)    shared_corners=2  match=True  corners=[(0, 0, -1), (0, 0, 0)]
+    v=(-1, 1, -1)    w=(1, 1, 1)      shared_corners=2  match=True  corners=[(0, 0, 0), (0, 1, 0)]
+    v=(-1, 1, 1)     w=(1, -1, 1)     shared_corners=2  match=True  corners=[(0, 0, 0), (0, 0, 1)]
+    v=(-1, 1, 1)     w=(1, 1, -1)     shared_corners=2  match=True  corners=[(0, 0, 0), (0, 1, 0)]
+    v=(1, -1, -1)    w=(1, 1, 1)      shared_corners=2  match=True  corners=[(0, 0, 0), (1, 0, 0)]
+    v=(1, -1, 1)     w=(1, 1, -1)     shared_corners=2  match=True  corners=[(0, 0, 0), (1, 0, 0)]
+
+  k=3 pairs (expected shared corners = 1):
+    v=(-1, -1, -1)   w=(1, 1, 1)      shared_corners=1  match=True  corners=[(0, 0, 0)]
+    v=(-1, -1, 1)    w=(1, 1, -1)     shared_corners=1  match=True  corners=[(0, 0, 0)]
+    v=(-1, 1, -1)    w=(1, -1, 1)     shared_corners=1  match=True  corners=[(0, 0, 0)]
+    v=(-1, 1, 1)     w=(1, -1, -1)    shared_corners=1  match=True  corners=[(0, 0, 0)]
+
+GATE: PASS
+
+----------------------------------------------------------------------
+T5: SC-frame vs diagonal-frame angle defect at observer v=(1,1,1)
+----------------------------------------------------------------------
+Observer v = (1, 1, 1)
+Direction v->O (unnormalized) = [-1, -1, -1], unit = [-sqrt(3)/3, -sqrt(3)/3, -sqrt(3)/3]
+
+SC neighbors of v (v +- e_i) and cos(angle at v between dir-to-O and dir-to-neighbor):
+  neighbor=(2, 1, 1)       dir=[1, 0, 0]  cos(angle)= -sqrt(3)/3  (numeric -0.5773502692)
+  neighbor=(0, 1, 1)       dir=[-1, 0, 0]  cos(angle)= sqrt(3)/3  (numeric 0.5773502692)
+  neighbor=(1, 2, 1)       dir=[0, 1, 0]  cos(angle)= -sqrt(3)/3  (numeric -0.5773502692)
+  neighbor=(1, 0, 1)       dir=[0, -1, 0]  cos(angle)= sqrt(3)/3  (numeric 0.5773502692)
+  neighbor=(1, 1, 2)       dir=[0, 0, 1]  cos(angle)= -sqrt(3)/3  (numeric -0.5773502692)
+  neighbor=(1, 1, 0)       dir=[0, 0, -1]  cos(angle)= sqrt(3)/3  (numeric 0.5773502692)
+
+Multiset of cosines (sorted): [-sqrt(3)/3, -sqrt(3)/3, -sqrt(3)/3, sqrt(3)/3, sqrt(3)/3, sqrt(3)/3]
+Distinct values: [-sqrt(3)/3, sqrt(3)/3]
+
+Sentinel values found among T5 cosines: []
+(Note: T2 pairwise diagonal-axis cosine was -1/3; T5 is a separate SC-vs-diagonal-direction check.)
+
+GATE: PASS
+
+======================================================================
+SUMMARY
+======================================================================
+T1 (shell law):                 PASS
+T2 (kernel relation):           PASS
+T3 (dipole/cancellation/moment): PASS
+T4 (gluing incidence):          PASS
+T5 (angle defect):              PASS
+
+D(v=(1,1,1)) exact       = [-sqrt(2) - 1 - sqrt(3)/3, -sqrt(2) - 1 - sqrt(3)/3, -sqrt(2) - 1 - sqrt(3)/3]
+|D(v=(1,1,1))| exact     = 1 + sqrt(3) + sqrt(6)   (numeric 5.181540550)
+A (4th-moment anisotropy) = 38/9   (numeric 4.222222222)
+T5 cosine multiset (6 values) = [-sqrt(3)/3, -sqrt(3)/3, -sqrt(3)/3, sqrt(3)/3, sqrt(3)/3, sqrt(3)/3]
+T5 distinct cosine values      = [-sqrt(3)/3, sqrt(3)/3]

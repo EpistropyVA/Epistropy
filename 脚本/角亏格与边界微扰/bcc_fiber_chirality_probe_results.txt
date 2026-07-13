@@ -1,0 +1,125 @@
+==============================================================================
+bcc_fiber_chirality_probe : bare-tour rotation on the 2D flat fiber
+==============================================================================
+
+[LOAD] T blocks, B_i, S' = B_x+B_y+B_z, A1 built (exact int).
+
+==============================================================================
+SENTINELS
+==============================================================================
+  S1  B_i^2 == 9*B_i (all i): PASS
+  S2  rank(B_x) = 2 (expect 2): PASS
+  S3  <A1,T_sigma>/48 = sgn(sigma)/6 across 6 orderings: PASS
+      values: ['1/6', '-1/6', '-1/6', '1/6', '1/6', '-1/6']
+
+==============================================================================
+STAGE A -- compression of bare tours onto the 2D fiber im(B_x/9)
+==============================================================================
+  integer basis of im(B_x): 2 columns extracted, Gram det = 729
+
+  A/xyz : bare tour T_xT_yT_z
+    tr = 0   det = -1   disc = tr^2-4det = 4   Pf(skew) = 0
+    REAL SPECTRUM: no rotation (disc >= 0).
+
+  A/xzy : bare tour T_xT_zT_y
+    tr = 0   det = -1   disc = tr^2-4det = 4   Pf(skew) = 0
+    REAL SPECTRUM: no rotation (disc >= 0).
+
+  A/yxz : bare tour T_yT_xT_z
+    tr = 0   det = -1/9   disc = tr^2-4det = 4/9   Pf(skew) = 0
+    REAL SPECTRUM: no rotation (disc >= 0).
+
+  A/yzx : bare tour T_yT_zT_x
+    tr = 0   det = 0   disc = tr^2-4det = 0   Pf(skew) = 0
+    DEGENERATE: compression is exactly zero.
+
+  A/zxy : bare tour T_zT_xT_y
+    tr = 0   det = -1/9   disc = tr^2-4det = 4/9   Pf(skew) = 0
+    REAL SPECTRUM: no rotation (disc >= 0).
+
+  A/zyx : bare tour T_zT_yT_x
+    tr = 0   det = 0   disc = tr^2-4det = 0   Pf(skew) = 0
+    DEGENERATE: compression is exactly zero.
+
+  P1 (complex pair for xyz on fiber): FAIL -- NEGATIVE as-is
+
+  A/rev(xyz) : transpose word T_ZT_YT_X = (T_xT_yT_z)^T
+    tr = 0   det = -1   disc = tr^2-4det = 4   Pf(skew) = 0
+    REAL SPECTRUM: no rotation (disc >= 0).
+
+  P2a (Pf sign tracks permutation parity, 6/6 nonzero): FAIL
+  P2b (transpose flips Pf, keeps tr/det): PASS
+  P3 (Pf sign == sign(<A1,w>/48), 6/6): FAIL
+
+  -- T0-terminated tours on the fiber (terminal single settlement) --
+
+  A/T0.(xyz)
+    tr = 0   det = -4   disc = tr^2-4det = 16   Pf(skew) = 0
+    REAL SPECTRUM: no rotation (disc >= 0).
+
+  A/(xyz).T0
+    tr = 0   det = -36   disc = tr^2-4det = 144   Pf(skew) = 0
+    REAL SPECTRUM: no rotation (disc >= 0).
+
+==============================================================================
+STAGE B -- the 58/21 T0-doublet inside im S' (the Sec 2.8 unresolved pair)
+==============================================================================
+  integer basis of im(S'): 6 columns, Gram det = 212576400
+  charpoly of T0|im S': lambda**4*(5*lambda - 18)**2/25
+  S4' Tr(T0|im S' orth) == 36/5 and (2,4) split: PASS   Tr = 36/5, spectrum = {18/5: 2, 0: 4}
+      [route note] doc's {58/21, -2/3} = OBLIQUE block spectrum (Sec 2.4 adapted basis); this is the orthogonal compression, cross-validated by the independent exact Tr(PT0P) = 36/5 (v419 audit).
+  doublet eigenvalue (orthogonal route): 18/5
+  doublet basis lifted to 20D: 2 exact-rational columns, Gram det = 18225
+
+  B/xyz : bare tour on 58/21 doublet
+    tr = 0   det = -4/9   disc = tr^2-4det = 16/9   Pf(skew) = 0
+    REAL SPECTRUM: no rotation (disc >= 0).
+
+  B/xzy : bare tour on 58/21 doublet
+    tr = 0   det = -4/9   disc = tr^2-4det = 16/9   Pf(skew) = 0
+    REAL SPECTRUM: no rotation (disc >= 0).
+
+  B/yxz : bare tour on 58/21 doublet
+    tr = 0   det = -4/9   disc = tr^2-4det = 16/9   Pf(skew) = 0
+    REAL SPECTRUM: no rotation (disc >= 0).
+
+  B/yzx : bare tour on 58/21 doublet
+    tr = 0   det = -4/9   disc = tr^2-4det = 16/9   Pf(skew) = 0
+    REAL SPECTRUM: no rotation (disc >= 0).
+
+  B/zxy : bare tour on 58/21 doublet
+    tr = 0   det = -4/9   disc = tr^2-4det = 16/9   Pf(skew) = 0
+    REAL SPECTRUM: no rotation (disc >= 0).
+
+  B/zyx : bare tour on 58/21 doublet
+    tr = 0   det = -4/9   disc = tr^2-4det = 16/9   Pf(skew) = 0
+    REAL SPECTRUM: no rotation (disc >= 0).
+
+  P4 (complex pair on the 58/21 doublet => chirality resolves it): FAIL -- NEGATIVE as-is
+
+  B/T0.(xyz) : settled tour on doublet (T0 = 58/21 on this subspace)
+    tr = 0   det = -144/25   disc = tr^2-4det = 576/25   Pf(skew) = 0
+    REAL SPECTRUM: no rotation (disc >= 0).
+
+==============================================================================
+STAGE C -- scope of the fiber skew annihilation
+==============================================================================
+
+  C4  generic skew K=uv^T-vu^T on fiber: Pf = 1458  (must be nonzero): PASS
+  C1  Pf(A1 restricted to fiber) = 0  (A1 invisible to fiber -- EXACT ZERO)
+
+  C2  L=3 signed-letter words with nonzero fiber Pf: 0 / 216
+
+  C3a L=2 words with nonzero fiber Pf: 0 / 36
+  C3b L=3 words with one mid T0 insertion, nonzero fiber Pf: 0 / 216
+
+==============================================================================
+VERDICT
+==============================================================================
+  SENTINELS: ALL PASS
+  P1 fiber rotation: FAIL
+  P2a parity of Pf: FAIL
+  P2b transpose flip: PASS
+  P3 sign match with A1 pairing: FAIL
+  P4 doublet resolved by chirality: FAIL
+  P5: see per-word cos^2 dichotomy lines above (exact, Niven theorem-grade).

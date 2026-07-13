@@ -1,0 +1,98 @@
+[provenance check] max|gamma_x^2-(-I)| = 0.000e+00, max|{gamma_i,gamma_j}| (i!=j) = 0.000e+00 (both must be ~0 for the Cl(0,8) relations copied from lines 258-279 to hold)
+[provenance check] all 8 generators are exact signed-permutation (monomial) matrices: True
+
+[setup] built 256 canonical subset-words (predicted 256 = 2^8)
+
+==============================================================================
+B1: Word-length filtration dims F_k
+==============================================================================
+  C(8,r) r=0..8: [1, 8, 28, 56, 70, 56, 28, 8, 1]
+  dim F_1 (without I) = 8 (predicted 8)
+  dim F_2 (with I) = 37 (predicted 37)
+  dim F_3 (with I) = 93 (predicted 93)
+  dim F_4 (with I) = 163 (predicted 163)
+  dim F_6 (with I) = 247 (predicted 247)
+  dim F_8 (with I) = 256 (predicted 256)
+  B1 individual checks: [True, True, True, True, True, True]
+
+==============================================================================
+B2: Generation chain = doubling filtration (8 -> 37 -> 163 -> 256)
+==============================================================================
+  span_0 (8 generators, reduced to independent basis) dim = 8 (predicted 8)
+  step 1: |current|=8, #pairwise products generated=64, reduced span dim = 37 (predicted 37)
+  step 2: |current|=37, #pairwise products generated=1369, reduced span dim = 163 (predicted 163)
+  step 3: |current|=163, #pairwise products generated=26569, reduced span dim = 256 (predicted 256)
+  full chain: [8, 37, 163, 256] (predicted [8, 37, 163, 256])
+
+==============================================================================
+B3: Grade spaces G_r, dims C(8,r), transpose = (-1)^{r(r-1)/2} sign
+==============================================================================
+  r=0: #canonical words=1, span dim = 1 (predicted 1)
+  r=1: #canonical words=8, span dim = 8 (predicted 8)
+  r=2: #canonical words=28, span dim = 28 (predicted 28)
+  r=3: #canonical words=56, span dim = 56 (predicted 56)
+  r=4: #canonical words=70, span dim = 70 (predicted 70)
+  r=5: #canonical words=56, span dim = 56 (predicted 56)
+  r=6: #canonical words=28, span dim = 28 (predicted 28)
+  r=7: #canonical words=8, span dim = 8 (predicted 8)
+  r=8: #canonical words=1, span dim = 1 (predicted 1)
+  words failing integer-valuedness check: 0 (predicted 0)
+  words failing transpose = (-1)^(r(r-1)/2)*word: 128 (predicted 0)
+    FAIL example: S=(0,) r=1 predicted_sign=1
+    FAIL example: S=(1,) r=1 predicted_sign=1
+    FAIL example: S=(2,) r=1 predicted_sign=1
+    FAIL example: S=(3,) r=1 predicted_sign=1
+    FAIL example: S=(4,) r=1 predicted_sign=1
+  measured symmetric-word count = 72 (predicted sum C(8,r) r in [0, 1, 4, 5, 8] = 136)
+  measured antisymmetric-word count = 56 (predicted sum C(8,r) r in [2, 3, 6, 7] = 120)
+  B3 checks: dims_ok=True, round_fail=0:True, sign_fail=0:False, sym=136:False, antisym=120:False, r_class_ok=True
+
+==============================================================================
+B3b: DIRECT conjugation test -- transpose = (-1)^{r(r+1)/2} (doc formula)
+==============================================================================
+  words failing transpose = (-1)^(r(r+1)/2)*word: 0 (predicted 0)
+  measured symmetric-word count = 136 (predicted 136 = C(8,0)+C(8,3)+C(8,4)+C(8,7)+C(8,8) = 1+56+70+8+1)
+  measured antisymmetric-word count = 120 (predicted 120 = C(8,1)+C(8,2)+C(8,5)+C(8,6) = 8+28+56+28)
+  B3b: PASS (0 failures, 136 sym, 120 antisym)
+
+==============================================================================
+B4: Order-parity compression (adjacent swap = -1, permutation = parity sign)
+==============================================================================
+  length-2 adjacent-swap check: 0 failures / 56 (predicted 0)
+  length-3 adjacent-swap check: 0 failures / 672 swap-instances (predicted 0)
+  length-5 random adjacent-swap check: 0 failures / 100 trials (predicted 0)
+  random-permutation check (100 trials, length 4-6): 0 failures (predicted 0)
+
+==============================================================================
+B5: Reversal = transpose at word level (200 random words, letters may repeat)
+==============================================================================
+  reversal-vs-transpose check: 102 failures / 200 trials (predicted 0)
+    FAIL example: seq=[6, 6, 6] max|rev - transpose| = 2.000e+00
+    FAIL example: seq=[5, 3, 6, 0, 7] max|rev - transpose| = 2.000e+00
+    FAIL example: seq=[0, 6, 3, 0, 3, 7, 2] max|rev - transpose| = 2.000e+00
+    FAIL example: seq=[1, 7, 2] max|rev - transpose| = 2.000e+00
+    FAIL example: seq=[3, 4, 2, 1, 6, 2, 7] max|rev - transpose| = 2.000e+00
+
+==============================================================================
+B5b: CORRECTED reversal = (-1)^length * transpose (doc formula, section 3.1)
+==============================================================================
+  reversal-vs-(-1)^L*transpose check: 0 failures / 200 trials (predicted 0)
+  B5b: PASS
+
+==============================================================================
+SUMMARY TABLE
+==============================================================================
+Assertion Verdict
+B1        PASS
+B2        PASS
+B3        FAIL
+B3b       PASS
+B4        PASS
+B5        FAIL
+B5b       PASS
+
+Provenance: octonion table + omul/conj copied from fano_observer_algebra_check.py lines 36-90; gamma construction (minus-variant) copied from lines 258-279.
+Rank threshold (SVD): 1e-09; integer-rounding tolerance: 1e-06
+Runtime: 0.60 s
+
+5/7 PASS

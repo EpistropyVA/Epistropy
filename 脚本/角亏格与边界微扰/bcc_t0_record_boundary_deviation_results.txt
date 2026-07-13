@@ -1,0 +1,128 @@
+========================================================================================
+bcc_t0_record_boundary_deviation : wall-induced deviation of the T0-record
+fraction in the BCC flat band (boundary-dressed readout collar)
+========================================================================================
+
+[prep] Tr(T0) = 0 (exact integer, expect 0)
+[prep] T0 symmetric: True
+[prep] preregistered: FACE_DOC=0.002578069365, t1=0.035999177, t2=0.0431990124
+[prep] gates: HIT |v/t-1|<=1e-3, NEAR <=3e-2; ~6 comparisons (disclosed)
+
+========================================================================================
+P2: bulk reference r_bulk = mean_k Tr(P_flat(k) T0)  (per-cell)
+========================================================================================
+method: float64 batched eigh (bulk_flat_projector_kernel_fast, reused);
+trapezoid on analytic integrand -> exponential convergence; float64 caps
+precision at ~1e-12: >=20 digits NOT reachable, stable digits reported.
+  N_k= 24: r_bulk(I)=6.000000000000  r_bulk(T0)=-6.654109132702  maxflatdev=1.4e-14  [0.7s]
+           identity -18-6*Tr(P_bulk(-x)T_x) = -6.654109132702  (diff vs direct = -1.78e-15)
+  N_k= 32: r_bulk(I)=6.000000000000  r_bulk(T0)=-6.654109132702  maxflatdev=1.6e-14  [1.7s]
+           identity -18-6*Tr(P_bulk(-x)T_x) = -6.654109132702  (diff vs direct = +0.00e+00)
+  N_k= 48: r_bulk(I)=6.000000000000  r_bulk(T0)=-6.654109132702  maxflatdev=1.9e-14  [5.7s]
+           identity -18-6*Tr(P_bulk(-x)T_x) = -6.654109132702  (diff vs direct = +8.88e-16)
+
+  r_bulk(T0) adopted = -6.654109132702  (~13 digits stable between N_k=32 and 48)
+  r_bulk(I) adopted  = 6.000000000000  (exact value 6: diff = +1.78e-15)
+  candidate exact value 36/5*(6/20) = 2.16 -- report only: |r_bulk(T0)| = 6.654109, no match, not forced.
+  per-state record fraction r_bulk(T0)/6 = -1.109018188784 (raw, reported)
+
+========================================================================================
+P1 (sentinel, Wmat=I) + P3 (Delta_T0) : slab ladder
+========================================================================================
+normalization: r(i) = per-cell per-(ky,kz)-mode average; half-slab sum
+Delta := sum_{i<W/2} [r(i) - r_bulk]  (per single wall).
+
+  W= 8 grid=32^2  [16.6s]  maxflatdev=1.2e-14  nflat==6W-2 every mode: True
+    sentinel r_I(0)-5      = 0.002578069365  (doc 0.002578069365, ~12 digits)
+    sum_(i>=1)[r_I(i)-6]   = -0.002578069365  (identity -(1+S1) = -0.002578069365)
+    sum_half [r_I(i)-6]    = -1.000000000000  (exact -1, killed CLS)
+    deep layer r_T0(W/2-1) = -6.654109064199 vs r_bulk -6.654109132702 (diff +6.85e-08)
+    layer profile r_T0(i)-r_bulk (i=0..): +7.891e-01  +2.467e-03  +1.186e-05  +6.850e-08
+    Delta_T0 (per wall)    = 0.791627065142
+
+  W= 8 grid=48^2  [34.4s]  maxflatdev=1.6e-14  nflat==6W-2 every mode: True
+    sentinel r_I(0)-5      = 0.002578069365  (doc 0.002578069365, ~12 digits)
+    sum_(i>=1)[r_I(i)-6]   = -0.002578069365  (identity -(1+S1) = -0.002578069365)
+    sum_half [r_I(i)-6]    = -1.000000000000  (exact -1, killed CLS)
+    deep layer r_T0(W/2-1) = -6.654109064199 vs r_bulk -6.654109132702 (diff +6.85e-08)
+    layer profile r_T0(i)-r_bulk (i=0..): +7.891e-01  +2.467e-03  +1.186e-05  +6.850e-08
+    Delta_T0 (per wall)    = 0.791627065142
+
+  W=12 grid=32^2  [33.8s]  maxflatdev=1.2e-14  nflat==6W-2 every mode: True
+    sentinel r_I(0)-5      = 0.002578069365  (doc 0.002578069365, ~12 digits)
+    sum_(i>=1)[r_I(i)-6]   = -0.002578069365  (identity -(1+S1) = -0.002578069365)
+    sum_half [r_I(i)-6]    = -1.000000000000  (exact -1, killed CLS)
+    deep layer r_T0(W/2-1) = -6.654109132699 vs r_bulk -6.654109132702 (diff +2.95e-12)
+    layer profile r_T0(i)-r_bulk (i=0..): +7.891e-01  +2.467e-03  +1.186e-05  +6.807e-08  +4.320e-10  +2.952e-12
+    Delta_T0 (per wall)    = 0.791627065142
+
+  W=12 grid=48^2  [83.6s]  maxflatdev=1.3e-14  nflat==6W-2 every mode: True
+    sentinel r_I(0)-5      = 0.002578069365  (doc 0.002578069365, ~12 digits)
+    sum_(i>=1)[r_I(i)-6]   = -0.002578069365  (identity -(1+S1) = -0.002578069365)
+    sum_half [r_I(i)-6]    = -1.000000000000  (exact -1, killed CLS)
+    deep layer r_T0(W/2-1) = -6.654109132700 vs r_bulk -6.654109132702 (diff +2.93e-12)
+    layer profile r_T0(i)-r_bulk (i=0..): +7.891e-01  +2.467e-03  +1.186e-05  +6.807e-08  +4.320e-10  +2.935e-12
+    Delta_T0 (per wall)    = 0.791627065142
+
+  W=16 grid=32^2  [67.1s]  maxflatdev=1.3e-14  nflat==6W-2 every mode: True
+    sentinel r_I(0)-5      = 0.002578069365  (doc 0.002578069365, ~12 digits)
+    sum_(i>=1)[r_I(i)-6]   = -0.002578069365  (identity -(1+S1) = -0.002578069365)
+    sum_half [r_I(i)-6]    = -1.000000000000  (exact -1, killed CLS)
+    deep layer r_T0(W/2-1) = -6.654109132702 vs r_bulk -6.654109132702 (diff +7.99e-15)
+    layer profile r_T0(i)-r_bulk (i=0..): +7.891e-01  +2.467e-03  +1.186e-05  +6.807e-08  +4.320e-10  +2.929e-12
+    Delta_T0 (per wall)    = 0.791627065142
+
+  W=16 grid=48^2  [134.9s]  maxflatdev=1.4e-14  nflat==6W-2 every mode: True
+    sentinel r_I(0)-5      = 0.002578069365  (doc 0.002578069365, ~12 digits)
+    sum_(i>=1)[r_I(i)-6]   = -0.002578069365  (identity -(1+S1) = -0.002578069365)
+    sum_half [r_I(i)-6]    = -1.000000000000  (exact -1, killed CLS)
+    deep layer r_T0(W/2-1) = -6.654109132702 vs r_bulk -6.654109132702 (diff -1.78e-14)
+    layer profile r_T0(i)-r_bulk (i=0..): +7.891e-01  +2.467e-03  +1.186e-05  +6.807e-08  +4.320e-10  +2.905e-12
+    Delta_T0 (per wall)    = 0.791627065142
+
+----------------------------------------------------------------------------------------
+P1 SENTINEL GATE: widths tested [8, 12, 16]; all reproduce 0.002578069365 to >=10 digits: PASS
+
+P3 width/grid stability of Delta_T0:
+  W= 8 grid=32^2 : Delta_T0 = 0.791627065142
+  W= 8 grid=48^2 : Delta_T0 = 0.791627065142
+  W=12 grid=32^2 : Delta_T0 = 0.791627065142
+  W=12 grid=48^2 : Delta_T0 = 0.791627065142
+  W=16 grid=32^2 : Delta_T0 = 0.791627065142
+  W=16 grid=48^2 : Delta_T0 = 0.791627065142
+  spread = 1.06e-13  ->  ~12 stable digits; adopted Delta_T0 = 0.791627065142
+
+========================================================================================
+P4: verdicts (6 comparisons total, look-elsewhere disclosed)
+========================================================================================
+
+  raw: Delta_T0 = 0.791627065142, r_bulk(T0) = -6.654109132702, 1+S1 = 0.002578069365
+
+                quantity |            value |            vs t1=0.035999177 |            vs t2=0.0431990124
+  ------------------------------------------------------------------------------------------------------
+              |Delta_T0| |   0.791627065142 |      MISS (|v/t-1|=2.10e+01) |       MISS (|v/t-1|=1.73e+01)
+     |Delta_T0 / r_bulk| |   0.118968151762 |      MISS (|v/t-1|=2.30e+00) |       MISS (|v/t-1|=1.75e+00)
+     |Delta_T0 / (1+S1)| | 307.061972764857 |      MISS (|v/t-1|=8.53e+03) |       MISS (|v/t-1|=7.11e+03)
+
+  totals: 0 HIT, 0 NEAR out of 6 comparisons.
+  raw values stand as the deliverable regardless of verdicts.
+
+========================================================================================
+P5 (bonus): rod (open x,y; periodic z) quadrant Delta_T0 + additivity
+========================================================================================
+  rod W=8 grid_kz=24  [16.8s]
+    quadrant Delta_T0            = 6.528359801022
+    2*(W/2)*Delta_T0_face        = 6.333016521132
+    cross-term (edge/corner)     = 0.195343279889
+    (Wmat=I quadrant sum         = -8.000000000000, raw)
+  rod W=10 grid_kz=24  [64.7s]
+    quadrant Delta_T0            = 8.111613931305
+    2*(W/2)*Delta_T0_face        = 7.916270651415
+    cross-term (edge/corner)     = 0.195343279890
+    (Wmat=I quadrant sum         = -10.000000000000, raw)
+
+  cross-term W-independence: W=8 -> 0.1953432799, W=10 -> 0.1953432799, diff = +9.86e-14  ->  additivity law HOLDS (cross-term is a stable edge constant)
+
+Total elapsed: 460.0s
+
+=== DONE ===

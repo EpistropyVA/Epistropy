@@ -1,0 +1,100 @@
+==============================================================================
+Q1: FACE ACCOUNT (intra-face Euclidean Voronoi)
+==============================================================================
+Side lengths: S1M1=sqrt(3), M1S2=sqrt(3), S2M2=sqrt(3), M2S1=sqrt(3)
+All sides = sqrt(3): True
+Rhombus area (shoelace, S1-M1-S2-M2 order) = 2*sqrt(2)  (expected 2*sqrt(2))
+Cell[S1]: vertices = [(0, -sqrt(2)/4), (1/2, -sqrt(2)/2), (1, 0), (1/2, sqrt(2)/2), (0, sqrt(2)/4)]
+  Area[S1] = 5*sqrt(2)/8  (~0.883883476483)
+Cell[S2]: vertices = [(-1, 0), (-1/2, -sqrt(2)/2), (0, -sqrt(2)/4), (0, sqrt(2)/4), (-1/2, sqrt(2)/2)]
+  Area[S2] = 5*sqrt(2)/8  (~0.883883476483)
+Cell[M1]: vertices = [(-1/2, sqrt(2)/2), (0, sqrt(2)/4), (1/2, sqrt(2)/2), (0, sqrt(2))]
+  Area[M1] = 3*sqrt(2)/8  (~0.530330085890)
+Cell[M2]: vertices = [(0, -sqrt(2)), (1/2, -sqrt(2)/2), (0, -sqrt(2)/4), (-1/2, -sqrt(2)/2)]
+  Area[M2] = 3*sqrt(2)/8  (~0.530330085890)
+
+Area(S1) = 5*sqrt(2)/8, Area(S2) = 5*sqrt(2)/8  equal: True
+Area(M1) = 3*sqrt(2)/8, Area(M2) = 3*sqrt(2)/8  equal: True
+
+Gate check: 2*Area(S)+2*Area(M) - 2*sqrt(2) = 0
+Area(S) > 0: True, Area(M) > 0: True
+GATE Q1a: PASS
+
+Station-class total area = 24*Area(S) = 15*sqrt(2)  (~21.2132034356)
+Mid-class total area     = 24*Area(M) = 9*sqrt(2)  (~12.7279220614)
+Sum = 24*sqrt(2)  vs total surface 24*sqrt(2) = 24*sqrt(2)  match: True
+
+R_face = station_total / mid_total = 5/3  = 5/3  (~1.66666666667)
+Per-vertex share: station_total/8 = 15*sqrt(2)/8 (~2.65165042945), mid_total/6 = 3*sqrt(2)/2 (~2.12132034356)
+
+GATE Q1: PASS
+
+==============================================================================
+Q2: ANGLE ACCOUNT (spherical Voronoi from origin)
+==============================================================================
+14 exact unit directions defined (8 stations + 6 mids).
+All 14 direction vectors verified |v|^2 = 1 exactly.
+
+ConvexHull produced 24 triangular facets (expect 24 for V=14 spherical triangulation).
+Distinct Voronoi-vertex clusters found: 24 (from 24 hull triangles).
+Cluster multiplicities (how many qhull triangles merge per true Voronoi vertex): {1: 24}
+Station cell degrees (should be single value across all 8): {6}
+Mid cell degrees (should be single value across all 6): {4}
+Symmetry check (uniform degree within each class): True
+
+Station cell (S0) ring degree = 6
+  vertex = Matrix([[0, (-1 + sqrt(3))/sqrt(5 - 2*sqrt(3)), 1/sqrt(5 - 2*sqrt(3))]])
+  vertex = Matrix([[(-1 + sqrt(3))/sqrt(5 - 2*sqrt(3)), 0, 1/sqrt(5 - 2*sqrt(3))]])
+  vertex = Matrix([[1/sqrt(5 - 2*sqrt(3)), 0, (-1 + sqrt(3))/sqrt(5 - 2*sqrt(3))]])
+  vertex = Matrix([[1/sqrt(5 - 2*sqrt(3)), (-1 + sqrt(3))/sqrt(5 - 2*sqrt(3)), 0]])
+  vertex = Matrix([[(-1 + sqrt(3))/sqrt(5 - 2*sqrt(3)), 1/sqrt(5 - 2*sqrt(3)), 0]])
+  vertex = Matrix([[0, 1/sqrt(5 - 2*sqrt(3)), (-1 + sqrt(3))/sqrt(5 - 2*sqrt(3))]])
+Mid cell (M0) ring degree = 4
+  vertex = Matrix([[1/sqrt(5 - 2*sqrt(3)), 0, (1 - sqrt(3))/sqrt(5 - 2*sqrt(3))]])
+  vertex = Matrix([[1/sqrt(5 - 2*sqrt(3)), (-1 + sqrt(3))/sqrt(5 - 2*sqrt(3)), 0]])
+  vertex = Matrix([[1/sqrt(5 - 2*sqrt(3)), 0, (-1 + sqrt(3))/sqrt(5 - 2*sqrt(3))]])
+  vertex = Matrix([[1/sqrt(5 - 2*sqrt(3)), (1 - sqrt(3))/sqrt(5 - 2*sqrt(3)), 0]])
+
+Omega_station (numeric, 50 digits) = 0.93200560893612680693655032993383470312790207470151
+Omega_mid (numeric, 50 digits)     = 0.85172095714502641639302848227455565196091016664814
+NUMERIC: closed-form simplification of these spherical-excess sums (combinations of acos of algebraic sqrt(2)/sqrt(3) expressions) was not obtained in elementary form; reporting high-precision numeric values flagged NUMERIC.
+Spot-check second station cell (S3) Omega = 0.93200560893612680693655032993383470312790207470151  (diff from S0: 0)
+Spot-check second mid cell (M3) Omega     = 0.85172095714502641639302848227455565196091016664814  (diff from M0: 0)
+Uniformity across class (all-equal by symmetry) verified to 25+ digits: True
+
+8*Omega_station + 6*Omega_mid = 12.56637061435917295385057353311801153679
+4*pi                          = 12.56637061435917295385057353311801153679
+Difference                     = 0
+GATE Q2 (8*Om_s + 6*Om_m = 4*pi, to 30+ digits): PASS
+GATE Q2: PASS
+
+R_angle = 8*Omega_station / (6*Omega_mid) = 1.45901557878019112198892270670   [NUMERIC]
+Per-vertex solid angle share: station = 0.93200560893612680693655032993383470312790207470151, mid = 0.85172095714502641639302848227455565196091016664814  [NUMERIC]
+
+==============================================================================
+Q3: SUMMARY
+==============================================================================
+
+                          Face account (EXACT)                Angle account (NUMERIC, 30d)       
+Station-class total       15*sqrt(2)                          7.45604487148901445549240263947    
+Mid-class total           9*sqrt(2)                           5.11032574287015849835817089365    
+Per-vertex (station)      15*sqrt(2)/8                        0.932005608936126806936550329934   
+Per-vertex (mid)          3*sqrt(2)/2                         0.851720957145026416393028482275   
+Ratio R = station/mid tot 5/3                                 1.45901557878019112198892270670    
+
+R_face  exact = 5/3   numeric(12) = 1.66666666667   deviation from 1 = 0.666666666667
+R_angle NUMERIC numeric(12) = 1.45901557878   deviation from 1 = 0.459015578780
+
+Face account ordering:  stations favored (more area)
+Angle account ordering: stations favored (more solid angle)
+The two accounts AGREE in ordering (both favor the same class).
+
+==============================================================================
+SUMMARY BLOCK
+==============================================================================
+R_face  (exact)   = 5/3
+R_face  (12-digit)= 1.66666666667
+R_angle (NUMERIC, no closed form obtained)
+R_angle (12-digit)= 1.45901557878
+Q1 GATE: PASS
+Q2 GATE: PASS

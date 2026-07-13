@@ -1,0 +1,187 @@
+============================================================================================
+bcc_cage_observer_collar : interior-cell (caged-observer) flat-band and T0-record
+weights of small open BCC supercells, vs periodic-torus bulk reference
+============================================================================================
+
+[prep] T0 symmetric: True, Tr(T0)=0
+[prep] documented xcheck targets: rho_bulk_doc=-6.654109132702, t1=0.035999177, t2=0.0431990124
+[prep] documented wall-ladder constants: 1+S1=0.002578069365, Delta_T0=0.791627065142, edge_cross=0.19534327989
+
+============================================================================================
+OPEN BOX L=3  (n = 20*3^3 = 540)
+============================================================================================
+  building A_open+3I done [0.0s]
+  exact QQ nullspace dim = 108  [1.3s]
+  Gram m x m inverted (m=108)  [0.0s]
+  all 27 per-cell blocks computed  [0.0s]
+  P1 SENTINEL: sum_c w(c) = 108  (expect 108)  ->  PASS
+
+  P2: per-class table (stratum = #axes at a wall; 0=interior,1=face,2=edge,3=corner)
+   stratum | count |                 w(c) [exact] |                 rho(c) [exact] | class-uniform?
+         0 |     1 |             18946339/3166020 |                -2334931/351780 | True
+         1 |     6 |         1253119463/251170920 |            -339049157/57962520 | True
+         2 |    12 |           376527196/94189095 |              -41720467/8562645 | True
+         3 |     8 |         2270923531/753512760 |            -190129153/50234184 | True
+
+  Total elapsed for L=3 open box: 1.4s
+
+--------------------------------------------------------------------------------------------
+TORUS (periodic) L=3  (n = 20*3^3 = 540)
+--------------------------------------------------------------------------------------------
+  building torus A+3I done [0.0s]
+  exact QQ nullspace dim = 162  (expect 162)  [1.7s]
+  Gram m x m inverted (m=162)  [0.0s]
+  translation check: cell(0,0,0) vs cell(1,0,0): w equal=True, rho equal=True  ->  PASS
+  w_bulk(L=3)   = 6   = 6.000000000000
+  rho_bulk(L=3) = -3293/495 = -6.652525252525
+  xcheck vs documented rho_bulk_doc=-6.654109132702: diff = +1.58e-03
+  Total elapsed for L=3 torus: 1.7s
+
+============================================================================================
+OPEN BOX L=4  (n = 20*4^3 = 1280)
+============================================================================================
+  building A_open+3I done [0.0s]
+  exact QQ nullspace dim = 288  [9.1s]
+  Gram m x m inverted (m=288)  [0.2s]
+  all 64 per-cell blocks computed  [1.0s]
+  P1 SENTINEL: sum_c w(c) = 288  (expect 288)  ->  PASS
+
+  P2: per-class table (stratum = #axes at a wall; 0=interior,1=face,2=edge,3=corner)
+   stratum | count |                 w(c) [exact] |                 rho(c) [exact] | class-uniform?
+         0 |     8 | 4203290428915494269699/701462004134974052096 | -76923943801035660468049/11574123068227071859584 | True
+         1 |    24 | 10513208924613301138613/2104386012404922156288 | -22597587958478120676047/3858041022742357286528 | True
+         2 |    24 | 2807341279147654297343/701462004134974052096 | -56456423775789367954633/11574123068227071859584 | True
+         3 |     8 | 2114108957887307575115/701462004134974052096 | -6258219213347027809075/1653446152603867408512 | True
+
+  Total elapsed for L=4 open box: 10.4s
+
+--------------------------------------------------------------------------------------------
+TORUS (periodic) L=4  (n = 20*4^3 = 1280)
+--------------------------------------------------------------------------------------------
+  building torus A+3I done [0.0s]
+  exact QQ nullspace dim = 384  (expect 384)  [9.0s]
+  Gram m x m inverted (m=384)  [0.2s]
+  translation check: cell(0,0,0) vs cell(1,0,0): w equal=True, rho equal=True  ->  PASS
+  w_bulk(L=4)   = 6   = 6.000000000000
+  rho_bulk(L=4) = -23957163541/3600524928 = -6.653797437894
+  xcheck vs documented rho_bulk_doc=-6.654109132702: diff = +3.12e-04
+  Total elapsed for L=4 torus: 9.2s
+
+============================================================================================
+L=5 attempt (n=2500 open / n=2500... torus) -- budget gated
+============================================================================================
+  elapsed so far = 22.6s, remaining budget = 547.4s
+
+============================================================================================
+OPEN BOX L=5  (n = 20*5^3 = 2500)
+============================================================================================
+  building A_open+3I done [0.1s]
+  exact QQ nullspace dim = 600  [60.4s]
+  Gram m x m inverted (m=600)  [2.0s]
+  all 125 per-cell blocks computed  [10.0s]
+  P1 SENTINEL: sum_c w(c) = 600  (expect 600)  ->  PASS
+
+  P2: per-class table (stratum = #axes at a wall; 0=interior,1=face,2=edge,3=corner)
+   stratum | count |                 w(c) [exact] |                 rho(c) [exact] | class-uniform?
+         0 |    27 | 763473432800396023535449166061829928341894857407/127410729674791834541463626533300993401954022909 | -14352589535844291730614794619104412993920431465/2159503892793081941380739432767813447490746151 | False
+    [NEGATIVE] class not uniform: distinct w-values={2292394020691989978029838344886965153744420593463/382232189024375503624390879599902980205862068727, 132011790032550534962365870065957908/22002212619798246673400922920044099, 327344581410916746325147388980166480923383915206/54604598432053643374912982799986140029408866961, 763473432800396023535449166061829928341894857407/127410729674791834541463626533300993401954022909}
+         1 |    54 | 636530089196344066483017789184055060443799335767/127410729674791834541463626533300993401954022909 | -2238853341629440688122940353934038702393845001025/382232189024375503624390879599902980205862068727 | False
+    [NEGATIVE] class not uniform: distinct w-values={636530089196344066483017789184055060443799335767/127410729674791834541463626533300993401954022909, 1910862483329210668272384790631820443171780746322/382232189024375503624390879599902980205862068727, 1912120872667196027182977614435764306518484050143/382232189024375503624390879599902980205862068727}
+         2 |    36 | 509917490618290269627696508747470849010330290127/127410729674791834541463626533300993401954022909 | -1864469918160819494550874979968535595374263084745/382232189024375503624390879599902980205862068727 | False
+    [NEGATIVE] class not uniform: distinct w-values={509917490618290269627696508747470849010330290127/127410729674791834541463626533300993401954022909, 1531472101986716579601172475442492970887225214202/382232189024375503624390879599902980205862068727}
+         3 |     8 | 383998288925078942417490439198798635951445620487/127410729674791834541463626533300993401954022909 | -482243954072550062586369444986038476622019640155/127410729674791834541463626533300993401954022909 | True
+
+  Total elapsed for L=5 open box: 72.4s
+
+--------------------------------------------------------------------------------------------
+TORUS (periodic) L=5  (n = 20*5^3 = 2500)
+--------------------------------------------------------------------------------------------
+  building torus A+3I done [0.1s]
+  exact QQ nullspace dim = 750  (expect 750)  [65.0s]
+  Gram m x m inverted (m=750)  [2.4s]
+  translation check: cell(0,0,0) vs cell(1,0,0): w equal=True, rho equal=True  ->  PASS
+  w_bulk(L=5)   = 6   = 6.000000000000
+  rho_bulk(L=5) = -5686620336524267393444/854602974203964414187 = -6.654107823368
+  xcheck vs documented rho_bulk_doc=-6.654109132702: diff = +1.31e-06
+  Total elapsed for L=5 torus: 67.9s
+
+============================================================================================
+CAGE DEVIATIONS: interior cell vs bulk torus reference
+============================================================================================
+
+  L=3  interior cell = (1, 1, 1) (1 interior cells total, all class-uniform by P2 check)
+    w(interior)   = 18946339/3166020   = 5.984276473301
+    w_bulk        = 6   = 6.000000000000
+    delta_w       = -49781/3166020   = -0.015723526699
+    delta_w/w_bulk = -49781/18996120   = -0.002620587783
+    rho(interior) = -2334931/351780   = -6.637475126500
+    rho_bulk      = -3293/495   = -6.652525252525
+    delta_rho     = 15883/1055340   = 0.015050126026
+    delta_rho/|rho_bulk| = 15883/7020676   = 0.002262317760
+
+  L=4  interior cell = (1, 1, 1) (8 interior cells total, all class-uniform by P2 check)
+    w(interior)   = 4203290428915494269699/701462004134974052096   = 5.992185469973
+    w_bulk        = 6   = 6.000000000000
+    delta_w       = -5481595894350042877/701462004134974052096   = -0.007814530027
+    delta_w/w_bulk = -5481595894350042877/4208772024809844312576   = -0.001302421671
+    rho(interior) = -76923943801035660468049/11574123068227071859584   = -6.646200610412
+    rho_bulk      = -23957163541/3600524928   = -6.653797437894
+    delta_rho     = 314909175934131624270181/41452721768855257865100096   = 0.007596827482
+    delta_rho/|rho_bulk| = 629818351868263248540362/551636027798686699181175349   = 0.001141728096
+
+  L=5  interior cell = (1, 1, 1) (27 interior cells total, all class-uniform by P2 check)
+    w(interior)   = 763473432800396023535449166061829928341894857407/127410729674791834541463626533300993401954022909   = 5.992222434870
+    w_bulk        = 6   = 6.000000000000
+    delta_w       = -990945248354983713332593137976032069829280047/127410729674791834541463626533300993401954022909   = -0.007777565130
+    delta_w/w_bulk = -990945248354983713332593137976032069829280047/764464378048751007248781759199805960411724137454   = -0.001296260855
+    rho(interior) = -14352589535844291730614794619104412993920431465/2159503892793081941380739432767813447490746151   = -6.646243882099
+    rho_bulk      = -5686620336524267393444/854602974203964414187   = -6.654107823368
+    delta_rho     = 11952267457961730564260378513365803496401249874017/1519882594290591794245119600915747550291909539281461   = 0.007863941269
+    delta_rho/|rho_bulk| = 11952267457961730564260378513365803496401249874017/10113462661270068537779989594179861817160534039687132   = 0.001181817530
+
+============================================================================================
+P4: verdicts against preregistered targets (look-elsewhere disclosed)
+============================================================================================
+  targets: t1=0.035999177, t2=0.0431990124
+  extrapolation delta_w/w_bulk: fit y = 0.001011 + -0.010533*(1/L) over L=[3, 4, 5]; L->inf value = 0.001011
+  extrapolation delta_rho/|rho_bulk|: fit y = -0.000730 + 0.008649*(1/L) over L=[3, 4, 5]; L->inf value = -0.000730
+
+                                quantity |            value |                      vs t1 |                      vs t2
+  ----------------------------------------------------------------------------------------------------------------
+                    L=3 |delta_w/w_bulk| |   0.002620587783 |    MISS (|v/t-1|=9.27e-01) |    MISS (|v/t-1|=9.39e-01)
+              L=3 |delta_rho/|rho_bulk|| |   0.002262317760 |    MISS (|v/t-1|=9.37e-01) |    MISS (|v/t-1|=9.48e-01)
+                    L=4 |delta_w/w_bulk| |   0.001302421671 |    MISS (|v/t-1|=9.64e-01) |    MISS (|v/t-1|=9.70e-01)
+              L=4 |delta_rho/|rho_bulk|| |   0.001141728096 |    MISS (|v/t-1|=9.68e-01) |    MISS (|v/t-1|=9.74e-01)
+                    L=5 |delta_w/w_bulk| |   0.001296260855 |    MISS (|v/t-1|=9.64e-01) |    MISS (|v/t-1|=9.70e-01)
+              L=5 |delta_rho/|rho_bulk|| |   0.001181817530 |    MISS (|v/t-1|=9.67e-01) |    MISS (|v/t-1|=9.73e-01)
+  extrapolated |delta_w/w_bulk| (L->inf) |   0.001010531109 |    MISS (|v/t-1|=9.72e-01) |    MISS (|v/t-1|=9.77e-01)
+  extrapolated |delta_rho/|rho_bulk|| (L->inf) |   0.000729725971 |    MISS (|v/t-1|=9.80e-01) |    MISS (|v/t-1|=9.83e-01)
+
+  totals: 0 HIT, 0 NEAR out of 16 comparisons (look-elsewhere: 16 comparisons, disclosed).
+  raw exact fractions above stand as the deliverable regardless of verdicts.
+
+============================================================================================
+P5: composability test -- cage deviation vs 6*face + 12*edge + 8*corner-type
+============================================================================================
+  This is a NUMERIC comparison only (10-digit), NOT a derivation: it tests
+  whether the interior-cell cage deviation, at each tested L, is close to a
+  naive linear combination of the documented half-space wall constants using
+  the cube's boundary-element counts (6 faces, 12 edges, 8 corners) as
+  coefficients. This composition has NOT been derived from first principles
+  here; a match or mismatch is reported as-is, either is a first-class result.
+
+  naive composition (T0 channel, corner term NOT available, reported as-is):
+    6*Delta_T0 + 12*edge_cross = 6*0.791627065142 + 12*0.19534327989 = 7.0938817495
+    L=3: delta_rho = 0.0150501260  vs naive = 7.0938817495  diff = -7.0788316235  rel = 0.9979  -> NOT close (genuinely new number, as-is)
+    L=4: delta_rho = 0.0075968275  vs naive = 7.0938817495  diff = -7.0862849221  rel = 0.9989  -> NOT close (genuinely new number, as-is)
+    L=5: delta_rho = 0.0078639413  vs naive = 7.0938817495  diff = -7.0860178083  rel = 0.9989  -> NOT close (genuinely new number, as-is)
+
+  naive composition (flat-weight channel) uses only-face reference (1+S1=0.002578069365); no independent edge/corner flat-weight constant is
+  documented for reuse here, so only the face-only naive term is reported:
+    L=3: delta_w = -0.0157235267  vs 6*(1+S1) = 0.0154684162  diff = -0.0311919429
+    L=4: delta_w = -0.0078145300  vs 6*(1+S1) = 0.0154684162  diff = -0.0232829462
+    L=5: delta_w = -0.0077775651  vs 6*(1+S1) = 0.0154684162  diff = -0.0232459813
+
+Total elapsed: 163.0s
+
+=== DONE ===

@@ -1,0 +1,118 @@
+alpha_collar_watson_sieve results
+======================================================================
+
+PREREGISTERED NUMERIC SIEVE (reconnaissance) -- not a derivation.
+TARGET t = 0.035999177
+  experimental bracket (context only, not used in gating): (0.035999046, 0.035999206)
+  HIT gate:  |v/t - 1| <= 0.001
+  NEAR gate: |v/t - 1| <= 0.03
+
+----------------------------------------------------------------------
+SENTINEL / PIPELINE VERIFICATION
+----------------------------------------------------------------------
+Method: singularity-subtracted product Gauss-Legendre + two-stage
+  Richardson extrapolation (N0=100 -> 200 -> 400 per axis).
+  (Plain product Gauss-Legendre alone, N up to 800/axis, converged
+   only algebraically -- ~1.6e-3 relative error at N=800 for SC --
+   and was rejected; see script docstring for the repair.)
+
+I_R (spherical cap integral, closed-form-reduced) = 48.21794455992948
+  (converged to 14 digits already at 20x20 GL grid; used 64x64 here)
+
+W_SC  raw values  N=100,200,400: 1.516383345689, 1.516385717600, 1.516386016303
+W_SC  1st Richardson (100,200) / (200,400): 1.51638650823685 / 1.51638611587118
+W_SC  2nd Richardson (final numeric estimate): 1.51638605981894
+W_SC  sentinel (external, given): 1.516386059151978
+W_SC  agreement: ~9.36 significant digits (required >= 8)
+
+W_BCC raw values  N=100,200,400: 1.393164291416, 1.393193538298, 1.393201270949
+W_BCC 1st Richardson (100,200) / (200,400): 1.39320328725924 / 1.39320384849868
+W_BCC 2nd Richardson (final numeric estimate): 1.39320392867574
+W_BCC sentinel (external, given): 1.393203929685677
+W_BCC agreement: ~9.14 significant digits (required >= 8)
+
+W_BCC closed form Gamma(1/4)^4/(4*pi^3) = 1.393203929685678
+  agreement with sentinel: ~15.50 significant digits
+
+PIPELINE STATUS: PASS (both sentinels reproduced to >= 8 significant
+  digits; the given sentinel constants -- which the pipeline reproduced
+  to double-precision agreement -- are used as W_SC, W_BCC below.)
+
+W_SC used in sieve  = 1.516386059151978
+W_BCC used in sieve = 1.393203929685677
+
+----------------------------------------------------------------------
+FULL CANDIDATE TABLE (preregistered list, complete, no additions)
+----------------------------------------------------------------------
+name                                                         value        |v/t-1|  verdict
+----------------------------------------------------------------------------------------------------
+SC6.a_W                                             1.516386059152   4.112280e+01  MISS
+SC6.b_Wm1                                           0.516386059152   1.334439e+01  MISS
+SC6.c_Wm1_over_Z                                    0.086064343192   1.390731e+00  MISS
+SC6.d_invW                                          0.659462670449   1.731883e+01  MISS
+SC6.e_1m_invW                                       0.340537329551   8.459587e+00  MISS
+SC6.f_1m_invW_over_Z                                0.056756221592   5.765978e-01  MISS
+BCC8.a_W                                            1.393203929686   3.770099e+01  MISS
+BCC8.b_Wm1                                          0.393203929686   9.922581e+00  MISS
+BCC8.c_Wm1_over_Z                                   0.049150491211   3.653226e-01  MISS
+BCC8.d_invW                                         0.717770011046   1.893851e+01  MISS
+BCC8.e_1m_invW                                      0.282229988954   6.839901e+00  MISS
+BCC8.f_1m_invW_over_Z                               0.035278748619   2.001236e-02  NEAR
+BCC9.a_W                                            1.393203929686   3.770099e+01  MISS
+BCC9.b_Wm1                                          0.393203929686   9.922581e+00  MISS
+BCC9.c_Wm1_over_Z                                   0.043689325521   2.136201e-01  MISS
+BCC9.d_invW                                         0.717770011046   1.893851e+01  MISS
+BCC9.e_1m_invW                                      0.282229988954   6.839901e+00  MISS
+BCC9.f_1m_invW_over_Z                               0.031358887662   1.288999e-01  MISS
+SC6-BCC8.a_W.diff                                   0.123182129466   2.421804e+00  MISS
+SC6-BCC8.a_W.ratio_sc_over_o_m1                     0.088416438428   1.456068e+00  MISS
+SC6-BCC8.a_W.ratio_o_over_sc_m1                    -0.081234016049   3.256552e+00  MISS
+SC6-BCC8.b_Wm1.diff                                 0.123182129466   2.421804e+00  MISS
+SC6-BCC8.b_Wm1.ratio_sc_over_o_m1                   0.313277971471   7.702365e+00  MISS
+SC6-BCC8.b_Wm1.ratio_o_over_sc_m1                  -0.238546582122   7.626445e+00  MISS
+SC6-BCC8.c_Wm1_over_Z.diff                          0.036913851981   2.540822e-02  NEAR
+SC6-BCC8.c_Wm1_over_Z.ratio_sc_over_o_m1            0.751037295294   1.986262e+01  MISS
+SC6-BCC8.c_Wm1_over_Z.ratio_o_over_sc_m1           -0.428909936592   1.291444e+01  MISS
+SC6-BCC8.d_invW.diff                               -0.058307340597   2.619685e+00  MISS
+SC6-BCC8.d_invW.ratio_sc_over_o_m1                 -0.081234016049   3.256552e+00  MISS
+SC6-BCC8.d_invW.ratio_o_over_sc_m1                  0.088416438428   1.456068e+00  MISS
+SC6-BCC8.e_1m_invW.diff                             0.058307340597   6.196854e-01  MISS
+SC6-BCC8.e_1m_invW.ratio_sc_over_o_m1               0.206595127659   4.738885e+00  MISS
+SC6-BCC8.e_1m_invW.ratio_o_over_sc_m1              -0.171221582885   5.756264e+00  MISS
+SC6-BCC8.f_1m_invW_over_Z.diff                      0.021477472973   4.033899e-01  MISS
+SC6-BCC8.f_1m_invW_over_Z.ratio_sc_over_o_m1        0.608793503545   1.591132e+01  MISS
+SC6-BCC8.f_1m_invW_over_Z.ratio_o_over_sc_m1       -0.378416187164   1.151180e+01  MISS
+SC6-BCC9.a_W.diff                                   0.123182129466   2.421804e+00  MISS
+SC6-BCC9.a_W.ratio_sc_over_o_m1                     0.088416438428   1.456068e+00  MISS
+SC6-BCC9.a_W.ratio_o_over_sc_m1                    -0.081234016049   3.256552e+00  MISS
+SC6-BCC9.b_Wm1.diff                                 0.123182129466   2.421804e+00  MISS
+SC6-BCC9.b_Wm1.ratio_sc_over_o_m1                   0.313277971471   7.702365e+00  MISS
+SC6-BCC9.b_Wm1.ratio_o_over_sc_m1                  -0.238546582122   7.626445e+00  MISS
+SC6-BCC9.c_Wm1_over_Z.diff                          0.042375017671   1.771107e-01  MISS
+SC6-BCC9.c_Wm1_over_Z.ratio_sc_over_o_m1            0.969916957206   2.594275e+01  MISS
+SC6-BCC9.c_Wm1_over_Z.ratio_o_over_sc_m1           -0.492364388082   1.467710e+01  MISS
+SC6-BCC9.d_invW.diff                               -0.058307340597   2.619685e+00  MISS
+SC6-BCC9.d_invW.ratio_sc_over_o_m1                 -0.081234016049   3.256552e+00  MISS
+SC6-BCC9.d_invW.ratio_o_over_sc_m1                  0.088416438428   1.456068e+00  MISS
+SC6-BCC9.e_1m_invW.diff                             0.058307340597   6.196854e-01  MISS
+SC6-BCC9.e_1m_invW.ratio_sc_over_o_m1               0.206595127659   4.738885e+00  MISS
+SC6-BCC9.e_1m_invW.ratio_o_over_sc_m1              -0.171221582885   5.756264e+00  MISS
+SC6-BCC9.f_1m_invW_over_Z.diff                      0.025397333930   2.945024e-01  MISS
+SC6-BCC9.f_1m_invW_over_Z.ratio_sc_over_o_m1        0.809892691489   2.149753e+01  MISS
+SC6-BCC9.f_1m_invW_over_Z.ratio_o_over_sc_m1       -0.447481055257   1.343031e+01  MISS
+leak.W_SC_minus_W_BCC                               0.123182129466   2.421804e+00  MISS
+leak.W_SC_minus_W_BCC_over_W_SC                     0.081234016049   1.256552e+00  MISS
+----------------------------------------------------------------------------------------------------
+
+SUMMARY
+  total candidates: 56
+  HIT:  0
+  NEAR: 2
+  MISS: 54
+
+HIT/NEAR rows (explicit formula):
+  [NEAR] BCC8.f_1m_invW_over_Z = 0.035278748619  ((1-1/W)/8  [BCC8])
+  [NEAR] SC6-BCC8.c_Wm1_over_Z.diff = 0.036913851981  (cross-lattice combination (see name))
+
+No interpretation beyond this table. NEGATIVE result (all-MISS) is a
+valid and expected reconnaissance outcome, reported as-is.

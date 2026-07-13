@@ -1,0 +1,31 @@
+==============================================================================
+bcc_fiber_skew_closure_cert : Rule-IV full-algebra closure certificate
+==============================================================================
+
+SENTINELS
+  S1a B_x^2 == 9*B_x: PASS
+  S1b rank(B_x) = 2 via positive Gram det: PASS
+  S2  generic skew nonzero on fiber: Pf = 1458: PASS
+
+SPAN-CLOSURE BFS (left multiplication by 7 letters from I)
+  round: basis dim now 8 (p1) / 8 (p2), words exact-checked so far: 8
+  round: basis dim now 51 (p1) / 51 (p2), words exact-checked so far: 57
+  round: basis dim now 152 (p1) / 152 (p2), words exact-checked so far: 358
+  round: basis dim now 194 (p1) / 194 (p2), words exact-checked so far: 1065
+  round: basis dim now 200 (p1) / 200 (p2), words exact-checked so far: 1359
+  round: basis dim now 200 (p1) / 200 (p2), words exact-checked so far: 1401
+
+  S3  two-prime dims agree: 200 vs 200: PASS
+  algebra dimension (GF(p) certified lower bound of dim_Q): 200
+  basis words: 200, frontier (rejected, still exact-checked): 1201
+  total words exact-checked for fiber skew: 1401
+  longest basis word length: 5
+
+==============================================================================
+VERDICT
+==============================================================================
+  RULE-IV holds EXACTLY on all 1401 words (spanning basis of dim 200 + full one-letter frontier).
+  Since the property is linear and the basis spans the algebra mod two
+  independent primes, Rule IV is a THEOREM modulo GF(p)-span completeness
+  (dim_Q >= dim_GF(p); equality attested by two-prime agreement).
+  Certificate grade: VERIFIED-exact-on-span + two-prime sandwich (p1=1000003, p2=998244353).

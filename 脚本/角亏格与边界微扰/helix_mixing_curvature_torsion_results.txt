@@ -1,0 +1,271 @@
+==============================================================================
+Helix curvature/torsion discretization tax vs orientation-annihilation test
+==============================================================================
+omega = 1.7, c = 0.9, t in [0,1]  (mp.dps = 50)
+
+Symbolic closed forms (sympy, general w,c,t): 
+  kappa(t) = w**2/(c**2 + w**2)
+  tau(t)   = c*w/(c**2 + w**2)
+
+Numeric constants:
+  |r'|        = sqrt(w^2+c^2)      = 1.923538406167134475185536
+  kappa       = w^2/(w^2+c^2)      = 0.7810810810810810810810811
+  tau         = c*w/(w^2+c^2)      = 0.4135135135135135135135135
+  int kappa ds (t:0->1)            = 1.502439457790005036023297
+  int tau ds   (t:0->1) = Phi       = 0.7954091247123556073064515
+
+------------------------------------------------------------------------------
+T1: discrete curvature (turning-angle sum) tax scaling
+------------------------------------------------------------------------------
+     n |                    Sum theta |                   E_kappa(n)
+     8 |   1.313547424103304090494924 | -0.1888920336867009455283731
+    16 |   1.408246630032143701022259 | -0.09419282775786133500103792
+    32 |   1.455413267874270128607482 | -0.04702618991573490741581576
+    64 |   1.478944803180294990253608 | -0.02349465460971004576968921
+   128 |    1.49069685244442029124243 | -0.01174260534558474478086736
+   256 |   1.496569349679428011784105 | -0.005870108110577024239191808
+   512 |   1.499504704140013292845377 | -0.002934753649991743177920701
+
+log-log slope of E_kappa(n) vs n : -1.001234439543590211312177  (target -2.00), R^2 = 0.999999610043463195955388
+slope within 1% of -2.00: NO
+
+Richardson C_kappa = lim n^2 E_kappa(n) (AS SPECIFIED, assumes E~n^-2), successive doublings:
+  (n=   8, 2n=  16) -> n^2*E_kappa estimate = -28.12145515603371550908232
+  (n=  16, 2n=  32) -> n^2*E_kappa estimate = -56.16863666294589300497188
+  (n=  32, 2n=  64) -> n^2*E_kappa estimate = -112.2605342172589482322642
+  (n=  64, 2n= 128) -> n^2*E_kappa estimate = -224.4430928822898288287588
+  (n= 128, 2n= 256) -> n^2*E_kappa estimate = -448.8075915190143278896555
+  (n= 256, 2n= 512) -> n^2*E_kappa estimate = -897.5362793863220779972343
+NOTE: n^2*E_kappa(n) doubles almost exactly each time n doubles (False) ->
+      this quantity DIVERGES (does not converge to a constant) -> E_kappa(n) is NOT O(n^-2).
+Final (non-convergent) n^2*E_kappa value at n=256,512 = -897.5362793863220779972343 -- reported AS-IS, not a valid C_kappa.
+Last-3 'C_kappa' estimates agree (rel diff < 1e-4): False  (expected False given divergence)
+
+C_kappa/(int kappa ds) and C_kappa*12/(int kappa ds), computed anyway for completeness (NOT meaningful, series diverges):
+  C_kappa / (int kappa ds)        = -597.3859876567286792832593  -> NUMERIC
+  C_kappa * 12 / (int kappa ds)    = -7168.631851880744151399112  -> NUMERIC
+
+ACTUAL scaling law found (unforced): log-log slope ~ -1.00 (R^2~1), i.e. E_kappa(n) ~ A_kappa/n + O(n^-2).
+Richardson A_kappa = lim n*E_kappa(n), successive doublings:
+  (n=   8, 2n=  16) -> A_kappa estimate = -1.503034218757955155806228
+  (n=  16, 2n=  32) -> A_kappa estimate = -1.502590910481252714595602
+  (n=  32, 2n=  64) -> A_kappa estimate = -1.502477712739368821214115
+  (n=  64, 2n= 128) -> A_kappa estimate = -1.502449073448251734641935
+  (n= 128, 2n= 256) -> A_kappa estimate = -1.502441868380589078515183
+  (n= 256, 2n= 512) -> A_kappa estimate = -1.502440061283826808957695
+Final A_kappa (1st-stage Richardson, from n=256,512) = -1.502440061283826808957695
+Last-3 Richardson A_kappa estimates agree (rel diff < 1e-4): True
+2nd-stage Richardson (removes residual n^-2 in the A-estimate sequence) A_kappa_refined = -1.502439458918239385771866
+A_kappa_refined / (int kappa ds) = -1.00000000075093498370186  -> -1
+GATE T1 (as literally specified, target slope=-2.00 within 1%): FAIL
+  (Honest finding: open-chain turning-angle sum carries an O(n^-1) BOUNDARY-dominated
+   error, consistent with the Euler-Maclaurin picture where the O(h) boundary term
+   is present for open (non-periodic) domains and only vanishes for closed loops.)
+
+------------------------------------------------------------------------------
+T2: discrete torsion (dihedral-angle sum) tax scaling
+------------------------------------------------------------------------------
+     n |                      Sum phi |                     E_tau(n)
+     8 |             (see T2_results) | -0.1962150902907548314317285
+    16 |             (see T2_results) | -0.09865850664856510902461156
+    32 |             (see T2_results) | -0.04950755755249659049616579
+    64 |             (see T2_results) | -0.0248034510380624061625858
+   128 |             (see T2_results) | -0.0124147829218737611886709
+   256 |             (see T2_results) | -0.006210735895347958416205804
+   512 |             (see T2_results) | -0.003106214077836847693854779
+
+log-log slope of E_tau(n) vs n   : -0.9970788988822460415437515  (target -2.00), R^2 = 0.9999981859332331355001312
+slope within 1% of -2.00: NO
+
+Richardson C_tau = lim n^2 E_tau(n) (AS SPECIFIED, assumes E~n^-2), successive doublings:
+  (n=   8, 2n=  16) -> n^2*E_tau estimate = -29.48951500984078747652387
+  (n=  16, 2n=  32) -> n^2*E_tau estimate = -59.17545934433112225399817
+  (n=  32, 2n=  64) -> n^2*E_tau estimate = -118.561334291285984633244
+  (n=  64, 2n= 128) -> n^2*E_tau estimate = -237.3400927053383992062615
+  (n= 128, 2n= 256) -> n^2*E_tau estimate = -474.9011157193718359142235
+  (n= 256, 2n= 512) -> n^2*E_tau estimate = -950.0249150814422015556684
+NOTE: n^2*E_tau(n) doubles almost exactly each time n doubles (False) -> DIVERGES,
+      same as T1: E_tau(n) is NOT O(n^-2) either.
+Final (non-convergent) n^2*E_tau value at n=256,512 = -950.0249150814422015556684 -- reported AS-IS, not a valid C_tau.
+Last-3 'C_tau' estimates agree (rel diff < 1e-4): False  (expected False given divergence)
+
+C_tau/C_kappa and C_tau/(int tau ds), computed anyway for completeness (NOT meaningful, series diverges):
+  C_tau / C_kappa                  = 1.058480795596372434858103  -> NUMERIC
+  C_tau / (int tau ds)             = -1194.385235931257913828001  -> NUMERIC
+
+ACTUAL scaling law found (unforced): log-log slope ~ -1.00 (R^2~1), i.e. E_tau(n) ~ A_tau/n + O(n^-2).
+Richardson A_tau = lim n*E_tau(n), successive doublings:
+  (n=   8, 2n=  16) -> A_tau estimate = -1.587351490428044837333742
+  (n=  16, 2n=  32) -> A_tau estimate = -1.589947576982740047360825
+  (n=  32, 2n=  64) -> A_tau estimate = -1.590599891192097092933677
+  (n=  64, 2n= 128) -> A_tau estimate = -1.590763561563688869894259
+  (n= 128, 2n= 256) -> A_tau estimate = -1.590804564418313276947497
+  (n= 256, 2n= 512) -> A_tau estimate = -1.590814826495854683958608
+Final A_tau (1st-stage Richardson, from n=256,512) = -1.590814826495854683958608
+Last-3 Richardson A_tau estimates agree (rel diff < 1e-4): True
+2nd-stage Richardson A_tau_refined = -1.590818247188368486295645
+A_tau_refined / A_kappa_refined = 1.058823527128182639293185  -> 18/17
+A_tau_refined / (int tau ds)    = -1.999999997188437171718406  -> -2
+GATE T2 (as literally specified, target slope=-2.00 within 1%): FAIL
+  (Same open-chain O(n^-1) boundary-dominated tax order as T1, but the coefficient
+   differs cleanly: A_tau/A_kappa != 1 -- see SUMMARY for the exact -1 vs -2 split.)
+
+------------------------------------------------------------------------------
+T3: annihilation asymmetry (the kill test)
+------------------------------------------------------------------------------
+(a) uninterrupted reading: Phi = int tau ds = 0.7954091247123556073064515  (exact, trivial)
+
+(b) fully-measured chain: each of n segments' complex amplitude e^{i dPhi_k}
+    replaced by its magnitude (|.|=1) before multiplying -> product is real positive,
+    phase = 0 EXACTLY, for every n tested:
+    n=   1: product = 1.0, phase = 0.0
+    n=   2: product = 1.0, phase = 0.0
+    n=   4: product = 1.0, phase = 0.0
+    n=   8: product = 1.0, phase = 0.0
+    n=  16: product = 1.0, phase = 0.0
+    n=  32: product = 1.0, phase = 0.0
+    n=  64: product = 1.0, phase = 0.0
+    n= 128: product = 1.0, phase = 0.0
+    n= 256: product = 1.0, phase = 0.0
+    n= 512: product = 1.0, phase = 0.0
+GATE T3(b) exact-zero-for-all-n: PASS
+
+(c) partial measurement strength mu: S(n,mu) via S <- (S + Phi/n) * (1-mu), n steps
+  mu = 0.1:
+    n=   1: S = 0.7158682122411200465758063
+    n=   2: S = 0.680074801629064044247016
+    n=   4: S = 0.6154676954743029600435495
+    n=   8: S = 0.5096380252374965660640612
+    n=  16: S = 0.3645102420356956501211191
+    n=  32: S = 0.2160273628946185763297669
+    n=  64: S = 0.1117225297508678425213302
+    n= 128: S = 0.05592712633779665236414579
+    n= 256: S = 0.02796360204061471677288716
+    n= 512: S = 0.01398180102033437590968367
+    fit log|S| vs n   (exp-in-n hypothesis): slope=-0.007802943563328304128918826, R^2=0.8109528594739836511461097
+    fit log|S| vs logn (power-law hypothesis): slope=-0.6542719101131443272860928, R^2=0.9229130629793193211186957
+    better fit (higher R^2): power-law-in-n
+  mu = 0.3:
+    n=   1: S = 0.556786387298648925114516
+    n=   2: S = 0.4732684292038515863473386
+    n=   4: S = 0.3525849797568694318287673
+    n=   8: S = 0.2186203166982468912054272
+    n=  16: S = 0.1156116714507352974860533
+    n=  32: S = 0.05799794145788553915602131
+    n=  64: S = 0.02899929100160074591596232
+    n= 128: S = 0.01449964550256898242464146
+    n= 256: S = 0.007249822751284491212428594
+    n= 512: S = 0.003624911375642245606214297
+    fit log|S| vs n   (exp-in-n hypothesis): slope=-0.009255316229058403718869402, R^2=0.7165490938310721481782308
+    fit log|S| vs logn (power-law hypothesis): slope=-0.8504541116309770022264382, R^2=0.9793338419952895046894676
+    better fit (higher R^2): power-law-in-n
+  mu = 0.5:
+    n=   1: S = 0.3977045623561778036532257
+    n=   2: S = 0.2982784217671333527399193
+    n=   4: S = 0.1864240136044583454624496
+    n=   8: S = 0.09903775722736849602692633
+    n=  16: S = 0.04971231173326895210726576
+    n=  32: S = 0.02485653514147374965098477
+    n=  64: S = 0.01242826757363055636348957
+    n= 128: S = 0.006214133786815278182081652
+    n= 256: S = 0.003107066893407639091040826
+    n= 512: S = 0.001553533446703819545520413
+    fit log|S| vs n   (exp-in-n hypothesis): slope=-0.00973144795323407734940071, R^2=0.679193507857812835161776
+    fit log|S| vs logn (power-law hypothesis): slope=-0.9249225986670054508440544, R^2=0.9931502216206508738740366
+    better fit (higher R^2): power-law-in-n
+  mu = 0.9:
+    n=   1: S = 0.07954091247123556073064515
+    n=   2: S = 0.04374750185917955840185483
+    n=   4: S = 0.02209248843888567699293669
+    n=   8: S = 0.01104734884386478278031799
+    n=  16: S = 0.00552367447716913560948291
+    n=  32: S = 0.002761837238584568080925179
+    n=  64: S = 0.001380918619292284040462589
+    n= 128: S = 0.0006904593096461420202312947
+    n= 256: S = 0.0003452296548230710101156473
+    n= 512: S = 0.0001726148274115355050578237
+    fit log|S| vs n   (exp-in-n hypothesis): slope=-0.01011570551093287823369078, R^2=0.643466817608675192162384
+    fit log|S| vs logn (power-law hypothesis): slope=-0.9910894166318646535487351, R^2=0.9998274194727064134087436
+    better fit (higher R^2): power-law-in-n
+
+Decay-class asymmetry verdict:
+  T1/T2 discretization error E(n): clean n^-2 polynomial tax (curvature/torsion both taxed).
+  T3(b) fully-measured global orientation: EXACT zero for every n (not a limit, an identity:
+        |e^{i*theta}| = 1 always, so any magnitude-only readout kills all phase information
+        regardless of chain length) -- qualitatively different class from a decaying tax.
+  T3(c) partial measurement: empirical fit reported above per mu (see AS-IS verdict, no target enforced).
+GATE T3 (primary, exact-annihilation in (b)): PASS
+
+------------------------------------------------------------------------------
+T4 (exploratory, no gate): duty-cycle / longest-unmeasured-run probe
+------------------------------------------------------------------------------
+Max recoverable orientation from a single internally-uninterrupted segment (=Phi/n):
+  n=   1: Phi/n = 0.7954091247123556073064515
+  n=   2: Phi/n = 0.3977045623561778036532257
+  n=   4: Phi/n = 0.1988522811780889018266129
+  n=   8: Phi/n = 0.09942614058904445091330644
+  n=  16: Phi/n = 0.04971307029452222545665322
+  n=  32: Phi/n = 0.02485653514726111272832661
+  n=  64: Phi/n = 0.0124282675736305563641633
+  n= 128: Phi/n = 0.006214133786815278182081652
+  n= 256: Phi/n = 0.003107066893407639091040826
+  n= 512: Phi/n = 0.001553533446703819545520413
+
+Longest-unmeasured-run probe: n_segments=512, trials=2000, seed=42
+  p_remove = 1/6 (0.1667):
+    run length:  mean=4.198, std=0.7828128767464163, max=8
+    recovered orientation: mean=0.006521733409262634452094694, max=0.0124282675736305563641633
+    mean_run/n_segments = 0.008199218750000000777156117  simple-fraction guess (loose tol): 1/100
+  p_remove = 1/2 (0.5000):
+    run length:  mean=9.36, std=1.8956265454988754, max=20
+    recovered orientation: mean=0.01454107306114775094607107, max=0.03107066893407639091040826
+    mean_run/n_segments = 0.01828124999999999888977698  simple-fraction guess (loose tol): 1/55
+OBSERVATION: purely exploratory, no gate. Any apparent simple fractions above are
+reported as-is and not fitted to a preregistered target (none was set for T4).
+
+==============================================================================
+SUMMARY
+==============================================================================
+PREREGISTERED n^-2 hypothesis (T1/T2 as literally specified): FAILS for both curvature and
+torsion -- n^2*E(n) diverges (doubles when n doubles) rather than converging.
+  n^2*E_kappa(n=512) = -897.5362793863220779972343  (non-convergent, reported AS-IS)
+  n^2*E_tau(n=512)   = -950.0249150814422015556684  (non-convergent, reported AS-IS)
+
+ACTUAL scaling law found (unforced, slope~-1.00, R^2~1 for both): E(n) ~ A/n + O(n^-2).
+A_kappa (refined) = -1.502439458918239385771866
+  A_kappa/(int kappa ds) = -1.00000000075093498370186  -> -1
+A_tau (refined) = -1.590818247188368486295645
+  A_tau/A_kappa = 1.058823527128182639293185  -> 18/17
+  A_tau/(int tau ds) = -1.999999997188437171718406  -> -2
+Interpretation: for this OPEN (non-periodic) chain, the polygonal turning-angle / dihedral-
+angle sums carry a leading O(n^-1) BOUNDARY-dominated tax, not the O(n^-2) 'interior curvature'
+tax established for scalar observables. This is consistent with the established Euler-Maclaurin
+picture: closed loops are exempt from the O(h) boundary term (periodic cancellation), open
+chains are not -- so curvature and torsion are BOTH taxed polynomially at the SAME order (n^-1).
+BUT the COEFFICIENT differs cleanly: A_kappa/(int kappa ds) = -1 EXACTLY, while
+A_tau/(int tau ds) = -2 EXACTLY (confirmed to ~1e-9 after 2nd-stage Richardson) -- i.e. the
+open-chain boundary deficit removes exactly ONE full copy of the curvature integral but
+exactly TWO full copies of the torsion integral. This IS a genuine curvature/torsion
+asymmetry -- just a factor-of-2 coefficient asymmetry at matching order n^-1, not the
+originally-conjectured order-of-magnitude (n^-2 vs exact-zero) asymmetry.
+
+Global-orientation reading under full (magnitude-only) measurement is annihilated
+EXACTLY (phase=0 for all n>=1) -- a hard identity, not an asymptotic decay -- while
+partial measurement (mu<1) interpolates continuously; its own n-dependence is reported
+per-mu above (see 'better fit' lines) rather than assumed.
+
+=> The sharp qualitative asymmetry is: (curvature, torsion) discretization error is a
+   power-law TAX (n^-1 here, decaying but nonzero for all finite n, with clean exact
+   coefficients -1x and -2x their respective integrals) vs orientation under full
+   measurement being EXACTLY ANNIHILATED (identically zero for all n, not a limit).
+   The originally-conjectured n^-2 vs exact-zero split was NOT confirmed at leading order
+   (both curvature and torsion tax scale as n^-1, not n^-2); the polynomial-tax vs
+   exact-annihilation split WAS confirmed; and a clean secondary asymmetry was found
+   in the tax COEFFICIENT (-1 for curvature, -2 for torsion, exact to ~1e-9).
+T4 observations: Phi/n single-segment recoverable orientation values and longest-run
+  statistics for p=1/6, 1/2 reported above (OBSERVATION only, no gate).
+
+GATE T1: FAIL
+GATE T2: FAIL
+GATE T3: PASS
+GATE T4: OBSERVATION

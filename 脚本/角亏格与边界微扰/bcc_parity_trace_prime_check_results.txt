@@ -1,0 +1,75 @@
+[setup] T-matrix construction reused verbatim from bcc_diagonal_channel_composition.py -> bcc_image_method_test.py (ref.build_T_matrices()); T[X]=T[x].T etc. (T_{-i}=T_i^T).
+[setup] block size n=20, alphabet=xyzXYZ
+
+==============================================================================
+PREDICTION (preregistered): every nonzero exact integer invariant below factors as +-2^a * 3^b only (2,3-smooth). A prime factor >=5 is a WANTED structural finding, reported as-is, not suppressed.
+==============================================================================
+
+### (a)+(c): trace(Q_w) and ||Q_w||_F^2, full alphabet, all nonzero words, L=1..8 (exhaustive)
+
+L=1  nonzero words=6  distinct trace values=0  distinct norm2 values=1  prime factors seen={2,3}  (0.00s)
+     sample trace values: []
+     sample norm2 values: [18]
+L=2  nonzero words=30  distinct trace values=2  distinct norm2 values=2  prime factors seen={2,3}  (0.00s)
+     sample trace values: [2, 18]
+     sample norm2 values: [18, 162]
+L=3  nonzero words=150  distinct trace values=0  distinct norm2 values=3  prime factors seen={2,3}  (0.01s)
+     sample trace values: []
+     sample norm2 values: [18, 162, 1458]
+L=4  nonzero words=750  distinct trace values=4  distinct norm2 values=4  prime factors seen={2,3}  (0.04s)
+     sample trace values: [2, 6, 18, 162]
+     sample norm2 values: [18, 162, 1458, 13122]
+L=5  nonzero words=3750  distinct trace values=0  distinct norm2 values=5  prime factors seen={2,3}  (0.22s)
+     sample trace values: []
+     sample norm2 values: [18, 162, 1458, 13122, 118098]
+L=6  nonzero words=18750  distinct trace values=6  distinct norm2 values=6  prime factors seen={2,3}  (1.31s)
+     sample trace values: [2, 6, 18, 54, 162, 1458]
+     sample norm2 values: [18, 162, 1458, 13122, 118098, 1062882]
+L=7  nonzero words=93750  distinct trace values=0  distinct norm2 values=7  prime factors seen={2,3}  (7.04s)
+     sample trace values: []
+     sample norm2 values: [18, 162, 1458, 13122, 118098, 1062882, 9565938]
+L=8  nonzero words=468750  distinct trace values=8  distinct norm2 values=8  prime factors seen={2,3}  (39.28s)
+     sample trace values: [2, 6, 18, 54, 162, 486, 1458, 13122]
+     sample norm2 values: [18, 162, 1458, 13122, 118098, 1062882, 9565938, 86093442]
+
+### (b): Tr(Q_w^T Q_w') for same-length word pairs
+
+L=1  EXHAUSTIVE  sampled words=6/6  pairs checked=21  distinct nonzero gram values=2  prime factors seen={2,3}  (0.00s)
+     sample gram values: [2, 18]
+L=2  EXHAUSTIVE  sampled words=30/30  pairs checked=465  distinct nonzero gram values=4  prime factors seen={2,3}  (0.00s)
+     sample gram values: [2, 6, 18, 162]
+L=3  EXHAUSTIVE  sampled words=150/150  pairs checked=11325  distinct nonzero gram values=6  prime factors seen={2,3}  (0.06s)
+     sample gram values: [2, 6, 18, 54, 162, 1458]
+L=4  EXHAUSTIVE  sampled words=750/750  pairs checked=281625  distinct nonzero gram values=8  prime factors seen={2,3}  (1.43s)
+     sample gram values: [2, 6, 18, 54, 162, 486, 1458, 13122]
+L=5  EXHAUSTIVE  sampled words=3750/3750  pairs checked=7033125  distinct nonzero gram values=10  prime factors seen={2,3}  (35.65s)
+     sample gram values: [2, 6, 18, 54, 162, 486, 1458, 4374, 13122, 118098]
+L=6  STRIDE-SAMPLED (deterministic, stride=20, start=0)  sampled words=938/18750  pairs checked=440391  distinct nonzero gram values=11  prime factors seen={2,3}  (2.32s)
+     sample gram values: [2, 6, 18, 54, 162, 486, 1458, 4374, 13122, 39366, 118098]
+L=7  STRIDE-SAMPLED (deterministic, stride=104, start=0)  sampled words=902/93750  pairs checked=407253  distinct nonzero gram values=12  prime factors seen={2,3}  (2.07s)
+     sample gram values: [2, 6, 18, 54, 162, 486, 1458, 4374, 13122, 39366, 118098, 1062882]
+L=8  STRIDE-SAMPLED (deterministic, stride=520, start=0)  sampled words=902/468750  pairs checked=407253  distinct nonzero gram values=14  prime factors seen={2,3}  (2.21s)
+     sample gram values: [2, 6, 18, 54, 162, 486, 1458, 4374, 13122, 39366, 118098, 354294]
+
+any int64 overflow encountered (fallback to Python ints used): False
+
+==============================================================================
+ODD/EVEN PRIME-FACTOR TABLE (union of (a) trace, (b) gram, (c) norm2)
+==============================================================================
+  L=1 (odd):  primes={2,3}  smooth-2,3-only: True
+  L=2 (even):  primes={2,3}  smooth-2,3-only: True
+  L=3 (odd):  primes={2,3}  smooth-2,3-only: True
+  L=4 (even):  primes={2,3}  smooth-2,3-only: True
+  L=5 (odd):  primes={2,3}  smooth-2,3-only: True
+  L=6 (even):  primes={2,3}  smooth-2,3-only: True
+  L=7 (odd):  primes={2,3}  smooth-2,3-only: True
+  L=8 (even):  primes={2,3}  smooth-2,3-only: True
+
+  ODD  L union:  primes={2,3}  smooth: True
+  EVEN L union:  primes={2,3}  smooth: True
+
+==============================================================================
+VERDICT: PREDICTION HELD -- every nonzero exact invariant checked across (a) trace(Q_w), (b) Tr(Q_w^T Q_w'), (c) ||Q_w||_F^2, for L=1..8 (full 6-letter alphabet, L<=5 pairs exhaustive, L=6..8 pairs stride-sampled with stride stated above), factors as +-2^a*3^b only. No prime >=5 observed anywhere in this purely-rational hopping-matrix layer.
+==============================================================================
+
+total runtime 91.6s

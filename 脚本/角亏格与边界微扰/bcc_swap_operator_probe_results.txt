@@ -1,0 +1,34 @@
+==============================================================================
+bcc_swap_operator_probe : who swaps the two Mat(10) worlds?
+==============================================================================
+
+[loading parent script -- reruns sentinel + centre extraction]
+
+[parent loaded: sentinel and centre already verified]
+  Zc = canonical nullspace vector 1; nonzero coefficients: 62 / 200
+  word-order convention check: PASS (word string = left-to-right product)
+
+------------------------------------------------------------------------------
+C1 inversion (x<->X, order kept)
+  phi(Zc) central: True
+  phi(Zc) = a I + b Zc with a=0, b=1 -- exact: True
+  -> fixes Zc: per-block symmetry, not the swap.
+
+------------------------------------------------------------------------------
+C2 time reversal (order flipped)
+  phi(Zc) central: True
+  phi(Zc) = a I + b Zc with a=0, b=1 -- exact: True
+  -> fixes Zc: per-block symmetry, not the swap.
+
+------------------------------------------------------------------------------
+C3 inversion + reversal
+  phi(Zc) central: True
+  phi(Zc) = a I + b Zc with a=0, b=1 -- exact: True
+  -> fixes Zc: per-block symmetry, not the swap.
+
+==============================================================================
+VERDICT
+==============================================================================
+  C1 inversion (x<->X, order kept): phi(Zc) = 0 I + 1 Zc  [block-fixing]
+  C2 time reversal (order flipped): phi(Zc) = 0 I + 1 Zc  [block-fixing]
+  C3 inversion + reversal: phi(Zc) = 0 I + 1 Zc  [block-fixing]

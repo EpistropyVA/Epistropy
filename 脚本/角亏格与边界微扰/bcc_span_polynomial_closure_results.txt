@@ -1,0 +1,143 @@
+============================================================================================
+SPAN-FOR-ALL-L POLYNOMIAL CLOSURE: upgrading VERIFIED-L<=6 to THEOREM
+============================================================================================
+
+Preregistered plan: arithmetic check, P1 sentinel (L=4 span), P2 translate-census polynomial (fit @ L=7..10, checked @ L=4,5,6), P3 relation-census polynomial identity (span-checked @ L=3,4,5,(6)), P4 local relation-generator closure certificate @ L=4 (+L=5 if budget). Recorded BEFORE running.
+============================================================================================
+ARITHMETIC CHECK: nullspace-dimension formula 6*L^2*(L-1)
+============================================================================================
+  L=3: 6*L^2*(L-1) = 108, known dim = 108, match = True
+  L=4: 6*L^2*(L-1) = 288, known dim = 288, match = True
+  L=5: 6*L^2*(L-1) = 600, known dim = 600, match = True
+  L=6: 6*L^2*(L-1) = 1080, known dim = 1080, match = True
+  Lagrange fit through all 4 points: 6*L**3 - 6*L**2
+  equals 6*L^2*(L-1) exactly (pins the cubic uniquely)? True
+  ARITH CHECK: PASS
+
+############################################################################################
+CONTINUATION RUN -- 2026-07-11 (appended; the first run above was cut off mid-P4-at-L=5)
+############################################################################################
+
+Preregistered continuation plan: C1 census-convention diagnosis @ L=4, C2 corrected dedup census (fit @ L=7..10, over-verify @ L=3,4,5,6 against real t_col), C3 corrected r(L) identity (exact coefficient comparison), C4 finish P4 @ L=5 (exact QQ upper bound + GF(46337) lower bound sandwich; budget-gated), C5 honest FINAL VERDICT rewrite. Recorded BEFORE running.
+
+[master @ L=9, mid=4] classes: 27/27, total prototypes: 216, elapsed 1.1s
+
+============================================================================================
+C1: census-convention diagnosis at L=4
+============================================================================================
+  raw per-(class,prototype) sum (first run's P2 convention): 7124 (first run recorded 7124: match=True)
+  distinct translate vectors (matrix convention, dedup by vector): 1716 (actual t_col at L=4 = 1716: match=True)
+  DIAGNOSIS: the mismatch is vector-level DEDUPLICATION. The translate
+  matrix deduplicates identical columns across (class, prototype,
+  position) triples (seen_cols in run_span_check here and in run_P3 of
+  bcc_cls_closure_proof.py); the first run's census summed each
+  (class,prototype)'s valid translates independently, counting the same
+  vector once per (class,prototype,position) that produces it. Boundary-
+  class prototypes translated into the interior coincide with bulk-class
+  prototypes' translates (and prototypes overlap under translation),
+  giving the ~4.15x overcount at L=4. Not zero-translate pruning: all
+  patterns are nonzero, and per-prototype counts were themselves clean
+  polynomials (they over-verified at L=4,5,6) -- only the SUM double-
+  counts relative to the matrix's column set.
+  C1 VERDICT: PASS  elapsed 1.9s
+
+============================================================================================
+C2: corrected census (distinct translate vectors) -- fit @ L=7,8,9,10, over-verify @ L=3,4,5,6
+============================================================================================
+  [L=3] distinct translate vectors = 548  recorded t_col=548 match=True  (0.6s)
+  [L=5] distinct translate vectors = 3894  recorded t_col=3894 match=True  (4.4s)
+  [L=6] distinct translate vectors = 7394  recorded t_col=7394 match=True  (8.5s)
+  [L=7] distinct translate vectors = 12528  (14.5s)
+  [L=8] distinct translate vectors = 19608  (22.7s)
+  [L=9] distinct translate vectors = 28946  (34.2s)
+  [L=10] distinct translate vectors = 40854  (49.0s)
+
+  corrected T(L) fit on L=[7, 8, 9, 10]: T(L) = 52*L**3 - 119*L**2 + 77*L - 16  (deg 3)
+    check L=3: poly=548, census=548, recorded_t_col=548, all-match=True
+    check L=4: poly=1716, census=1716, recorded_t_col=1716, all-match=True
+    check L=5: poly=3894, census=3894, recorded_t_col=3894, all-match=True
+    check L=6: poly=7394, census=7394, recorded_t_col=7394, all-match=True
+  C2 VERDICT: fit over-determined by 4 extra points, all exact matches: True => C2 PASS
+
+============================================================================================
+C3: corrected relation-census identity
+============================================================================================
+  r(L) := T(L) - 6*L^2*(L-1) = 46*L**3 - 113*L**2 + 77*L - 16
+  exact coefficient comparison T(L) - r(L) - 6L^2(L-1) == 0: True
+    L=3: r(L)=440, observed t_col-rank(T)=440, match=True
+    L=4: r(L)=1428, observed t_col-rank(T)=1428, match=True
+    L=5: r(L)=3294, observed t_col-rank(T)=3294, match=True
+    L=6: r(L)=6314, observed t_col-rank(T)=6314, match=True
+  C3 VERDICT: polynomial identity (exact coefficients) AND pointwise match at L=3,4,5,6: True => C3 PASS
+
+============================================================================================
+C4: P4 completion at L=5 (exact sandwich certificate)
+============================================================================================
+  [budget] elapsed = 137s, remaining = 423s
+    [L=5] n=2500 classes with prototype: 27/27, extraction 0.9s
+    [L=5] t_col=3894, rank(T)=600, expected(6L^2(L-1))=600, span_ok=True, T-nullspace 11.6s (total 25.6s)
+  [L=5] nullity(T) = 3294 (exact QQ) -- upper bound for rank(R)
+  [L=5] 10176 local relation-templates (27/27 classes nonempty)
+  [L=5] shift-and-verify: interior 199706/274752, wall-touching 346090/997248; distinct verified relations: 11562
+  [L=5] every verified relation is an EXACT-QQ zero combination of actual columns => rank_QQ(R) <= nullity(T) = 3294 [machine-verified upper bound]
+  [L=5] modular rank: GF(46337) elimination on 5200 x 3894 integer matrix (denominators cleared per-row; rank_p <= rank_QQ always -- rigorous lower bound)
+  [L=5] rank over GF(46337) = 2789 (complete=True, 2.9s)
+  [L=5] rank_p = 2789 < nullity(T) = 3294 (deficit 505). Possible causes: genuine local-generation deficit, generator cap (5200/11562), or unlucky prime. NEGATIVE / INCONCLUSIVE, reported as-is.
+
+============================================================================================
+C5: FINAL VERDICT (REWRITTEN -- supersedes the first run's verdict section, which was never reached)
+============================================================================================
+  What is [machine-verified] (exact arithmetic):
+    (a) rank(T(L)) = 6L^2(L-1) at L=3,4,5,6 (first run's P3: exact QQ
+        nullspace of the actual translate matrix; 108/288/600/1080).
+        SPAN AT L=3,4,5,6 STANDS -- unconditional, independent of the
+        census bug.
+    (b) 6L^2(L-1) is the unique cubic through the four known nullspace
+        dims (arithmetic check, first run).
+    (c) corrected translate census T(L) = 52*L**3 - 119*L**2 + 77*L - 16: fit on
+        L=[7, 8, 9, 10], exactly reproduced at L=3,4,5,6, and equal to the
+        actual translate-matrix column counts at all four of those L.
+    (d) r(L) = T(L) - 6L^2(L-1) = 46*L**3 - 113*L**2 + 77*L - 16: exact coefficient
+        identity, and pointwise equal to the observed relation-space
+        dimension t_col - rank(T) at L=3,4,5,6.
+    (e) P4 at L=4 (first run): local (window<=2) relation generators,
+        each directly shift-re-verified, span the FULL relation space:
+        rank(R) = 1428 = nullity(T), exact QQ.
+    (f) P4 at L=5: NEGATIVE/INCONCLUSIVE -- rank 2789 vs nullity 3294 (see C4 for caveats).
+
+  What remains [logical step] (stated exactly, not smoothed over):
+    (X) L-stability of the finite local structures beyond the tested
+        range: the CLS prototypes and the relation-generator templates
+        are defined by bounded windows whose defining equations reference
+        only wall-distances (never L), and their translate census is an
+        exact polynomial over the ENTIRE tested range (fit at large L,
+        verified down to L=3). The induction 'the same finite template
+        sets remain valid and COMPLETE for every L beyond the tested
+        range' is forced unless a new bounded-window interaction appears
+        at some larger L, which would contradict the wall-distance-only
+        structure -- but that contradiction argument is a human step,
+        not a machine check.
+
+  VERDICT: THEOREM-modulo-X, X = (i) L-stability of the bounded-window local generator sets beyond the tested range, AND (ii) local generation of the relation module at L=5 (machine-verified at L=4 only; the L=5 certificate did not complete -- see C4). Span itself remains unconditionally machine-verified at L=3,4,5,6 (a VERIFIED-L<=6 floor holds regardless).
+
+  Continuation elapsed: 256.0s
+
+=== CONTINUATION DONE ===
+
+############################################################################################
+C4 AMENDMENT -- 2026-07-11 (full generator set; the 5200-cap in the continuation run is the suspected cause of the rank deficit)
+############################################################################################
+    [L=5] n=2500 classes with prototype: 27/27, extraction 0.9s
+    [L=5] t_col=3894, rank(T)=600, expected(6L^2(L-1))=600, span_ok=True, T-nullspace 12.5s (total 26.7s)
+  [L=5] nullity(T) = 3294 (exact QQ, recomputed) -- upper bound
+  [L=5] 10176 templates -> 11562 distinct QQ-verified relations (matches continuation run: True)
+  [L=5] FULL matrix: 11562 x 3894 (no cap this time)
+  [L=5] rank over GF(46337) = 3294 (complete=True, 10.5s)
+  [L=5] SANDWICH CLOSED: rank_QQ(R) = 3294 EXACTLY (QQ-verified relations give rank_QQ <= nullity(T) = 3294; GF(46337) rank gives rank_QQ >= 3294).
+  [L=5] LOCAL GENERATORS SPAN THE FULL RELATION SPACE [machine-verified, exact]. The continuation run's deficit of 505 was a generator-cap artifact, as suspected.
+
+  AMENDED VERDICT: THEOREM-modulo-X, X = L-stability of the bounded-window local generator sets beyond the tested range ONLY. All other steps machine-verified in exact arithmetic: span = 6L^2(L-1) at L=3,4,5,6 (exact QQ); census T(L) and r(L) exact polynomials verified on L=3..10; local generation of the full relation module at L=4 (exact QQ) AND L=5 (exact sandwich certificate). Part (ii) of the continuation verdict's X is now closed.
+
+  Amendment elapsed: 387.0s
+
+=== C4 AMENDMENT DONE ===

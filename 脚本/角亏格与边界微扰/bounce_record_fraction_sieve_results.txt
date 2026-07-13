@@ -1,0 +1,272 @@
+==============================================================================
+bounce_record_fraction_sieve : stage-2 mechanism-tagged fraction sieve
+==============================================================================
+
+[LOAD] T (7 hopping blocks incl. on-site T0), B_x,B_y,B_z bounce operators, S=sum(B_i), D1 (6-perm sum of x,y,z), M=D1^T D1 built.
+
+==============================================================================
+SENTINELS (pipeline validity gate)
+==============================================================================
+  B_x^2 == 9*B_x : PASS
+  B_y^2 == 9*B_y : PASS
+  B_z^2 == 9*B_z : PASS
+  <B_x,T0> = 36  (expect 36): PASS
+  <B_y,T0> = 36  (expect 36): PASS
+  <B_z,T0> = 36  (expect 36): PASS
+  ||B_x||^2 = 162  (expect 162): PASS
+  ||B_y||^2 = 162  (expect 162): PASS
+  ||B_z||^2 = 162  (expect 162): PASS
+  rank(B_x+B_y+B_z) = 6  (expect 6): PASS
+  dim V_15(S) = 2, dim V_6(S) = 4 (expect 2, 4)
+  Tr(P_flat) = 6  (expect 6)
+  Tr(P_flat T0 P_flat) = 36/5  (expect 4): FAIL
+
+  [midpoint fracture] importing bcc_gram_irrep_decomposition.py and calling its main() to reuse the exact W6/D1^2 computation verbatim...
+
+  midpoint split: diag=3216, non-diag=216, cross*2=1632, total=5064  (expect 3216, 216, 1632, 5064): PASS
+
+==============================================================================
+SENTINEL VERDICT: FAIL -- pipeline INVALID, results below are diagnostic only
+==============================================================================
+
+==============================================================================
+CANDIDATES (mechanism-tagged, exact)
+==============================================================================
+
+[prep] ||T0||^2 = 120  (exact)
+
+-- Bounce-record family --
+     C1 | record share of one bounce: <B_i,T0>/||B_i||^2 = 36/162
+        exact = 2/9
+        decimal = 0.222222222222   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+        [within factor-10 of a target -> ledger variants]
+            x5: decimal=1.111111111111  vs t1->MISS  vs t2->MISS
+          x5/6: decimal=0.185185185185  vs t1->MISS  vs t2->MISS
+          x1/6: decimal=0.037037037037  vs t1->NEAR  vs t2->MISS
+     C2 | normalized record cosine: <B_i,T0>/(||B_i||*||T0||), ||T0||=sqrt(120)
+        exact = 36/(sqrt(162)*sqrt(120))
+        decimal = 0.258198889747   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS   [irrational -- symbolic, decimal to 12dp reported]
+        [within factor-10 of a target -> ledger variants]
+            x5: decimal=1.290994448736  vs t1->MISS  vs t2->MISS
+          x5/6: decimal=0.215165741456  vs t1->MISS  vs t2->MISS
+          x1/6: decimal=0.043033148291  vs t1->MISS  vs t2->NEAR
+    C3a | readout bias per bearing dim: Tr(P T0 P)/Tr(P) = 4/6
+        exact = 2/3
+        decimal = 0.666666666667   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+    C3b | readout bias per full space: Tr(P T0 P)/20 = 4/20
+        exact = 1/5
+        decimal = 0.200000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+        [within factor-10 of a target -> ledger variants]
+            x5: decimal=1.000000000000  vs t1->MISS  vs t2->MISS
+          x5/6: decimal=0.166666666667  vs t1->MISS  vs t2->MISS
+          x1/6: decimal=0.033333333333  vs t1->MISS  vs t2->MISS
+
+-- C4: flat-projected bounce weight per axis --
+   C4_x | route collar as flat-projected bounce weight: Tr(P_flat B_x P_flat)/Tr(P_flat) = 18/6
+        exact = 3
+        decimal = 3.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+  C4_x_comp | complement 1 - Tr(P_flat B_x P_flat)/Tr(P_flat)
+        exact = -2
+        decimal = -2.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+   C4_y | route collar as flat-projected bounce weight: Tr(P_flat B_y P_flat)/Tr(P_flat) = 18/6
+        exact = 3
+        decimal = 3.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+  C4_y_comp | complement 1 - Tr(P_flat B_y P_flat)/Tr(P_flat)
+        exact = -2
+        decimal = -2.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+   C4_z | route collar as flat-projected bounce weight: Tr(P_flat B_z P_flat)/Tr(P_flat) = 18/6
+        exact = 3
+        decimal = 3.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+  C4_z_comp | complement 1 - Tr(P_flat B_z P_flat)/Tr(P_flat)
+        exact = -2
+        decimal = -2.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+
+-- Midpoint/mediator-memory family --
+     C5 | non-diagonal midpoint share (mediated-midpoint weight) = 216/5064
+        exact = 9/211
+        decimal = 0.042654028436   vs t1(0.035999177)->MISS  vs t2(0.043199012)->NEAR
+        [within factor-10 of a target -> ledger variants]
+            x5: decimal=0.213270142180  vs t1->MISS  vs t2->MISS
+          x5/6: decimal=0.035545023697  vs t1->NEAR  vs t2->MISS
+          x1/6: decimal=0.007109004739  vs t1->MISS  vs t2->MISS
+     C6 | decoherence cross-term share = 1632/5064
+        exact = 68/211
+        decimal = 0.322274881517   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+        [within factor-10 of a target -> ledger variants]
+            x5: decimal=1.611374407583  vs t1->MISS  vs t2->MISS
+          x5/6: decimal=0.268562401264  vs t1->MISS  vs t2->MISS
+          x1/6: decimal=0.053712480253  vs t1->MISS  vs t2->MISS
+     C7 | non-diagonal share of midpoint-diagonal sector = 216/3432
+        exact = 9/143
+        decimal = 0.062937062937   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+        [within factor-10 of a target -> ledger variants]
+            x5: decimal=0.314685314685  vs t1->MISS  vs t2->MISS
+          x5/6: decimal=0.052447552448  vs t1->MISS  vs t2->MISS
+          x1/6: decimal=0.010489510490  vs t1->MISS  vs t2->MISS
+
+-- Fiber/holonomy family (mechanically generated, logged) --
+     C8 | flat holonomy = 1/27
+        exact = 1/27
+        decimal = 0.037037037037   vs t1(0.035999177)->NEAR  vs t2(0.043199012)->MISS
+        [within factor-10 of a target -> ledger variants]
+            x5: decimal=0.185185185185  vs t1->MISS  vs t2->MISS
+          x5/6: decimal=0.030864197531  vs t1->MISS  vs t2->MISS
+          x1/6: decimal=0.006172839506  vs t1->MISS  vs t2->MISS
+     C9 | isoclinic minus holonomy = 1/9 - 1/27
+        exact = 2/27
+        decimal = 0.074074074074   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+        [within factor-10 of a target -> ledger variants]
+            x5: decimal=0.370370370370  vs t1->MISS  vs t2->MISS
+          x5/6: decimal=0.061728395062  vs t1->MISS  vs t2->MISS
+          x1/6: decimal=0.012345679012  vs t1->MISS  vs t2->MISS
+   C10a | isoclinic times one-third split (P_i P_j P_i weight times the 3-axis share): (1/9)*(1/3)
+        exact = 1/27
+        decimal = 0.037037037037   vs t1(0.035999177)->NEAR  vs t2(0.043199012)->MISS
+        [within factor-10 of a target -> ledger variants]
+            x5: decimal=0.185185185185  vs t1->MISS  vs t2->MISS
+          x5/6: decimal=0.030864197531  vs t1->MISS  vs t2->MISS
+          x1/6: decimal=0.006172839506  vs t1->MISS  vs t2->MISS
+   C10b | isoclinic complement (weight NOT captured by one 2D-native isocline): 1 - 1/9
+        exact = 8/9
+        decimal = 0.888888888889   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+   C10c | holonomy complement (weight NOT captured by the flat 3-cycle): 1 - 1/27
+        exact = 26/27
+        decimal = 0.962962962963   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+   C10d | isoclinic-to-holonomy ratio (how much of the isocline survives the full 3-cycle): (1/27)/(1/9)
+        exact = 1/3
+        decimal = 0.333333333333   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+        [within factor-10 of a target -> ledger variants]
+            x5: decimal=1.666666666667  vs t1->MISS  vs t2->MISS
+          x5/6: decimal=0.277777777778  vs t1->MISS  vs t2->MISS
+          x1/6: decimal=0.055555555556  vs t1->MISS  vs t2->MISS
+
+-- Sector-overlap family (exact rational projectors) --
+  dim V_100(M) = 2, dim V_4(M) = 4 (expect 2, 4)
+    C11 | cross-sector overlap Tr(P_S15 P_M100) [2-sector, rank-2 each]
+        exact = 8/25
+        decimal = 0.320000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+        [within factor-10 of a target -> ledger variants]
+            x5: decimal=1.600000000000  vs t1->MISS  vs t2->MISS
+          x5/6: decimal=0.266666666667  vs t1->MISS  vs t2->MISS
+          x1/6: decimal=0.053333333333  vs t1->MISS  vs t2->MISS
+  C11/20 | C11 normalized /20 (full space)
+        exact = 2/125
+        decimal = 0.016000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+        [within factor-10 of a target -> ledger variants]
+            x5: decimal=0.080000000000  vs t1->MISS  vs t2->MISS
+          x5/6: decimal=0.013333333333  vs t1->MISS  vs t2->MISS
+          x1/6: decimal=0.002666666667  vs t1->MISS  vs t2->MISS
+  C11/6 | C11 normalized /6 (bearing dim)
+        exact = 4/75
+        decimal = 0.053333333333   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+        [within factor-10 of a target -> ledger variants]
+            x5: decimal=0.266666666667  vs t1->MISS  vs t2->MISS
+          x5/6: decimal=0.044444444444  vs t1->MISS  vs t2->NEAR
+          x1/6: decimal=0.008888888889  vs t1->MISS  vs t2->MISS
+  C11/2 | C11 normalized /2 (per-axis dim)
+        exact = 4/25
+        decimal = 0.160000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+        [within factor-10 of a target -> ledger variants]
+            x5: decimal=0.800000000000  vs t1->MISS  vs t2->MISS
+          x5/6: decimal=0.133333333333  vs t1->MISS  vs t2->MISS
+          x1/6: decimal=0.026666666667  vs t1->MISS  vs t2->MISS
+  nonzero eigenvalues of P_S15 P_M100 P_S15 (principal-angle cos^2 candidates): [4/25]
+    C12 | principal-angle cos^2, 2-sector pair (largest nonzero eigval of P_S15 P_M100 P_S15)
+        exact = 4/25
+        decimal = 0.160000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+        [within factor-10 of a target -> ledger variants]
+            x5: decimal=0.800000000000  vs t1->MISS  vs t2->MISS
+          x5/6: decimal=0.133333333333  vs t1->MISS  vs t2->MISS
+          x1/6: decimal=0.026666666667  vs t1->MISS  vs t2->MISS
+  nonzero eigenvalues of P_S6 P_M4 P_S6 (principal-angle cos^2 candidates, 4-sector): [1/4]
+   C12b | principal-angle cos^2, 4-sector pair (largest nonzero eigval of P_S6 P_M4 P_S6)
+        exact = 1/4
+        decimal = 0.250000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+        [within factor-10 of a target -> ledger variants]
+            x5: decimal=1.250000000000  vs t1->MISS  vs t2->MISS
+          x5/6: decimal=0.208333333333  vs t1->MISS  vs t2->MISS
+          x1/6: decimal=0.041666666667  vs t1->MISS  vs t2->MISS
+    C13 | T0 spectral offset between image and inert sectors: (58/21 - 15/7)/(58/21)
+        exact = 13/58
+        decimal = 0.224137931034   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+        [within factor-10 of a target -> ledger variants]
+            x5: decimal=1.120689655172  vs t1->MISS  vs t2->MISS
+          x5/6: decimal=0.186781609195  vs t1->MISS  vs t2->MISS
+          x1/6: decimal=0.037356321839  vs t1->MISS  vs t2->MISS
+
+-- Route-operator contraction family --
+  Tr(P_x) = 2 (expect 2)
+  Tr(P_y) = 2 (expect 2)
+  Tr(P_z) = 2 (expect 2)
+
+  C14: Tr(P_j B_i P_j)/Tr(P_j) for distinct axis pairs (i,j)
+  C14_xy | mediated bounce seen from axis-y plane: Tr(P_y B_x P_y)/Tr(P_y) = 2/2
+        exact = 1
+        decimal = 1.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+  C14_xz | mediated bounce seen from axis-z plane: Tr(P_z B_x P_z)/Tr(P_z) = 2/2
+        exact = 1
+        decimal = 1.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+  C14_yx | mediated bounce seen from axis-x plane: Tr(P_x B_y P_x)/Tr(P_x) = 2/2
+        exact = 1
+        decimal = 1.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+  C14_yz | mediated bounce seen from axis-z plane: Tr(P_z B_y P_z)/Tr(P_z) = 2/2
+        exact = 1
+        decimal = 1.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+  C14_zx | mediated bounce seen from axis-x plane: Tr(P_x B_z P_x)/Tr(P_x) = 2/2
+        exact = 1
+        decimal = 1.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+  C14_zy | mediated bounce seen from axis-y plane: Tr(P_y B_z P_y)/Tr(P_y) = 2/2
+        exact = 1
+        decimal = 1.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+
+  C15: Tr(P_i B_i P_i)/(9*Tr(P_i)) self-axis normalized (sanity: P_i B_i P_i = 9 P_i by idempotency, so this is identically 1)
+  C15_x | self-axis normalized Tr(P_x B_x P_x)/(9*Tr(P_x))
+        exact = 1
+        decimal = 1.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+  C15_y | self-axis normalized Tr(P_y B_y P_y)/(9*Tr(P_y))
+        exact = 1
+        decimal = 1.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+  C15_z | self-axis normalized Tr(P_z B_z P_z)/(9*Tr(P_z))
+        exact = 1
+        decimal = 1.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+
+  C16: two-route interference share for distinct axis pairs (a,b), positive letters, Tr((T_a+T_b)^T(T_a+T_b)) decomposition
+  C16_xy | cross-term share of ||T_x+T_y||^2: 2*<T_x,T_y>/||T_x+T_y||^2 = 4/40 (||T_x||^2=18, ||T_y||^2=18, <T_x,T_y>=2)
+        exact = 1/10
+        decimal = 0.100000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+        [within factor-10 of a target -> ledger variants]
+            x5: decimal=0.500000000000  vs t1->MISS  vs t2->MISS
+          x5/6: decimal=0.083333333333  vs t1->MISS  vs t2->MISS
+          x1/6: decimal=0.016666666667  vs t1->MISS  vs t2->MISS
+  C16_xz | cross-term share of ||T_x+T_z||^2: 2*<T_x,T_z>/||T_x+T_z||^2 = 4/40 (||T_x||^2=18, ||T_z||^2=18, <T_x,T_z>=2)
+        exact = 1/10
+        decimal = 0.100000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+        [within factor-10 of a target -> ledger variants]
+            x5: decimal=0.500000000000  vs t1->MISS  vs t2->MISS
+          x5/6: decimal=0.083333333333  vs t1->MISS  vs t2->MISS
+          x1/6: decimal=0.016666666667  vs t1->MISS  vs t2->MISS
+  C16_yz | cross-term share of ||T_y+T_z||^2: 2*<T_y,T_z>/||T_y+T_z||^2 = 4/40 (||T_y||^2=18, ||T_z||^2=18, <T_y,T_z>=2)
+        exact = 1/10
+        decimal = 0.100000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+        [within factor-10 of a target -> ledger variants]
+            x5: decimal=0.500000000000  vs t1->MISS  vs t2->MISS
+          x5/6: decimal=0.083333333333  vs t1->MISS  vs t2->MISS
+          x1/6: decimal=0.016666666667  vs t1->MISS  vs t2->MISS
+
+==============================================================================
+SUMMARY
+==============================================================================
+
+Total candidates evaluated: 38 (x2 targets = 76 tests; look-elsewhere: expect ~1 NEAR by chance)
+
+HIT list (0):
+  none
+
+NEAR list (3) [not celebrated -- look-elsewhere-shaped]:
+  C5: non-diagonal midpoint share (mediated-midpoint weight) = 216/5064  -> {'t1': 'MISS', 't2': 'NEAR'}
+  C8: flat holonomy = 1/27  -> {'t1': 'NEAR', 't2': 'MISS'}
+  C10a: isoclinic times one-third split (P_i P_j P_i weight times the 3-axis share): (1/9)*(1/3)  -> {'t1': 'NEAR', 't2': 'MISS'}
+
+MISS count: 35 / 38
+
+SENTINEL STATUS: FAIL

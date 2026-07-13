@@ -1,0 +1,215 @@
+==============================================================================
+bcc_temporal_cycle_deficit : sequential/time-sharing invariant family
+==============================================================================
+
+[LOAD] T (7 hopping blocks incl. on-site T0), Bpos = {B_x,B_y,B_z} (positive letters), B6 = bounce for all six +-{x,y,z} built.
+
+==============================================================================
+SENTINELS (pipeline validity gate)
+==============================================================================
+
+  P_i P_j P_i = (1/9) P_i  <=>  B_i B_j B_i = 9 B_i  (i != j):
+    i=x,j=y: PASS
+    i=x,j=z: PASS
+    i=y,j=x: PASS
+    i=y,j=z: PASS
+    i=z,j=x: PASS
+    i=z,j=y: PASS
+
+  P_x P_y P_z P_x = (1/27) P_x  <=>  B_xB_yB_zB_x = 27 B_x: PASS
+  B_x^2 == 9*B_x : PASS
+  B_y^2 == 9*B_y : PASS
+  B_z^2 == 9*B_z : PASS
+  <B_x,T0> = Tr(B_x^T T0) = 36  (expect 36): PASS
+  <B_y,T0> = Tr(B_y^T T0) = 36  (expect 36): PASS
+  <B_z,T0> = Tr(B_z^T T0) = 36  (expect 36): PASS
+  Tr(T0) = 0  (expect 0): PASS
+
+==============================================================================
+SENTINEL VERDICT: ALL PASS -- pipeline valid
+==============================================================================
+
+[structural] B6[X] == B6[x]? NO (bounce differs by traversal direction -- genuine temporal content)
+    B6[X] == B6[x]: False
+    B6[Y] == B6[y]: False
+    B6[Z] == B6[z]: False
+
+==============================================================================
+A1 -- baseline (no-clock) 3-cycles
+==============================================================================
+               A1_h3_xyz | baseline 3-cycle, no clock: Tr(P_xP_yP_z)
+        exact = 2/27
+        decimal = 0.074074074074   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+               A1_h3_xzy | baseline 3-cycle, no clock: Tr(P_xP_zP_y)
+        exact = 2/27
+        decimal = 0.074074074074   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+               A1_h3_yxz | baseline 3-cycle, no clock: Tr(P_yP_xP_z)
+        exact = 2/27
+        decimal = 0.074074074074   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+               A1_h3_yzx | baseline 3-cycle, no clock: Tr(P_yP_zP_x)
+        exact = 2/27
+        decimal = 0.074074074074   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+               A1_h3_zxy | baseline 3-cycle, no clock: Tr(P_zP_xP_y)
+        exact = 2/27
+        decimal = 0.074074074074   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+               A1_h3_zyx | baseline 3-cycle, no clock: Tr(P_zP_yP_x)
+        exact = 2/27
+        decimal = 0.074074074074   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+       A1_h3_norm_Tr(Px) | A1 h3(xyz) normalized by Tr(Px)=2
+        exact = 1/27
+        decimal = 0.037037037037   vs t1(0.035999177)->NEAR  vs t2(0.043199012)->MISS
+  A1_h3_norm_bearing-dim | A1 h3(xyz) normalized by bearing-dim=6
+        exact = 1/81
+        decimal = 0.012345679012   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+   A1_h3_norm_full-space | A1 h3(xyz) normalized by full-space=20
+        exact = 1/270
+        decimal = 0.003703703704   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+                   A1_r4 | 4-return baseline: Tr(P_xP_yP_zP_x)
+        exact = 2/27
+        decimal = 0.074074074074   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+              A1_r4_norm | A1 r4 normalized by Tr(P_x)=2 (sentinel-derived identity: expect exactly 1/27)
+        exact = 1/27
+        decimal = 0.037037037037   vs t1(0.035999177)->NEAR  vs t2(0.043199012)->MISS
+
+==============================================================================
+A2/A3 -- clocked 3-cycles (T0 at every switch)
+A2 'projector-normalized' Tr(P_x T0 P_y T0 P_z T0) and A3 'bounce/9^3'
+Tr(B_x T0 B_y T0 B_z T0)/9^3 are the IDENTICAL construction, since
+P_i := B_i/9 by definition. Reported together as one family.
+==============================================================================
+             A2A3_c3_xyz | clocked 3-cycle: Tr(P_xT0 P_yT0 P_zT0) [==A3 bounce/9^3]
+        exact = 16
+        decimal = 16.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+             A2A3_c3_xzy | clocked 3-cycle: Tr(P_xT0 P_zT0 P_yT0) [==A3 bounce/9^3]
+        exact = 16
+        decimal = 16.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+             A2A3_c3_yxz | clocked 3-cycle: Tr(P_yT0 P_xT0 P_zT0) [==A3 bounce/9^3]
+        exact = 16
+        decimal = 16.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+             A2A3_c3_yzx | clocked 3-cycle: Tr(P_yT0 P_zT0 P_xT0) [==A3 bounce/9^3]
+        exact = 16
+        decimal = 16.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+             A2A3_c3_zxy | clocked 3-cycle: Tr(P_zT0 P_xT0 P_yT0) [==A3 bounce/9^3]
+        exact = 16
+        decimal = 16.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+             A2A3_c3_zyx | clocked 3-cycle: Tr(P_zT0 P_yT0 P_xT0) [==A3 bounce/9^3]
+        exact = 16
+        decimal = 16.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+
+  Tr(T0^2) = 120  (closed-total used as a normalization denominator)
+     A2A3_c3_norm_TrT0^2 | A2/A3 c3(xyz) normalized by Tr(T0^2)
+        exact = 2/15
+        decimal = 0.133333333333   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+       A2A3_c3_norm_TrPx | A2/A3 c3(xyz) normalized by Tr(Px)=2
+        exact = 8
+        decimal = 8.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+  A2A3_c3_norm_bearing-dim | A2/A3 c3(xyz) normalized by bearing-dim=6
+        exact = 8/3
+        decimal = 2.666666666667   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+  A2A3_c3_norm_full-space | A2/A3 c3(xyz) normalized by full-space=20
+        exact = 4/5
+        decimal = 0.800000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+
+==============================================================================
+A4 -- temporal antisymmetry extraction (the pure sequential/S3 content)
+==============================================================================
+    A4_delta_rev_xyz_zyx | reversal deficit: C(x,y,z) - C(z,y,x)
+        exact = 0
+        decimal = 0.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS  [EXACT ZERO]
+          A4_antisym_sum | S3-antisymmetrized sum: sum_sigma sgn(sigma) C(sigma)
+        exact = 0
+        decimal = 0.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS  [EXACT ZERO]
+             A4_sym_mean | S3-symmetrized mean: (1/6) sum_sigma C(sigma)
+        exact = 16
+        decimal = 16.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+            A4_delta_seq | sequential-minus-symmetrized deficit: C(x,y,z) - mean_sigma C(sigma)
+        exact = 0
+        decimal = 0.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS  [EXACT ZERO]
+
+==============================================================================
+A5 -- single-switch minimal asymmetry
+==============================================================================
+                   A5_xy | single-switch: Tr(P_xT0P_y)
+        exact = 4/3
+        decimal = 1.333333333333   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+                   A5_xz | single-switch: Tr(P_xT0P_z)
+        exact = 4/3
+        decimal = 1.333333333333   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+                   A5_yx | single-switch: Tr(P_yT0P_x)
+        exact = 4/3
+        decimal = 1.333333333333   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+                   A5_yz | single-switch: Tr(P_yT0P_z)
+        exact = 4/3
+        decimal = 1.333333333333   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+                   A5_zx | single-switch: Tr(P_zT0P_x)
+        exact = 4/3
+        decimal = 1.333333333333   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+                   A5_zy | single-switch: Tr(P_zT0P_y)
+        exact = 4/3
+        decimal = 1.333333333333   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+             A5_delta_xy | single-switch asymmetry: Tr(P_xT0P_y) - Tr(P_yT0P_x)
+        exact = 0
+        decimal = 0.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS  [EXACT ZERO]
+             A5_delta_xz | single-switch asymmetry: Tr(P_xT0P_z) - Tr(P_zT0P_x)
+        exact = 0
+        decimal = 0.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS  [EXACT ZERO]
+             A5_delta_yz | single-switch asymmetry: Tr(P_yT0P_z) - Tr(P_zT0P_y)
+        exact = 0
+        decimal = 0.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS  [EXACT ZERO]
+
+==============================================================================
+A6 -- duty-cycle weighted strobe deficit (time-share 1/6 explicit)
+==============================================================================
+                A6_leg_x | clocked single-leg: Tr(B_xT0)/9
+        exact = 4
+        decimal = 4.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+                A6_leg_y | clocked single-leg: Tr(B_yT0)/9
+        exact = 4
+        decimal = 4.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+                A6_leg_z | clocked single-leg: Tr(B_zT0)/9
+        exact = 4
+        decimal = 4.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+                A6_leg_X | clocked single-leg: Tr(B_XT0)/9
+        exact = 4
+        decimal = 4.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+                A6_leg_Y | clocked single-leg: Tr(B_YT0)/9
+        exact = 4
+        decimal = 4.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+                A6_leg_Z | clocked single-leg: Tr(B_ZT0)/9
+        exact = 4
+        decimal = 4.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+             A6_tour_avg | duty-cycle tour average: (1/6) sum_{a in +-x,+-y,+-z} Tr(B_a T0)/9
+        exact = 4
+        decimal = 4.000000000000   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+    A6_strobe_deficit_v1 | strobe deficit vs static record-share comparator (reused prior-sieve C1=36/162): tour_avg - 36/162
+        exact = 34/9
+        decimal = 3.777777777778   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+    A6_strobe_deficit_v2 | strobe deficit vs static flat-readout-bias comparator (reused prior-sieve C3a=4/6): tour_avg - 4/6
+        exact = 10/3
+        decimal = 3.333333333333   vs t1(0.035999177)->MISS  vs t2(0.043199012)->MISS
+
+==============================================================================
+SUMMARY
+==============================================================================
+
+Total candidates evaluated: 43 (x2 targets = 86 tests; look-elsewhere: expect on the order of 86/40 ~ 2.1 NEARs by chance alone)
+
+HIT list (0):
+  none
+
+NEAR list (2) [not celebrated -- look-elsewhere-shaped]:
+  A1_h3_norm_Tr(Px): A1 h3(xyz) normalized by Tr(Px)=2  -> {'t1': 'NEAR', 't2': 'MISS'}
+  A1_r4_norm: A1 r4 normalized by Tr(P_x)=2 (sentinel-derived identity: expect exactly 1/27)  -> {'t1': 'NEAR', 't2': 'MISS'}
+
+ZERO/NONZERO pattern: 6 exact zeros / 43 candidates (37 nonzero)
+  Exact-zero members (selection-rule map):
+    A4_delta_rev_xyz_zyx: reversal deficit: C(x,y,z) - C(z,y,x)
+    A4_antisym_sum: S3-antisymmetrized sum: sum_sigma sgn(sigma) C(sigma)
+    A4_delta_seq: sequential-minus-symmetrized deficit: C(x,y,z) - mean_sigma C(sigma)
+    A5_delta_xy: single-switch asymmetry: Tr(P_xT0P_y) - Tr(P_yT0P_x)
+    A5_delta_xz: single-switch asymmetry: Tr(P_xT0P_z) - Tr(P_zT0P_x)
+    A5_delta_yz: single-switch asymmetry: Tr(P_yT0P_z) - Tr(P_zT0P_y)
+
+MISS count: 41 / 43
+
+SENTINEL STATUS: PASS

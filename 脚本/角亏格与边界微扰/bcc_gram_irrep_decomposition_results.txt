@@ -62,7 +62,7 @@ Reuses T_x,T_y,T_z,T0 verbatim from bcc_diagonal_channel_composition.py
     lambda =      0: rank(M-lambda*I) =  4  ->  multiplicity = 16
     Sum of candidate multiplicities = 16 (matrix dimension = 20)
     UNACCOUNTED dimension = 4 -- candidate eigenvalue list is INCOMPLETE; computing full exact characteristic polynomial to find the rest.
-    Exact characteristic polynomial factorization (elapsed 0.04s):
+    Exact characteristic polynomial factorization (elapsed 0.00s):
       det(A1^T A1 - lambda*I) = lambda_x**16*(lambda_x - 12)**4
 
   --- D1^T D1 exact spectral pin (target: singular values {10,10,2,2,2,2}, i.e. eigenvalues {100,100,4,4,4,4} + zeros) ---
@@ -118,6 +118,6 @@ Reuses T_x,T_y,T_z,T0 verbatim from bcc_diagonal_channel_composition.py
 
 CONCLUSION: Gram diag=18:True | left-invariant-by-class:False | D1^TD1 spectrum{100:2,4:4,0:14}:True | W6 identity closes:True
 
-  Total elapsed: 0.2s
+  Total elapsed: 0.0s
 
 === DONE ===

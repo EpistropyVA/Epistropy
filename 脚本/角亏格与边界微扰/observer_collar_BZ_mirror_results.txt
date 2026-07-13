@@ -1,0 +1,160 @@
+==============================================================================
+observer_collar_BZ_mirror.py
+Bulk-observer collar deviation via BZ-integral / mirror-sum:
+SC 6-neighbour vs BCC 8(+1), infinite lattice, no finite patches
+==============================================================================
+
+[Step 0] Rebuild exact T(R) hopping matrices (reused verbatim)
+  Nonzero T(R): 7 of 27 (mod-3 reps) -- strictly nearest-neighbor, confirming H(k) below is the EXACT L->infinity continuum Bloch Hamiltonian.
+
+[Step 1] SENTINEL: reproduce corner_deviation_BZ_integral_derivation.py
+  at the SAME grid (N1D=24, midpoint rule) -- Pflat00 trace/norm and
+  the leading dispersive-band correction mean.
+  Grid: 24^3 = 13824 k-points
+  trace(Pflat00)   = 6.000000   (published: 6.000000)
+  ||Pflat00||_F    = 1.795424   (published: 1.795424)
+  delta^(disp,leading) mean = -0.0012997914   (published: -0.0012997914)
+
+  SENTINEL PASS: True
+
+[Step 2] DEFINITION of the bulk-observer deviation (stated before computing)
+  Both readings are windowed sums of the SAME bulk flat-band projector
+  diagonal Pflat00 (20x20, one unit cell's local face-orbital block),
+  assembled via translation-invariant MIRROR SUM over unit cells --
+  no finite patch, no boundary, no truncation anywhere:
+
+  (a) SC6 window (single body-center's own 20 owned faces, cell R=(0,0,0) only):
+        deviation_SC6 = trace(Pflat00) - 6
+      This is an exact algebraic identity of a single bulk block's trace,
+      expected to be EXACTLY ZERO by translation invariance: an interior
+      body-center is surrounded identically in every direction, so it
+      cannot 'see' any boundary to deviate from.
+
+  (b) BCC8 window (one fixed interior integer vertex v, shared by the 8
+      surrounding unit cells R in {-1,0}^3, each contributing only the
+      LOCAL faces of ITS OWN 20-face block that touch v as one of its
+      8 cube-corners):
+        deviation_BCC8 = [ sum_{R in {-1,0}^3} sum_{i in faces_touching(v,R)}
+                            Pflat00[i,i] ]  -  8
+      Since Pflat00 is the SAME bulk block in every cell (translation
+      invariance), this is literally the method-of-images / mirror-sum
+      of the single bulk kernel across its 8 translated copies -- still
+      an L->infinity, boundary-free quantity, just windowed differently.
+
+[Step 3] Vertex-face incidence combinatorics (reference cell, exact)
+  local corner (0, 0, 0): touched by 6 of the 20 local faces (expect 6)
+  local corner (0, 0, 1): touched by 6 of the 20 local faces (expect 6)
+  local corner (0, 1, 0): touched by 6 of the 20 local faces (expect 6)
+  local corner (0, 1, 1): touched by 6 of the 20 local faces (expect 6)
+  local corner (1, 0, 0): touched by 6 of the 20 local faces (expect 6)
+  local corner (1, 0, 1): touched by 6 of the 20 local faces (expect 6)
+  local corner (1, 1, 0): touched by 6 of the 20 local faces (expect 6)
+  local corner (1, 1, 1): touched by 6 of the 20 local faces (expect 6)
+
+[Step 4] Compute the two bulk-observer deviations
+
+  deviation_SC6 (bulk) = trace(Pflat00) - 6 = -2.131628207280e-14
+  cell offset (-1, -1, -1): local corner (1, 1, 1), 6 touching faces, local diag sum = 1.9247327953
+  cell offset (-1, -1, 0): local corner (1, 1, 0), 6 touching faces, local diag sum = 1.9247327953
+  cell offset (-1, 0, -1): local corner (1, 0, 1), 6 touching faces, local diag sum = 1.9247327953
+  cell offset (-1, 0, 0): local corner (1, 0, 0), 6 touching faces, local diag sum = 1.9247327953
+  cell offset (0, -1, -1): local corner (0, 1, 1), 6 touching faces, local diag sum = 1.9247327953
+  cell offset (0, -1, 0): local corner (0, 1, 0), 6 touching faces, local diag sum = 1.9247327953
+  cell offset (0, 0, -1): local corner (0, 0, 1), 6 touching faces, local diag sum = 1.9247327953
+  cell offset (0, 0, 0): local corner (0, 0, 0), 6 touching faces, local diag sum = 1.9247327953
+
+  BCC8 bulk mirror-sum (8 cells x 6 faces = 48 diag entries) total = 15.3978623625
+  deviation_BCC8 (bulk) = 15.3978623625 - 8 = +7.3978623625
+
+[Step 5] Precision check: re-run at a finer grid (N1D=32) and compare
+  Grid 32^3 = 32768 k-points:
+    dev_SC6  = 2.842170943040e-14   (N1D=24 value: -2.131628207280e-14, diff = 4.974e-14)
+    dev_BCC8 = +7.397862362460   (N1D=24 value: +7.397862362460, diff = 1.155e-13)
+  Both grids are midpoint-rule Riemann sums of a smooth periodic
+  (trigonometric-polynomial-eigendecomposition) integrand on the 3-torus,
+  so convergence is expected to be spectral (much faster than power-law);
+  the grid-to-grid difference above is the achieved-precision estimate
+  for this double-precision (float64 eigh) pipeline -- not exact rational
+  arithmetic, but far beyond the ~1e-2 to 1e-1 scale of the quantities
+  being compared against.
+
+[Step 6] Side-by-side report against the corpus references
+  dev_SC6  (bulk, BZ-integral, N1D=32) = 2.842170943040e-14
+  dev_BCC8 (bulk, BZ-integral, N1D=32) = +7.3978623625
+  |dev_SC6 - dev_BCC8|                          = 7.3978623625
+  dev_BCC8 / dev_SC6                             = inf  (dev_SC6 ~ 0: ratio not meaningful)
+  Reference: alpha-dressing target scale = 0.036
+  Reference: discrete/continuous-leak bracket = (2.62, 5.65)
+    dev_SC6  vs 0.036: ratio = 7.894919e-13
+    dev_BCC8 vs 0.036: ratio = 205.4962
+    dev_BCC8 in bracket (2.62, 5.65)? False
+    |dev_SC6 - dev_BCC8| in bracket (2.62, 5.65)? False
+
+[Step 7] Cross-check against the finite-patch plateau (observer_collar_L_shells.py, L=5,6 float fallback)
+  Finite-patch dev_BCC8 at L=5: +7.389141719381, L=6: +7.397786657118
+  Bulk BZ-integral (this script) dev_BCC8            = +7.397862362460
+  Difference from L=6 finite-patch value              = 7.570534e-05
+  (Not expected to match exactly -- the finite-patch value at L=5,6 mixes
+  center-type/off-center-type vertex choices per that script's own caveat --
+  but both are order-1 and structurally in the same regime, unlike dev_SC6 which is order 1e-13 (bulk) vs 1e-5..1e-2 (finite, still decaying to 0).
+
+==============================================================================
+VERDICT
+==============================================================================
+  SENTINEL: PASS (Pflat00 trace/norm and delta^(disp,leading)
+            all reproduced corner_deviation_BZ_integral_derivation.py to its
+            published precision)
+
+  DEFINITION CHOSEN: bulk-observer deviation = windowed sum of the SAME
+  translation-invariant bulk flat-band projector diagonal (Pflat00), via
+  BZ integral / mirror sum over unit-cell translates -- no finite patch,
+  no boundary anywhere. SC6 window = single cell's own 20 faces. BCC8
+  window = 8 mirror cells' local faces touching one shared integer vertex.
+  ALTERNATES NOT TAKEN: (i) 8-nearest + 6-next-nearest (coordination shells
+  8+6=14) true 3D BCC Bravais-lattice reading of 'BCC 8(+1)' -- would require
+  building a genuinely different simplicial complex, out of scope here, same
+  caveat as observer_collar_L_shells.py; (ii) reading '+1' in '8(+1)' as an
+  additional 9th neighbour (e.g. the body-center itself) rather than as
+  'corner-of-cell' -- not built, flagged as CANNOT-DETERMINE which the corpus
+  intends without further disambiguation.
+
+  RESULT (a) SC6:  dev_SC6(bulk)  = 0 to within double-precision noise
+    (2.842e-14, i.e. ~1e-13, consistent with the EXACT algebraic
+    identity trace(Pflat00)=6 -- confirms observer_collar_L_shells.py's
+    empirical finite-L decay of dev_SC6 -> 0 IS the true bulk limit, not
+    merely a numerical trend.
+
+  RESULT (b) BCC8: dev_BCC8(bulk) = +7.397862
+    NOT zero, NOT small -- an O(1) quantity, of the same order as (and
+    numerically close to) the finite-patch plateau (~7.39-7.40 at L=5,6).
+    This confirms the task's alternative framing: bulk translation
+    invariance kills the SC6 deviation exactly, but the BCC8 window is a
+    DIFFERENT reading protocol of the SAME bulk kernel (a different, larger,
+    multi-cell combinatorial subset of the same Pflat00), and that protocol
+    difference alone produces an O(1) gap -- not a boundary effect at all.
+
+  Comparison to 0.036: dev_SC6 is ~4e-12 x smaller (not a match, and not
+    expected to be one -- it is exactly zero, a different structural claim
+    than 'small nonzero collar correction'). dev_BCC8 is ~205x
+    the 0.036 scale -- also not a match.
+  Comparison to bracket [2.62,5.65]: dev_BCC8 alone (7.398) and the
+    |SC6-BCC8| difference (7.398) both land ABOVE the bracket at this grid
+    resolution (bracket was for the SO(16)-conjugation off-diagonal leakage,
+    a different quantity in the corpus -- no numeric coincidence found here).
+
+  HONEST ASSESSMENT / CANNOT-DETERMINE:
+  - The corpus phrase 'BCC 8(+1) unit cell' remains under-specified; this
+    script computes ONE well-defined operationalization (8 mirror cells x
+    local corner-touching faces) and reports it plainly. No retuning was
+    performed to chase 0.036 or [2.62,5.65]; neither is matched.
+  - The key STRUCTURAL result, independent of any target-matching, is that
+    the bulk SC6 deviation vanishes EXACTLY (algebraic identity), while the
+    bulk BCC8 deviation does NOT -- i.e. the '+0.036 alpha-dressing'
+    intuition in the corpus (collar measure = observer-configuration
+    dependent, not a small boundary perturbation) is directionally correct
+    in the sense that different reading protocols of the identical bulk
+    kernel give genuinely different (here: order-1, not order-0.036)
+    numbers -- but the SPECIFIC magnitude 0.036 is not reproduced by either
+    coordination or their difference at this definition.
+
+=== DONE ===

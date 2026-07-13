@@ -1,0 +1,137 @@
+============================================================================================
+BCC mirror constants S1, D2, T3: mpmath high-precision recomputation + PSLQ screen
+============================================================================================
+
+[Setup] working precision (mp.dps) = 150
+  Flat-band projector Pi_k computed via regularized resolvent Pi_k = I - B(B+eps I)^-1 (B = H(k)+3I), eps = 10^-(dps-20).
+  This is algebraically the flat-eigenvalue projector to working-precision accuracy, avoiding a full 20x20 Hermitian eigendecomposition per k-point.
+
+============================================================================================
+[P2] N_k convergence ladder (mpmath, dps=150 working precision)
+============================================================================================
+  N_k=  8  corner_pred = 0.0138609724048781795674322808761   (max |Im| residual = 4.52, elapsed = 5.1s)
+  N_k= 12  corner_pred = 0.0138614725022798657965766520002   (max |Im| residual = 4.58, elapsed = 11.6s)
+  N_k= 16  corner_pred = 0.0138614725257715022652317221514   (max |Im| residual = 4.66, elapsed = 22.4s)
+  N_k= 24  corner_pred = 0.0138614725257727422170039438222   (max |Im| residual = 4.73, elapsed = 89.6s)
+  N_k= 32  corner_pred = 0.0138614725257727422170253468321   (max |Im| residual = 4.73, elapsed = 182.0s)
+
+  Raw ladder completed up to N_k=32, total ladder time 310.6s
+
+  Successive-difference table (corner_pred), showing near-geometric decay:
+    N_k   8 ->  12: delta = 5.00097e-7
+    N_k  12 ->  16: delta = 2.34916e-11
+    N_k  16 ->  24: delta = 1.23995e-15
+    N_k  24 ->  32: delta = 2.1403e-23
+
+============================================================================================
+[P1] Sentinel gate
+============================================================================================
+       S1: computed = -0.99742193063484985827  sentinel = -0.997421930635  agreement ~ 12 digits  [PASS]
+       D2: computed = 0.0015501413805919821705  sentinel = 0.001550141381  agreement ~ 12 digits  [PASS]
+       T3: computed = 0.0014768402885463705035  sentinel = 0.001476840289  agreement ~ 12 digits  [PASS]
+   corner: computed = 0.013861472525772742217  sentinel = 0.013861472526  agreement ~ 12 digits  [PASS]
+
+  SENTINEL GATE: PASS
+
+============================================================================================
+[P2 continued] Aitken/Shanks extrapolation (near-geometric convergence)
+============================================================================================
+  Justification: successive-difference ratios above are consistent with a single
+  dominant exponential convergence mode (as expected for a spectral-gap-protected
+  bulk kernel), which licenses Aitken's Delta^2 acceleration on the tail of the ladder.
+
+  Aitken extrapolants for S1:
+    triple (N_k=8,12,16) -> -0.997421930634849880753571850338266643223
+    triple (N_k=12,16,24) -> -0.997421930634849858260123630735542181311
+    triple (N_k=16,24,32) -> -0.9974219306348498582659735099030982039546
+
+  Aitken extrapolants for D2:
+    triple (N_k=8,12,16) -> 0.001550141380591967940546747634960736780091
+    triple (N_k=12,16,24) -> 0.001550141380591982181463574915638199030601
+    triple (N_k=16,24,32) -> 0.001550141380591982170477434330909120172867
+
+  Aitken extrapolants for T3:
+    triple (N_k=8,12,16) -> 0.00147684028854635904782484504771991579648
+    triple (N_k=12,16,24) -> 0.001476840288546370518576594566407140302464
+    triple (N_k=16,24,32) -> 0.001476840288546370503513573551967433903848
+
+  Aitken extrapolants for corner:
+    triple (N_k=8,12,16) -> 0.01386147252577260581607267790457256887283
+    triple (N_k=12,16,24) -> 0.01386147252577274228245538889808696587179
+    triple (N_k=16,24,32) -> 0.01386147252577274221702534683247732737211
+
+  Extrapolated final estimates (last vs second-to-last Aitken triple):
+         S1 = -0.9974219306348498582659735   (cross-check |last-prev| = 5.85e-21, ~20 stable digits)
+         D2 = 0.00155014138059198217047743   (cross-check |last-prev| = 1.1e-20, ~19 stable digits)
+         T3 = 0.00147684028854637050351357   (cross-check |last-prev| = 1.51e-20, ~19 stable digits)
+     corner = 0.0138614725257727422170253   (cross-check |last-prev| = 6.54e-20, ~19 stable digits)
+
+  ==> Achieved reliable precision (safety-margined): ~16 decimal digits
+  This is the precision tier used below for PSLQ screening.
+  NOTE: this falls short of the 40-digit target in the task instructions within the time budget actually used for the raw ladder + extrapolation. Reported honestly per NEGATIVE-as-is / no-gate-loosening rule.
+
+  Final delta_inf = 3(1+S1)+3D2+T3 = 0.013861472525772742217
+
+  Tier A (raw, N_k=32) precision estimate: ~21 digits
+  Tier B (Aitken-extrapolated) precision estimate:   ~16 digits
+
+============================================================================================
+[P3] PSLQ integer-relation screening
+============================================================================================
+  Basis B:
+                               1 = 1.0
+                              pi = 3.141592653589793238462643
+                            pi^2 = 9.869604401089358618834491
+                            1/pi = 0.3183098861837906715377675
+                          1/pi^2 = 0.1013211836423377714438795
+                           sqrt2 = 1.414213562373095048801689
+                           sqrt3 = 1.732050807568877293527446
+                             ln2 = 0.6931471805599453094172321
+                             ln3 = 1.098612288668109691395245
+               Gamma(1/4)^4/pi^3 = 5.572815718742707436736985
+      W_BCC=Gamma(1/4)^4/(4pi^3) = 1.393203929685676859184246
+          W_SC[16-digit literal] = 1.516386059151978
+                         1/W_BCC = 0.7177700110461299978211932
+        1/W_SC[16-digit literal] = 0.6594626704490008650696133
+
+  --- Target: 1+S1 ---
+    tier A (raw, ~21d)      = 0.00257806936515014173402649
+    tier B (extrapolated, ~16d) = 0.002578069365150141734
+    [linear] no PSLQ relation found within height < 1e+06 at tier-A precision (~21d).
+    [minpoly<=4] tier-A-only candidate [2, -777, 474, 553, 175] -- did NOT survive tier-B confirmation (tier-B found: None) -- REJECTED
+    [log-linear] tier-A-only candidate [-115, -567, 581, 224, -532] -- did NOT survive tier-B confirmation (tier-B found: [90, 336, -37, -87, 212]) -- REJECTED
+
+  --- Target: D2 ---
+    tier A (raw, ~21d)      = 0.00155014138059198217047743
+    tier B (extrapolated, ~16d) = 0.00155014138059198217
+    [linear] no PSLQ relation found within height < 1e+06 at tier-A precision (~21d).
+    [minpoly<=4] tier-A-only candidate [0, 0, 1, -646, 579] -- did NOT survive tier-B confirmation (tier-B found: None) -- REJECTED
+    [log-linear] tier-A-only candidate [43, 320, 19, 86, -152] -- did NOT survive tier-B confirmation (tier-B found: [8, 11, 6, 94, -53]) -- REJECTED
+
+  --- Target: T3 ---
+    tier A (raw, ~21d)      = 0.00147684028854637050351357
+    tier B (extrapolated, ~16d) = 0.001476840288546370504
+    [linear] no PSLQ relation found within height < 1e+06 at tier-A precision (~21d).
+    [minpoly<=4] tier-A-only candidate [0, 0, 1, -678, 595] -- did NOT survive tier-B confirmation (tier-B found: None) -- REJECTED
+    [log-linear] tier-A-only candidate [-262, -776, 199, 226, -936] -- did NOT survive tier-B confirmation (tier-B found: [11, 27, 100, -33, 6]) -- REJECTED
+
+  --- Target: delta_inf=3(1+S1)+3D2+T3 ---
+    tier A (raw, ~21d)      = 0.0138614725257727422170253
+    tier B (extrapolated, ~16d) = 0.01386147252577274222
+    [linear] no PSLQ relation found within height < 1e+06 at tier-A precision (~21d).
+    [minpoly<=4] tier-A-only candidate [13, -936, -122, -830, -271] -- did NOT survive tier-B confirmation (tier-B found: [1, -72, -10, -22, 163]) -- REJECTED
+    [log-linear] tier-A-only candidate [-334, -580, -256, 369, -771] -- did NOT survive tier-B confirmation (tier-B found: [215, -301, 627, 644, 95]) -- REJECTED
+
+============================================================================================
+[P4] Final verdicts
+============================================================================================
+  1+S1: NO-RELATION-FOUND (search: linear over 14-element basis + degree<=4 minimal polynomial + log-linear monomial test; height bound < 1e+06; tier-A precision ~21d, tier-B confirmation precision ~16d)
+  D2: NO-RELATION-FOUND (search: linear over 14-element basis + degree<=4 minimal polynomial + log-linear monomial test; height bound < 1e+06; tier-A precision ~21d, tier-B confirmation precision ~16d)
+  T3: NO-RELATION-FOUND (search: linear over 14-element basis + degree<=4 minimal polynomial + log-linear monomial test; height bound < 1e+06; tier-A precision ~21d, tier-B confirmation precision ~16d)
+  delta_inf=3(1+S1)+3D2+T3: NO-RELATION-FOUND (search: linear over 14-element basis + degree<=4 minimal polynomial + log-linear monomial test; height bound < 1e+06; tier-A precision ~21d, tier-B confirmation precision ~16d)
+
+  W_SC caveat: any relation touching W_SC or 1/W_SC is only trustworthy to ~15 digits (task supplied W_SC as a fixed 16-sig-fig literal, no closed form given) -- such hits would need external confirmation of a closed form for W_SC itself before being treated as fully established.
+
+  Total elapsed: 310.9s
+
+=== DONE ===

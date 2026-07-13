@@ -1,0 +1,66 @@
+==============================================================================
+bcc_algebra_structure_wedderburn : Wedderburn structure of the 200-dim algebra
+==============================================================================
+
+SPAN-CLOSURE BFS (left multiplication by 7 letters from I)
+  round: basis dim now 8 (p1) / 8 (p2)
+  round: basis dim now 51 (p1) / 51 (p2)
+  round: basis dim now 152 (p1) / 152 (p2)
+  round: basis dim now 194 (p1) / 194 (p2)
+  round: basis dim now 200 (p1) / 200 (p2)
+  round: basis dim now 200 (p1) / 200 (p2)
+
+G1 GATE: dim_GF(p)(A) = 200 (p1=1000003), 200 (p2=998244353) -- expect 200
+  G1: PASS
+  basis words count: 200
+  longest basis word length: 5
+
+==============================================================================
+W1: dim Z(A) -- centre of the algebra
+==============================================================================
+  p=1000003: rank(commutator system) = 198  =>  dim Z(A) = 2
+  p=998244353: rank(commutator system) = 198  =>  dim Z(A) = 2
+  two-prime agreement on dim Z(A): PASS
+
+==============================================================================
+W2: transpose closure of A
+==============================================================================
+  p=1000003: transpose-in-span = 200 / 200, not-in-span = 0
+  p=998244353: transpose-in-span = 200 / 200, not-in-span = 0
+  G2 GATE (transpose-closure 200/200 both primes): PASS
+
+==============================================================================
+W3: dim(A ∩ Sym) and dim(A ∩ Skew)
+==============================================================================
+  p=1000003: dim(A ∩ Sym) = 110, dim(A ∩ Skew) = 90, sum = 200
+  p=998244353: dim(A ∩ Sym) = 110, dim(A ∩ Skew) = 90, sum = 200
+  G3 GATE (sym+skew=200 both primes): PASS
+
+==============================================================================
+W4: radical probe -- Gram matrix of the trace form Tr(b_i b_j)
+==============================================================================
+  p=1000003: rank(Gram) = 200, dim rad(B) = 0  (semisimple (mod p))
+  p=998244353: rank(Gram) = 200, dim rad(B) = 0  (semisimple (mod p))
+  semisimple over both primes: YES
+
+==============================================================================
+W5: block hint -- char poly of a random central element (mod p)
+==============================================================================
+  p=1000003: centre basis size = 2 (coeff vectors in the 200-dim span)
+  p=1000003: random central element built from 63 nonzero basis terms
+  p=1000003: char poly factors over GF(p) (degree, multiplicity): [(1, 10), (1, 10)]
+  p=1000003: sum(degree*multiplicity) = 20 (expect 20)
+  p=998244353: centre basis size = 2 (coeff vectors in the 200-dim span)
+  p=998244353: random central element built from 63 nonzero basis terms
+  p=998244353: char poly factors over GF(p) (degree, multiplicity): [(1, 10), (1, 10)]
+  p=998244353: sum(degree*multiplicity) = 20 (expect 20)
+
+==============================================================================
+VERDICT
+==============================================================================
+  G1 dim(A)=200 both primes: PASS
+  G2 transpose-closure 200/200 both primes: PASS
+  G3 sym+skew=200 both primes: PASS
+  W1 dim Z(A): p1=2, p2=2
+  W3 (sym,skew): p1=(110, 90), p2=(110, 90)
+  W4 rad(B) dim: p1=0, p2=0  (semisimple mod p: True)

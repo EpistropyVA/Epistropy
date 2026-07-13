@@ -1,0 +1,253 @@
+==============================================================================
+observer_collar_L_shells.py
+Bulk-origin observer collar measurement: SC6 (interior BC) vs
+BCC8 (interior integer vertex), flat-band (lambda=-3) projector
+==============================================================================
+==============================================================================
+SENTINEL check: reproduce published corner delta(L=3)
+==============================================================================
+  VERIFY OK: all 540 faces distinct (unique=540)
+    built (A - mu*I) as exact QQ DomainMatrix in 0.18s
+    nullspace computed in 0.84s, dim = 108
+    Gram matrix (108x108) computed in 0.00s
+    Gram inverse computed in 0.01s
+    restricted projection Y = V_c*Ginv computed in 0.00s
+    extracted 160 exact diagonal entries in 0.05s
+    total exact-projector wall time: 1.08s
+  all 8 corners identical exact fraction: True
+  computed |delta(L=3)| = 10385251/753512760
+  published |delta(L=3)| = 10385251/753512760
+  SENTINEL MATCH: True
+==============================================================================
+SENTINEL check: reproduce published corner delta(L=4)
+==============================================================================
+  VERIFY OK: all 1280 faces distinct (unique=1280)
+    built (A - mu*I) as exact QQ DomainMatrix in 0.96s
+    nullspace computed in 6.79s, dim = 288
+    Gram matrix (288x288) computed in 0.03s
+    Gram inverse computed in 0.12s
+    restricted projection Y = V_c*Ginv computed in 0.03s
+    extracted 160 exact diagonal entries in 0.16s
+    total exact-projector wall time: 8.11s
+  all 8 corners identical exact fraction: True
+  computed |delta(L=4)| = 9722945482385418827/701462004134974052096
+  published |delta(L=4)| = 9722945482385418827/701462004134974052096
+  SENTINEL MATCH: True
+
+SENTINEL: PASS for both L=3 and L=4. Proceeding.
+
+==============================================================================
+BULK OBSERVER (exact), L=3
+==============================================================================
+  [a] SC6 site: BC at grid (1, 1, 1) (n_interior=3, need 3 for full bulk)
+      total Center-shell BCs available at this L: 1
+  [b] BCC8 site: vertex at (1.0, 1.0, 1.0) (surrounding cubes=8, need 8 for full bulk)
+      center-BC owned faces: 20 (expect 20)
+      center-vertex incident faces: 48 (expect 48)
+    built (A - mu*I) as exact QQ DomainMatrix in 0.18s
+    nullspace computed in 0.85s, dim = 108
+    Gram matrix (108x108) computed in 0.00s
+    Gram inverse computed in 0.01s
+    restricted projection Y = V_c*Ginv computed in 0.00s
+    extracted 104 exact diagonal entries in 0.04s
+    total exact-projector wall time: 1.08s
+  dev_SC6  (proj=18946339/3166020 - 6) = -49781/3166020  (float -0.0157235267)
+  dev_BCC8 (proj=1500748783/125585460 - 8) = 496065103/125585460  (float +3.9500201934)
+  (only one Center-shell BC exists at L=3: uniformity untestable)
+  second interior vertex at (1.0, 1.0, 2.0): dev_BCC8 = 496065103/125585460  (float +3.9500201934)  identical to first? True
+==============================================================================
+BULK OBSERVER (exact), L=4
+==============================================================================
+  [a] SC6 site: BC at grid (1, 1, 1) (n_interior=3, need 3 for full bulk)
+      total Center-shell BCs available at this L: 8
+  [b] BCC8 site: vertex at (2.0, 2.0, 2.0) (surrounding cubes=8, need 8 for full bulk)
+      center-BC owned faces: 20 (expect 20)
+      center-vertex incident faces: 48 (expect 48)
+    built (A - mu*I) as exact QQ DomainMatrix in 0.98s
+    nullspace computed in 6.84s, dim = 288
+    Gram matrix (288x288) computed in 0.03s
+    Gram inverse computed in 0.13s
+    restricted projection Y = V_c*Ginv computed in 0.04s
+    extracted 118 exact diagonal entries in 0.13s
+    total exact-projector wall time: 8.16s
+  dev_SC6  (proj=4203290428915494269699/701462004134974052096 - 6) = -5481595894350042877/701462004134974052096  (float -0.0078145300)
+  dev_BCC8 (proj=22251550367286636012665/1446765383528383982448 - 8) = 10677427299059564153081/1446765383528383982448  (float +7.3802065080)
+  second Center-BC at grid (1, 1, 2): dev_SC6 = -5481595894350042877/701462004134974052096  (float -0.0078145300)  identical to first? True
+  second interior vertex at (1.0, 1.0, 1.0): dev_BCC8 = 91719587468429703455753/23148246136454143719168  (float +3.9622694060)  identical to first? False
+==============================================================================
+BULK OBSERVER (float fallback, scipy.linalg.eigh), L=5
+==============================================================================
+  VERIFY OK: all 2500 faces distinct (unique=2500)
+  lattice+adjacency build: 0.0s, matrix 2500x2500
+  scipy.linalg.eigh: 1.3s
+  lambda=-3 degeneracy: 600
+  SC6 site BC grid (2, 2, 2): proj=5.999932475598, dev_SC6=-0.000067524402
+  BCC8 site vertex (2.0, 2.0, 2.0) (surround=8): proj=15.389141719381, dev_BCC8=+7.389141719381
+  total wall time L=5: 1.3s
+  precision note: float64 dense eigh, |eigval - (-3)| tol 1e-6 for eigenspace membership; deviations reliable to ~1e-9..1e-10 based on eigh residuals (no exact-rational cross-check performed at this L).
+==============================================================================
+BULK OBSERVER (float fallback, scipy.linalg.eigh), L=6
+==============================================================================
+  VERIFY OK: all 4320 faces distinct (unique=4320)
+  lattice+adjacency build: 0.1s, matrix 4320x4320
+  scipy.linalg.eigh: 5.9s
+  lambda=-3 degeneracy: 1080
+  SC6 site BC grid (2, 2, 2): proj=5.999966106096, dev_SC6=-0.000033893904
+  BCC8 site vertex (3.0, 3.0, 3.0) (surround=8): proj=15.397786657118, dev_BCC8=+7.397786657118
+  total wall time L=6: 6.0s
+  precision note: float64 dense eigh, |eigval - (-3)| tol 1e-6 for eigenspace membership; deviations reliable to ~1e-9..1e-10 based on eigh residuals (no exact-rational cross-check performed at this L).
+==============================================================================
+DENOMINATOR-DIVIDES-q(0) CHECK (L=3 only; q(0) external, from
+bcc_L3_charpoly_q0_factorization_results.txt)
+==============================================================================
+  q(0) = 458747319741925294080000000
+  q(0) prime factorization = {2: 39, 3: 7, 5: 7, 7: 2, 11: 1, 13: 1, 17: 1, 41: 1}
+
+  dev_SC6(L=3) = -49781/3166020
+    reduced denominator = 3166020
+    denominator factorization = {2: 2, 3: 3, 5: 1, 11: 1, 13: 1, 41: 1}
+    prime factors NOT in q(0)'s prime set: []
+    denominator | q(0) ?  True
+
+  dev_BCC8(L=3) = 496065103/125585460
+    reduced denominator = 125585460
+    denominator factorization = {2: 2, 3: 2, 5: 1, 7: 1, 11: 1, 13: 1, 17: 1, 41: 1}
+    prime factors NOT in q(0)'s prime set: []
+    denominator | q(0) ?  True
+==============================================================================
+DECAY LAW: SC6 (interior BC)
+==============================================================================
+    L=3: dev = -0.015723526699
+    L=4: dev = -0.007814530027
+    L=5: dev = -0.000067524402
+    L=6: dev = -0.000033893904
+
+  pairwise implied exponent alpha_local from |dev(L1)|/|dev(L2)| = (L2/L1)^alpha (assuming dev_inf ~ 0 baseline, crude local probe):
+    L=3->4: alpha_local = 2.430
+    L=4->5: alpha_local = 21.292
+    L=5->6: alpha_local = 3.780
+
+  least-squares fit dev(L) = dev_inf + c/L^alpha, alpha in {1,2}:
+    alpha=1: dev_inf=+0.0181896301  c=-0.1014715740  rms=1.253e-03  rel_rms=2.121e-01
+    alpha=2: dev_inf=+0.0061782533  c=-0.2003095029  rms=1.208e-03  rel_rms=2.044e-01
+
+  PREREGISTERED GATE (rel_rms <= 0.15):
+    alpha=1 PASS/FAIL: FAIL (rel_rms=2.121e-01)
+    alpha=2 PASS/FAIL: FAIL (rel_rms=2.044e-01)
+==============================================================================
+DECAY LAW: BCC8 (interior vertex)
+==============================================================================
+    L=3: dev = +3.950020193420
+    L=4: dev = +7.380206507996
+    L=5: dev = +7.389141719381
+    L=6: dev = +7.397786657118
+
+  pairwise implied exponent alpha_local from |dev(L1)|/|dev(L2)| = (L2/L1)^alpha (assuming dev_inf ~ 0 baseline, crude local probe):
+    L=3->4: alpha_local = -2.173
+    L=4->5: alpha_local = -0.005
+    L=5->6: alpha_local = -0.006
+
+  least-squares fit dev(L) = dev_inf + c/L^alpha, alpha in {1,2}:
+    alpha=1: dev_inf=+11.5057129835  c=-20.9533651117  rms=6.981e-01  rel_rms=1.069e-01
+    alpha=2: dev_inf=+9.1310542048  c=-43.1132592277  rms=5.767e-01  rel_rms=8.833e-02
+
+  PREREGISTERED GATE (rel_rms <= 0.15):
+    alpha=1 PASS/FAIL: PASS (rel_rms=1.069e-01)
+    alpha=2 PASS/FAIL: PASS (rel_rms=8.833e-02)
+==============================================================================
+ALPHA-VERDICT NUMBERS: SC6 vs BCC8 side by side
+==============================================================================
+    L |          dev_SC6 |         dev_BCC8 |     |SC6-BCC8| | exact?
+  ----+------------------+------------------+----------------+-------
+    3 |    -0.0157235267 |    +3.9500201934 |   3.9657437201 | exact
+    4 |    -0.0078145300 |    +7.3802065080 |   7.3880210380 | exact
+    5 |    -0.0000675244 |    +7.3891417194 |   7.3892092438 | float
+    6 |    -0.0000338939 |    +7.3977866571 |   7.3978205510 | float
+
+  Reference constants (context, no unit-fixing performed):
+    alpha-dressing target scale         = 0.036
+    discrete-anchor/continuous-leak bracket = (2.62, 5.65)
+
+  Comparison of |SC6-BCC8| diff at each L against the two references:
+    L=3: diff=3.9657437201  diff/0.036=110.1595  in bracket (2.62, 5.65)? True
+    L=4: diff=7.3880210380  diff/0.036=205.2228  in bracket (2.62, 5.65)? False
+    L=5: diff=7.3892092438  diff/0.036=205.2558  in bracket (2.62, 5.65)? False
+    L=6: diff=7.3978205510  diff/0.036=205.4950  in bracket (2.62, 5.65)? False
+
+  extrapolated L->inf (alpha=1 fit): dev_SC6_inf=+0.0181896301, dev_BCC8_inf=+11.5057129835, |diff|=11.4875233535, diff/0.036=319.0979
+
+  extrapolated L->inf (alpha=2 fit): dev_SC6_inf=+0.0061782533, dev_BCC8_inf=+9.1310542048, |diff|=9.1248759515, diff/0.036=253.4688
+
+==============================================================================
+VERDICT
+==============================================================================
+  SENTINEL: PASS (L=3 and L=4 exact corner fractions reproduced exactly)
+
+  Preregistered expectation (i) power-law decay, exponent 1 or 2:
+    SC6:  alpha=1 FAIL, alpha=2 FAIL
+    BCC8: alpha=1 PASS, alpha=2 PASS
+
+  Preregistered expectation (ii) denominator | q(0) (L=3 only, external q(0)):
+    dev_SC6(L=3): PASS
+    dev_BCC8(L=3): PASS
+    (untestable at L=4,5,6 -- q(0) for those matrices was not computed
+     anywhere in this corpus; reported as CANNOT-DETERMINE for those L,
+     not assumed PASS or FAIL.)
+
+  Raw comparison numbers: see 'ALPHA-VERDICT NUMBERS' table above.
+
+  Honest assessment:
+  This script measures two DIFFERENT observer-site types (interior body-
+  center vs interior integer vertex) inside the SAME finite BCC tetrahedral
+  complex used by the solved corner specimen. The site-type choice for
+  'BCC 8(+1) unit cell' is UNDER-SPECIFIED in the corpus (Fano-SC doc, v417
+  collar-reading paragraph): this script reads it as 'the corner atoms of
+  the conventional BCC unit cell', giving graph_degree=8 at bulk. A viable
+  ALTERNATIVE reading -- 8 nearest + 6 next-nearest neighbours of a true
+  3D BCC Bravais lattice (coordination shells 8 and 14), or a genuinely
+  separate simple-cubic-only tetrahedral complex analogous to the BCC one
+  -- was NOT built here; that would require a different simplicial complex
+  from scratch, not a relabelling of the existing one, and is out of scope
+  for this run. So the BCC8 numbers above answer 'what does the flat-band
+  projector look like at an interior corner-vertex of this complex', which
+  is a well-defined and reproducible question, but it is one of several
+  possible operationalizations of the corpus's 'BCC 8(+1)' phrase.
+  The magnitude of dev_SC6 (order 1e-5 to 1e-2) is far below the 0.036
+  alpha-dressing target scale and far below the [2.62,5.65] discrete/
+  continuous leak bracket reported elsewhere in the corpus for a DIFFERENT
+  quantity (SO(16)-random-conjugation off-diagonal leakage in the Fano
+  observer algebra, not this lattice projector). dev_BCC8 is order 1, not
+  order 1e-2 to 1e-3 -- structurally a different regime from dev_SC6, not
+  a small boundary correction. No normalization was applied to force
+  agreement with either reference; the numbers are simply reported side
+  by side as instructed, and they do not obviously coincide.
+
+  IMPORTANT CAVEAT on dev_BCC8, found empirically during this run (see
+  'second interior vertex' checks under BULK OBSERVER (exact), L=4 above):
+  unlike the corner site (guaranteed identical across all 8 corners by the
+  cube's full point-group symmetry) and unlike the L=3/L=4 Center-shell BC
+  (identical across the tested pairs at both L), the interior INTEGER-
+  VERTEX deviation is NOT pointwise uniform across the interior at L=4:
+  vertex (2,2,2) [exact geometric center, L even] gives dev_BCC8=+7.3802,
+  vertex (1,1,1) [off-center] gives dev_BCC8=+3.9623 -- a large difference,
+  not a small correction. This means the BCC8 point chosen by this script's
+  rule (v0 = L//2 on each axis) is an EXACT geometric center only for even
+  L (4, 6) and an off-center point for odd L (3, 5) -- so the apparent jump
+  in the BCC8 decay series between L=3 (3.9500, off-center-type point) and
+  L=4 (7.3802, center-type point) is at least partly a PARITY / SITE-CHOICE
+  ARTIFACT, not purely a finite-size decay effect. The plateau at L=5,6
+  (7.3891, 7.3978, both off-center-type since v0=L//2 gives (2,2,2) at L=5
+  with true center 2.5, and (3,3,3) at L=6 with true center 3.0 exact) is
+  therefore a MIX of center-type (L=4,6) and off-center-type (L=3,5) points,
+  and the BCC8 decay-law PASS above should be read as CANNOT-FULLY-TRUST:
+  the underlying vertex-deviation field is not translation-invariant in the
+  bulk the way the corner-deviation field is guaranteed to be by symmetry,
+  so a clean L->infinity extrapolation from a single wandering site is not
+  well-posed without first mapping out that field's spatial structure --
+  which is beyond this run's scope. The SC6 (BC) deviation did NOT show
+  this problem (both L=3 and L=4 Center-BC pairs tested identical), so the
+  SC6 decay-law result is on firmer ground than the BCC8 one.
+
+Total wall time: 25.8s
+
+=== DONE ===
