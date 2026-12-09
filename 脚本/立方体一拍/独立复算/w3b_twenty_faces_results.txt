@@ -1,0 +1,41 @@
+nnz T_a: [18, 18, 18]  T_{-a}==T_a^T: True  nnz T0: 120  T0 symmetric: True
+== U10 ==
+Gamma T_a Gamma == -T_a (a=x,y,z, integer exact): True | Gamma T0 Gamma == T0: True
+  => H(z) := T0 + sum(T_a z_a + T_a^T / z_a): Gamma H(z) Gamma = H(-z) identically, i.e. Gamma H(k) Gamma = H(k+(pi,pi,pi)) for all k
+  symbolic Laurent check Gamma H(z) Gamma - H(-z) == 0: True
+== Z ==
+commutant system (2800, 400): rank mod p = 398 => dim commutant over Q <= 2
+Z (rationalised, exact) is involution commuting with all 7 generators: True ; trace Z = 0
+Z restricted to bc faces = (sign) * swap_p, sign = 1 ; Z mixes bc and corner faces: False
+convention fixed: Z|bc = -swap_p
+Gamma Z Gamma == -Z: True
+48 face permutations commute with H(0): True | with Z: True | with T0: True
+sanity: vector rep -> {'T1u': 1} ; xyz function -> {'A2u': 1}
+Gamma transforms as: P_g Gamma P_g^T = chi Gamma with chi -> {'A2u': 1}
+== U8 ==
+charpoly H(0) = (lambda - 3)*(lambda + 1)**5*(lambda + 3)**6*(lambda**2 - 14*lambda + 21)*(lambda**2 - 2*lambda - 7)**3
+  E=3  Z=+1  dim=1  weight bc=1 (1.0000) corner=0  | irreps of ker lambda - 3 in this Z block: {'A2u': 1}
+  E=-1  Z=-1  dim=5  weight bc=5 (5.0000) corner=0  | irreps of ker lambda + 1 in this Z block: {'Eg': 1, 'T1u': 1}
+  E=-3  Z=+1  dim=3  weight bc=2 (2.0000) corner=1  | irreps of ker lambda + 3 in this Z block: {'A2u': 1, 'Eu': 1}
+  E=-3  Z=-1  dim=3  weight bc=0 (0.0000) corner=3  | irreps of ker lambda + 3 in this Z block: {'T1u': 1}
+  E=7 - 2*sqrt(7)  Z=-1  dim=1  weight bc=sqrt(7)/14 + 1/2 (0.6890) corner=1/2 - sqrt(7)/14  | irreps of ker lambda**2 - 14*lambda + 21 in this Z block: {'A1g': 2}
+  E=2*sqrt(7) + 7  Z=-1  dim=1  weight bc=1/2 - sqrt(7)/14 (0.3110) corner=sqrt(7)/14 + 1/2  | irreps of ker lambda**2 - 14*lambda + 21 in this Z block: {'A1g': 2}
+  E=1 - 2*sqrt(2)  Z=+1  dim=3  weight bc=3/2 (1.5000) corner=3/2  | irreps of ker lambda**2 - 2*lambda - 7 in this Z block: {'T2g': 2}
+  E=1 + 2*sqrt(2)  Z=+1  dim=3  weight bc=3/2 (1.5000) corner=3/2  | irreps of ker lambda**2 - 2*lambda - 7 in this Z block: {'T2g': 2}
+Z=-1 block total: {'Eg': 1, 'T1u': 2, 'A1g': 2}
+Z=+1 block total: {'A2u': 2, 'Eu': 1, 'T2g': 2}
+(Z=-1 block) (x) A2u == (Z=+1 block): True
+irreps common to both blocks (additive reading): set() ; additive difference Z(+1)-Z(-1): {'A2u': 2, 'A1g': -2, 'Eg': -1, 'Eu': 1, 'T2g': 2, 'T1u': -2}
+  bc 12: 对角线和·前后偶: invariant True  -> {'A1g': 1, 'Eg': 1}
+  bc 12: 对角线和·前后奇: invariant True  -> {'T1u': 1}
+  bc 12: 对角线差·前后偶: invariant True  -> {'A2u': 1, 'Eu': 1}
+  bc 12: 对角线差·前后奇: invariant True  -> {'T2g': 1}
+  corner faces 8 -> {'A1g': 1, 'A2u': 1, 'T1u': 1, 'T2g': 1}
+  bc faces 12 -> {'A1g': 1, 'A2u': 1, 'Eg': 1, 'Eu': 1, 'T1u': 1, 'T2g': 1}
+== U9 ==
+P'_a idempotent: [True, True, True]  ranks [2, 2, 2]
+P'x P'y P'x == (1/9) P'x ? True  P'x P'z P'x == (1/9)P'x ? True  P'y P'z P'y == P'y/9 ? True
+Tr(P'x P'y P'z) = 2/27 ; Tr(P'x P'z P'y) = 2/27
+P'x P'y P'z P'x == (1/27) P'x  (loop map = scalar*identity on range => holonomy trivial): True  ; == -(1/27)P'x: False
+three-of-four body diagonals, any choice/orientation, Tr(P1P2P3 (x) I2) values: {-2/27}
+  body-diag model sum spectrum (each x2 after (x)R^2): {1/3: 1, 4/3: 2}  | sum P'_a nonzero spectrum: {5/3: 2, 2/3: 4}

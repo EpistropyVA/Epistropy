@@ -1,0 +1,98 @@
+faces: 20  bc-faces: 12  pure-corner faces: 8
+nnz(T_i): [18, 18, 18]  nnz(T0): 120  row sums T0: [6]
+T_i support rows/cols restricted to pure-corner faces only: False
+== C10 ==
+axis x: T^2=0 True; T T^T T = 9T True; D(z)^3-D(z)==0 (Laurent in z=e^ik) True; tr D^2 = 4; rank(T+T^T)=4
+   charpoly(3*D(k=0)) = lambda**16*(lambda - 3)**2*(lambda + 3)**2
+axis y: T^2=0 True; T T^T T = 9T True; D(z)^3-D(z)==0 (Laurent in z=e^ik) True; tr D^2 = 4; rank(T+T^T)=4
+   charpoly(3*D(k=0)) = lambda**16*(lambda - 3)**2*(lambda + 3)**2
+axis z: T^2=0 True; T T^T T = 9T True; D(z)^3-D(z)==0 (Laurent in z=e^ik) True; tr D^2 = 4; rank(T+T^T)=4
+   charpoly(3*D(k=0)) = lambda**16*(lambda - 3)**2*(lambda + 3)**2
+exp(-i th D) = I + (cos th -1)D^2 - i sin th D ; max dev over 20 random (a,k,th): 5.55e-16 ; spectrum {0x16,+1x2,-1x2} at all 20 random k: True
+== C11 / N2 ==
+charpoly(9*(P'x+P'y+P'z)) = lam**14*(lam - 15)**2*(lam - 6)**4
+  P'_x: idempotent True, rank 2
+  P'_y: idempotent True, rank 2
+  P'_z: idempotent True, rank 2
+  pairwise products P'_a P'_b zero?  [False, False, False]  commute?  [False, False, False]
+  reference model: three tetrahedral-line projectors, spectrum: {1/3: 1, 4/3: 2} (each x2 after (x)R^2)
+  tr(P'_a P'_b), a!=b: [2/9, 2/9, 2/9]  (tetrahedral-lines(x)R^2 model would give 2*(1/9)=2/9)
+  charpoly(9*sum T_a T_a^T) = lam**14*(lam - 15)**2*(lam - 6)**4
+== C12 ==
+charpoly(H(0)) = (lam - 3)*(lam + 1)**5*(lam + 3)**6*(lam**2 - 14*lam + 21)*(lam**2 - 2*lam - 7)**3
+commutant: smallest singular values of the 2800x400 system: [0.95494666, 0.95494666, 0.0, 0.0]
+Z entries (distinct): [-1, -1/2, 0, 1/2]  Z^2==I: True  trace: 0
+Z commutes with all 7 generators (exact): True
+rank mod 1000003 of commutant system: 398 => nullity over Q <= 2 (and >=2 since I, Z exhibited)
+dim ker(H0+1) = 5
+charpoly K(u) on quintet = -lam*(3*lam**4 - 2*lam**2*ux**2 - 2*lam**2*uy**2 - 2*lam**2*uz**2 + ux**2*uy**2 + ux**2*uz**2 + uy**2*uz**2)/3
+  == -lam*(lam^4 - tr(C)lam^2 + det(C)), C = compression of diag(u^2) to (111)-perp [tr=2/3 sum u^2, det=1/3 e2(u^2)]: True
+  compression C: trace 2*(ux**2 + uy**2 + uz**2)/3  det (ux**2*uy**2 + ux**2*uz**2 + uy**2*uz**2)/3
+dim{M 5x5 : {M,K(e_i)}=0 for i=x,y,z} = 1
+   charpoly of the anticommuting M: (lam - 1)**3*(lam + 1)**2  rank 5
+Z on quintet: Z N == +N: False  Z N == -N: True (sign of Z as produced by SVD; fixed in C14 below)
+charpoly(H(pi,pi,pi)) = (lam - 3)*(lam + 1)**5*(lam + 3)**6*(lam**2 - 14*lam + 21)*(lam**2 - 2*lam - 7)**3
+   H(pi) level E=-3 mult 6: Z = +1 on it: False; Z = -1 on it: False
+   H(pi) level E=-1 mult 5: Z = +1 on it: True; Z = -1 on it: False
+   k=pi*(0, 0, 0): Z(svd-sign)=+1 block [(-3.0, 3), (-1.82843, 3), (3.0, 1), (3.82843, 3)] | -1 block [(-3.0, 3), (-1.0, 5), (1.7085, 1), (12.2915, 1)]
+   k=pi*(0, 0, 1): Z(svd-sign)=+1 block [(-3.0, 3), (-1.82843, 2), (-1.0, 1), (1.0, 1), (3.82843, 2), (5.0, 1)] | -1 block [(-3.0, 3), (-1.82843, 1), (-1.0, 3), (1.5359, 1), (3.82843, 1), (8.4641, 1)]
+   k=pi*(0, 1, 0): Z(svd-sign)=+1 block [(-3.0, 3), (-1.82843, 2), (-1.0, 1), (1.0, 1), (3.82843, 2), (5.0, 1)] | -1 block [(-3.0, 3), (-1.82843, 1), (-1.0, 3), (1.5359, 1), (3.82843, 1), (8.4641, 1)]
+   k=pi*(0, 1, 1): Z(svd-sign)=+1 block [(-3.0, 3), (-1.82843, 1), (-1.0, 3), (1.5359, 1), (3.82843, 1), (8.4641, 1)] | -1 block [(-3.0, 3), (-1.82843, 2), (-1.0, 1), (1.0, 1), (3.82843, 2), (5.0, 1)]
+   k=pi*(1, 0, 0): Z(svd-sign)=+1 block [(-3.0, 3), (-1.82843, 2), (-1.0, 1), (1.0, 1), (3.82843, 2), (5.0, 1)] | -1 block [(-3.0, 3), (-1.82843, 1), (-1.0, 3), (1.5359, 1), (3.82843, 1), (8.4641, 1)]
+   k=pi*(1, 0, 1): Z(svd-sign)=+1 block [(-3.0, 3), (-1.82843, 1), (-1.0, 3), (1.5359, 1), (3.82843, 1), (8.4641, 1)] | -1 block [(-3.0, 3), (-1.82843, 2), (-1.0, 1), (1.0, 1), (3.82843, 2), (5.0, 1)]
+   k=pi*(1, 1, 0): Z(svd-sign)=+1 block [(-3.0, 3), (-1.82843, 1), (-1.0, 3), (1.5359, 1), (3.82843, 1), (8.4641, 1)] | -1 block [(-3.0, 3), (-1.82843, 2), (-1.0, 1), (1.0, 1), (3.82843, 2), (5.0, 1)]
+   k=pi*(1, 1, 1): Z(svd-sign)=+1 block [(-3.0, 3), (-1.0, 5), (1.7085, 1), (12.2915, 1)] | -1 block [(-3.0, 3), (-1.82843, 3), (3.0, 1), (3.82843, 3)]
+== C14 ==
+Z[bc,corner] == 0: True ; Z[bc,bc] == +swap_p: False ; == -swap_p: True
+Z (C14 sign) on pure-corner faces: entries [-1/2, 0, 1/2] ; is it a signed permutation: False
+   Z on corner faces (p, omitted corner) -> sign (p', omitted'):
+      ((0, (1, 1, 0)), '->', 0, (1, (1, 1, 1)))
+      ((0, (1, 0, 1)), '->', 0, (1, (1, 1, 1)))
+      ((0, (0, 1, 1)), '->', 0, (1, (1, 1, 1)))
+      ((0, (0, 0, 0)), '->', 0, (1, (1, 1, 1)))
+      ((1, (1, 1, 1)), '->', 0, (0, (1, 1, 0)))
+      ((1, (1, 0, 0)), '->', 0, (0, (1, 1, 0)))
+      ((1, (0, 1, 0)), '->', 0, (0, (1, 1, 0)))
+      ((1, (0, 0, 1)), '->', 0, (0, (1, 1, 0)))
+quintet in Z(C14) = -1: True  ; = +1: False
+quintet supported on bc-faces only: True ; p-symmetric (swap N == N): True ; orthogonal to constant: True
+'3' vectors are E=-1 eigenvectors: True ; '2' vectors: True ; norms: [1, 1, 1, 1, 1]
+K(u) 2x3 block <2|K|3> = [[-sqrt(2)*I*ux/2, sqrt(2)*I*uy/2, 0], [-sqrt(6)*I*ux/6, -sqrt(6)*I*uy/6, sqrt(6)*I*uz/3]]
+   = c * E2*diag(u) with c = -I : True ; |c| = 1
+   3-3 block zero: True ; 2-2 block zero: True
+   grading (+1 on '2', -1 on '3') anticommutes with all P K(e_i) P: True
+== C15 ==
+all 48 commute with H(0): True ; with Z: True ; with T0: True
+class sizes: {('E', 1): 1, ('C2', -1): 3, ('C2', 1): 3, ('E', -1): 1, ("C2'", -1): 6, ('C4', 1): 6, ("C2'", 1): 6, ('C4', -1): 6, ('C3', 1): 8, ('C3', -1): 8}
+sanity: vector rep decomposes as {'T1u': 1.0} ; pseudoscalar det as {'A1u': 1.0}
+  Z=-1  E=-3.000000  dim=3.000000  -> {'T1u': 1.0}   weight on corner faces 3.000000 / bc faces -0.000000
+  Z=-1  E=-1.000000  dim=5.000000  -> {'Eg': 1.0, 'T1u': 1.0}   weight on corner faces 0.000000 / bc faces 5.000000
+  Z=-1  E=+1.708497  dim=1.000000  -> {'A1g': 1.0}   weight on corner faces 0.311018 / bc faces 0.688982
+  Z=-1  E=+12.291503  dim=1.000000  -> {'A1g': 1.0}   weight on corner faces 0.688982 / bc faces 0.311018
+  Z=+1  E=-3.000000  dim=3.000000  -> {'A2u': 1.0, 'Eu': 1.0}   weight on corner faces 1.000000 / bc faces 2.000000
+  Z=+1  E=-1.828427  dim=3.000000  -> {'T2g': 1.0}   weight on corner faces 1.500000 / bc faces 1.500000
+  Z=+1  E=+3.000000  dim=1.000000  -> {'A2u': 1.0}   weight on corner faces 0.000000 / bc faces 1.000000
+  Z=+1  E=+3.828427  dim=3.000000  -> {'T2g': 1.0}   weight on corner faces 1.500000 / bc faces 1.500000
+  20-dim total: {'A1g': 2.0, 'A2u': 2.0, 'Eg': 1.0, 'Eu': 1.0, 'T1u': 2.0, 'T2g': 2.0}
+  bc-face 12-dim: {'A1g': 1.0, 'A2u': 1.0, 'Eg': 1.0, 'Eu': 1.0, 'T1u': 1.0, 'T2g': 1.0}  corner-face 8-dim: {'A1g': 1.0, 'A2u': 1.0, 'T1u': 1.0, 'T2g': 1.0}
+== N1 ==
+theta=pi/2, k=0: (phase, degeneracy, max|P(-iU^dag dU/dk_a)P|):
+     (-2.875149, 1, '3.72e-16')
+     (-1.570796, 3, '4.27e-16')
+     (-0.853875, 1, '2.83e-16')
+     (-0.450478, 1, '4.60e-17')
+     (-0.0, 8, '2.32e-17')
+     (0.450478, 1, '1.35e-16')
+     (0.853875, 1, '6.18e-17')
+     (1.570796, 3, '4.00e-16')
+     (2.875149, 1, '1.99e-16')
+   k=(0.3, 0.0, 0.0): max|phase(k)-phase(0)| (sorted) = 0.034644
+   k=(0.3, 0.3, 0.0): max|phase(k)-phase(0)| (sorted) = 0.067486
+   k=(0.3, 0.3, 0.3): max|phase(k)-phase(0)| (sorted) = 0.098734
+   k=(1.0, 0.7, 0.2): max|phase(k)-phase(0)| (sorted) = 0.349452
+   k=(3.142, 3.142, 3.142): max|phase(k)-phase(0)| (sorted) = 0.000000
+   finite-difference: |k|~0.01: max phase shift = 6.505e-05  (ratio to eps: 6.505e-03)
+   finite-difference: |k|~0.001: max phase shift = 6.505e-07  (ratio to eps: 6.505e-04)
+   [extra] theta=0.3: levels (phase,deg,max slope-matrix entry): [(-0.698435, 1, '8.35e-17'), (-0.3, 3, '2.10e-16'), (-0.106611, 1, '7.85e-17'), (-0.094954, 1, '4.46e-17'), (-0.0, 8, '9.27e-18'), (0.094954, 1, '4.15e-17'), (0.106611, 1, '2.16e-16'), (0.3, 3, '8.73e-17'), (0.698435, 1, '6.33e-17')]
+   [extra] theta=1.0: levels (phase,deg,max slope-matrix entry): [(-2.271926, 1, '1.82e-16'), (-1.0, 3, '1.97e-16'), (-0.435209, 1, '6.37e-17'), (-0.292865, 1, '7.33e-17'), (-0.0, 8, '2.36e-17'), (0.292865, 1, '8.26e-17'), (0.435209, 1, '6.97e-17'), (1.0, 3, '1.64e-16'), (2.271926, 1, '6.53e-17')]
+   [extra] theta=2.0: levels (phase,deg,max slope-matrix entry): [(-2.176011, 1, '9.41e-16'), (-2.0, 3, '4.09e-16'), (-1.313405, 1, '2.42e-16'), (-0.579421, 1, '1.00e-16'), (-0.0, 8, '2.60e-17'), (0.579421, 1, '5.78e-17'), (1.313405, 1, '2.48e-16'), (2.0, 3, '3.68e-15'), (2.176011, 1, '3.09e-15')]

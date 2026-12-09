@@ -1,0 +1,45 @@
+== C13 ==
+L_i^2 = -I: True ; anticommute: True
+L_i agrees with independent monomial product g_i * e_b: True
+omega^2 = +I: True ; omega commutes with L_i: [True, True, True]
+omega e_b = sign * e_{b+111}: True {'000': 1, '001': -1, '010': 1, '011': -1, '100': -1, '101': 1, '110': -1, '111': 1}
+rank P(omega=+1), P(omega=-1): 4 4
+L3 = -L1L2 on omega=+1: True ; L3 = +L1L2 on omega=-1: True
+Gamma anticommutes with L_i: [True, True, True] ; with omega: True
+exp(L_i th)=cos+L_i sin (numeric, th=0.37): True
+  order xyz (parity +1): commutes with omega True; (U+U^T)/2 = (cxcycz + e*sxsysz) on block: omega=+1 -> e=1, omega=-1 -> e=-1
+  order xzy (parity -1): commutes with omega True; (U+U^T)/2 = (cxcycz + e*sxsysz) on block: omega=+1 -> e=-1, omega=-1 -> e=1
+  order yxz (parity -1): commutes with omega True; (U+U^T)/2 = (cxcycz + e*sxsysz) on block: omega=+1 -> e=-1, omega=-1 -> e=1
+  order yzx (parity +1): commutes with omega True; (U+U^T)/2 = (cxcycz + e*sxsysz) on block: omega=+1 -> e=1, omega=-1 -> e=-1
+  order zxy (parity +1): commutes with omega True; (U+U^T)/2 = (cxcycz + e*sxsysz) on block: omega=+1 -> e=1, omega=-1 -> e=-1
+  order zyx (parity -1): commutes with omega True; (U+U^T)/2 = (cxcycz + e*sxsysz) on block: omega=+1 -> e=-1, omega=-1 -> e=1
+  U U^T = I (orthogonal): True
+== C2 (redo with proper reduction) ==
+every entry of sum vv^T - 2(I-nn^T) is divisible by (|n|^2-1): True ; explicit: residual = 2*n1*n2*(n1**2 + n2**2 + n3**2 + n4**2 - 1)
+in an orthonormal 3-frame of n-perp for n=(2,3,6,0)/7: sum =  [[2, 0, 0], [0, 2, 0], [0, 0, 2]]
+== extras ==
+N2 triple invariant tr(P'x P'y P'z) = 2/27  ; three-tetrahedral-lines(x)R^2 model: 2*(-1/3)^3 = -2/27  ; three lines with mutual cos +1/3 (x)R^2:  2/27
+   nonzero spectrum of P'_x P'_y P'_x (cos^2 of principal angles): {1/9: 2}
+   nonzero spectrum of P'_x P'_z P'_x (cos^2 of principal angles): {1/9: 2}
+   nonzero spectrum of P'_y P'_z P'_y (cos^2 of principal angles): {1/9: 2}
+J T_a J = T_a^T: True  => U(-k) = J U(k) J for any word in exp(-i th D_a): spectrum even in k
+   level phase -2.875149 (deg 1): J restricted eigenvalues [-1.0]
+   level phase -1.570796 (deg 3): J restricted eigenvalues [1.0, 1.0, 1.0]
+   level phase -0.853875 (deg 1): J restricted eigenvalues [1.0]
+   level phase -0.450478 (deg 1): J restricted eigenvalues [1.0]
+   level phase -0.000000 (deg 8): J restricted eigenvalues [-1.0, -1.0, -1.0, -1.0, 1.0, 1.0, 1.0, 1.0]
+   level phase +0.450478 (deg 1): J restricted eigenvalues [-1.0]
+   level phase +0.853875 (deg 1): J restricted eigenvalues [-1.0]
+   level phase +1.570796 (deg 3): J restricted eigenvalues [-1.0, -1.0, -1.0]
+   level phase +2.875149 (deg 1): J restricted eigenvalues [1.0]
+   dim of common kernel of the six letters (flat band of U for all k): 8
+   2*Z on the 8 pure-corner faces (C14 sign; rows/cols = tet0 faces x4, tet1 faces x4):
+       [0, 0, 0, 0, -1, -1, -1, 1]
+       [0, 0, 0, 0, -1, -1, 1, -1]
+       [0, 0, 0, 0, -1, 1, -1, -1]
+       [0, 0, 0, 0, 1, -1, -1, -1]
+       [-1, -1, -1, 1, 0, 0, 0, 0]
+       [-1, -1, 1, -1, 0, 0, 0, 0]
+       [-1, 1, -1, -1, 0, 0, 0, 0]
+       [1, -1, -1, -1, 0, 0, 0, 0]
+   trace of Z on corner faces: 0.0 ; on bc faces: 0.0

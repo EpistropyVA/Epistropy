@@ -1,0 +1,70 @@
+== C1 ==
+8 steps projected == cube 8 vertices (+-1/2)^3: True count 8
+80 steps -> distinct projected points: 65
+all projected points inside RD{|xi|+|xj|<=2}: True ; 14 RD vertices all present: True
+each of 14 is uniquely maximal for its own functional: True
+len^2 histogram of the 14: {3: 8, 4: 6}
+scipy ConvexHull vertex count (cross-check): 14
+support h(100) = 2
+support h(110) = sqrt(2)
+support h(111) = sqrt(3)
+== C2 ==
+sum v v^T - 2(I-nn^T) == 0 on |n|=1 (4x4, symbolic): False
+B-frame (n=1/2): sum (Bv)(Bv)^T = [[2, 0, 0], [0, 2, 0], [0, 0, 2]]
+== C3 ==
+kappa4 = -12*q**2 + 2*q  roots: [0, 1/6]
+per-step weights by class (#nonzero coords -> weight): {3: {1/216}, 2: {1/54}, 1: {2/27}, 0: {8/27}}
+<x4>, <x2y2>: 1/3 1/9  <x4>==3<x2y2>: True
+<x6>,<x4y2>,<x2y2z2>: 1/3 1/9 1/27  isotropic needs 15:3:1 -> False
+== C4 ==
+multiset: (len^2, multiplicity) -> #distinct vectors: {(3/4, 2): 8, (0, 2): 1, (1, 1): 6}
+  from +-a_i: {3/4: 8}  from 16: {0: 2, 3/4: 8, 1: 6}
+equal weight <x4>, 3<x2y2>: 1/8 1/8
+mult x len^4: axis 6 diag 9  ratio 2/5 : 3/5
+  +-a_i only: <x4>=1/16, 3<x2y2>=3/16, isotropic4=False
+  16 only: <x4>=5/32, 3<x2y2>=3/32, isotropic4=False
+  all-axis symmetric check: True True
+== C5 ==
+H24 proj, dir 100: omega^2 = t**8/1105920 - t**4/192 + t**2/4 +O(t^9)
+H24 proj, dir 110: omega^2 = -t**6/11520 - t**4/192 + t**2/4 +O(t^9)
+H24 proj, dir 111: omega^2 = 11*t**8/13934592 - t**6/25920 - t**4/192 + t**2/4 +O(t^9)
+axis-6 only, dir 100: omega^2 = -t**6/4860 - t**4/54 + t**2/3 +O(t^7)
+axis-6 only, dir 110: omega^2 = -t**6/7776 - t**4/216 + t**2/3 +O(t^7)
+axis-6 only, dir 111: omega^2 = t**2/3 +O(t^7)
+  [variant: 22 nonzero steps] dir 100: omega^2 = -3*t**6/425920 - 5*t**4/968 + 3*t**2/11
+  [variant: 22 nonzero steps] dir 110: omega^2 = -13*t**6/127776 - 5*t**4/968 + 3*t**2/11
+  [variant: 22 nonzero steps] dir 111: omega^2 = -113*t**6/2299968 - 5*t**4/968 + 3*t**2/11
+== C6 ==
+sign patterns (e0,e1,e2,e3) with u^2+|n|^2==1: 6 [(1, 1, -1, -1), (1, -1, 1, -1), (1, -1, -1, 1), (-1, 1, 1, -1), (-1, 1, -1, 1), (-1, -1, 1, 1)]
+  order xyz (parity +1) -> pattern [(-1, 1, -1, 1)]
+  order xzy (parity -1) -> pattern [(1, -1, -1, 1)]
+  order yxz (parity -1) -> pattern [(1, 1, -1, -1)]
+  order yzx (parity +1) -> pattern [(-1, 1, 1, -1)]
+  order zxy (parity +1) -> pattern [(-1, -1, 1, 1)]
+  order zyx (parity -1) -> pattern [(1, -1, 1, -1)]
+6 orders give 6 distinct patterns == the 6 unitary patterns: True 6
+  (111), e0=+1: omega^2 = -t**4/144 - sqrt(3)*t**3/36 + t**2/4
+  (111), e0=-1: omega^2 = -t**4/144 + sqrt(3)*t**3/36 + t**2/4
+  (e0=-1 <-> even orders, e0=+1 <-> odd orders, see map above)
+== C7 ==
+palindrome xyz.zyx dir 100: per-beat omega^2 = t**2/4  imag-part of trace: 0
+palindrome xyz.zyx dir 110: per-beat omega^2 = -t**6/720 - t**4/48 + t**2/4  imag-part of trace: 0
+palindrome xyz.zyx dir 111: per-beat omega^2 = -t**6/1620 - t**4/36 + t**2/4  imag-part of trace: 0
+== C8 ==
+unitary (order 1234, symbolic): True
+order 1234 dir 100: omega^2 = -5*t**4/432 - 2*sqrt(3)*t**4/(2304*sqrt(3) - 2304*sqrt(3)*I) - 2*sqrt(3)*I*t**4/(2304*sqrt(3) - 2304*sqrt(3)*I) + 2*sqrt(3)*t**4/(-2304*sqrt(3) - 2304*sqrt(3)*I) - 2*sqrt(3)*I*t**4/(-2304*sqrt(3) - 2304*sqrt(3)*I) + t**2/3
+order 1234 dir 110: omega^2 = -t**4/216 + t**2/3
+order 1234 dir 111: omega^2 = -t**4/432 + t**3/54 + t**2/3
+order 1234 dir 312: omega^2 = -t**4/216 + sqrt(42)*t**3/294 + t**2/3
+leading k^2 coefficient over 24 orders (dir 312): {1/3}
+k^3-classes by (c3(111), c3(312)): #classes = 4  sizes = [8, 8, 4, 4]
+    (1/54, sqrt(42)/294) 8 ['1234', '1342', '2134', '2341', '3412', '3421', '4123', '4213']
+    (-1/54, -sqrt(42)/294) 8 ['1243', '1432', '2143', '2431', '3124', '3214', '4312', '4321']
+    (-1/54, sqrt(42)/294) 4 ['1324', '2413', '3241', '4132']
+    (1/54, -sqrt(42)/294) 4 ['1423', '2314', '3142', '4231']
+  by (111) alone: {1/54: 12, -1/54: 12}
+displacement-class Frobenius^2 shares (len^2 -> share), over all 24 orders: {((0, 1/27), (3/4, 4/9), (1, 14/27))}
+== C9 ==
+D D^dag (with A unitary) = m**2 + n**2 * I ? True
+charpoly(D) == (lam^2 - 2 n u lam + n^2+m^2)^2 : True | residual free symbols: set()
+  => with n^2+m^2=1: eigenvalues e^{+-i phi} (x2 each), cos phi = n*u; k=0: u=1, cos phi = n, sin phi = +-m -> phi = arcsin m (n>0 branch)

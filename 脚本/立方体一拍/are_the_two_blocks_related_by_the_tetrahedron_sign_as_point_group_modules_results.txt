@@ -1,0 +1,4 @@
+X1 PASS
+X2 PASS · 48 元逐个 R_g Γ R_g⁻¹ = χ_A₂u(g)·Γ
+X3 PASS · 48 元逐个 Tr(R_g E₊) = χ_A₂u(g)·Tr(R_g E₋)
+证伪臂（换成 A₁u）X3 成立: False （应为 False）
