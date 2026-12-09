@@ -1,0 +1,32 @@
+== U3 ==
+B rows orthonormal & orthogonal to 1: True
+H24 size 24 all |v|^2==1: True
+img(+-a_i): #distinct 8  == all 8 of (+-1/2)^3: True
+(+-1/2)^4 with 0 positive / 4 negative: #vectors 1  #distinct images 1  images: [('0', '0', '0')]
+(+-1/2)^4 with 1 positive / 3 negative: #vectors 4  #distinct images 4  images: [('-1/2', '-1/2', '1/2'), ('-1/2', '1/2', '-1/2'), ('1/2', '-1/2', '-1/2'), ('1/2', '1/2', '1/2')]
+(+-1/2)^4 with 2 positive / 2 negative: #vectors 6  #distinct images 6  images: [('-1', '0', '0'), ('0', '-1', '0'), ('0', '0', '-1'), ('0', '0', '1'), ('0', '1', '0'), ('1', '0', '0')]
+(+-1/2)^4 with 3 positive / 1 negative: #vectors 4  #distinct images 4  images: [('-1/2', '-1/2', '-1/2'), ('-1/2', '1/2', '1/2'), ('1/2', '-1/2', '1/2'), ('1/2', '1/2', '-1/2')]
+(+-1/2)^4 with 4 positive / 0 negative: #vectors 1  #distinct images 1  images: [('0', '0', '0')]
+3+1- images == img(+-a_i)? False ; (3+1-) U (1+3-) images == img(+-a_i)? True
+(3+1-) images subset of img(+a_i)? False  subset of img(-a_i)? True
+3D shadow multiset (len^2, multiplicity) -> #points: {('3/4', 2): 8, ('0', 2): 1, ('1', 1): 6}
+h^2+|dx|^2==1 for all 24: True  (h, |dx|^2) -> count: {('0.5', '3/4'): 4, ('-0.5', '3/4'): 4, ('1', '0'): 1, ('1/2', '3/4'): 4, ('0', '1'): 6, ('-1/2', '3/4'): 4, ('-1', '0'): 1}
+== U1 ==
+A  +-a_i proj (8): #pts 8 #hull-vertices 8 len^2 hist {'3/4': 8} #facets 6
+   support (100):(110):(111) = 1/2 : sqrt(2)/2 : sqrt(3)/2  | inradius(min over ALL facets) = 1/2  | distinct facet distances [1/2]
+   min over facets == min over sampled-free check: contains ball? all facet dist >= r: True by construction; centrally symmetric: True
+B  {-1,0,1}^4\0 proj (80): #pts 65 #hull-vertices 14 len^2 hist {'3': 8, '4': 6} #facets 12
+   support (100):(110):(111) = 2 : sqrt(2) : sqrt(3)  | inradius(min over ALL facets) = sqrt(2)  | distinct facet distances [sqrt(2)]
+   min over facets == min over sampled-free check: contains ball? all facet dist >= r: True by construction; centrally symmetric: True
+C  SC axial 6: #pts 6 #hull-vertices 6 len^2 hist {'1': 6} #facets 8
+   support (100):(110):(111) = 1 : sqrt(2)/2 : sqrt(3)/3  | inradius(min over ALL facets) = sqrt(3)/3  | distinct facet distances [sqrt(3)/3]
+   min over facets == min over sampled-free check: contains ball? all facet dist >= r: True by construction; centrally symmetric: True
+D  SC 26: #pts 26 #hull-vertices 8 len^2 hist {'3': 8} #facets 6
+   support (100):(110):(111) = 1 : sqrt(2) : sqrt(3)  | inradius(min over ALL facets) = 1  | distinct facet distances [1]
+   min over facets == min over sampled-free check: contains ball? all facet dist >= r: True by construction; centrally symmetric: True
+== U4 ==
+q=1/6: <x6>,<x4y2>,<x2y2z2> = 1/3 1/9 1/27  | <x4>, 3<x2y2> = 1/3 1/3
+kappa4(q) = -12*q**2 + 2*q  roots [0, 1/6]
+per-step weights (move 0,1,2,3 axes): ['8/27', '2/27', '1/54', '1/216']
+uniform sphere <x6>:<x4y2>:<x2y2z2> = 1/7 1/35 1/105  ratio 15 : 3 : 1
+q=1/6 ratio 9 : 3 : 1  -> isotropic? False

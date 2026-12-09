@@ -1,0 +1,2 @@
+V1 PASS · V2 PASS
+证伪臂（Γ 换成反演置换）恒等式: False （应为 False）

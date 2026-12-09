@@ -1,0 +1,35 @@
+== U5a ==
+xyz : u = -sin(k_x/2)*sin(k_y/2)*sin(k_z/2) + cos(k_x/2)*cos(k_y/2)*cos(k_z/2) | along x-axis u = cos(k_x/2) | det U = 1
+xzy : u = sin(k_x/2)*sin(k_y/2)*sin(k_z/2) + cos(k_x/2)*cos(k_y/2)*cos(k_z/2) | along x-axis u = cos(k_x/2) | det U = 1
+yxz : u = sin(k_x/2)*sin(k_y/2)*sin(k_z/2) + cos(k_x/2)*cos(k_y/2)*cos(k_z/2) | along x-axis u = cos(k_x/2) | det U = 1
+yzx : u = -sin(k_x/2)*sin(k_y/2)*sin(k_z/2) + cos(k_x/2)*cos(k_y/2)*cos(k_z/2) | along x-axis u = cos(k_x/2) | det U = 1
+zxy : u = -sin(k_x/2)*sin(k_y/2)*sin(k_z/2) + cos(k_x/2)*cos(k_y/2)*cos(k_z/2) | along x-axis u = cos(k_x/2) | det U = 1
+zyx : u = sin(k_x/2)*sin(k_y/2)*sin(k_z/2) + cos(k_x/2)*cos(k_y/2)*cos(k_z/2) | along x-axis u = cos(k_x/2) | det U = 1
+== U5b ==
+eps0=1: phi^2 = -a*b*c*epsilon**3/4 + epsilon**4*(-a**2*b**2/48 - a**2*c**2/48 - a**2*mu**2/12 - b**2*c**2/48 - b**2*mu**2/12 - c**2*mu**2/12 + mu**4/3) + epsilon**2*(a**2/4 + b**2/4 + c**2/4 + mu**2)
+eps0=-1: phi^2 = a*b*c*epsilon**3/4 + epsilon**4*(-a**2*b**2/48 - a**2*c**2/48 - a**2*mu**2/12 - b**2*c**2/48 - b**2*mu**2/12 - c**2*mu**2/12 + mu**4/3) + epsilon**2*(a**2/4 + b**2/4 + c**2/4 + mu**2)
+  (eps scales both m and k: phi^2 = m^2 + |k|^2/4 + O(3) ; the eps^3 term is the +-k_xk_yk_z/4 chirality term)
+  numeric phi^2 = 5.85081375413e-5  m^2+k^2/4 = 5.85000000000e-5
+== U5c ==
+Tr V(k) - Tr V(-k) == 0 (exact, symbolic direction): True
+V(-k) == V(k)^dagger (exact): True
+det V == 1: True
+  per-beat omega^2 t^2 coeff: (a**2 + b**2 + c**2)/3
+  per-beat omega^2 t^3 coeff: 0
+  per-beat omega^2 t^4 coeff: -(2*a**4 + 3*a**3*b + a**2*b**2 + a**2*c**2 - 3*a*b**3 - 9*a*b*c**2 + 5*b**4 - 2*b**2*c**2 + 5*c**4)/108
+  forward 1234 alone: t^2 coeff (a**2 + b**2 + c**2)/3 | t^3 coeff sqrt(3)*b*(a**2 - b**2 + c**2)/18
+xyz.zyx: V(-k)==V(k)^dag: True
+== U6 ==
+even-weight 4 points closed under product (up to sign): True  squares: [1, -1, -1, -1]
+   e_011 e_101 = -1 e_110
+   e_011 e_110 = +1 e_101
+   e_101 e_110 = -1 e_011
+sign function associative: True
+== U7 ==
+cubic Christoffel == diag(u) P_E diag(u) entrywise  => [{c11: 2/3, c12: -1/3, c44: 0}]
+  bulk modulus (c11+2c12)/3 = 0 ; c11-c12 = 1 ; c44 = 0
+  charpoly(G) = -lambda*(3*lambda**2 - 2*lambda*u_x**2 - 2*lambda*u_y**2 - 2*lambda*u_z**2 + u_x**2*u_y**2 + u_x**2*u_z**2 + u_y**2*u_z**2)/3
+== U11 ==
+m=1: cos phi = n*u =  0 * u  => phi = pi/2 for every k
+E = hbar*(pi/2)/t_P ; E/(M_P c^2) = pi/2
+r_s = reduced Compton hbar/(Mc): M/M_P = [sqrt(2)/2] | r_s = h/(Mc): M/M_P = [sqrt(pi)]
