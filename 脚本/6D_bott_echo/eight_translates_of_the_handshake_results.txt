@@ -1,0 +1,18 @@
+  [PASS] liveness: 56 triples on the 8 points
+  [PASS] W1 Fano translates cover every triple exactly once
+  [PASS] W2 twin translates cover every triple exactly once -- {1: 56}
+  [PASS] W3 translates of T cover every triple exactly twice
+  [MEASURED] control: 8 translates of one triangle {1,2,3} -- 8 distinct triangles, multiplicities {1: 8}
+  [PASS] W3 every pair of copies shares exactly 2 faces -- Counter({2: 28})
+  [PASS] W4 the eight fundamental classes sum to zero in C2(F2)
+  [PASS] W4 the eight classes span rank 7 (exactly one relation) -- rank 7
+  [PASS] W5 copy b's hole (link of its virtual origin b) is filled by exactly the copy b^1 -- [(0, [1]), (1, [0]), (2, [3]), (3, [2]), (4, [5]), (5, [4]), (6, [7]), (7, [6])]
+  [MEASURED] W6 T ∩ (T+111) -- [['001', '010', '100'], ['011', '101', '110']]
+  [MEASURED] W6 T ∩ (T+100) -- [['001', '110', '111'], ['010', '011', '101']]
+  [MEASURED] W6 T ∩ (T+011) -- [['001', '100', '101'], ['010', '110', '111']]
+  [MEASURED] W6 T ∩ (T+010) -- [['011', '100', '111'], ['001', '101', '110']]
+  [MEASURED] W6 T ∩ (T+101) -- [['010', '100', '110'], ['001', '011', '111']]
+  [MEASURED] W6 T ∩ (T+110) -- [['100', '101', '111'], ['001', '010', '011']]
+  [MEASURED] W6 T ∩ (T+001) -- [['010', '101', '111'], ['011', '100', '110']]
+
+  PASS: 8 | FAIL: 0 | total verdicts: 8 | MEASURED (no prediction): 8

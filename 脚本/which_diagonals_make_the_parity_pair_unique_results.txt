@@ -1,0 +1,21 @@
+twice-cut faces, kinds of their two centres: ['BF', 'BF', 'BF', 'BF', 'BF', 'BF']
+subdivisions 64 · rule pair crossing-free in 32 · zero set exactly the rule pair (A3) in 7
+hub/other kinds per twice-cut face for A3 passes:
+    BFBFFBFBFBBF 1
+    FBBFBFBFFBFB 1
+    FBBFFBBFFBBF 1
+    FBBFFBBFFBFB 1
+    FBBFFBFBFBBF 1
+    FBFBFBBFBFBF 1
+    FBFBFBBFFBBF 1
+— 补出处（v643）：以下各行由代码产出，取代存档手附段；每行后为对存档逐字值的预注册比对 —
+all hubs = body centre: zero-crossing configs 16 [(1, 1, 1, 1), (1, 1, 1, -1), (1, 1, -1, 1), (1, 1, -1, -1), (1, -1, 1, 1), (1, -1, 1, -1), (1, -1, -1, 1), (1, -1, -1, -1), (-1, 1, 1, 1), (-1, 1, 1, -1), (-1, 1, -1, 1), (-1, 1, -1, -1), (-1, -1, 1, 1), (-1, -1, 1, -1), (-1, -1, -1, 1), (-1, -1, -1, -1)] · rule pair [(-1, 1, 1, 1), (1, -1, -1, -1)] included: True
+    MATCH
+all hubs = face centre: zero-crossing configs 0 [] · rule pair [(-1, 1, 1, 1), (1, -1, -1, -1)] included: False
+    MATCH
+tonight's subdivision: FBBFFBBFFBBF · zero set: [(1, -1, -1, -1), (-1, 1, 1, 1)]
+    MATCH
+LP all hubs = body: embedding configs 10 [(1, 1, 1, 1), (1, 1, -1, -1), (1, -1, 1, -1), (1, -1, -1, 1), (1, -1, -1, -1), (-1, 1, 1, 1), (-1, 1, 1, -1), (-1, 1, -1, 1), (-1, -1, 1, 1), (-1, -1, -1, -1)]
+    MATCH
+LP all hubs = face: embedding configs 0 []
+    MATCH

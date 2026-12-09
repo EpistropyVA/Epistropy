@@ -1,0 +1,117 @@
+==============================================================================
+Re-run of the 126 build paths under the corrected page routine
+==============================================================================
+8D base betti = (1, 0, 3, 0)  stats(V,E,F,T) = (13, 41, 32, 0)
+9D admissible subsets : 1
+complete build paths  : 126
+[PASS] path count reproduces 126: expected=126 got=126
+
+------------------------------------------------------------------------------
+G3  CENSUS OF 126 -- candidate decompositions, each falsifiable
+------------------------------------------------------------------------------
+  10D choices (branch points)        : 18
+  11D fan-out distribution           : {7: 18}
+  H1  '18 x 7' with uniform fan-out  : True  (18 x 7)
+[PASS] H1 126 = 18 x 7 with uniform fan-out: expected=uniform got=uniform
+  |S13| distribution                 : {11: 126}
+  |S14| distribution                 : {9: 126}
+  |S15| distribution                 : {10: 126}
+  distinct S14 / S15 sets            : 18 / 7
+  vertices ever appearing in S15     : 11  [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11]
+
+  H2  126 = 2^7 - 2 = 126  (corpus 截掉结构 form 2^i(2^m-1),
+      i=1, m=6, Mersenne 63).  Structural iff SEVEN binary choices
+      with TWO degenerate.  Visible 7-element index set?
+      7-valued quantities found      : ['distinct S15']
+[PASS] H2 126 = 2^7-2 structurally (a 7-element choice set exists): expected=some 7-element index set got=['distinct S15']
+  H3  126 = C(9,4) = C(9,5) = 126.  9-element set with a
+      4-subset choice?  |available vertices| (non-FORBIDDEN, 8D base)
+      available vertices             : 11  [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11]
+[FAIL -> no 9-set at this stage] H3 126 = C(9,4) with a visible 9-set and 4-choice: expected=9-element set present got=11 available vertices
+
+------------------------------------------------------------------------------
+RE-RUN: corrected page-by-page routine on all 126
+------------------------------------------------------------------------------
+  ... 25/126
+  ... 50/126
+  ... 75/126
+  ... 100/126
+  ... 125/126
+  done: 126 complexes
+
+  worked example (path 0), so the conservation gap is inspectable:
+    cells (V+E+T+..)      : 177
+    betti                 : (1, 0, 34, 0)  sum = 35
+    target (c - sum b)/2  : 71.0
+    rank d_r profile      : (58, 0, 3, 10, 0)
+    sum over all r        : 71
+    gap                   : 0.0
+
+[PASS] G0 conservation  sum over ALL r (r=0 included) of rank d_r == (cells - sum betti)/2: expected=126/126 got=126/126
+[PASS] G1 flat control gives no d_r for r>=1: expected=126/126 zero got=126/126 zero
+
+------------------------------------------------------------------------------
+G2  SEPARATION -- does a two-valued split survive, and along what?
+------------------------------------------------------------------------------
+  chains / non-chains : 0 / 126   (earlier run: 23 / 103)
+
+  quantity 'd2'
+    value distribution        : {0: 23, 3: 103}
+    on the chains             : {}
+    on the non-chains         : {0: 23, 3: 103}
+    overlap between the two   : NONE
+[PASS -> separation survives] G2 'd2': two values, no overlap with the chain property: expected=2 values / no overlap got=2 values / overlap=none
+
+  quantity 'total'
+    value distribution        : {71: 126}
+    on the chains             : {}
+    on the non-chains         : {71: 126}
+    overlap between the two   : NONE
+[NOTED -> separation real but not the chain property] G2 'total': two values, no overlap with the chain property: expected=2 values / no overlap got=1 values / overlap=none
+
+------------------------------------------------------------------------------
+G2b SEARCH -- which set-theoretic feature partitions the 126 the
+    same way rank d_1 does?  (the program is not told the answer)
+------------------------------------------------------------------------------
+  target partition: |d_1 != 0| = 23, |d_1 == 0| = 103
+    S14<=S13         values={True: 126}   matches d_1 split: False
+    S15<=S13         values={True: 126}   matches d_1 split: False
+    S15<=S14         values={False: 126}   matches d_1 split: False
+    S13<=S14         values={False: 126}   matches d_1 split: False
+    S13<=S15         values={False: 126}   matches d_1 split: False
+    S14<=S15         values={False: 103, True: 23}   matches d_1 split: True
+    |S13&S14|        values={9: 126}   matches d_1 split: False
+    |S13&S15|        values={10: 126}   matches d_1 split: False
+    |S14&S15|        values={8: 103, 9: 23}   matches d_1 split: True
+    |S13&S14&S15|    values={8: 103, 9: 23}   matches d_1 split: True
+    |S14|S15|        values={10: 23, 11: 103}   matches d_1 split: True
+[PASS -> the split has a combinatorial name] G2b a set-theoretic feature reproduces the d_1 split: expected=at least one got=['S14<=S15', '|S14&S15|', '|S13&S14&S15|', '|S14|S15|']
+
+  full rank-d_r profiles, distinct   : 2
+    (58, 0, 3, 10, 0)  x103
+    (58, 3, 0, 10, 0)  x23
+
+==============================================================================
+SUMMARY
+==============================================================================
+  [PASS] path count reproduces 126
+        expected=126  got=126
+  [PASS] H1 126 = 18 x 7 with uniform fan-out
+        expected=uniform  got=uniform
+  [PASS] H2 126 = 2^7-2 structurally (a 7-element choice set exists)
+        expected=some 7-element index set  got=['distinct S15']
+  [FAIL -> no 9-set at this stage] H3 126 = C(9,4) with a visible 9-set and 4-choice
+        expected=9-element set present  got=11 available vertices
+  [PASS] G0 conservation  sum over ALL r (r=0 included) of rank d_r == (cells - sum betti)/2
+        expected=126/126  got=126/126
+  [PASS] G1 flat control gives no d_r for r>=1
+        expected=126/126 zero  got=126/126 zero
+  [PASS -> separation survives] G2 'd2': two values, no overlap with the chain property
+        expected=2 values / no overlap  got=2 values / overlap=none
+  [NOTED -> separation real but not the chain property] G2 'total': two values, no overlap with the chain property
+        expected=2 values / no overlap  got=1 values / overlap=none
+  [PASS -> the split has a combinatorial name] G2b a set-theoretic feature reproduces the d_1 split
+        expected=at least one  got=['S14<=S15', '|S14&S15|', '|S13&S14&S15|', '|S14|S15|']
+
+  verdict classes (all counted): {'PASS': 7, 'FAIL': 1, 'NOTED': 1}
+  total gates: 9

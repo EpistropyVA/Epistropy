@@ -1,0 +1,123 @@
+==============================================================================
+Z_is_register_not_probe.py
+==============================================================================
+
+[0] Z-side readings : SNF computation vs hand-written expected value
+
+  WARNING -- this section is NOT uniformly two-source. split it:
+    M(Z/n,1) rows : the chain complex was BUILT as C2 --[n]--> C1, so
+      H_1 = Z/n is the construction, not an independent fact. these rows
+      are a PIPELINE SELF-CHECK on the SNF routine, nothing more.
+    RP^2 / S^2 / S^1vS^2 / point rows : the expected values are literature
+      values for named spaces, independent of anything built here. these
+      rows ARE two-source.
+  the conclusions in sections [2] and [3] do not rest on section [0]:
+  the C2 witness is a computed coincidence of field readings that was not
+  put in by hand anywhere.
+
+  object                | computed                     | expected            | ok
+  ----------------------------------------------------------------------------
+  point                 | ((1, ()), (0, ()), (0, ()))  | ((1, ()), (0, ()), (0, ())) | OK
+  S^2                   | ((1, ()), (0, ()), (1, ()))  | ((1, ()), (0, ()), (1, ())) | OK
+  S^1 v S^2             | ((1, ()), (1, ()), (1, ()))  | ((1, ()), (1, ()), (1, ())) | OK
+  RP^2 (triang.)        | ((1, ()), (0, (2,)), (0, ())) | ((1, ()), (0, (2,)), (0, ())) | OK
+  M(Z/2,1)              | ((1, ()), (0, (2,)), (0, ())) | ((1, ()), (0, (2,)), (0, ())) | OK
+  M(Z/3,1)              | ((1, ()), (0, (3,)), (0, ())) | ((1, ()), (0, (3,)), (0, ())) | OK
+  M(Z/4,1)              | ((1, ()), (0, (4,)), (0, ())) | ((1, ()), (0, (4,)), (0, ())) | OK
+  M(Z/6,1)              | ((1, ()), (0, (6,)), (0, ())) | ((1, ()), (0, (6,)), (0, ())) | OK
+  M(Z/2,1) v M(Z/2,1)   | ((1, ()), (0, (2, 2)), (0, ())) | ((1, ()), (0, (2, 2)), (0, ())) | OK
+
+  two sources agree on every object : True
+
+[1] readings
+
+  object                | Z           | Q         | F_2       | F_3       | F_5       | F_7      
+  ----------------------------------------------------------------------------
+  point                 | [1, 0, 0]   | [1, 0, 0] | [1, 0, 0] | [1, 0, 0] | [1, 0, 0] | [1, 0, 0]
+  S^2                   | [1, 0, 1]   | [1, 0, 1] | [1, 0, 1] | [1, 0, 1] | [1, 0, 1] | [1, 0, 1]
+  S^1 v S^2             | [1, 1, 1]   | [1, 1, 1] | [1, 1, 1] | [1, 1, 1] | [1, 1, 1] | [1, 1, 1]
+  RP^2 (triang.)        | [1, '0,(2,) | [1, 0, 0] | [1, 1, 1] | [1, 0, 0] | [1, 0, 0] | [1, 0, 0]
+  M(Z/2,1)              | [1, '0,(2,) | [1, 0, 0] | [1, 1, 1] | [1, 0, 0] | [1, 0, 0] | [1, 0, 0]
+  M(Z/3,1)              | [1, '0,(3,) | [1, 0, 0] | [1, 0, 0] | [1, 1, 1] | [1, 0, 0] | [1, 0, 0]
+  M(Z/4,1)              | [1, '0,(4,) | [1, 0, 0] | [1, 1, 1] | [1, 0, 0] | [1, 0, 0] | [1, 0, 0]
+  M(Z/6,1)              | [1, '0,(6,) | [1, 0, 0] | [1, 1, 1] | [1, 1, 1] | [1, 0, 0] | [1, 0, 0]
+  M(Z/2,1) v M(Z/2,1)   | [1, '0,(2,  | [1, 0, 0] | [1, 2, 2] | [1, 0, 0] | [1, 0, 0] | [1, 0, 0]
+
+[2] separation power : which pairs does each coefficient tell apart ?
+
+  total pairs = 36
+
+  coefficient | pairs separated
+  Z           | 35
+  Q           | 15
+  F_2         | 25
+  F_3         | 23
+  F_5         | 15
+  F_7         | 15
+  union(all F) | 33
+
+  C1  is  sep(Z)  a superset of  union over all field probes ?
+      superset : True
+      strict   : True
+      pairs separated by some field but NOT by Z : none
+
+  C2  pairs that NO field probe separates, but Z does :
+      M(Z/2,1)               vs  M(Z/4,1)             
+        Z    : ((1, ()), (0, (2,)), (0, ()))   vs   ((1, ()), (0, (4,)), (0, ()))
+        Q    : [1, 0, 0]       vs [1, 0, 0]        same
+        F_2  : [1, 1, 1]       vs [1, 1, 1]        same
+        F_3  : [1, 0, 0]       vs [1, 0, 0]        same
+        F_5  : [1, 0, 0]       vs [1, 0, 0]        same
+        F_7  : [1, 0, 0]       vs [1, 0, 0]        same
+      RP^2 (triang.)         vs  M(Z/4,1)             
+        Z    : ((1, ()), (0, (2,)), (0, ()))   vs   ((1, ()), (0, (4,)), (0, ()))
+        Q    : [1, 0, 0]       vs [1, 0, 0]        same
+        F_2  : [1, 1, 1]       vs [1, 1, 1]        same
+        F_3  : [1, 0, 0]       vs [1, 0, 0]        same
+        F_5  : [1, 0, 0]       vs [1, 0, 0]        same
+        F_7  : [1, 0, 0]       vs [1, 0, 0]        same
+
+  C1 : PASS
+  C2 : PASS
+
+[3] C3  best probe with Z excluded from the probe column
+
+  (the sibling script scored Z inside the probe column; that was a type
+   error. Z is the codomain the readings are registered in, so it cannot
+   lose anything -- its score was not a measurement. this section rescores
+   the probe column with Z removed.)
+
+  field probes ranked:
+    F_2   : 25 pairs
+    F_3   : 23 pairs
+    Q     : 15 pairs
+    F_7   : 15 pairs
+    F_5   : 15 pairs
+
+  best single field probe on this object set : F_2 (25 pairs)
+  no single field probe reaches union(all F) = 33
+  => a probe reads one prime's worth. comparison across primes cannot
+     happen inside any single probe.
+
+==============================================================================
+READING
+==============================================================================
+
+  information flow is one-directional:
+    from the Z reading, every field reading is recoverable (UCT).
+    from the field readings, the Z reading is NOT recoverable -- C2 gives
+    an explicit pair on which all five field probes return identical
+    numbers while Z returns different groups.
+
+  => Z does not sit in the same column as the field probes. the probes are
+     lossy readouts; Z is the domain those readouts are functions of.
+
+  CAVEAT  'separates' here means 'homology readings differ'. two objects
+          the table cannot separate are not thereby homotopy equivalent;
+          cup products and Steenrod operations are outside this run.
+  CAVEAT  the object set is chosen to contain the C2 witness. the counts in
+          section [2] are properties of this set, not of spaces in general.
+
+==============================================================================
+END
+==============================================================================

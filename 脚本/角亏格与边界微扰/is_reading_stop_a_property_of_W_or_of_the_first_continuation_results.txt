@@ -1,0 +1,75 @@
+CALIBRATION: (1) T_x*T_X!=0: REPRODUCED | (2) xy disp (1,1,0) L1=2: REPRODUCED | (3) 1578 / {1: 432, 2: 630, 3: 396, 4: 120} / 1560/1578: REPRODUCED (got 1578, no-cont 0)
+
+TASK 1: W with first continuation giving nilpotent composite: 18
+W | disp | len | first V | #cont total | #composite nilpotent | #composite not nilpotent
+xX0X | (-1, 0, 0) | 4 | x | 76 | 24 | 52
+Xx0x | (1, 0, 0) | 4 | X | 76 | 24 | 52
+yYxY | (1, -1, 0) | 4 | Xy | 55 | 16 | 39
+yYXY | (-1, -1, 0) | 4 | xy | 55 | 16 | 39
+yY0Y | (0, -1, 0) | 4 | y | 76 | 24 | 52
+Yyxy | (1, 1, 0) | 4 | XY | 55 | 16 | 39
+YyXy | (-1, 1, 0) | 4 | xY | 55 | 16 | 39
+Yy0y | (0, 1, 0) | 4 | Y | 76 | 24 | 52
+zZxZ | (1, 0, -1) | 4 | Xz | 55 | 16 | 39
+zZXZ | (-1, 0, -1) | 4 | xz | 55 | 16 | 39
+zZyZ | (0, 1, -1) | 4 | Yz | 55 | 16 | 39
+zZYZ | (0, -1, -1) | 4 | yz | 55 | 16 | 39
+zZ0Z | (0, 0, -1) | 4 | z | 76 | 24 | 52
+Zzxz | (1, 0, 1) | 4 | XZ | 55 | 16 | 39
+ZzXz | (-1, 0, 1) | 4 | xZ | 55 | 16 | 39
+Zzyz | (0, 1, 1) | 4 | YZ | 55 | 16 | 39
+ZzYz | (0, -1, 1) | 4 | yZ | 55 | 16 | 39
+Zz0z | (0, 0, 1) | 4 | Z | 76 | 24 | 52
+sum: nilpotent 336, not nilpotent 780; W with ALL continuations nilpotent: 0/18; W with >=1 non-nilpotent continuation: 18
+not-nilpotent continuations (W: V list):
+  xX0X: ['x0', 'xyY', 'xYy', 'xzZ', 'xZz', 'x00', 'yxY', 'Yxy', 'zxZ', 'Zxz', '0x0', 'xXx0', 'xyY0', 'xy0Y', 'xYy0', 'xY0y', 'xzZ0', 'xz0Z', 'xZz0', 'xZ0z', 'x0xX', 'x0yY', 'x0Yy', 'x0zZ', 'x0Zz', 'x000', 'yxY0', 'yx0Y', 'yYx0', 'y0xY', 'Yxy0', 'Yx0y', 'Yyx0', 'Y0xy', 'zxZ0', 'zx0Z', 'zZx0', 'z0xZ', 'Zxz0', 'Zx0z', 'Zzx0', 'Z0xz', '0xyY', '0xYy', '0xzZ', '0xZz', '0x00', '0yxY', '0Yxy', '0zxZ', '0Zxz', '00x0']
+  Xx0x: ['X0', 'XyY', 'XYy', 'XzZ', 'XZz', 'X00', 'yXY', 'YXy', 'zXZ', 'ZXz', '0X0', 'XxX0', 'XyY0', 'Xy0Y', 'XYy0', 'XY0y', 'XzZ0', 'Xz0Z', 'XZz0', 'XZ0z', 'X0Xx', 'X0yY', 'X0Yy', 'X0zZ', 'X0Zz', 'X000', 'yXY0', 'yX0Y', 'yYX0', 'y0XY', 'YXy0', 'YX0y', 'YyX0', 'Y0Xy', 'zXZ0', 'zX0Z', 'zZX0', 'z0XZ', 'ZXz0', 'ZX0z', 'ZzX0', 'Z0Xz', '0XyY', '0XYy', '0XzZ', '0XZz', '0X00', '0yXY', '0YXy', '0zXZ', '0ZXz', '00X0']
+  yYxY: ['yX', 'Xy0', 'yX0', 'y0X', '0yX', 'xXyX', 'XxyX', 'XyxX', 'XyXx', 'XyzZ', 'XyZz', 'Xy00', 'XzyZ', 'XZyz', 'X0y0', 'yXxX', 'yXyY', 'yXzZ', 'yXZz', 'yX00', 'yYyX', 'yzXZ', 'yzZX', 'yZXz', 'yZzX', 'y0X0', 'y00X', 'zXyZ', 'zyXZ', 'zyZX', 'zZyX', 'ZXyz', 'ZyXz', 'ZyzX', 'ZzyX', '0Xy0', '0yX0', '0y0X', '00yX']
+  yYXY: ['yx', 'xy0', 'yx0', 'y0x', '0yx', 'xXyx', 'xyxX', 'xyXx', 'xyzZ', 'xyZz', 'xy00', 'xzyZ', 'xZyz', 'x0y0', 'Xxyx', 'yxXx', 'yxyY', 'yxzZ', 'yxZz', 'yx00', 'yYyx', 'yzxZ', 'yzZx', 'yZxz', 'yZzx', 'y0x0', 'y00x', 'zxyZ', 'zyxZ', 'zyZx', 'zZyx', 'Zxyz', 'Zyxz', 'Zyzx', 'Zzyx', '0xy0', '0yx0', '0y0x', '00yx']
+  yY0Y: ['y0', 'xyX', 'Xyx', 'yxX', 'yXx', 'yzZ', 'yZz', 'y00', 'zyZ', 'Zyz', '0y0', 'xXy0', 'xyX0', 'xy0X', 'x0yX', 'Xxy0', 'Xyx0', 'Xy0x', 'X0yx', 'yxX0', 'yx0X', 'yXx0', 'yX0x', 'yYy0', 'yzZ0', 'yz0Z', 'yZz0', 'yZ0z', 'y0xX', 'y0Xx', 'y0yY', 'y0zZ', 'y0Zz', 'y000', 'zyZ0', 'zy0Z', 'zZy0', 'z0yZ', 'Zyz0', 'Zy0z', 'Zzy0', 'Z0yz', '0xyX', '0Xyx', '0yxX', '0yXx', '0yzZ', '0yZz', '0y00', '0zyZ', '0Zyz', '00y0']
+  Yyxy: ['YX', 'XY0', 'YX0', 'Y0X', '0YX', 'xXYX', 'XxYX', 'XYxX', 'XYXx', 'XYzZ', 'XYZz', 'XY00', 'XzYZ', 'XZYz', 'X0Y0', 'YXxX', 'YXYy', 'YXzZ', 'YXZz', 'YX00', 'YyYX', 'YzXZ', 'YzZX', 'YZXz', 'YZzX', 'Y0X0', 'Y00X', 'zXYZ', 'zYXZ', 'zYZX', 'zZYX', 'ZXYz', 'ZYXz', 'ZYzX', 'ZzYX', '0XY0', '0YX0', '0Y0X', '00YX']
+  YyXy: ['Yx', 'xY0', 'Yx0', 'Y0x', '0Yx', 'xXYx', 'xYxX', 'xYXx', 'xYzZ', 'xYZz', 'xY00', 'xzYZ', 'xZYz', 'x0Y0', 'XxYx', 'YxXx', 'YxYy', 'YxzZ', 'YxZz', 'Yx00', 'YyYx', 'YzxZ', 'YzZx', 'YZxz', 'YZzx', 'Y0x0', 'Y00x', 'zxYZ', 'zYxZ', 'zYZx', 'zZYx', 'ZxYz', 'ZYxz', 'ZYzx', 'ZzYx', '0xY0', '0Yx0', '0Y0x', '00Yx']
+  Yy0y: ['Y0', 'xYX', 'XYx', 'YxX', 'YXx', 'YzZ', 'YZz', 'Y00', 'zYZ', 'ZYz', '0Y0', 'xXY0', 'xYX0', 'xY0X', 'x0YX', 'XxY0', 'XYx0', 'XY0x', 'X0Yx', 'YxX0', 'Yx0X', 'YXx0', 'YX0x', 'YyY0', 'YzZ0', 'Yz0Z', 'YZz0', 'YZ0z', 'Y0xX', 'Y0Xx', 'Y0Yy', 'Y0zZ', 'Y0Zz', 'Y000', 'zYZ0', 'zY0Z', 'zZY0', 'z0YZ', 'ZYz0', 'ZY0z', 'ZzY0', 'Z0Yz', '0xYX', '0XYx', '0YxX', '0YXx', '0YzZ', '0YZz', '0Y00', '0zYZ', '0ZYz', '00Y0']
+  zZxZ: ['zX', 'Xz0', 'zX0', 'z0X', '0zX', 'xXzX', 'XxzX', 'XyzY', 'XYzy', 'XzxX', 'XzXx', 'XzyY', 'XzYy', 'Xz00', 'X0z0', 'yXzY', 'yYzX', 'yzXY', 'yzYX', 'YXzy', 'YyzX', 'YzXy', 'YzyX', 'zXxX', 'zXyY', 'zXYy', 'zXzZ', 'zX00', 'zyXY', 'zyYX', 'zYXy', 'zYyX', 'zZzX', 'z0X0', 'z00X', '0Xz0', '0zX0', '0z0X', '00zX']
+  zZXZ: ['zx', 'xz0', 'zx0', 'z0x', '0zx', 'xXzx', 'xyzY', 'xYzy', 'xzxX', 'xzXx', 'xzyY', 'xzYy', 'xz00', 'x0z0', 'Xxzx', 'yxzY', 'yYzx', 'yzxY', 'yzYx', 'Yxzy', 'Yyzx', 'Yzxy', 'Yzyx', 'zxXx', 'zxyY', 'zxYy', 'zxzZ', 'zx00', 'zyxY', 'zyYx', 'zYxy', 'zYyx', 'zZzx', 'z0x0', 'z00x', '0xz0', '0zx0', '0z0x', '00zx']
+  zZyZ: ['zY', 'Yz0', 'zY0', 'z0Y', '0zY', 'xXzY', 'xYzX', 'xzXY', 'xzYX', 'XxzY', 'XYzx', 'XzxY', 'XzYx', 'yYzY', 'YxzX', 'YXzx', 'YyzY', 'YzxX', 'YzXx', 'YzyY', 'YzYy', 'Yz00', 'Y0z0', 'zxXY', 'zxYX', 'zXxY', 'zXYx', 'zYxX', 'zYXx', 'zYyY', 'zYzZ', 'zY00', 'zZzY', 'z0Y0', 'z00Y', '0Yz0', '0zY0', '0z0Y', '00zY']
+  zZYZ: ['zy', 'yz0', 'zy0', 'z0y', '0zy', 'xXzy', 'xyzX', 'xzXy', 'xzyX', 'Xxzy', 'Xyzx', 'Xzxy', 'Xzyx', 'yxzX', 'yXzx', 'yYzy', 'yzxX', 'yzXx', 'yzyY', 'yzYy', 'yz00', 'y0z0', 'Yyzy', 'zxXy', 'zxyX', 'zXxy', 'zXyx', 'zyxX', 'zyXx', 'zyYy', 'zyzZ', 'zy00', 'zZzy', 'z0y0', 'z00y', '0yz0', '0zy0', '0z0y', '00zy']
+  zZ0Z: ['z0', 'xzX', 'Xzx', 'yzY', 'Yzy', 'zxX', 'zXx', 'zyY', 'zYy', 'z00', '0z0', 'xXz0', 'xzX0', 'xz0X', 'x0zX', 'Xxz0', 'Xzx0', 'Xz0x', 'X0zx', 'yYz0', 'yzY0', 'yz0Y', 'y0zY', 'Yyz0', 'Yzy0', 'Yz0y', 'Y0zy', 'zxX0', 'zx0X', 'zXx0', 'zX0x', 'zyY0', 'zy0Y', 'zYy0', 'zY0y', 'zZz0', 'z0xX', 'z0Xx', 'z0yY', 'z0Yy', 'z0zZ', 'z000', '0xzX', '0Xzx', '0yzY', '0Yzy', '0zxX', '0zXx', '0zyY', '0zYy', '0z00', '00z0']
+  Zzxz: ['ZX', 'XZ0', 'ZX0', 'Z0X', '0ZX', 'xXZX', 'XxZX', 'XyZY', 'XYZy', 'XZxX', 'XZXx', 'XZyY', 'XZYy', 'XZ00', 'X0Z0', 'yXZY', 'yYZX', 'yZXY', 'yZYX', 'YXZy', 'YyZX', 'YZXy', 'YZyX', 'ZXxX', 'ZXyY', 'ZXYy', 'ZXZz', 'ZX00', 'ZyXY', 'ZyYX', 'ZYXy', 'ZYyX', 'ZzZX', 'Z0X0', 'Z00X', '0XZ0', '0ZX0', '0Z0X', '00ZX']
+  ZzXz: ['Zx', 'xZ0', 'Zx0', 'Z0x', '0Zx', 'xXZx', 'xyZY', 'xYZy', 'xZxX', 'xZXx', 'xZyY', 'xZYy', 'xZ00', 'x0Z0', 'XxZx', 'yxZY', 'yYZx', 'yZxY', 'yZYx', 'YxZy', 'YyZx', 'YZxy', 'YZyx', 'ZxXx', 'ZxyY', 'ZxYy', 'ZxZz', 'Zx00', 'ZyxY', 'ZyYx', 'ZYxy', 'ZYyx', 'ZzZx', 'Z0x0', 'Z00x', '0xZ0', '0Zx0', '0Z0x', '00Zx']
+  Zzyz: ['ZY', 'YZ0', 'ZY0', 'Z0Y', '0ZY', 'xXZY', 'xYZX', 'xZXY', 'xZYX', 'XxZY', 'XYZx', 'XZxY', 'XZYx', 'yYZY', 'YxZX', 'YXZx', 'YyZY', 'YZxX', 'YZXx', 'YZyY', 'YZYy', 'YZ00', 'Y0Z0', 'ZxXY', 'ZxYX', 'ZXxY', 'ZXYx', 'ZYxX', 'ZYXx', 'ZYyY', 'ZYZz', 'ZY00', 'ZzZY', 'Z0Y0', 'Z00Y', '0YZ0', '0ZY0', '0Z0Y', '00ZY']
+  ZzYz: ['Zy', 'yZ0', 'Zy0', 'Z0y', '0Zy', 'xXZy', 'xyZX', 'xZXy', 'xZyX', 'XxZy', 'XyZx', 'XZxy', 'XZyx', 'yxZX', 'yXZx', 'yYZy', 'yZxX', 'yZXx', 'yZyY', 'yZYy', 'yZ00', 'y0Z0', 'YyZy', 'ZxXy', 'ZxyX', 'ZXxy', 'ZXyx', 'ZyxX', 'ZyXx', 'ZyYy', 'ZyZz', 'Zy00', 'ZzZy', 'Z0y0', 'Z00y', '0yZ0', '0Zy0', '0Z0y', '00Zy']
+  Zz0z: ['Z0', 'xZX', 'XZx', 'yZY', 'YZy', 'ZxX', 'ZXx', 'ZyY', 'ZYy', 'Z00', '0Z0', 'xXZ0', 'xZX0', 'xZ0X', 'x0ZX', 'XxZ0', 'XZx0', 'XZ0x', 'X0Zx', 'yYZ0', 'yZY0', 'yZ0Y', 'y0ZY', 'YyZ0', 'YZy0', 'YZ0y', 'Y0Zy', 'ZxX0', 'Zx0X', 'ZXx0', 'ZX0x', 'ZyY0', 'Zy0Y', 'ZYy0', 'ZY0y', 'ZzZ0', 'Z0xX', 'Z0Xx', 'Z0yY', 'Z0Yy', 'Z0Zz', 'Z000', '0xZX', '0XZx', '0yZY', '0YZy', '0ZxX', '0ZXx', '0ZyY', '0ZYy', '0Z00', '00Z0']
+
+TASK 2: min continuation length vs L1(disp W) over 1578 W: equal 1512, longer 66
+samples (W, disp, L1, minlen), 30 of 66:
+  ('xyxY', (2, 0, 0), 2, 3)
+  ('xyXy', (0, 2, 0), 2, 3)
+  ('xYxy', (2, 0, 0), 2, 3)
+  ('xYXY', (0, -2, 0), 2, 3)
+  ('xzxZ', (2, 0, 0), 2, 3)
+  ('xzXz', (0, 0, 2), 2, 3)
+  ('xZxz', (2, 0, 0), 2, 3)
+  ('xZXZ', (0, 0, -2), 2, 3)
+  ('x0xX', (1, 0, 0), 1, 2)
+  ('x0x0', (2, 0, 0), 2, 3)
+  ('Xyxy', (0, 2, 0), 2, 3)
+  ('XyXY', (-2, 0, 0), 2, 3)
+  ('XYxY', (0, -2, 0), 2, 3)
+  ('XYXy', (-2, 0, 0), 2, 3)
+  ('Xzxz', (0, 0, 2), 2, 3)
+  ('XzXZ', (-2, 0, 0), 2, 3)
+  ('XZxZ', (0, 0, -2), 2, 3)
+  ('XZXz', (-2, 0, 0), 2, 3)
+  ('X0Xx', (-1, 0, 0), 1, 2)
+  ('X0X0', (-2, 0, 0), 2, 3)
+  ('yxyX', (0, 2, 0), 2, 3)
+  ('yxYx', (2, 0, 0), 2, 3)
+  ('yXyx', (0, 2, 0), 2, 3)
+  ('yXYX', (-2, 0, 0), 2, 3)
+  ('yzyZ', (0, 2, 0), 2, 3)
+  ('yzYz', (0, 0, 2), 2, 3)
+  ('yZyz', (0, 2, 0), 2, 3)
+  ('yZYZ', (0, 0, -2), 2, 3)
+  ('y0yY', (0, 1, 0), 1, 2)
+  ('y0y0', (0, 2, 0), 2, 3)

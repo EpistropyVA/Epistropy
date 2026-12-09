@@ -1,0 +1,61 @@
+o_phi = -1 * o_ref · fixed face (b,b^2,b^4) colour G · (b^3,b^6,b^5) colour F
+=== main ===
+[PASS] Q0 calibration eps(K, canonical) = -1  eps = -1
+[PASS] Q1 every face a directed 3-cycle under tau_S1 and tau_S0  
+[PASS] Q2 s_alg = c * A1 * A2  table {(True, True): 1, (True, False): -1, (False, True): -1, (False, False): 1}
+[PASS] Q3 s_geo = c * G1 * G2 * G4 over 48 combos  
+[PASS] Q3 G3 ambient mirror never flips  
+[PASS] Q3 G6 gamma never flips  
+[PASS] Q4 canonical O_alg = O_geo = -o_phi  O_alg = -1 o_phi · O_geo = -1 o_phi
+     face [2, 4, 7] (G), phi-order: tau_S1 True · tau_S0 False
+     face [2, 4, 7] (G), phi^-1-order: tau_S1 False · tau_S0 True
+     face [3, 5, 6] (F), phi-order: tau_S1 False · tau_S0 True
+     face [3, 5, 6] (F), phi^-1-order: tau_S1 True · tau_S0 False
+[FAIL] Q5 psi-order = tau_S1 iff psi = phi, = tau_S0 iff psi = phi^-1, on both fixed faces  
+
+=== F1 |V| ===
+[PASS] Q0 calibration eps(K, canonical) = -1  eps = -1
+[PASS] Q1 every face a directed 3-cycle under tau_S1 and tau_S0  
+[PASS] Q2 s_alg = c * A1 * A2  table {(True, True): 1, (True, False): -1, (False, True): -1, (False, False): 1}
+[FAIL] Q3 s_geo = c * G1 * G2 * G4 over 48 combos  
+[FAIL] Q3 G3 ambient mirror never flips  
+[PASS] Q3 G6 gamma never flips  
+[PASS] Q4 canonical O_alg = O_geo = -o_phi  O_alg = -1 o_phi · O_geo = -1 o_phi
+     face [2, 4, 7] (G), phi-order: tau_S1 True · tau_S0 False
+     face [2, 4, 7] (G), phi^-1-order: tau_S1 False · tau_S0 True
+     face [3, 5, 6] (F), phi-order: tau_S1 False · tau_S0 True
+     face [3, 5, 6] (F), phi^-1-order: tau_S1 True · tau_S0 False
+[FAIL] Q5 psi-order = tau_S1 iff psi = phi, = tau_S0 iff psi = phi^-1, on both fixed faces  
+
+=== F2 S = {b, b^2, b^3} ===
+[PASS] Q0 calibration eps(K, canonical) = -1  eps = -1
+[FAIL] Q1 every face a directed 3-cycle under tau_S1 and tau_S0  
+[PASS] Q2 s_alg = c * A1 * A2  table {(True, True): 0, (True, False): 0, (False, True): 0, (False, False): 0}
+[PASS] Q3 s_geo = c * G1 * G2 * G4 over 48 combos  
+[PASS] Q3 G3 ambient mirror never flips  
+[PASS] Q3 G6 gamma never flips  
+[FAIL] Q4 canonical O_alg = O_geo = -o_phi  O_alg = +0 o_phi · O_geo = -1 o_phi
+     face [2, 4, 7] (G), phi-order: tau_S1 False · tau_S0 False
+     face [2, 4, 7] (G), phi^-1-order: tau_S1 False · tau_S0 False
+     face [3, 5, 6] (F), phi-order: tau_S1 False · tau_S0 False
+     face [3, 5, 6] (F), phi^-1-order: tau_S1 False · tau_S0 False
+[FAIL] Q5 psi-order = tau_S1 iff psi = phi, = tau_S0 iff psi = phi^-1, on both fixed faces  
+
+=== F3 kappa := +1 ===
+[PASS] Q0 calibration eps(K, canonical) = -1  eps = -1
+[PASS] Q1 every face a directed 3-cycle under tau_S1 and tau_S0  
+[FAIL] Q2 s_alg = c * A1 * A2  assertion: not proportional to the fundamental cycle
+[PASS] Q3 s_geo = c * G1 * G2 * G4 over 48 combos  
+[PASS] Q3 G3 ambient mirror never flips  
+[PASS] Q3 G6 gamma never flips  
+     face [2, 4, 7] (G), phi-order: tau_S1 True · tau_S0 False
+     face [2, 4, 7] (G), phi^-1-order: tau_S1 False · tau_S0 True
+     face [3, 5, 6] (F), phi-order: tau_S1 False · tau_S0 True
+     face [3, 5, 6] (F), phi^-1-order: tau_S1 True · tau_S0 False
+[FAIL] Q5 psi-order = tau_S1 iff psi = phi, = tau_S0 iff psi = phi^-1, on both fixed faces  
+
+=== summary ===
+main 7/8
+F1: failed ['Q3 s_geo = c * G1 * G2 * G4 over 48 combos', 'Q3 G3 ambient mirror never flips', 'Q5 psi-order = tau_S1 iff psi = phi, = tau_S0 iff psi = phi^-1, on both fixed faces'] · predicted cell FAIL: True
+F2: failed ['Q1 every face a directed 3-cycle under tau_S1 and tau_S0', 'Q4 canonical O_alg = O_geo = -o_phi', 'Q5 psi-order = tau_S1 iff psi = phi, = tau_S0 iff psi = phi^-1, on both fixed faces'] · predicted cell FAIL: True
+F3: failed ['Q2 s_alg = c * A1 * A2', 'Q5 psi-order = tau_S1 iff psi = phi, = tau_S0 iff psi = phi^-1, on both fixed faces'] · predicted cell FAIL: True

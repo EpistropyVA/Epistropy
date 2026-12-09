@@ -1,0 +1,30 @@
+[21] sizes: flags 21, point pairs 21, line pairs 21
+
+[21] point pair -> flag     bijective: True    equivariance violations / 3528: 0
+[21] flag -> point pair     bijective: True    equivariance violations / 3528: 0
+[21] flag -> line pair      bijective: True    equivariance violations / 3528: 0
+[21] round trip flag -> point pair -> flag is the identity: True
+
+[28] sizes: triangles 28, antiflags 28
+[28] triangle -> antiflag  bijective: True   equivariance violations / 4704: 0
+
+[decide] The bijections above are the whole explanation: at q = 2 a point
+  pair {a,b} already determines its line (the third point is a+b) and the
+  flag (a+b, {a,b,a+b}). Nothing is coinciding by accident -- the
+  configurations are the SAME DATA written three ways, so of course the
+  stabilisers agree.
+
+[decide] And the reason the multi-name count should not be chased:
+  it is not an invariant of the object. The count is the number of rows
+  in the operator's candidate list that happen to hit. Adding a row can
+  raise it; that already happened in this session (the Borel went from 4
+  names to 6 when two candidates were appended). A quantity that moves
+  when the observer edits a list is a property of the list.
+  => 'how many names' carries no weight. 'which determinations hold' does,
+     and those are now written down, above, in full.
+
+[open] The live question next door, NOT answered here: at q > 2 a point
+  pair no longer determines a line's third point (lines have q+1 points),
+  so the 21-family should SPLIT. Which of these determinations survive
+  q > 2 is the same q-sweep already parked earlier in the session. That
+  one is worth doing; enumerating more q = 2 names is not.

@@ -1,0 +1,29 @@
+==============================================================================
+ARM 1 -- order / orbits / stabiliser / rank
+==============================================================================
+(i)  8=7+1   Fano+identity   GL(3,F2)    |G|=168  orbits=[1, 7]                 stab(0)=168 rank=5
+(ii) 8=2^3   SC sign vectors Oh          |G|=48   orbits=[8]                    stab(0)=6   rank=4
+(iii)8=4x2   virtual-4D dirs B4          |G|=384  orbits=[8]                    stab(0)=48  rank=3
+
+==============================================================================
+ARM 2 -- invariant block systems
+==============================================================================
+(i)  8=7+1   Fano+identity   GL(3,F2)    4+4 splits=0    2x4 matchings=0
+(ii) 8=2^3   SC sign vectors Oh          4+4 splits=1    2x4 matchings=1
+      split: [0, 3, 5, 6] | [1, 2, 4, 7]
+      matching: [(0, 7), (1, 6), (2, 5), (3, 4)]
+(iii)8=4x2   virtual-4D dirs B4          4+4 splits=0    2x4 matchings=1
+      matching: [(0, 1), (2, 3), (4, 5), (6, 7)]
+
+==============================================================================
+ARM 3 -- exhaustive conjugacy in S_8
+==============================================================================
+(i)            vs (ii)           : NOT-CONJUGATE   (order differs: 168 vs 48)
+(i)            vs (iii)8=4x2     : NOT-CONJUGATE   (order differs: 168 vs 384)
+(ii)           vs (iii)8=4x2     : NOT-CONJUGATE   (order differs: 48 vs 384)
+
+==============================================================================
+READOUT
+==============================================================================
+Scope: verdicts are about the three GROUP ASSIGNMENTS listed in the header,
+not about the numeral 8 and not about any other framework use of 'eight'.

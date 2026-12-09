@@ -1,0 +1,77 @@
+============================================================================
+the_equals_sign_loses_its_own_condition.py -- measured output
+============================================================================
+
+----------------------------------------------------------------------------
+P70  HOW MANY BITS THE EQUATION STILL PINS DOWN
+----------------------------------------------------------------------------
+The predicate x |-> [a.x = 0] pins down codim(ker) directions and is
+blind along dim(ker) of them.
+
+  level  alg   dim   max dim ker   codim pinned   fraction lost
+      2  H        4             0              4          0.0000
+      3  O        8             0              8          0.0000
+      4  S       16             4             12          0.2500
+      5  -       32            12             20          0.3750
+
+  verdict P70 : through O nothing is lost; from S on the lost fraction
+  grows.  The equation stops determining its unknown.
+
+----------------------------------------------------------------------------
+P71 / P72  WHAT THE SOLUTION SET ACTUALLY IS
+----------------------------------------------------------------------------
+
+  Full index support of ker L_a across ALL 16 indices, for the 42
+  zero divisors a = e_i + e_{8+k}.  The earlier script looked only at
+  indices 0..7; this one does not.
+
+  support sizes                         : {8: 42}
+  support entirely within indices 0..7  : 0 of 42
+  support contains index 0              : 0 of 42
+  support closed under xor (a subspace) : 0 of 42
+  low part is a coset of {0,i,k,i^k}    : 42 of 42
+
+  verdict P71/P72 : PASS -- the solution set's index support avoids the origin, is not closed under xor, and is exactly a coset of the quaternion subspace.  It is H-perp: the same thing minus the origin, which is what S0串联 1b.29 says in words.
+
+  ⟹ This is the subspace the proposal asked for, and it is sharper
+    than 'some subspace': it is the coset, the half of O that has no
+    origin.  A set without an origin has nothing for an S^0 to anchor
+    on, which is a structural reason for P68's transitivity rather
+    than a separate fact.
+  ⚠ 'Structural reason' is a reading.  No implication is proved from
+    'no origin' to 'transitive'; the transitivity was measured
+    separately and both are reported.
+
+----------------------------------------------------------------------------
+P73  ONE EQUATION VERSUS THE FAMILY
+----------------------------------------------------------------------------
+The proposal is about a single equation.  Whether the FAMILY of
+equations recovers what one loses is a different question and is
+measured separately so the two are not merged.
+
+  distinct solution-set supports among the 42 equations : 7
+  equations per distinct support : [6]
+
+  Within one equation : 0 bits readable (P68, measured separately).
+  Across the family   : 7 distinguishable supports.
+
+  ⟹ The equals sign loses its power INSIDE its own solution set, and
+    that loss is not repaired by looking at one equation harder.  It is
+    partly repaired by looking at many equations, which is a different
+    move and costs the whole family rather than one comparison.
+
+============================================================================
+WHAT THIS SETTLES AND WHAT IT DOES NOT
+============================================================================
+- SETTLED: the codimension the equation pins down drops from full at O
+  to 12 of 16 at S and 20 of 32 above, so the loss is not a one-off.
+- SETTLED, and sharper than asked: the unresolvable set is not just
+  'some subspace'.  It is a COSET -- the half without the origin.
+- SETTLED: one equation and the family of equations behave differently,
+  and the proposal holds for the single equation only.
+- NOT SETTLED: any link to nilpotency or to d^2 = 0.  No nilpotent
+  operator appears in this script, exactly as in the previous one.
+- NOT SETTLED: that '=' being an S^0 is more than a way of speaking.
+  What is measured is a predicate's discriminating power, which is a
+  legitimate reading of it, but the identification of the comparison
+  operation with the corpus's S^0 is assumed here, not tested.

@@ -1,0 +1,34 @@
+CALIBRATION PASS: pi=(1, 0, 3, 2) sgn=1 eps=(-1, -1, -1, -1) det3=-1 dim(-1)=2 contains1=True half=1
+
+== 断言 ==
+PASS  1 eps 对四轴一致  48/48
+PASS  2 det3 = eps*sgn pi  48/48
+3 表三行 (kind: det3, eps, dim(-1), contains1)  正文: rot(+,+,2,否) mirror(-,-,2,是) -I(-,-,4,[未写])
+   rot: 个数=3 读数=[(1, 1, np.int64(2), False)] 正文=(1, 1, 2, False) ok
+   mirror: 个数=3 读数=[(-1, -1, np.int64(2), True)] 正文=(-1, -1, 2, True) ok
+   -I: 个数=1 读数=[(-1, -1, np.int64(4), True)] 正文=(-1, -1, 4, True) ok
+PASS  3 表三行逐格(个数 3/3/1)  
+PASS  4a 纯变号元(8): det3=-1 <=> 含1  8/8
+FAIL  4b 全48元同命题(不算 FAIL)  24/48 反例24个 类型(det3,eps,sgn,dim,含1)->个数 {(-1, 1, -1, np.int64(1), False): 12, (1, -1, -1, np.int64(1), True): 6, (1, -1, -1, np.int64(3), True): 6}
+5 半圈数 rot/mirror/-I = [np.int64(1)]/[np.int64(1)]/[np.int64(2)] (预期 1/1/2)
+PASS  5 半圈数  
+   对合总数=20 (含 I); 其中 det4=+1 者半圈数分布(半圈数:个数)={np.int64(0): 1, np.int64(1): 6, np.int64(2): 1}; 对合但 det4=-1: 12
+     半圈0: sgn/d3 分布 {(1, 1): 1}
+     半圈1: sgn/d3 分布 {(1, -1): 3, (1, 1): 3}
+     半圈2: sgn/d3 分布 {(1, -1): 1}
+PASS  G 恰 24 个 (sgn pi=+)  24; 其余 sgn=- 24
+PASS  6 G 内 det4=+1  24/24
+   附: G 内 det3=eps 24/24
+
+== 证伪臂: t2 -> (-1,1,1) ==
+FAIL  F1 eps 对四轴一致  12/48 (基线 48/48)
+   F2(附) 一致元内 det3=eps*sgn: 12/12
+F3 表三行逐格变化:
+   rot diag[1, -1, -1]: eps (1, 1, 1, 1)->(-1, -1, 1, 1) pi (1, 0, 3, 2)->(1, 0, 3, 2) d4 1->1 dim 2->2 含1 False->False half 1->1 变格=['eps']
+   rot diag[-1, 1, -1]: eps (1, 1, 1, 1)->(1, -1, 1, -1) pi (2, 3, 0, 1)->(2, 3, 0, 1) d4 1->1 dim 2->2 含1 False->False half 1->1 变格=['eps']
+   rot diag[-1, -1, 1]: eps (1, 1, 1, 1)->(1, -1, -1, 1) pi (3, 2, 1, 0)->(3, 2, 1, 0) d4 1->1 dim 2->2 含1 False->False half 1->1 变格=['eps']
+   mirror diag[1, 1, -1]: eps (-1, -1, -1, -1)->(-1, 1, 1, -1) pi (3, 2, 1, 0)->(3, 2, 1, 0) d4 1->1 dim 2->2 含1 True->False half 1->1 变格=['eps', 'c1']
+   mirror diag[1, -1, 1]: eps (-1, -1, -1, -1)->(-1, 1, -1, 1) pi (2, 3, 0, 1)->(2, 3, 0, 1) d4 1->1 dim 2->2 含1 True->False half 1->1 变格=['eps', 'c1']
+   mirror diag[-1, 1, 1]: eps (-1, -1, -1, -1)->(1, 1, -1, -1) pi (1, 0, 3, 2)->(1, 0, 3, 2) d4 1->1 dim 2->2 含1 True->False half 1->1 变格=['eps', 'c1']
+   -I diag[-1, -1, -1]: eps (-1, -1, -1, -1)->(-1, -1, -1, -1) pi (0, 1, 2, 3)->(0, 1, 2, 3) d4 1->1 dim 4->4 含1 True->True half 2->2 变格=[]
+   48 元中任一四维读数变化者: 36

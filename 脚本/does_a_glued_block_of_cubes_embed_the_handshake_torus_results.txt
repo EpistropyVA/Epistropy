@@ -1,0 +1,2 @@
+gate: N = 1 (K) does not embed — ok
+N = 2: lifts 512 · embedding 0 · phi-invariant (phi an isometry) 0 · embedders keeping one common deck midpoint for {x,x+1} 0

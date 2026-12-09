@@ -1,0 +1,80 @@
+==============================================================================
+closure_and_flag_existence.py -- does the axis close?
+==============================================================================
+
+[CLOSED] F2[Z/n], N = g - id
+n      2^m*q    nilpotent  index    stable dim   C1/C2/C3
+2      2^1*1    yes        2        0            C1 ok | C2 ok
+3      2^0*3    no         None     2            C1 ok | C3 ok
+4      2^2*1    yes        4        0            C1 ok | C2 ok
+5      2^0*5    no         None     4            C1 ok | C3 ok
+6      2^1*3    no         None     4            C1 ok | C3 ok
+7      2^0*7    no         None     6            C1 ok | C3 ok
+8      2^3*1    yes        8        0            C1 ok | C2 ok
+9      2^0*9    no         None     8            C1 ok | C3 ok
+10     2^1*5    no         None     8            C1 ok | C3 ok
+11     2^0*11   no         None     10           C1 ok | C3 ok
+12     2^2*3    no         None     8            C1 ok | C3 ok
+13     2^0*13   no         None     12           C1 ok | C3 ok
+14     2^1*7    no         None     12           C1 ok | C3 ok
+15     2^0*15   no         None     14           C1 ok | C3 ok
+16     2^4*1    yes        16       0            C1 ok | C2 ok
+17     2^0*17   no         None     16           C1 ok | C3 ok
+18     2^1*9    no         None     16           C1 ok | C3 ok
+19     2^0*19   no         None     18           C1 ok | C3 ok
+20     2^2*5    no         None     16           C1 ok | C3 ok
+24     2^3*3    no         None     16           C1 ok | C3 ok
+32     2^5*1    yes        32       0            C1 ok | C2 ok
+48     2^4*3    no         None     32           C1 ok | C3 ok
+
+[C1] nilpotent <=> n is a power of 2 -> PASS
+[C2] index = n for n = 2^m -> PASS
+[C3] stable dim = n - 2^m for q > 1 -> PASS
+
+[C4 RETRACTED] see docstring. Replaced by the valuation measurement:
+  F2[t], v(f) = largest j with (t-1)^j | f  ('which level is f on')
+deg<=D max v(f)       = D ?          levels present
+1      1              ok             [0, 1]
+2      2              ok             [0, 1, 2]
+3      3              ok             [0, 1, 2, 3]
+4      4              ok             [0, 1, 2, 3, 4]
+5      5              ok             [0, 1, 2, 3, 4, 5]
+6      6              ok             [0, 1, 2, 3, 4, 5, 6]
+7      7              ok             [0, 1, 2, 3, 4, 5, 6, 7]
+8      8              ok             [0, 1, 2, 3, 4, 5, 6, 7, 8]
+
+[C4'] every element HAS a finite level; the maximum level equals
+      the window D and grows without bound -> PASS
+
+[C6] finite dimension forces closure: g = id + N, N nilpotent
+index L  ord(g)       2^ceil(log2 L) C6
+1        1            1            ok
+2        2            2            ok
+3        4            4            ok
+4        4            4            ok
+5        8            8            ok
+6        8            8            ok
+7        8            8            ok
+8        8            8            ok
+9        16           16           ok
+12       16           16           ok
+16       16           16           ok
+17       32           32           ok
+
+[C6] ord(g) = 2^ceil(log2 L) -> PASS
+
+[CONTRAST] closed vs open
+  closed Z/16 : index = 16, fixed BY THE OBJECT
+  open window : index = D+1, fixed by the WINDOW -- change D,
+                change the answer, so it is not a property of Z
+
+==============================================================================
+READING (scope: F2, cyclic, n<=48, L<=24)
+  m cuts by S^0 along one axis  ->  2^m elements
+     => log2(size) counts CUTS, flag length counts BLOCKS,
+        and blocks = 2^cuts.  That is where the exponential is.
+  no closure => no finite k => the remainder has no definition,
+     while the level of a single element still does.
+     'which level am I on' survives; 'how many levels' does not.
+  d.d = 0 forces k = 2: the shortest closure available.
+==============================================================================

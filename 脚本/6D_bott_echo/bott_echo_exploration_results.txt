@@ -1,0 +1,157 @@
+============================================================
+PART 1: Validation of Known Complexes
+============================================================
+
+Fano plane P^2(F2):
+  Vertices: 7, Edges: 21, Faces: 7
+  b0=1, b1=8, b2=0
+  Expected: b0=1, b1=8, b2=0
+  PASS
+
+SC Cube (triangulated with diagonal edges):
+  Vertices: 8, Edges: 18, Faces: 12
+  b0=1, b1=0, b2=1
+  Expected: b0=1, b1=0, b2=1
+  PASS
+
+BCC (SC + body center):
+  Vertices: 9, Edges: 26, Faces: 24
+  b0=1, b1=0, b2=6
+  Expected: b0=1, b1=0, b2=6
+  PASS
+
+============================================================
+PART 2: 10th Vertex Insertion from BCC
+============================================================
+
+Total subsets tested (|S|>=2): 502
+Configurations with b1>0: 33
+
+b1 distribution among b1>0 configs:
+  b1=2: 2 configurations
+  b1=1: 31 configurations
+
+All b1>0 configurations:
+  [  1] b0=1, b1=2, b2=6 | S=[3, 5, 6]
+  [  2] b0=1, b1=2, b2=6 | S=[1, 2, 4]
+  [  3] b0=1, b1=1, b2=6 | S=[5, 6]
+  [  4] b0=1, b1=1, b2=6 | S=[3, 6]
+  [  5] b0=1, b1=1, b2=6 | S=[3, 5]
+  [  6] b0=1, b1=1, b2=6 | S=[3, 4, 6]
+  [  7] b0=1, b1=1, b2=6 | S=[3, 4, 5, 6]
+  [  8] b0=1, b1=1, b2=6 | S=[3, 4, 5]
+  [  9] b0=1, b1=1, b2=6 | S=[3, 4]
+  [ 10] b0=1, b1=1, b2=6 | S=[2, 5, 6]
+  [ 11] b0=1, b1=1, b2=6 | S=[2, 5]
+  [ 12] b0=1, b1=1, b2=6 | S=[2, 4, 5]
+  [ 13] b0=1, b1=1, b2=6 | S=[2, 4]
+  [ 14] b0=1, b1=1, b2=6 | S=[2, 3, 5, 6]
+  [ 15] b0=1, b1=1, b2=6 | S=[2, 3, 5]
+  [ 16] b0=1, b1=1, b2=6 | S=[2, 3, 4, 5]
+  [ 17] b0=1, b1=1, b2=6 | S=[2, 3, 4]
+  [ 18] b0=1, b1=1, b2=6 | S=[1, 6]
+  [ 19] b0=1, b1=1, b2=6 | S=[1, 5, 6]
+  [ 20] b0=1, b1=1, b2=6 | S=[1, 4, 6]
+  [ 21] b0=1, b1=1, b2=6 | S=[1, 4]
+  [ 22] b0=1, b1=1, b2=6 | S=[1, 3, 6]
+  [ 23] b0=1, b1=1, b2=6 | S=[1, 3, 5, 6]
+  [ 24] b0=1, b1=1, b2=6 | S=[1, 3, 4, 6]
+  [ 25] b0=1, b1=1, b2=6 | S=[1, 3, 4]
+  [ 26] b0=1, b1=1, b2=6 | S=[1, 2, 6]
+  [ 27] b0=1, b1=1, b2=6 | S=[1, 2, 5, 6]
+  [ 28] b0=1, b1=1, b2=6 | S=[1, 2, 5]
+  [ 29] b0=1, b1=1, b2=6 | S=[1, 2, 4, 6]
+  [ 30] b0=1, b1=1, b2=6 | S=[1, 2, 4, 5]
+  [ 31] b0=1, b1=1, b2=6 | S=[1, 2, 3, 4]
+  [ 32] b0=1, b1=1, b2=6 | S=[1, 2]
+  [ 33] b0=1, b1=1, b2=6 | S=[0, 7]
+
+  (No Fano echo b1=8 found)
+
+============================================================
+PART 3: 11th Vertex Insertion (from top Part 2 configs)
+============================================================
+
+Config #1: b1=2, S=[3, 5, 6]
+  11th vertex: 953 configs with b1>0 out of 1013 tested
+    b1=5: 1 configs
+    b1=4: 6 configs
+    b1=3: 101 configs
+    b1=2: 662 configs
+    b1=1: 183 configs
+  Top configs:
+    b0=1, b1=5, b2=6 | S=[1, 2, 4, 9]
+    b0=1, b1=4, b2=6 | S=[3, 5, 6]
+    b0=1, b1=4, b2=6 | S=[2, 4, 9]
+
+Config #2: b1=2, S=[1, 2, 4]
+  11th vertex: 953 configs with b1>0 out of 1013 tested
+    b1=5: 1 configs
+    b1=4: 6 configs
+    b1=3: 101 configs
+    b1=2: 662 configs
+    b1=1: 183 configs
+  Top configs:
+    b0=1, b1=5, b2=6 | S=[3, 5, 6, 9]
+    b0=1, b1=4, b2=6 | S=[5, 6, 9]
+    b0=1, b1=4, b2=6 | S=[3, 6, 9]
+
+Config #3: b1=1, S=[5, 6]
+  11th vertex: 893 configs with b1>0 out of 1013 tested
+    b1=4: 1 configs
+    b1=3: 10 configs
+    b1=2: 166 configs
+    b1=1: 716 configs
+  Top configs:
+    b0=1, b1=4, b2=6 | S=[1, 2, 4, 9]
+    b0=1, b1=3, b2=6 | S=[3, 5, 6]
+    b0=1, b1=3, b2=6 | S=[3, 4, 9]
+
+Config #4: b1=1, S=[3, 6]
+  11th vertex: 893 configs with b1>0 out of 1013 tested
+    b1=4: 1 configs
+    b1=3: 10 configs
+    b1=2: 166 configs
+    b1=1: 716 configs
+  Top configs:
+    b0=1, b1=4, b2=6 | S=[1, 2, 4, 9]
+    b0=1, b1=3, b2=6 | S=[3, 5, 6]
+    b0=1, b1=3, b2=6 | S=[2, 5, 9]
+
+Config #5: b1=1, S=[3, 5]
+  11th vertex: 893 configs with b1>0 out of 1013 tested
+    b1=4: 1 configs
+    b1=3: 10 configs
+    b1=2: 166 configs
+    b1=1: 716 configs
+  Top configs:
+    b0=1, b1=4, b2=6 | S=[1, 2, 4, 9]
+    b0=1, b1=3, b2=6 | S=[3, 5, 6]
+    b0=1, b1=3, b2=6 | S=[2, 4, 9]
+
+============================================================
+PART 4: 6D Hypercube Equatorial Cross-section
+============================================================
+
+Equatorial vertices (exactly 3 ones in 6-bit string): 20
+Edges with Hamming distance 1: 0
+  (Weight-3 vectors cannot differ in exactly 1 bit -- confirmed zero)
+
+Johnson graph J(6,3) -- edges with Hamming distance 2: 90
+  J(6,3) graph only (no faces): b0=1, b1=71, b2=0
+  Expected b1: edges - vertices + 1 = 90 - 20 + 1 = 71
+
+J(6,3) + natural triangles: 120 triangles
+  b0=1, b1=0, b2=49
+
+Edges with Hamming distance 4: 90
+  b0=1, b1=71, b2=0
+
+Edges with Hamming distance 6 (antipodal): 10
+
+K_20 (all 190 edges, no faces):
+  b0=1, b1=171, b2=0
+
+============================================================
+EXPLORATION COMPLETE
+============================================================

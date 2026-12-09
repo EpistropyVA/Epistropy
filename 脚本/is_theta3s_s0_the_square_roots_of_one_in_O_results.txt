@@ -1,0 +1,7 @@
+split O': basis squares [np.float64(1.0), np.float64(-1.0), np.float64(-1.0), np.float64(-1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)] · imaginary units squaring to +1: [4, 5, 6, 7]
+PASS T1 x^2 = (t^2-|v|^2) + 2tv in O (200 random) and basis squares +1 only for e0
+PASS T2 1+7 = span(Sol(x^2=1)) + complement (orthogonal, dims 1 and 7)
+PASS T3 split O': an imaginary unit squares to +1 and (1+j)/2 is an idempotent outside {0,1} (arm: two-point claim fails)
+PASS T4 m_{-u} = -m_u, antipode -I is an isomorphism, split Ru + u^perp identical for +-u
+PASS T5 in m_u: x o x = (t^2-|v|^2)u + 2tv, so Sol(x o x = u) = {u, -u}
+TOTAL 5/5

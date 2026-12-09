@@ -1,0 +1,71 @@
+============================================================================
+observer_pair_and_trace_length.py
+============================================================================
+
+[O1] discrimination ladder -- how much can N marked vertices see
+     0 marks : |Aut| = 21   orbits = [(1, 2, 3, 4, 5, 6, 7)]
+     1 mark (e_7) : order 3   orbits = [(1, 4, 5), (2, 3, 6), (7,)]
+     -> one vertex can name TWO CLASSES of three, never an
+        individual point.
+     2 marks : largest two-point stabiliser over all 42 ordered
+               pairs = 1 ; orbit shapes seen = [(1, 1, 1, 1, 1, 1, 1)]
+     -> two vertices leave NO nontrivial automorphism: all
+        seven points become individually nameable.
+     Q1 : PASS
+     ladder 21 -> 3 -> 1 for 0 / 1 / 2 marked vertices.
+     'a handshake is two different vertices' is therefore a
+     rigidity floor, not a convention: one is not enough and
+     two are already enough.
+
+[O2] lengths in the cube embedding
+     e1  x+   coords (1, 0, 0)  |v| = 1.000000  weight 1
+     e2  y+   coords (0, 1, 0)  |v| = 1.000000  weight 1
+     e3  z-   coords (1, 1, 0)  |v| = 1.414214  weight 2
+     e4  z+   coords (0, 0, 1)  |v| = 1.000000  weight 1
+     e5  y-   coords (1, 0, 1)  |v| = 1.414214  weight 2
+     e6  x-   coords (0, 1, 1)  |v| = 1.414214  weight 2
+     e7  v0   coords (1, 1, 1)  |v| = 1.732051  weight 3
+     length classes : {1.0: ['e1', 'e2', 'e4'], 1.414214: ['e3', 'e5', 'e6'], 1.732051: ['e7']}
+     unique longest : ['e7']  (= the body diagonal (1,1,1))
+     Q2 : PASS
+     CAUTION: length is supplied by the embedding (W2 3.2 says
+     PG(2,F_2) carries no metric of its own), so 'longest' is
+     an embedding statement, exactly like 'orthogonal axes'.
+
+[O3] who is e_7 -- counting bases
+     number of 3-element bases : 28
+     XOR-sum distribution :
+       trace = e1  x+   : 4 bases
+       trace = e2  y+   : 4 bases
+       trace = e3  z-   : 4 bases
+       trace = e4  z+   : 4 bases
+       trace = e5  y-   : 4 bases
+       trace = e6  x-   : 4 bases
+       trace = e7  v0   : 4 bases
+     Q3 : PASS
+     -> 'who is e_7' is not a separate unknown: it is the
+        XOR-sum of whichever three S^0 are taken as
+        generators.  28 bases, 4 per trace, 7 traces.
+
+[O4] marked point versus L_inf, for a fixed table
+     mark e1  x+   -> L_inf = (3, 5, 6)     (mark on it? False)
+     mark e2  y+   -> L_inf = (1, 6, 7)     (mark on it? False)
+     mark e3  z-   -> L_inf = (2, 5, 7)     (mark on it? False)
+     mark e4  z+   -> L_inf = (1, 2, 3)     (mark on it? False)
+     mark e5  y-   -> L_inf = (2, 4, 6)     (mark on it? False)
+     mark e6  x-   -> L_inf = (3, 4, 7)     (mark on it? False)
+     mark e7  v0   -> L_inf = (1, 4, 5)     (mark on it? False)
+     distinct L_inf produced : 7
+     Q4 (bijection => ONE freedom, not two) : PASS
+
+[O5] what is NOT computed here
+     whether e_7's probe, once in 3D, can read its 2D
+     companions is a reading-type question, not a group
+     computation.  The corpus answers it with the
+     dimension-gap rule (boundary tomography, v418): an
+     observation across a dimension gap keeps only the bare
+     integer topology; geometry survives only between peers
+     at zero gap.  No script here measures that; it is
+     quoted, not verified.
+
+============================================================================

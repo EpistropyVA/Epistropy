@@ -10,6 +10,13 @@ import itertools
 import sympy as sp
 from sympy import sqrt, Rational, Integer, simplify, nsimplify, S
 
+import os
+
+def _here(name):
+    """Path to a file sitting next to this script."""
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), name)
+
+
 def vec(t):
     return sp.Matrix(t)
 
@@ -297,5 +304,5 @@ P(f"T5 distinct cosine values      = {distinct}")
 out = "\n".join(lines)
 print(out)
 
-with open(r"d:\AI thoery\.agent\scripts\有趣的拓扑和几何的互洽\角亏格与边界微扰\w3_octant_observer_geometry_results.txt", "w", encoding="utf-8") as f:
+with open(_here("w3_octant_observer_geometry_results.txt"), "w", encoding="utf-8") as f:
     f.write(out + "\n")

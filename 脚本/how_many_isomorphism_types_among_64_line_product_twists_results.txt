@@ -1,0 +1,21 @@
+﻿arm1: dim Z2 = 10 (|Z|=1024), |B2| = 16, |H2| = 64
+arm2: 64 upper-triangular bilinear forms are cocycles and hit 64 distinct arm-1 classes
+(a) GL(3,2) orbits on H2: arm1 5 sizes [1, 7, 7, 21, 28] | arm2 5 sizes [1, 7, 7, 21, 28]
+calibration (Clifford, p gens square +1):
+  Cl(3,0): M2(C)          expected M2(C)          PASS
+  Cl(2,1): M2(R)+M2(R)    expected M2(R)+M2(R)    PASS
+  Cl(1,2): M2(C)          expected M2(C)          PASS
+  Cl(0,3): H+H            expected H+H            PASS
+(b) ungraded real types over 64 classes: 5
+   M2(C)            x28
+   M2(R)+M2(R)      x21
+   C+C+C+C          x7
+   H+H              x7
+   R+R+R+R+R+R+R+R  x1
+orbit -> type:
+   orbit size  1: {'R+R+R+R+R+R+R+R': 1}
+   orbit size  7: {'C+C+C+C': 7}
+   orbit size  7: {'H+H': 7}
+   orbit size 21: {'M2(R)+M2(R)': 21}
+   orbit size 28: {'M2(C)': 28}
+CALIBRATION PASS

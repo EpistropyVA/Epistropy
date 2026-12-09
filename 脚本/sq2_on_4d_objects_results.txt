@@ -1,0 +1,30 @@
+Sq^2 on H^2 = cup square. Pre-registration is in the docstring.
+
+==========================================================================
+  POSITIVE CONTROL   RP^2 x RP^2
+==========================================================================
+  simplices by dim : {0: 36, 1: 405, 2: 1270, 3: 1500, 4: 600}
+  chi              : 1
+  dim H^2          : 3   (pre-registered 3)
+    class {1} : Sq^2 NONZERO
+    class {0+1} : Sq^2 NONZERO
+    class {1+2} : Sq^2 NONZERO
+    class {0+1+2} : Sq^2 NONZERO
+  nonzero squares over all 7 nonzero classes : 4
+
+==========================================================================
+  NEGATIVE ARM       S^2 x S^2  (octahedron squared)
+==========================================================================
+  simplices by dim : {0: 36, 1: 288, 2: 832, 3: 960, 4: 384}
+  chi              : 4
+  dim H^2          : 2   (pre-registered 2)
+  nonzero squares over all 3 nonzero classes : 0
+
+==========================================================================
+VERDICT
+==========================================================================
+  positive arm fired : True
+  negative arm quiet : True
+  => detector works at 4D. Sq^2 separates the two arms.
+     Both are closed 4-manifolds with H^2 != 0; the only
+     structural difference the square sees is spin vs non-spin.

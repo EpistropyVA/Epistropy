@@ -1,0 +1,108 @@
+
+========================================================================
+A. PG(2,7) ground truth from F_7^3
+========================================================================
+points                : 57   (expected 57)
+lines                 : 57  (expected 57)
+line sizes            : [8]      (expected [8])
+every point pair on exactly one line : True
+line-pair intersection sizes         : [1]   (expected [1])
+=> projective plane of order 7       : True
+note: the projective plane of order 7 is unique up to isomorphism,
+      so 'plane of order 7' and 'PG(2,7)' coincide here.
+
+========================================================================
+B. Pencil decomposition 57 = 1 + 8*7
+========================================================================
+base point P index          : 0  = (0, 0, 1)
+pencil lines through P      : 8   (expected 8)
+remaining lines             : 49   (expected 49 = 7^2)
+group sizes                 : [7]  (expected [7])
+groups partition the other 56 points : True
+each of the 49 lines meets each of the 8 groups exactly once : True
+  observed intersection sizes: [1]
+=> the 49 lines form a transversal design TD(8,7)            : True
+[P1] HOLD
+
+========================================================================
+C. Extract 6 MOLS(7) from the 49 transversals
+========================================================================
+squares extracted            : 6   (expected 6 = q-1)
+all squares filled and Latin  : True
+all C(6,2)=15 pairs orthogonal : True
+=> 6 MOLS(7) realised           : True
+[P2] HOLD
+
+========================================================================
+D. Singer cycle F_2^3\{0} = F_8^x = Z/7 = (F_7,+)
+========================================================================
+Singer orbit of t on F_8^x    : ['001', '010', '100', '011', '110', '111', '101']
+orbit length                  : 7  (expected 7)
+exponent differences realised : [1, 2, 3, 4, 5, 6]  (all 6 nonzero residues => Z/7)
+discrete log table (F_2^3\{0} -> F_7):
+    001 -> 0
+    010 -> 1
+    011 -> 3
+    100 -> 2
+    101 -> 6
+    110 -> 4
+    111 -> 5
+framework point count         : 57   (= 1 + 8*7 = 57)
+=> 1 + 8*7 realised in F_2^3 coordinates : True
+NOTE: the point COUNT matches by construction. Whether the labelling
+      can be made F_2^3-equivariant is decided in E, not here.
+
+========================================================================
+E. Which group can act on the 8 blocks? (labelling-independent)
+========================================================================
+|PGL(2,7)| as permutations of 8 points : 336  (expected 336)
+matrices fixing P enumerated          : 98784
+induced permutation group on 8 pencil lines : 336
+equals |PGL(2,7)| = 336               : True
+involutions in the induced group      : 49
+maximal elementary abelian 2-rank     : 2
+=> Z_2^3 embeds in the induced group  : False
+[P3 max rank == 2] HOLD
+subgroups of order 8 in the induced group : 63
+of which REGULAR on the 8 blocks          : 42
+isomorphism types of the regular ones     : ['D_8 (dihedral)', 'Z/8 (cyclic)']
+[P4 a regular order-8 subgroup exists] HOLD
+[P5 every regular order-8 subgroup is Z/8] FAIL
+isomorphism types of ALL order-8 subgroups : ['D_8 (dihedral)', 'Z/8 (cyclic)']
+elementary abelian Z/2^3 present at all     : False
+
+========================================================================
+F. AGammaL(1,8) on F_8 versus PGL(2,7) on PG(1,7): same degree 8
+========================================================================
+|AGammaL(1,8)| : 168  (expected 8*7*3 = 168)
+translation subgroup F_2^3 order : 8, regular : True, type : Z/2^3 (elementary abelian)
+GammaL(1,8) = stabilizer of 0    : order 21  (expected 21)
+GammaL(1,8) orbit shape on 8 pts : [1, 7]  (expected [1, 7])
+subgroups of order 21 in PGL(2,7) on 8 points : 8
+their orbit shapes : [(1, 7)]
+[P7 GammaL(1,8) = Z/7:Z/3 embeds with shape 1+7] HOLD
+subgroups of order 168 in the induced group : 1
+any of them contains a regular elementary abelian Z/2^3 : False
+[P6 AGammaL(1,8) does NOT embed in PGL(2,7) on these 8 points] HOLD
+reason of record: AGammaL(1,8) has a normal regular F_2^3; every
+order-168 subgroup here is PSL(2,7), which is simple.
+
+========================================================================
+SUMMARY -- pre-registered predictions
+========================================================================
+  P1 49 lines form TD(8,7)                     HOLD  (registered: HOLD)
+  P2 6 MOLS(7) mutually orthogonal             HOLD  (registered: HOLD)
+  P3 max elem-abelian 2-rank = 2               HOLD  (registered: HOLD)
+  P4 regular order-8 subgroup exists           HOLD  (registered: UNCERTAIN)
+  P5 all regular order-8 subgroups are Z/8     FAIL  (registered: UNCERTAIN)
+  P6 AGammaL(1,8) does not embed               HOLD  (registered: HOLD)
+  P7 GammaL(1,8) order 21 embeds, shape 1+7    HOLD  (registered: UNCERTAIN)
+
+READING (what the numbers say, no interpretation beyond them):
+  * The 57 points and 57 lines exist and form PG(2,7): True
+  * The 49 missing lines ARE constructible: TD(8,7) = 6 MOLS(7): True
+  * The block set of size 8 admits a regular group action, of type(s) ['D_8 (dihedral)', 'Z/8 (cyclic)']
+  * Elementary abelian Z/2^3 among ALL order-8 subgroups: False
+  * So the defect is not 'no group of order 8' but 'the WRONG group of
+    order 8': the geometry supplies one isomorphism type, the F_2^3
+    block labelling supplies another. Same order, different group.

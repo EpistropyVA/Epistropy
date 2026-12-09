@@ -1,0 +1,102 @@
+F_2-Homology of Projective Planes P^2(F_q)
+Using collinear-triple simplicial complex + complete-graph edges
+
+--- Verifying P^2(F_2) (Fano plane) ---
+
+============================================================
+  P^2(F_2) [Fano]
+============================================================
+Points: 7   (expected 7)
+Lines:  7   (expected 7)
+Points per line: 3   (expected 3)
+Lines per point: 3   (expected 3)
+
+Collinear triples per line: 1
+Total collinear triples (with dup check): 7
+  Raw (n_lines * C(q+1,3)): 7
+  Duplicates removed: 0
+
+Edges (K_7): 21
+Faces (collinear triples): 7
+Total triples C(7,3): 35
+Non-collinear triples: 28
+
+--- F_2 Homology ---
+rank(d1) = 6,  rank(d2) = 7
+beta_0 = 1
+beta_1 = 8
+beta_2 = 0
+chi    = -7   (V - E + F = 7 - 21 + 7)
+
+|PGL(3,F_2)| = 168
+
+============================================================
+  P^2(F_3)
+============================================================
+Points: 13   (expected 13)
+Lines:  13   (expected 13)
+Points per line: 4   (expected 4)
+Lines per point: 4   (expected 4)
+
+Collinear triples per line: 4
+Total collinear triples (with dup check): 52
+  Raw (n_lines * C(q+1,3)): 52
+  Duplicates removed: 0
+
+Edges (K_13): 78
+Faces (collinear triples): 52
+Total triples C(13,3): 286
+Non-collinear triples: 234
+
+--- F_2 Homology ---
+rank(d1) = 12,  rank(d2) = 39
+beta_0 = 1
+beta_1 = 27
+beta_2 = 13
+chi    = -13   (V - E + F = 13 - 78 + 52)
+
+|PGL(3,F_3)| = 5616
+
+============================================================
+  P^2(F_4)
+============================================================
+Points: 21   (expected 21)
+Lines:  21   (expected 21)
+Points per line: 5   (expected 5)
+Lines per point: 5   (expected 5)
+
+Collinear triples per line: 10
+Total collinear triples (with dup check): 210
+  Raw (n_lines * C(q+1,3)): 210
+  Duplicates removed: 0
+
+Edges (K_21): 210
+Faces (collinear triples): 210
+Total triples C(21,3): 1330
+Non-collinear triples: 1120
+
+--- F_2 Homology ---
+rank(d1) = 20,  rank(d2) = 126
+beta_0 = 1
+beta_1 = 64
+beta_2 = 84
+chi    = 21   (V - E + F = 21 - 210 + 210)
+
+|PGL(3,F_4)| = 60480
+
+======================================================================
+  Comparison Table
+======================================================================
+                         P^2(F_2) [Fano]       P^2(F_3)       P^2(F_4)
+----------------------------------------------------------------------
+V                                      7             13             21
+E                                     21             78            210
+F (collinear triples)                  7             52            210
+beta_0                                 1              1              1
+beta_1                                 8             27             64
+beta_2                                 0             13             84
+chi                                   -7            -13             21
+|Aut|                                168           5616          60480
+======================================================================
+
+Done.

@@ -1,0 +1,7 @@
+nondegenerate B: 28  valid counts: [3]  distinct: [7]  marks == P0^perp: True
+all B: max valid = 4
+PASS 28 nondegenerate alternating forms
+PASS nondegenerate: 7 distinct marks = points of P0^perp
+PASS nondegenerate: exactly 3 valid (affine, != P0)
+PASS no B reaches 7 valid
+TOTAL 4/4

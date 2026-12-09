@@ -1,0 +1,106 @@
+Do the minimal fillings of a Z^3 lattice loop form a lattice in volume coordinates?
+
+== pre-registration (fixed before any readout below was produced) ==
+Derivation under test:
+  Every filling is c = c_0 + d h, h : unit cubes -> Z with bounded support
+  (h = 0 at infinity). Cost |c|_1 = sum_f |c_0(f) + h(u_f) - h(v_f)|
+  (u_f, v_f = the two cubes on either side of face f, sign by orientation).
+  Each term is a convex function of h(u) - h(v) => cost is L-natural-convex
+  (Murota) => the minimizer set M is closed under h v h' (pointwise max)
+  and h ^ h' (pointwise min).
+FAIL cell:
+  some loop gamma and h, h' in M with (h v h') not in M or (h ^ h') not in M
+  => derivation wrong, or the sibling's "minimal filling" differs from the
+  definition above (checked separately by D1/D2; if D1/D2 show a difference
+  the run reports it instead of a verdict).
+Hand-computed gate (implementation must pass):
+  L=6 staircase hexagon (6 edges of a cube corner): 2 minimal fillings of 3
+  faces each, difference = boundary of one unit cube => h in {0, 1_cube},
+  lattice = 2-element chain.
+Contrast (arm 4): the same pairs under pointwise min/max of 2-chain
+  coefficients -- expected to reproduce the recorded L=6 counterexample
+  (disjoint supports, coefficient-wise min = zero chain).
+Falsification arm:
+  replace the cost by the non-convex support count sum_f min(|c(f)|,1);
+  minimizer set by brute force over h in {-3..3}^(bbox cubes); the same
+  v/^ test is expected to show violations. FAIL cell of the arm = 0
+  violations (then the test has no power to separate convex from non-convex
+  costs on this family, reported as-is).
+
+== readouts ==
+
+-- L=6 --  [0.2s]
+  walks 264 · O_h orbits 7 · covered by orbits 264 (all)
+  multiplicity by orbit rep {1: 6, 2: 1}
+  multiplicity by walk (orbit-weighted) {1: 216, 2: 48}
+  m>=2: 1 orbits covering 48 walks
+  cube d.d=0 selftest bad: 0
+  D1 (margin-2 LP: A_min unchanged and zero outside mass at cost A_min) failures: 0/7 orbits
+  D2 (brute force h in {-3..3}^cubes == DFS set, convex min == A_min) failures: 0/7 · minimizer on |h|=3 edge: 0
+  TEST v/^ in h: violations 0/1 pairs (orbit reps) · 0/48 (orbit-weighted)
+  CONTRAST coefficient-wise min/max on c: violations 1/1 (reps) · 48/48 (weighted)
+  ARM support-count cost: violations 0/1 pairs (reps) · 0/48 (weighted) · orbits whose support-argmin set != L1-argmin set: 0 · support-min < A_min: 0 · support argmin on |h|=3 edge: 0
+  ARM B (post hoc, added after ARM came out 0) cost sum_f ||c(f)|-1| on h in {-3..3}^cubes, all orbits: violations 0/9 pairs (reps) · orbits with >=1 violation 0/7 · argmin set != L1-argmin set: 4
+  lattice shapes (m, chain?, Hasse edges, |P|, P, rank profile, cover steps (L1,Linf)) -> orbits / walks:
+    m=2 chain=True hasse=1 |P|=1 P=chain1 ~ chain C2 rank=(1, 1) steps=((1, 1),) -> 1 / 48
+       example walk ((0, 0, 0), (-1, 0, 0), (-1, -1, 0), (-1, -1, -1), (0, -1, -1), (0, 0, -1))
+       cubes [(-1, -1, -1)]
+       h vectors [(0,), (-1,)]
+  HAND GATE (staircase -> h in {0, 1_cube}, 2-chain): PASS  (1 m>=2 orbits, staircase present in 1)
+  contrast counterexample (first L=6 rep): ((0, 0, 0), (-1, 0, 0), (-1, -1, 0), (-1, -1, -1), (0, -1, -1), (0, 0, -1))
+
+-- L=8 --  [2.2s]
+  walks 3312 · O_h orbits 76 · covered by orbits 3312 (all)
+  multiplicity by orbit rep {1: 54, 2: 18, 3: 4}
+  multiplicity by walk (orbit-weighted) {1: 2256, 2: 864, 3: 192}
+  m>=2: 22 orbits covering 1056 walks
+  cube d.d=0 selftest bad: 0
+  D1 (margin-2 LP: A_min unchanged and zero outside mass at cost A_min) failures: 0/76 orbits
+  D2 (brute force h in {-3..3}^cubes == DFS set, convex min == A_min) failures: 0/76 · minimizer on |h|=3 edge: 0
+  TEST v/^ in h: violations 0/30 pairs (orbit reps) · 0/1440 (orbit-weighted)
+  CONTRAST coefficient-wise min/max on c: violations 30/30 (reps) · 1440/1440 (weighted)
+  ARM support-count cost: violations 0/30 pairs (reps) · 0/1440 (weighted) · orbits whose support-argmin set != L1-argmin set: 0 · support-min < A_min: 0 · support argmin on |h|=3 edge: 0
+  ARM B (post hoc, added after ARM came out 0) cost sum_f ||c(f)|-1| on h in {-3..3}^cubes, all orbits: violations 12/792 pairs (reps) · orbits with >=1 violation 4/76 · argmin set != L1-argmin set: 62
+  lattice shapes (m, chain?, Hasse edges, |P|, P, rank profile, cover steps (L1,Linf)) -> orbits / walks:
+    m=2 chain=True hasse=1 |P|=1 P=chain1 ~ chain C2 rank=(1, 1) steps=((1, 1),) -> 18 / 864
+    m=3 chain=True hasse=2 |P|=2 P=chain2 ~ chain C3 rank=(1, 1, 1) steps=((1, 1),) -> 4 / 192
+
+-- L=10 --  [48.5s]
+  walks 48240 · O_h orbits 1040 · covered by orbits 48240 (all)
+  multiplicity by orbit rep {1: 600, 2: 280, 3: 130, 4: 15, 5: 10, 6: 5}
+  multiplicity by walk (orbit-weighted) {1: 27120, 2: 13440, 3: 6240, 4: 720, 5: 480, 6: 240}
+  m>=2: 440 orbits covering 21120 walks
+  cube d.d=0 selftest bad: 0
+  D1 (margin-2 LP: A_min unchanged and zero outside mass at cost A_min) failures: 0/1040 orbits
+  D2 (brute force h in {-3..3}^cubes == DFS set, convex min == A_min) failures: 0/1040 · minimizer on |h|=3 edge: 0
+  TEST v/^ in h: violations 0/935 pairs (orbit reps) · 0/44880 (orbit-weighted)
+  CONTRAST coefficient-wise min/max on c: violations 935/935 (reps) · 44880/44880 (weighted)
+  ARM support-count cost: violations 0/935 pairs (reps) · 0/44880 (weighted) · orbits whose support-argmin set != L1-argmin set: 0 · support-min < A_min: 0 · support argmin on |h|=3 edge: 0
+  ARM B (post hoc, added after ARM came out 0) cost sum_f ||c(f)|-1| on h in {-3..3}^cubes, all orbits: violations 11115/172130 pairs (reps) · orbits with >=1 violation 265/1040 · argmin set != L1-argmin set: 970
+  lattice shapes (m, chain?, Hasse edges, |P|, P, rank profile, cover steps (L1,Linf)) -> orbits / walks:
+    m=2 chain=True hasse=1 |P|=1 P=chain1 ~ chain C2 rank=(1, 1) steps=((1, 1),) -> 280 / 13440
+    m=3 chain=True hasse=2 |P|=2 P=chain2 ~ chain C3 rank=(1, 1, 1) steps=((1, 1),) -> 130 / 6240
+    m=4 chain=False hasse=4 |P|=2 P=antichain2 ~ Boolean B2 rank=(1, 2, 1) steps=((1, 1),) -> 10 / 480
+    m=4 chain=True hasse=3 |P|=3 P=chain3 ~ chain C4 rank=(1, 1, 1, 1) steps=((1, 1),) -> 5 / 240
+    m=5 chain=False hasse=5 |P|=3 P=Lambda(1<0,2<0) ~ Young interval [(1),(2,2)] rank=(1, 2, 1, 1) steps=((1, 1),) -> 5 / 240
+       example walk ((0, 0, 0), (-1, 0, 0), (-2, 0, 0), (-2, -1, 0), (-2, -1, -1), (-1, -1, -1), (-1, -1, -2), (0, -1, -2), (0, 0, -2), (0, 0, -1))
+       cubes [(-2, -1, -2), (-2, -1, -1), (-1, -1, -2), (-1, -1, -1)]
+       h vectors [(0, 0, 0, 0), (0, 0, 0, -1), (0, 0, -1, -1), (0, -1, 0, -1), (0, -1, -1, -1)]
+    m=5 chain=False hasse=5 |P|=3 P=V(0<1,0<2) ~ Young interval [0,(2,1)] rank=(1, 1, 2, 1) steps=((1, 1),) -> 5 / 240
+       example walk ((0, 0, 0), (-1, 0, 0), (-2, 0, 0), (-2, -1, 0), (-2, -2, 0), (-2, -2, -1), (-1, -2, -1), (-1, -1, -1), (0, -1, -1), (0, 0, -1))
+       cubes [(-2, -2, -1), (-2, -1, -1), (-1, -2, -1), (-1, -1, -1)]
+       h vectors [(0, 0, 0, 0), (0, 0, 0, -1), (-1, 0, 0, 0), (-1, 0, 0, -1), (-1, -1, 0, -1)]
+    m=6 chain=False hasse=6 |P|=4 P=grid[2]x[2] ~ Young interval L(2,2) = [0,(2,2)] rank=(1, 1, 2, 1, 1) steps=((1, 1),) -> 5 / 240
+       example walk ((0, 0, 0), (-1, 0, 0), (-2, 0, 0), (-2, -1, 0), (-2, -2, 0), (-2, -2, -1), (-1, -2, -1), (0, -2, -1), (0, -1, -1), (0, 0, -1))
+       cubes [(-2, -2, -1), (-2, -1, -1), (-1, -2, -1), (-1, -1, -1)]
+       h vectors [(0, 0, 0, 0), (0, 0, -1, 0), (0, 0, -1, -1), (-1, 0, -1, 0), (-1, 0, -1, -1), (-1, -1, -1, -1)]
+
+-- O_h invariance check: every walk at L=6,8 (not only reps) --
+  L=6: v/^ in h violations 0/48 · coefficient-wise 48/48 (compare orbit-weighted rows above)
+  L=8: v/^ in h violations 0/1440 · coefficient-wise 1440/1440 (compare orbit-weighted rows above)
+
+== summary ==
+  L=6: h-lattice violations 0/1 reps, 0/48 weighted · c-coefficient violations 1/1 reps, 48/48 weighted · support-cost arm 0/1 reps · arm B 0/9 reps
+  L=8: h-lattice violations 0/30 reps, 0/1440 weighted · c-coefficient violations 30/30 reps, 1440/1440 weighted · support-cost arm 0/30 reps · arm B 12/792 reps
+  L=10: h-lattice violations 0/935 reps, 0/44880 weighted · c-coefficient violations 935/935 reps, 44880/44880 weighted · support-cost arm 0/935 reps · arm B 11115/172130 reps
+  total wall time 140.0s

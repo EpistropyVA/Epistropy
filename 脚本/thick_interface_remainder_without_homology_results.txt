@@ -1,0 +1,72 @@
+==========================================================================
+THICK INTERFACE: WHAT THE FLAG REMAINDER READS AFTER HOMOLOGY STOPS
+==========================================================================
+
+--------------------------------------------------------------------------
+GATE G1 (control, must reproduce S⁰串联 :1800 reading two -- solid cube)
+--------------------------------------------------------------------------
+  dims: verts 8, edges 12, faces 6, solid 1 -> total 27
+  d^2 = 0 : True
+  nilpotency index k = 2
+  Jordan type = {2: 13, 1: 1}  (recorded: 13 blocks of size 2, 1 of size 1)
+  dim im d^j  = [27, 13, 0]
+  remainder   = [0, 1, 0]  (recorded (0, 1, 0))
+  total F2 Betti = dim ker d - dim im d = 14 - 13 = 1
+G1: PASS
+
+--------------------------------------------------------------------------
+GATE G2 (search): THICK = F2[x]/(x^N), d = mult by x
+--------------------------------------------------------------------------
+  N    d^2=0    k      Jordan type        remainder              homology
+  1    True     1      {1: 1}             [0, 0]                 1
+  2    True     2      {2: 1}             [0, 0, 0]              0
+  3    False    3      {3: 1}             [0, 0, 0, 0]           undefined
+  4    False    4      {4: 1}             [0, 0, 0, 0, 0]        undefined
+  5    False    5      {5: 1}             [0, 0, 0, 0, 0, 0]     undefined
+  6    False    6      {6: 1}             [0, 0, 0, 0, 0, 0, 0]  undefined
+  7    False    7      {7: 1}             [0, 0, 0, 0, 0, 0, 0, 0] undefined
+  8    False    8      {8: 1}             [0, 0, 0, 0, 0, 0, 0, 0, 0] undefined
+
+  reading: THICK is one Jordan block for every N, so the remainder is
+  identically zero.  Deepening a SINGLE axis buys nothing on this gauge.
+
+--------------------------------------------------------------------------
+GATE G3 (search): mixed family A(j,N) = F2[x_1..x_j]/(x_i^N), d = mult by sigma
+--------------------------------------------------------------------------
+  j    N    dim    d^2=0    k     Jordan type              remainder                  homology
+  1    2    2      True     2     {2: 1}                   [0, 0, 0]                  0
+  1    3    3      False    3     {3: 1}                   [0, 0, 0, 0]               UNDEFINED
+  1    4    4      False    4     {4: 1}                   [0, 0, 0, 0, 0]            UNDEFINED
+  2    2    4      True     2     {2: 2}                   [0, 0, 0]                  0
+  2    3    9      False    4     {4: 2, 1: 1}             [0, 1, 1, 1, 0]  <-NONZERO UNDEFINED
+  2    4    16     False    4     {4: 4}                   [0, 0, 0, 0, 0]            UNDEFINED
+  3    2    8      True     2     {2: 4}                   [0, 0, 0]                  0
+  3    3    27     False    4     {4: 6, 3: 1}             [0, 1, 1, 1, 0]  <-NONZERO UNDEFINED
+  3    4    64     False    4     {4: 16}                  [0, 0, 0, 0, 0]            UNDEFINED
+  4    2    16     True     2     {2: 8}                   [0, 0, 0]                  0
+  4    3    81     False    4     {4: 20, 1: 1}            [0, 1, 1, 1, 0]  <-NONZERO UNDEFINED
+  4    4    256    False    4     {4: 64}                  [0, 0, 0, 0, 0]            UNDEFINED
+
+  rows where homology is UNDEFINED (d^2 != 0): 8
+  of those, rows where the remainder is NONZERO: 3
+  -> the remainder DOES give a reading where homology has none.
+
+--------------------------------------------------------------------------
+GATE G4 (control, must break): hand-built Jordan forms
+--------------------------------------------------------------------------
+  blocks [4]          k=4  d^2=0 False  remainder [0, 0, 0, 0, 0]
+  blocks [2, 2]       k=2  d^2=0 True   remainder [0, 0, 0]
+  blocks [4, 1, 1]    k=4  d^2=0 False  remainder [0, 2, 2, 2, 0]
+  blocks [3, 1]       k=3  d^2=0 False  remainder [0, 1, 1, 0]
+  blocks [2, 2, 2]    k=2  d^2=0 True   remainder [0, 0, 0]
+
+  single block -> remainder identically zero: True
+  unequal blocks -> remainder nonzero: True
+G4: PASS
+
+--------------------------------------------------------------------------
+SUMMARY
+--------------------------------------------------------------------------
+  G1: PASS
+  G4: PASS
+  G2 / G3 are search arms -- read the tables above.

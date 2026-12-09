@@ -1,0 +1,196 @@
+﻿========================================================================
+5D Orbit Graph Construction
+Constructing the V=22, E=22 graph from O_h orbits of BCC faces
+========================================================================
+
+[STEP 1] O_h group generated: 48 elements
+  [PASS] |O_h| = 48 (expected 48)
+
+========================================================================
+PART 1: O_h orbits on geometric points of the 3x3x3 BCC lattice
+========================================================================
+
+Corner sites: 64
+  O_h orbits: 4
+    orbit 0: size 24, rep = (0.0, 1.0, 1.0)
+    orbit 1: size 24, rep = (0.0, 0.0, 1.0)
+    orbit 2: size 8, rep = (1.0, 1.0, 1.0)
+    orbit 3: size 8, rep = (0.0, 0.0, 0.0)
+  Total: 64
+
+Body-center sites: 27
+  O_h orbits: 4
+    orbit 0: size 12, rep = (0.5, 0.5, 1.5)
+    orbit 1: size 8, rep = (0.5, 0.5, 0.5)
+    orbit 2: size 6, rep = (0.5, 1.5, 1.5)
+    orbit 3: size 1, rep = (1.5, 1.5, 1.5)
+  Total: 27
+
+Cube edge midpoints: 144
+  O_h orbits: 6
+    orbit 0: size 48, rep = (0.0, 0.5, 1.0)
+    orbit 1: size 24, rep = (0.0, 0.0, 0.5)
+    orbit 2: size 24, rep = (0.5, 1.0, 1.0)
+    orbit 3: size 24, rep = (0.0, 1.0, 1.5)
+    orbit 4: size 12, rep = (1.0, 1.0, 1.5)
+    orbit 5: size 12, rep = (0.0, 0.0, 1.5)
+
+Cube face centers: 108
+  O_h orbits: 6
+    orbit 0: size 24, rep = (0.0, 0.5, 0.5)
+    orbit 1: size 24, rep = (0.5, 1.0, 1.5)
+    orbit 2: size 24, rep = (0.5, 0.5, 1.0)
+    orbit 3: size 24, rep = (0.0, 0.5, 1.5)
+    orbit 4: size 6, rep = (1.0, 1.5, 1.5)
+    orbit 5: size 6, rep = (0.0, 1.5, 1.5)
+
+  Possible 22-decompositions from these orbit sizes:
+  All orbit sizes: [1, 6, 6, 6, 8, 8, 8, 12, 12, 12, 24, 24, 24, 24, 24, 24, 24, 24, 24, 48]
+
+========================================================================
+PART 2: Build 3x3x3 BCC complex and classify face orbits
+========================================================================
+
+[STEP 2] BCC complex: 91 vertices, 540 faces
+  [PASS] |faces| = 540 (expected 540)
+
+[STEP 3] Classifying faces into O_h orbits...
+  Number of orbits: 22
+  [PASS] |orbits| = 22 (expected 22)
+  Orbit sizes (sorted): [48, 48, 48, 48, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 12, 12, 12, 8, 8, 8]
+  Sum of orbit sizes: 540 (should be 540)
+  [PASS] sum = 540
+
+  Size distribution:
+    size  48: 4 orbits (contributes 192)
+    size  24: 12 orbits (contributes 288)
+    size  12: 3 orbits (contributes 36)
+    size   8: 3 orbits (contributes 24)
+
+[STEP 4] Building face adjacency (shared-edge relation)...
+  Total face-adjacency pairs: 2592
+
+[STEP 5] Building orbit coupling matrix...
+  Orbit coupling matrix C[i][j] (number of cross-orbit face-adjacencies):
+
+         0     1     2     3     4     5     6     7     8     9    10    11    12    13    14    15    16    17    18    19    20    21
+  0:    24    24    24     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0
+  1:    24    24    12    12     0     0     0     0     0     0    12     0    12     0    12     0     0     0     0     0     0     0
+  2:    24    12    24    12     0     0     0     0     0     0    12     0    12     0    12     0     0     0     0     0     0     0
+  3:     0    12    12     0     0     0     0     0     0     0    12     0    12     0    12     0     0     0     0     0     0     0
+  4:     0     0     0     0    24    24    12    12     0     0     0     0     0     0     0     0     0     0     0     0     0     0
+  5:     0     0     0     0    24    24     0    24     0    12     0     0     0    24     0     0     0     0     0     0     0     0
+  6:     0     0     0     0    12     0     0    12     0     0     0     0     0     0     0     0     0     0     0     0     0     0
+  7:     0     0     0     0    12    24    12    24     0    24     0     0     0    48     0     0     0     0     0     0     0     0
+  8:     0     0     0     0     0     0     0     0    24    24    24    24    24    24     0     0     0     0     0     0     0     0
+  9:     0     0     0     0     0    12     0    24    24     0     0    24     0    24     0     0     0     0     0     0     0     0
+ 10:     0    12    12    12     0     0     0     0    24     0     0    24    12     0    12     0     0     0     0     0     0     0
+ 11:     0     0     0     0     0     0     0     0    24    24    24    24     0    24    24     0    24     0    24    24     0     0
+ 12:     0    12    12    12     0     0     0     0    24     0    12     0     0    24    12     0     0     0     0     0     0     0
+ 13:     0     0     0     0     0    24     0    48    24    24     0    24    24    24    24     0    24     0    24    24     0     0
+ 14:     0    12    12    12     0     0     0     0     0     0    12    24    12    24     0     0    24     0    24    24     0     0
+ 15:     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0    24     0    12     0     0     0
+ 16:     0     0     0     0     0     0     0     0     0     0     0    24     0    24    24    24    48    24    24    24     0     0
+ 17:     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0    24     0     0    12     6    12
+ 18:     0     0     0     0     0     0     0     0     0     0     0    24     0    24    24    12    24     0    12    24     0     0
+ 19:     0     0     0     0     0     0     0     0     0     0     0    24     0    24    24     0    24    12    24    12    12    24
+ 20:     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     6     0    12    24    12
+ 21:     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0    12     0    24    12    12
+
+  Off-diagonal nonzero pairs: 59
+
+========================================================================
+PART 3: Edge selection -- find 22 edges from coupling structure
+========================================================================
+
+[Strategy A] Threshold scan on coupling values:
+  threshold >=    6:  59 edges, 1 components
+  threshold >=   12:  58 edges, 1 components
+  threshold >=   24:  34 edges, 5 components
+  threshold >=   48:   1 edges, 21 components
+
+  [INFO] No threshold gives exactly 22 edges.
+  Closest: threshold 24 -> 34 edges
+
+[Strategy B] Maximum spanning tree + strongest extra edges:
+  Spanning tree: 21 edges
+  Extra edges needed for 22: 1
+  Available extra edges: 38
+  MST+extra total: 22 edges, 1 components
+  Tree edge weights: [48, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 12, 12, 12, 12]
+  Top extra edge weights: [24, 24, 24, 24, 24]
+
+========================================================================
+PART 4: Graph analysis
+========================================================================
+
+Using MST-based edges (22 edges)
+  V = 22, E = 22
+
+  Connected components: 1
+
+  Degree sequence: [6, 6, 4, 3, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  Sum of degrees: 44 (should be 2 * E = 44)
+
+  beta_1 (F=0) = E - V + c = 22 - 22 + 1 = 1
+
+  Verified via F2 boundary matrix:
+    rank(d1) = 21, ker(d1) = 1
+    rank(d2) = 0 (no faces)
+    beta_1 = 1
+    [PASS] matches formula: 1 == 1
+
+  Independent cycles found: 1
+    Cycle 0: length 3, vertices = [16, 18, 19]
+      Orbit sizes along cycle: [48, 24, 24]
+
+========================================================================
+PART 5: Face existence and beta_1 verdict
+========================================================================
+
+  Cycle 0: 3 vertices, boundary has 3 edges
+    This cycle is a valid 2-cell boundary (all edges present)
+
+  After filling 1 cycle(s) as 2-cells:
+    rank(d1) = 21, ker(d1) = 1
+    rank(d2) = 1
+    beta_1 = 0
+
+  [PASS] Filling 1 face(s) seals 5D: beta_1 = 0
+  => F = 1 gives a sealed 5D complex
+
+--- Geometric interpretation ---
+
+  5D orbit graph has V=22, E=22
+  Without faces: beta_1 = 1
+  Exactly ONE independent cycle exists.
+  This means the 5D layer has a single 1-dimensional hole.
+
+  Physical meaning: a closed loop of orbit-couplings that
+  cannot be contracted to a point within the orbit graph.
+  This is the j-axis (second-order relation) structure:
+  a cycle of relations-between-relations.
+
+  Euler characteristic (F=0): chi = V - E = 22 - 22 = 0
+  Euler characteristic (F=1): chi = 1
+
+========================================================================
+SUMMARY
+========================================================================
+
+  3x3x3 BCC complex: 540 triangular faces
+  O_h orbits: 22 (sizes: [48, 48, 48, 48, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 12, 12, 12, 8, 8, 8])
+  Orbit coupling: 59 nonzero off-diagonal pairs
+
+  No threshold gives exactly 22 edges.
+  Closest match: 22 edges
+  Connected components: 1
+  beta_1 (F=0) = 1
+  beta_1 (F=1) = 0
+
+  VERDICT: 5D has exactly ONE open 1-cycle (beta_1 = 1).
+  This can be sealed by adding 1 face (any polygon filling the cycle).
+  Whether it SHOULD be sealed depends on the cascade's
+  cobordism rules for the 4D->5D transition.
+
+

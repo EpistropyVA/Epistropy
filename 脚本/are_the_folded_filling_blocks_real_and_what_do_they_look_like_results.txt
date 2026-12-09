@@ -1,0 +1,183 @@
+Are the folded filling blocks real, and what do they look like?
+
+== pre-registration (written before any readout) ==
+E1 FAIL cell: the independent recomputation (enlarged box, LP + branching,
+  no upstream DFS) gives a P or Hasse-step set different from the upstream
+  pipeline for any of the 5 classes (up to translation / loop reversal)
+  => that counterexample is a pipeline artefact; the difference is reported.
+  Secondary FAIL cell: some minimal filling uses faces outside the loop bbox
+  (upstream restricted to the bbox) -- reported as the list of non-fixed
+  cubes outside the bbox.
+Hand gate: L = 6 staircase hexagon: m = 2, P = single point.
+E2: 'collision' cell (some cube with h-span 2 or some face with |coef| = 2)
+  is EXPECTED NOT to fire (span <= 1 measured at L <= 12); it is not evidence.
+  The discriminating column is add / remove per step.
+E3 FAIL cell (for 'no axis conflict <=> single-octant induced'): a block with
+  no axis conflict that still fails D2.
+
+== readouts ==
+-- hand gate L=6 staircase hexagon: OPT=3 m=2 |P|=1 non-fixed cubes=[(0, 0, 0)] : PASS
+-- class location: cls#28 key == polygon printed upstream: PASS
+
+-- E1 independent recomputation (margin 2, LP + branching) --
+  cls# 28 OPT=7 (upstream A=7) m=5 (upstream 5) closed=True min∈M=True span=1 |P|=3 box cubes=175 faces=620 LPs=363 non-fixed cubes=3 outside loop bbox=[] lattice==upstream(up to transl./reversal)=yes orient=-1 v0=(0, 1, 0) P cubes (upstream frame)=[[(0, -1, 1)], [(0, -1, 2)], [(0, -1, 0)]] Hasse(lower,upper,step)=[(0, 1, (0, 0, 1)), (0, 2, (0, 0, -1))] P-cube set == upstream listing: True [3.4s]
+  cls#160 OPT=7 (upstream A=7) m=5 (upstream 5) closed=True min∈M=True span=1 |P|=3 box cubes=175 faces=620 LPs=363 non-fixed cubes=3 outside loop bbox=[] lattice==upstream(up to transl./reversal)=yes orient=1 v0=(0, 1, 3) P cubes (upstream frame)=[[(0, -1, -1)], [(0, -1, -3)], [(0, -1, -2)]] Hasse(lower,upper,step)=[(0, 2, (0, 0, -1)), (1, 2, (0, 0, 1))] P-cube set == upstream listing: True [3.4s]
+  cls#172 OPT=8 (upstream A=8) m=5 (upstream 5) closed=True min∈M=True span=1 |P|=4 box cubes=180 faces=636 LPs=381 non-fixed cubes=4 outside loop bbox=[] lattice==upstream(up to transl./reversal)=yes orient=1 v0=(0, 1, 2) P cubes (upstream frame)=[[(1, -1, -1)], [(0, -1, -1)], [(0, -1, -2)], [(1, -1, -2)]] Hasse(lower,upper,step)=[(0, 1, (-1, 0, 0)), (1, 2, (0, 0, -1)), (2, 3, (1, 0, 0))] P-cube set == upstream listing: True [3.6s]
+  cls#267 OPT=8 (upstream A=8) m=5 (upstream 5) closed=True min∈M=True span=1 |P|=4 box cubes=180 faces=636 LPs=381 non-fixed cubes=4 outside loop bbox=[] lattice==upstream(up to transl./reversal)=yes orient=1 v0=(0, 0, 2) P cubes (upstream frame)=[[(0, 0, -2)], [(0, 0, -1)], [(0, 1, -1)], [(0, 1, -2)]] Hasse(lower,upper,step)=[(0, 1, (0, 0, 1)), (1, 2, (0, 1, 0)), (2, 3, (0, 0, -1))] P-cube set == upstream listing: True [3.7s]
+  cls#370 OPT=8 (upstream A=8) m=7 (upstream 7) closed=True min∈M=True span=1 |P|=4 box cubes=180 faces=636 LPs=383 non-fixed cubes=4 outside loop bbox=[] lattice==upstream(up to transl./reversal)=yes orient=-1 v0=(0, 1, 0) P cubes (upstream frame)=[[(0, 0, 0)], [(0, -1, 1)], [(0, 0, 1)], [(0, -1, 0)]] Hasse(lower,upper,step)=[(0, 2, (0, 0, 1)), (0, 3, (0, -1, 0)), (1, 2, (0, 1, 0)), (1, 3, (0, 0, -1))] P-cube set == upstream listing: True [3.7s]
+   E1 verdicts: [('PASS', 28), ('PASS', 160), ('PASS', 172), ('PASS', 267), ('PASS', 370)]  ->  5/5 agree
+
+-- E2 per-block summary (upstream frame and orientation) --
+  cls# 28 order=[0, 1, 2] Hasse(lower,upper,step)=[(0, 1, (0, 0, 1)), (0, 2, (0, 0, -1))] face changes add/remove/signflip=9/9/0 pushes=[(0.0, -0.333, 0.0), (0.333, -0.333, 0.333), (0.333, -0.333, -0.333)] max h-span=1 max|coef| over M=1 collision=no winding(x,y,z)=[0, -1, 0]
+  cls#160 order=[0, 1, 2] Hasse(lower,upper,step)=[(0, 2, (0, 0, -1)), (1, 2, (0, 0, 1))] face changes add/remove/signflip=9/9/0 pushes=[(0.333, 0.333, -0.333), (-0.333, 0.333, 0.333), (0.0, 0.333, 0.0)] max h-span=1 max|coef| over M=1 collision=no winding(x,y,z)=[0, -1, 0]
+  cls#172 order=[0, 1, 2, 3] Hasse(lower,upper,step)=[(0, 1, (-1, 0, 0)), (1, 2, (0, 0, -1)), (2, 3, (1, 0, 0))] face changes add/remove/signflip=12/12/0 pushes=[(-0.333, 0.333, -0.333), (-0.333, 0.333, -0.333), (0.0, 0.333, 0.0), (0.333, 0.333, -0.333)] max h-span=1 max|coef| over M=1 collision=no winding(x,y,z)=[0, -1, 0]
+  cls#267 order=[0, 1, 2, 3] Hasse(lower,upper,step)=[(0, 1, (0, 0, 1)), (1, 2, (0, 1, 0)), (2, 3, (0, 0, -1))] face changes add/remove/signflip=12/12/0 pushes=[(-0.333, 0.333, 0.333), (-0.333, 0.333, 0.333), (-0.333, 0.333, -0.333), (-0.333, 0.333, -0.333)] max h-span=1 max|coef| over M=1 collision=no winding(x,y,z)=[-1, -1, 1]
+  cls#370 order=[0, 1, 2, 3] Hasse(lower,upper,step)=[(0, 2, (0, 0, 1)), (0, 3, (0, -1, 0)), (1, 2, (0, 1, 0)), (1, 3, (0, 0, -1))] face changes add/remove/signflip=12/12/0 pushes=[(0.333, -0.333, 0.333), (0.333, 0.333, -0.333), (0.333, 0.333, 0.333), (0.333, -0.333, -0.333)] max h-span=1 max|coef| over M=1 collision=no winding(x,y,z)=[-1, -1, 1]
+
+-- E2 full step tables --
+  cls#28 polygon vertices (upstream frame, traversal order) [(0, -1, 0), (0, -1, 1), (0, -1, 2), (0, -1, 3), (0, 0, 3), (1, 0, 3), (1, 0, 2), (1, -1, 2), (1, -1, 1), (1, 0, 1), (1, 0, 0), (0, 0, 0)]
+    flip-cube centroid (0.5, -0.5, 1.5); winding of loop around x/y/z line through it: [0, -1, 0]
+    step P#0: cube [(0, -1, 1)] dh=[1] |c| 7->7 loop edges on cube=[4] push(added-removed centroid)=(0.0, -0.333, 0.0)
+        remove x-face@(0, -1, 1) +1->+0
+        remove x-face@(1, -1, 1) -1->+0
+        add y-face@(0, -1, 1) +0->+1
+        remove y-face@(0, 0, 1) +1->+0
+        add z-face@(0, -1, 1) +0->-1
+        add z-face@(0, -1, 2) +0->+1
+    step P#1: cube [(0, -1, 2)] dh=[1] |c| 7->7 loop edges on cube=[5] push(added-removed centroid)=(0.333, -0.333, 0.333)
+        remove x-face@(0, -1, 2) +1->+0
+        add x-face@(1, -1, 2) +0->+1
+        add y-face@(0, -1, 2) +0->+1
+        remove y-face@(0, 0, 2) +1->+0
+        remove z-face@(0, -1, 2) +1->+0
+        add z-face@(0, -1, 3) +0->+1
+    step P#2: cube [(0, -1, 0)] dh=[1] |c| 7->7 loop edges on cube=[5] push(added-removed centroid)=(0.333, -0.333, -0.333)
+        remove x-face@(0, -1, 0) +1->+0
+        add x-face@(1, -1, 0) +0->+1
+        add y-face@(0, -1, 0) +0->+1
+        remove y-face@(0, 0, 0) +1->+0
+        add z-face@(0, -1, 0) +0->-1
+        remove z-face@(0, -1, 1) -1->+0
+  cls#160 polygon vertices (upstream frame, traversal order) [(0, -1, -3), (0, -1, -2), (0, -1, -1), (0, 0, -1), (0, 0, 0), (1, 0, 0), (1, -1, 0), (1, -1, -1), (1, -1, -2), (1, 0, -2), (1, 0, -3), (0, 0, -3)]
+    flip-cube centroid (0.5, -0.5, -1.5); winding of loop around x/y/z line through it: [0, -1, 0]
+    step P#0: cube [(0, -1, -1)] dh=[1] |c| 7->7 loop edges on cube=[5] push(added-removed centroid)=(0.333, 0.333, -0.333)
+        remove x-face@(0, -1, -1) +1->+0
+        add x-face@(1, -1, -1) +0->+1
+        remove y-face@(0, -1, -1) -1->+0
+        add y-face@(0, 0, -1) +0->-1
+        add z-face@(0, -1, -1) +0->-1
+        remove z-face@(0, -1, 0) -1->+0
+    step P#1: cube [(0, -1, -3)] dh=[1] |c| 7->7 loop edges on cube=[5] push(added-removed centroid)=(-0.333, 0.333, 0.333)
+        add x-face@(0, -1, -3) +0->-1
+        remove x-face@(1, -1, -3) -1->+0
+        remove y-face@(0, -1, -3) -1->+0
+        add y-face@(0, 0, -3) +0->-1
+        remove z-face@(0, -1, -3) +1->+0
+        add z-face@(0, -1, -2) +0->+1
+    step P#2: cube [(0, -1, -2)] dh=[1] |c| 7->7 loop edges on cube=[4] push(added-removed centroid)=(0.0, 0.333, 0.0)
+        add x-face@(0, -1, -2) +0->-1
+        add x-face@(1, -1, -2) +0->+1
+        remove y-face@(0, -1, -2) -1->+0
+        add y-face@(0, 0, -2) +0->-1
+        remove z-face@(0, -1, -2) +1->+0
+        remove z-face@(0, -1, -1) -1->+0
+  cls#172 polygon vertices (upstream frame, traversal order) [(0, -1, -2), (0, -1, -1), (0, -1, 0), (0, 0, 0), (1, 0, 0), (2, 0, 0), (2, 0, -1), (2, -1, -1), (2, -1, -2), (1, -1, -2), (1, 0, -2), (0, 0, -2)]
+    flip-cube centroid (1.0, -0.5, -1.0); winding of loop around x/y/z line through it: [0, -1, 0]
+    step P#0: cube [(1, -1, -1)] dh=[1] |c| 8->8 loop edges on cube=[3] push(added-removed centroid)=(-0.333, 0.333, -0.333)
+        add x-face@(1, -1, -1) +0->-1
+        remove x-face@(2, -1, -1) -1->+0
+        remove y-face@(1, -1, -1) -1->+0
+        add y-face@(1, 0, -1) +0->-1
+        add z-face@(1, -1, -1) +0->-1
+        remove z-face@(1, -1, 0) -1->+0
+    step P#1: cube [(0, -1, -1)] dh=[1] |c| 8->8 loop edges on cube=[3] push(added-removed centroid)=(-0.333, 0.333, -0.333)
+        add x-face@(0, -1, -1) +0->-1
+        remove x-face@(1, -1, -1) -1->+0
+        remove y-face@(0, -1, -1) -1->+0
+        add y-face@(0, 0, -1) +0->-1
+        add z-face@(0, -1, -1) +0->-1
+        remove z-face@(0, -1, 0) -1->+0
+    step P#2: cube [(0, -1, -2)] dh=[1] |c| 8->8 loop edges on cube=[4] push(added-removed centroid)=(0.0, 0.333, 0.0)
+        add x-face@(0, -1, -2) +0->-1
+        add x-face@(1, -1, -2) +0->+1
+        remove y-face@(0, -1, -2) -1->+0
+        add y-face@(0, 0, -2) +0->-1
+        remove z-face@(0, -1, -2) +1->+0
+        remove z-face@(0, -1, -1) -1->+0
+    step P#3: cube [(1, -1, -2)] dh=[1] |c| 8->8 loop edges on cube=[4] push(added-removed centroid)=(0.333, 0.333, -0.333)
+        remove x-face@(1, -1, -2) +1->+0
+        add x-face@(2, -1, -2) +0->+1
+        remove y-face@(1, -1, -2) -1->+0
+        add y-face@(1, 0, -2) +0->-1
+        add z-face@(1, -1, -2) +0->-1
+        remove z-face@(1, -1, -1) -1->+0
+  cls#267 polygon vertices (upstream frame, traversal order) [(0, 0, -2), (0, 0, -1), (0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0), (0, 2, 0), (1, 2, 0), (1, 2, -1), (1, 2, -2), (1, 1, -2), (0, 1, -2)]
+    flip-cube centroid (0.5, 1.0, -1.0); winding of loop around x/y/z line through it: [-1, -1, 1]
+    step P#0: cube [(0, 0, -2)] dh=[1] |c| 8->8 loop edges on cube=[3] push(added-removed centroid)=(-0.333, 0.333, 0.333)
+        add x-face@(0, 0, -2) +0->-1
+        remove x-face@(1, 0, -2) -1->+0
+        remove y-face@(0, 0, -2) -1->+0
+        add y-face@(0, 1, -2) +0->-1
+        remove z-face@(0, 0, -2) +1->+0
+        add z-face@(0, 0, -1) +0->+1
+    step P#1: cube [(0, 0, -1)] dh=[1] |c| 8->8 loop edges on cube=[4] push(added-removed centroid)=(-0.333, 0.333, 0.333)
+        add x-face@(0, 0, -1) +0->-1
+        remove x-face@(1, 0, -1) -1->+0
+        remove y-face@(0, 0, -1) -1->+0
+        add y-face@(0, 1, -1) +0->-1
+        remove z-face@(0, 0, -1) +1->+0
+        add z-face@(0, 0, 0) +0->+1
+    step P#2: cube [(0, 1, -1)] dh=[1] |c| 8->8 loop edges on cube=[4] push(added-removed centroid)=(-0.333, 0.333, -0.333)
+        add x-face@(0, 1, -1) +0->-1
+        remove x-face@(1, 1, -1) -1->+0
+        remove y-face@(0, 1, -1) -1->+0
+        add y-face@(0, 2, -1) +0->-1
+        add z-face@(0, 1, -1) +0->-1
+        remove z-face@(0, 1, 0) -1->+0
+    step P#3: cube [(0, 1, -2)] dh=[1] |c| 8->8 loop edges on cube=[3] push(added-removed centroid)=(-0.333, 0.333, -0.333)
+        add x-face@(0, 1, -2) +0->-1
+        remove x-face@(1, 1, -2) -1->+0
+        remove y-face@(0, 1, -2) -1->+0
+        add y-face@(0, 2, -2) +0->-1
+        add z-face@(0, 1, -2) +0->-1
+        remove z-face@(0, 1, -1) -1->+0
+  cls#370 polygon vertices (upstream frame, traversal order) [(0, -1, 0), (0, -1, 1), (1, -1, 1), (1, -1, 2), (1, 0, 2), (0, 0, 2), (0, 1, 2), (0, 1, 1), (1, 1, 1), (1, 1, 0), (1, 0, 0), (0, 0, 0)]
+    flip-cube centroid (0.5, 0.0, 1.0); winding of loop around x/y/z line through it: [-1, -1, 1]
+    step P#0: cube [(0, 0, 0)] dh=[1] |c| 8->8 loop edges on cube=[4] push(added-removed centroid)=(0.333, -0.333, 0.333)
+        remove x-face@(0, 0, 0) +1->+0
+        add x-face@(1, 0, 0) +0->+1
+        add y-face@(0, 0, 0) +0->+1
+        remove y-face@(0, 1, 0) +1->+0
+        remove z-face@(0, 0, 0) +1->+0
+        add z-face@(0, 0, 1) +0->+1
+    step P#1: cube [(0, -1, 1)] dh=[1] |c| 8->8 loop edges on cube=[4] push(added-removed centroid)=(0.333, 0.333, -0.333)
+        remove x-face@(0, -1, 1) +1->+0
+        add x-face@(1, -1, 1) +0->+1
+        remove y-face@(0, -1, 1) -1->+0
+        add y-face@(0, 0, 1) +0->-1
+        add z-face@(0, -1, 1) +0->-1
+        remove z-face@(0, -1, 2) -1->+0
+    step P#2: cube [(0, 0, 1)] dh=[1] |c| 8->8 loop edges on cube=[4] push(added-removed centroid)=(0.333, 0.333, 0.333)
+        remove x-face@(0, 0, 1) +1->+0
+        add x-face@(1, 0, 1) +0->+1
+        remove y-face@(0, 0, 1) -1->+0
+        add y-face@(0, 1, 1) +0->-1
+        remove z-face@(0, 0, 1) +1->+0
+        add z-face@(0, 0, 2) +0->+1
+    step P#3: cube [(0, -1, 0)] dh=[1] |c| 8->8 loop edges on cube=[4] push(added-removed centroid)=(0.333, -0.333, -0.333)
+        remove x-face@(0, -1, 0) +1->+0
+        add x-face@(1, -1, 0) +0->+1
+        add y-face@(0, -1, 0) +0->+1
+        remove y-face@(0, 0, 0) +1->+0
+        add z-face@(0, -1, 0) +0->-1
+        remove z-face@(0, -1, 1) -1->+0
+
+-- E3 blocks (all m>=2 classes, L=6..12; upstream P reused) : (size, axis-conflict, D2) -> #blocks --
+  ('1', 'noconf', 'pass') : 259
+  ('2', 'noconf', 'pass') : 139
+  ('>=3', 'conflict', 'FAIL') : 5
+  ('>=3', 'noconf', 'pass') : 54
+  no-conflict blocks failing D2: 0/452 ; conflict blocks passing D2: 0
+  representative choices with no conflict but D2 fail: 0 []
+-- PREREG E3 FAIL cell: not triggered
+  total wall time 19.3s

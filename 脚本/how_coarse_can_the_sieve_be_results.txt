@@ -1,0 +1,25 @@
+m=2: distinct exposer masks 1 (minimal 1); coordinate sieve works: True
+   minimum sieve size 1 of 3; number of minimum sieves 3
+   e.g. [(0, 1)]  rank 1  closed under + True  complement is a subspace minus 0: False (|comp|=2)
+   e.g. [(1, 0)]  rank 1  closed under + True  complement is a subspace minus 0: False (|comp|=2)
+   e.g. [(1, 1)]  rank 1  closed under + True  complement is a subspace minus 0: False (|comp|=2)
+   minimum sieves whose complement is a (punctured) subspace: 0/3
+m=3: distinct exposer masks 22 (minimal 14); coordinate sieve works: False
+   minimum sieve size 4 of 7; number of minimum sieves 28
+   e.g. [(0, 0, 1), (0, 1, 0), (0, 1, 1), (1, 0, 0)]  rank 3  closed under + False  complement is a subspace minus 0: False (|comp|=3)
+   e.g. [(0, 0, 1), (0, 1, 0), (0, 1, 1), (1, 0, 1)]  rank 3  closed under + False  complement is a subspace minus 0: False (|comp|=3)
+   e.g. [(0, 0, 1), (0, 1, 0), (0, 1, 1), (1, 1, 0)]  rank 3  closed under + False  complement is a subspace minus 0: False (|comp|=3)
+   minimum sieves whose complement is a (punctured) subspace: 0/28
+m=4: distinct exposer masks 1166 (minimal 140); coordinate sieve works: False
+   minimum sieve size 10 of 15; number of minimum sieves 168
+   e.g. [(0, 0, 0, 1), (0, 0, 1, 0), (0, 0, 1, 1), (0, 1, 0, 0), (0, 1, 0, 1), (0, 1, 1, 0), (1, 0, 0, 0), (1, 0, 0, 1), (1, 0, 1, 0), (1, 1, 0, 0)]  rank 4  closed under + False  complement is a subspace minus 0: False (|comp|=5)
+   e.g. [(0, 0, 0, 1), (0, 0, 1, 0), (0, 0, 1, 1), (0, 1, 0, 0), (0, 1, 0, 1), (0, 1, 1, 0), (1, 0, 0, 0), (1, 0, 0, 1), (1, 0, 1, 1), (1, 1, 0, 1)]  rank 4  closed under + False  complement is a subspace minus 0: False (|comp|=5)
+   e.g. [(0, 0, 0, 1), (0, 0, 1, 0), (0, 0, 1, 1), (0, 1, 0, 0), (0, 1, 0, 1), (0, 1, 1, 0), (1, 0, 0, 0), (1, 0, 1, 0), (1, 0, 1, 1), (1, 1, 1, 0)]  rank 4  closed under + False  complement is a subspace minus 0: False (|comp|=5)
+   minimum sieves whose complement is a (punctured) subspace: 0/168
+--- complements of minimum sieves ---
+m=2: minimal exposer masks by size: [3]
+   complement kinds: {('basis', 2): 3}
+m=3: minimal exposer masks by size: [3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4]
+   complement kinds: {('basis', 3): 28}
+m=4: minimal exposer masks by size: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+   complement kinds: {('frame', 5): 168}

@@ -1,0 +1,42 @@
+==================================================================================
+ARM 1 / ARM 2 / ARM 3 -- orbit count under two candidate sets
+==================================================================================
+n    | A size   A: B_n    | B size   B: B_n    B: ARM2 supp  B: S_n   
+1    | 1        1         | 1        1         1             1        
+2    | 4        2         | 4        2         2             3        
+3    | 9        2         | 13       3         3             5        
+4    | 16       2         | 40       4         4             8        
+5    | 25       2         | 121      5         5             11       
+6    | 36       2         | 364      6         6             skip     
+
+==================================================================================
+SET B orbit representatives -- is the new orbit the maximal-support one?
+==================================================================================
+n=1  supp=1(size 1)   <- new at this n: supp=1
+n=2  supp=1(size 2) ; supp=2(size 2)   <- new at this n: supp=2
+n=3  supp=1(size 3) ; supp=2(size 6) ; supp=3(size 4)   <- new at this n: supp=3
+n=4  supp=1(size 4) ; supp=2(size 12) ; supp=3(size 16) ; supp=4(size 8)   <- new at this n: supp=4
+n=5  supp=1(size 5) ; supp=2(size 20) ; supp=3(size 40) ; supp=4(size 40) ; supp=5(size 16)   <- new at this n: supp=5
+
+==================================================================================
+FALSIFICATION ARM
+==================================================================================
+prediction on record : SET B orbit count = n, new orbit = maximal support
+measured             : {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+VERDICT              : PASS -- held on 6/6
+
+==================================================================================
+READOUT
+==================================================================================
+1. The saturation at 2 was an artefact of the candidate set. Restricting normals
+   to support <= 2 is what froze the count; it was inherited from the root system
+   and never justified as the right set of interfaces.
+2. On the unrestricted {0,+1,-1} set the orbit count is n, not n-1 and not 2.
+   Each new dimension contributes exactly one new orbit, of maximal support.
+3. B_n-orbits coincide exactly with support size (ARM 2 predicts ARM 1 with no
+   group action performed): sign flips make any two normals of equal support
+   equivalent, permutations move the support around.
+4. Dropping the sign flips (S_n) raises the count: the sign group is load-bearing.
+5. Support size of a {0,+1,-1} normal is its Hamming weight. Orbit <-> weight.
+
+SCOPE: entries confined to {0,+1,-1}; coordinate frame is an input.

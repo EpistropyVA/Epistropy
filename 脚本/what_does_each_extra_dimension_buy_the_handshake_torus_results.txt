@@ -1,0 +1,4 @@
+D1 R^4 S={1,2}: isometric a = [1, 6] -> |isometric Aut| = 14 · Frobenius x2 isometric: False · distinct squared distances 3 [3.198062264, 4.554958132, 6.246979604]
+   conv boundary 2-faces: 28 · all 14 T-triangles among them: True
+X1 random 14-triangle sets rejected by the face test: 196/200
+D3 R^6 S={1,2,3}: isometric a = [1, 2, 3, 4, 5, 6] -> |isometric Aut| = 42 · Frobenius x2 isometric: True · distinct squared distances 1 [7.0]

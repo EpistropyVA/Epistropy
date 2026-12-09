@@ -1,0 +1,10 @@
+pairs tested: 2000x2000 = 4000000
+k = ceil(log2):  subadditivity failures = 0 · equality-vs-fill mismatches = 0
+FAIL arm threshold 2/3:  mismatches = 1456261
+Mersenne 2^m-1 is the max-fill non-power with k = m, m = 2..14: True
+
+PASS G1 subadditive, 0 failures
+PASS G2 equality <=> 2Pr > 2^(kP+kr), 0 mismatches
+PASS FAIL arm: threshold 2/3 produces mismatches
+PASS G3 Mersenne extremal
+4/4

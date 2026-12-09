@@ -1,0 +1,45 @@
+== H1 L₄ 与 P
+[PASS] H1 e₁ e₆ e₇ 的 x 坐标: got=[0, 0, 0] want=[0, 0, 0] 
+[PASS] H1 L₄ 平面投影 ＝ diag(0,1,1): got=True want=True 
+
+== H2 c(v) = −⟨v,e₇⟩·P⊥(v)（一般 v）
+[PASS] H2 恒等式 c(v) − (−⟨v,e₇⟩ P⊥(v)): got=Matrix([[0], [0], [0]]) want=Matrix([[0], [0], [0]]) 
+
+== H3/H4/H5 表格两行与比值（L₄）
+[PASS] H3 e₄：⟨v,e₇⟩ · |P⊥| · |c|: got=(True, True, True) want=(True, True, True) （读数 -1/3, sqrt(6)/3, sqrt(6)/9）
+[PASS] H4 e₃：⟨v,e₇⟩ · |P⊥| · |c|: got=(True, True, True) want=(True, True, True) （读数 -sqrt(3)/3, sqrt(2)/2, sqrt(6)/6）
+[PASS] H5 |c(e₄)|/|c(e₃)|: got=2/3 want=2/3 
+
+== H6 三条 Hub 线
+[PASS] H6a Rz(120°) 把 7 点映到 7 点（置换）: got=True want=True （{'e7': 'e7', 'e1': 'e4', 'e2': 'e1', 'e4': 'e2', 'e3': 'e5', 'e5': 'e6', 'e6': 'e3'}）
+[PASS] H6a L₄ 的 Rz 像与 Rz² 像: got=['L5', 'L6'] want=['L5', 'L6'] 
+  L4 ('e1', 'e6', 'e7')：T_odd |c| {'e2': 'sqrt(6)/9', 'e4': 'sqrt(6)/9'} · T_even |c| {'e3': 'sqrt(6)/6', 'e5': 'sqrt(6)/6'}
+[PASS] H6b L4：off-line T_odd 皆 √6/9、T_even 皆 √6/6（各 2 点）: got=(2, 2, True) want=(2, 2, True) 
+[PASS] H6b L4：比值集合: got={2/3} want={2/3} 
+  L5 ('e2', 'e5', 'e7')：T_odd |c| {'e1': 'sqrt(6)/9', 'e4': 'sqrt(6)/9'} · T_even |c| {'e3': 'sqrt(6)/6', 'e6': 'sqrt(6)/6'}
+[PASS] H6b L5：off-line T_odd 皆 √6/9、T_even 皆 √6/6（各 2 点）: got=(2, 2, True) want=(2, 2, True) 
+[PASS] H6b L5：比值集合: got={2/3} want={2/3} 
+  L6 ('e3', 'e4', 'e7')：T_odd |c| {'e1': 'sqrt(6)/9', 'e2': 'sqrt(6)/9'} · T_even |c| {'e5': 'sqrt(6)/6', 'e6': 'sqrt(6)/6'}
+[PASS] H6b L6：off-line T_odd 皆 √6/9、T_even 皆 √6/6（各 2 点）: got=(2, 2, True) want=(2, 2, True) 
+[PASS] H6b L6：比值集合: got={2/3} want={2/3} 
+[PASS] H6b 三条 Hub 线比值相同: got=1 want=1 
+
+== H7 镜面 σ: x ↦ −x 下的 c(v)
+  σ 置换：{'e7': 'e7', 'e1': 'e1', 'e2': 'e4', 'e4': 'e2', 'e3': 'e5', 'e5': 'e3', 'e6': 'e6'}
+  c(v) 的 x 分量（有号）：{'e2': 'sqrt(6)/9', 'e4': '-sqrt(6)/9', 'e3': 'sqrt(6)/6', 'e5': '-sqrt(6)/6'}
+[PASS] H7 σ 换 e₂↔e₄、e₃↔e₅: got=('e4', 'e5') want=('e4', 'e5') 
+[PASS] H7 有号 x 分量在 σ 下反号（e₂/e₄ · e₃/e₅）: got=(0, 0) want=(0, 0) 
+[PASS] H7 |c| 在全部 7 点上 σ-不变: got=True want=True 
+
+== C1 对照臂：实现 A（T_even 在面心位 z=+1/3）
+  实现 A 比值：{'L4': ['1'], 'L5': ['1'], 'L6': ['1']}
+[PASS] C1 读数：实现 A 下三条 Hub 线比值仍彼此相同（C₃ 仍在）: got=1 want=1 
+[对照臂 FAIL（预期）] C1 实现 A 下「L₄ 比值 = 2/3」 
+
+== C2 对照臂：Base 线
+  L1：T_odd |c| ['sqrt(2)/3'] · T_even |c| ['sqrt(6)/6', 'sqrt(6)/6'] · 比值 ['2*sqrt(3)/3']
+  L2：T_odd |c| ['sqrt(2)/3'] · T_even |c| ['sqrt(6)/6', 'sqrt(6)/6'] · 比值 ['2*sqrt(3)/3']
+  L3：T_odd |c| ['sqrt(2)/3'] · T_even |c| ['sqrt(6)/6', 'sqrt(6)/6'] · 比值 ['2*sqrt(3)/3']
+[对照臂 FAIL（预期）] C2「Base 线 L₁–L₃ 比值皆 = 2/3」 
+
+总计：PASS 19 · FAIL 0 · 对照臂 FAIL 2/2

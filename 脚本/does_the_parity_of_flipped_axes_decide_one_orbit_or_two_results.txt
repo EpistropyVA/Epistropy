@@ -1,0 +1,198 @@
+== run use_sign=True f2=False pole_fix=False
+[PASS] P1 n=1 swap acts by -1 on H~0(S0)  
+  cross n=2: |facets|=4 |Aut|=8 reversing=4 orbits=1 det-realized=8/8
+[PASS] P1 n=2 |Aut| = 2^n n!  
+[PASS] P1 n=2 one orbit  
+[PASS] P1 n=2 chi == det on all  
+[PASS] P1 n=2 pure flips: chi = (-1)^#flipped  4 flips
+  cross n=3: |facets|=8 |Aut|=48 reversing=24 orbits=1 det-realized=48/48
+[PASS] P1 n=3 |Aut| = 2^n n!  
+[PASS] P1 n=3 one orbit  
+[PASS] P1 n=3 chi == det on all  
+[PASS] P1 n=3 pure flips: chi = (-1)^#flipped  8 flips
+[PASS] P1 n=3 preserving flips = three pi turns (two axes flipped)  [(0, 1, 1), (1, 0, 1), (1, 1, 0)]
+[PASS] P1 n=3 a b c = I  
+  dC(7,2): |facets|=7 |Aut|=14 reversing=7 orbits=1 det-realized=14/14
+[PASS] P2 C(7,2) |Aut| = 2n  |Aut|=14
+[PASS] P2 C(7,2) orbits = 1  
+[PASS] P2 C(7,2) chi(k->-k) = (-1)^m  
+[PASS] P2 C(7,2) chi == det where linearly realized  14 realized
+  dC(7,4): |facets|=14 |Aut|=14 reversing=0 orbits=2 det-realized=14/14
+[PASS] P2 C(7,4) |Aut| = 2n  |Aut|=14
+[PASS] P2 C(7,4) orbits = 2  
+[PASS] P2 C(7,4) chi(k->-k) = (-1)^m  
+[PASS] P2 C(7,4) chi == det where linearly realized  14 realized
+  dC(8,4): |facets|=20 |Aut|=16 reversing=0 orbits=2 det-realized=16/16
+[PASS] P2 C(8,4) |Aut| = 2n  |Aut|=16
+[PASS] P2 C(8,4) orbits = 2  
+[PASS] P2 C(8,4) chi(k->-k) = (-1)^m  
+[PASS] P2 C(8,4) chi == det where linearly realized  16 realized
+  dC(9,4): |facets|=27 |Aut|=18 reversing=0 orbits=2 det-realized=18/18
+[PASS] P2 C(9,4) |Aut| = 2n  |Aut|=18
+[PASS] P2 C(9,4) orbits = 2  
+[PASS] P2 C(9,4) chi(k->-k) = (-1)^m  
+[PASS] P2 C(9,4) chi == det where linearly realized  18 realized
+  dC(9,6): |facets|=30 |Aut|=18 reversing=9 orbits=1 det-realized=18/18
+[PASS] P2 C(9,6) |Aut| = 2n  |Aut|=18
+[PASS] P2 C(9,6) orbits = 1  
+[PASS] P2 C(9,6) chi(k->-k) = (-1)^m  
+[PASS] P2 C(9,6) chi == det where linearly realized  18 realized
+  dC(6,4) control: |facets|=9 |Aut|=72 reversing=36 orbits=1
+[PASS] P2 control C(6,4) |Aut| > 12 and one orbit  |Aut|=72
+  T: |facets|=14 |Aut|=42 reversing=0 orbits=2
+[PASS] P3 T: |Aut| = 42, two orbits  
+  S0*T: |facets|=28 |Aut|=84 reversing=42 orbits=1
+[PASS] P3 S0*T one orbit  |Aut|=84
+[PASS] P3 chi(g,s) = chi_T(g) (-1)^s  
+[PASS] P4 k->-k on dDelta^6: chi = -1 = sign(perm) = det  chi=-1 det=-1
+[PASS] P4 k->-k on T: chi = +1  chi_T=1
+
+main: 37 / 37
+== run use_sign=False f2=False pole_fix=False
+[PASS] P1 n=1 swap acts by -1 on H~0(S0)  
+  cross n=2: |facets|=4 |Aut|=8 reversing=4 orbits=1 det-realized=8/8
+[PASS] P1 n=2 |Aut| = 2^n n!  
+[PASS] P1 n=2 one orbit  
+[FAIL] P1 n=2 chi == det on all  
+[PASS] P1 n=2 pure flips: chi = (-1)^#flipped  4 flips
+  cross n=3: |facets|=8 |Aut|=48 reversing=24 orbits=1 det-realized=48/48
+[PASS] P1 n=3 |Aut| = 2^n n!  
+[PASS] P1 n=3 one orbit  
+[FAIL] P1 n=3 chi == det on all  
+[PASS] P1 n=3 pure flips: chi = (-1)^#flipped  8 flips
+[PASS] P1 n=3 preserving flips = three pi turns (two axes flipped)  [(0, 1, 1), (1, 0, 1), (1, 1, 0)]
+[PASS] P1 n=3 a b c = I  
+  dC(7,2): |facets|=7 |Aut|=14 reversing=0 orbits=2 det-realized=14/14
+[PASS] P2 C(7,2) |Aut| = 2n  |Aut|=14
+[FAIL] P2 C(7,2) orbits = 1  
+[FAIL] P2 C(7,2) chi(k->-k) = (-1)^m  
+[FAIL] P2 C(7,2) chi == det where linearly realized  14 realized
+  dC(7,4): |facets|=14 |Aut|=14 reversing=0 orbits=2 det-realized=14/14
+[PASS] P2 C(7,4) |Aut| = 2n  |Aut|=14
+[PASS] P2 C(7,4) orbits = 2  
+[FAIL] P2 C(7,4) chi(k->-k) = (-1)^m  
+[FAIL] P2 C(7,4) chi == det where linearly realized  14 realized
+  dC(8,4): |facets|=20 |Aut|=16 reversing=0 orbits=2 det-realized=16/16
+[PASS] P2 C(8,4) |Aut| = 2n  |Aut|=16
+[PASS] P2 C(8,4) orbits = 2  
+[FAIL] P2 C(8,4) chi(k->-k) = (-1)^m  
+[FAIL] P2 C(8,4) chi == det where linearly realized  16 realized
+  dC(9,4): |facets|=27 |Aut|=18 reversing=0 orbits=2 det-realized=18/18
+[PASS] P2 C(9,4) |Aut| = 2n  |Aut|=18
+[PASS] P2 C(9,4) orbits = 2  
+[FAIL] P2 C(9,4) chi(k->-k) = (-1)^m  
+[FAIL] P2 C(9,4) chi == det where linearly realized  18 realized
+  dC(9,6): |facets|=30 |Aut|=18 reversing=0 orbits=2 det-realized=18/18
+[PASS] P2 C(9,6) |Aut| = 2n  |Aut|=18
+[FAIL] P2 C(9,6) orbits = 1  
+[FAIL] P2 C(9,6) chi(k->-k) = (-1)^m  
+[FAIL] P2 C(9,6) chi == det where linearly realized  18 realized
+  dC(6,4) control: |facets|=9 |Aut|=72 reversing=0 orbits=2
+[FAIL] P2 control C(6,4) |Aut| > 12 and one orbit  |Aut|=72
+  T: |facets|=14 |Aut|=42 reversing=21 orbits=1
+[FAIL] P3 T: |Aut| = 42, two orbits  
+  S0*T: |facets|=28 |Aut|=84 reversing=42 orbits=1
+[PASS] P3 S0*T one orbit  |Aut|=84
+[PASS] P3 chi(g,s) = chi_T(g) (-1)^s  
+[FAIL] P4 k->-k on dDelta^6: chi = -1 = sign(perm) = det  chi=0 det=-1
+[FAIL] P4 k->-k on T: chi = +1  chi_T=-1
+== run use_sign=True f2=True pole_fix=False
+[FAIL] P1 n=1 swap acts by -1 on H~0(S0)  
+  cross n=2: |facets|=4 |Aut|=8 reversing=0 orbits=2 det-realized=8/8
+[PASS] P1 n=2 |Aut| = 2^n n!  
+[FAIL] P1 n=2 one orbit  
+[FAIL] P1 n=2 chi == det on all  
+[FAIL] P1 n=2 pure flips: chi = (-1)^#flipped  4 flips
+  cross n=3: |facets|=8 |Aut|=48 reversing=0 orbits=2 det-realized=48/48
+[PASS] P1 n=3 |Aut| = 2^n n!  
+[FAIL] P1 n=3 one orbit  
+[FAIL] P1 n=3 chi == det on all  
+[FAIL] P1 n=3 pure flips: chi = (-1)^#flipped  8 flips
+[FAIL] P1 n=3 preserving flips = three pi turns (two axes flipped)  [(0, 0, 1), (0, 1, 0), (0, 1, 1), (1, 0, 0), (1, 0, 1), (1, 1, 0), (1, 1, 1)]
+[FAIL] P1 n=3 a b c = I  
+  dC(7,2): |facets|=7 |Aut|=14 reversing=0 orbits=2 det-realized=14/14
+[PASS] P2 C(7,2) |Aut| = 2n  |Aut|=14
+[FAIL] P2 C(7,2) orbits = 1  
+[FAIL] P2 C(7,2) chi(k->-k) = (-1)^m  
+[FAIL] P2 C(7,2) chi == det where linearly realized  14 realized
+  dC(7,4): |facets|=14 |Aut|=14 reversing=0 orbits=2 det-realized=14/14
+[PASS] P2 C(7,4) |Aut| = 2n  |Aut|=14
+[PASS] P2 C(7,4) orbits = 2  
+[PASS] P2 C(7,4) chi(k->-k) = (-1)^m  
+[PASS] P2 C(7,4) chi == det where linearly realized  14 realized
+  dC(8,4): |facets|=20 |Aut|=16 reversing=0 orbits=2 det-realized=16/16
+[PASS] P2 C(8,4) |Aut| = 2n  |Aut|=16
+[PASS] P2 C(8,4) orbits = 2  
+[PASS] P2 C(8,4) chi(k->-k) = (-1)^m  
+[PASS] P2 C(8,4) chi == det where linearly realized  16 realized
+  dC(9,4): |facets|=27 |Aut|=18 reversing=0 orbits=2 det-realized=18/18
+[PASS] P2 C(9,4) |Aut| = 2n  |Aut|=18
+[PASS] P2 C(9,4) orbits = 2  
+[PASS] P2 C(9,4) chi(k->-k) = (-1)^m  
+[PASS] P2 C(9,4) chi == det where linearly realized  18 realized
+  dC(9,6): |facets|=30 |Aut|=18 reversing=0 orbits=2 det-realized=18/18
+[PASS] P2 C(9,6) |Aut| = 2n  |Aut|=18
+[FAIL] P2 C(9,6) orbits = 1  
+[FAIL] P2 C(9,6) chi(k->-k) = (-1)^m  
+[FAIL] P2 C(9,6) chi == det where linearly realized  18 realized
+  dC(6,4) control: |facets|=9 |Aut|=72 reversing=0 orbits=2
+[FAIL] P2 control C(6,4) |Aut| > 12 and one orbit  |Aut|=72
+  T: |facets|=14 |Aut|=42 reversing=0 orbits=2
+[PASS] P3 T: |Aut| = 42, two orbits  
+  S0*T: |facets|=28 |Aut|=84 reversing=0 orbits=2
+[FAIL] P3 S0*T one orbit  |Aut|=84
+[FAIL] P3 chi(g,s) = chi_T(g) (-1)^s  
+[FAIL] P4 k->-k on dDelta^6: chi = -1 = sign(perm) = det  chi=1 det=-1
+[PASS] P4 k->-k on T: chi = +1  chi_T=1
+== run use_sign=True f2=False pole_fix=True
+[PASS] P1 n=1 swap acts by -1 on H~0(S0)  
+  cross n=2: |facets|=4 |Aut|=8 reversing=4 orbits=1 det-realized=8/8
+[PASS] P1 n=2 |Aut| = 2^n n!  
+[PASS] P1 n=2 one orbit  
+[PASS] P1 n=2 chi == det on all  
+[PASS] P1 n=2 pure flips: chi = (-1)^#flipped  4 flips
+  cross n=3: |facets|=8 |Aut|=48 reversing=24 orbits=1 det-realized=48/48
+[PASS] P1 n=3 |Aut| = 2^n n!  
+[PASS] P1 n=3 one orbit  
+[PASS] P1 n=3 chi == det on all  
+[PASS] P1 n=3 pure flips: chi = (-1)^#flipped  8 flips
+[PASS] P1 n=3 preserving flips = three pi turns (two axes flipped)  [(0, 1, 1), (1, 0, 1), (1, 1, 0)]
+[PASS] P1 n=3 a b c = I  
+  dC(7,2): |facets|=7 |Aut|=14 reversing=7 orbits=1 det-realized=14/14
+[PASS] P2 C(7,2) |Aut| = 2n  |Aut|=14
+[PASS] P2 C(7,2) orbits = 1  
+[PASS] P2 C(7,2) chi(k->-k) = (-1)^m  
+[PASS] P2 C(7,2) chi == det where linearly realized  14 realized
+  dC(7,4): |facets|=14 |Aut|=14 reversing=0 orbits=2 det-realized=14/14
+[PASS] P2 C(7,4) |Aut| = 2n  |Aut|=14
+[PASS] P2 C(7,4) orbits = 2  
+[PASS] P2 C(7,4) chi(k->-k) = (-1)^m  
+[PASS] P2 C(7,4) chi == det where linearly realized  14 realized
+  dC(8,4): |facets|=20 |Aut|=16 reversing=0 orbits=2 det-realized=16/16
+[PASS] P2 C(8,4) |Aut| = 2n  |Aut|=16
+[PASS] P2 C(8,4) orbits = 2  
+[PASS] P2 C(8,4) chi(k->-k) = (-1)^m  
+[PASS] P2 C(8,4) chi == det where linearly realized  16 realized
+  dC(9,4): |facets|=27 |Aut|=18 reversing=0 orbits=2 det-realized=18/18
+[PASS] P2 C(9,4) |Aut| = 2n  |Aut|=18
+[PASS] P2 C(9,4) orbits = 2  
+[PASS] P2 C(9,4) chi(k->-k) = (-1)^m  
+[PASS] P2 C(9,4) chi == det where linearly realized  18 realized
+  dC(9,6): |facets|=30 |Aut|=18 reversing=9 orbits=1 det-realized=18/18
+[PASS] P2 C(9,6) |Aut| = 2n  |Aut|=18
+[PASS] P2 C(9,6) orbits = 1  
+[PASS] P2 C(9,6) chi(k->-k) = (-1)^m  
+[PASS] P2 C(9,6) chi == det where linearly realized  18 realized
+  dC(6,4) control: |facets|=9 |Aut|=72 reversing=36 orbits=1
+[PASS] P2 control C(6,4) |Aut| > 12 and one orbit  |Aut|=72
+  T: |facets|=14 |Aut|=42 reversing=0 orbits=2
+[PASS] P3 T: |Aut| = 42, two orbits  
+  S0*T: |facets|=28 |Aut|=42 reversing=0 orbits=2
+[FAIL] P3 S0*T one orbit  |Aut|=42
+[PASS] P3 chi(g,s) = chi_T(g) (-1)^s  
+[PASS] P4 k->-k on dDelta^6: chi = -1 = sign(perm) = det  chi=-1 det=-1
+[PASS] P4 k->-k on T: chi = +1  chi_T=1
+
+F1: designated cells FAIL 2/2  (other fails: ['P1 n=3 chi == det on all', 'P2 C(7,2) chi(k->-k) = (-1)^m', 'P2 C(7,2) chi == det where linearly realized', 'P2 C(7,4) chi(k->-k) = (-1)^m'])
+F2: designated cells FAIL 1/1  (other fails: ['P1 n=1 swap acts by -1 on H~0(S0)', 'P1 n=2 chi == det on all', 'P1 n=2 pure flips: chi = (-1)^#flipped', 'P1 n=3 one orbit'])
+F3: designated cells FAIL 1/1  (other fails: [])

@@ -1,0 +1,78 @@
+== Part 1: Klein planes of the 52 sets ==
+  B4-orbit size 12: plane type(s) [((2, 2, 4), True, True)] | #planes 3 | sets per plane [4]
+  B4-orbit size 16: plane type(s) [((1, 3, 4), True, False)] | #planes 4 | sets per plane [4]
+  B4-orbit size 24: plane type(s) [((2, 3, 3), False, False)] | #planes 6 | sets per plane [4]
+  plane type = (weights of the 3 w's, contains 1111, all even (inside E))
+  35 planes by S4-type: type -> (#planes, #used by the 52)
+    ((1, 1, 2), False, False): (6, 0)
+    ((1, 2, 3), False, False): (12, 0)
+    ((1, 3, 4), True, False): (4, 4)
+    ((2, 2, 2), False, True): (4, 0)
+    ((2, 2, 4), True, True): (3, 3)
+    ((2, 3, 3), False, False): (6, 6)
+  used planes: {0001,1110,1111}x4 {0010,1101,1111}x4 {0011,1100,1111}x4 {0011,1101,1110}x4 {0100,1011,1111}x4 {0101,1010,1111}x4 {0101,1011,1110}x4 {0110,1001,1111}x4 {0110,1011,1101}x4 {0111,1000,1111}x4 {0111,1001,1110}x4 {0111,1010,1101}x4 {0111,1011,1100}x4
+  S4-invariant 2-planes: 0 ; P1 (used == invariant): FAIL
+  all 7 planes through 1111 used: 7/7
+
+== Part 2: B4 on the w's ==
+  ws(gS) == lin(g) ws(S) for all 52 x 384 (translations act trivially on w): True
+  per set: (orbit, |Stab_B4(S)|, |image on its 3 w's|) -> #sets: {(16, 24, 1): 16, (12, 32, 2): 12, (24, 16, 2): 24}
+  P3 (image order <= 2 everywhere): PASS
+  per plane: (type, |Stab_B4(P)|, |image on P\0|) -> #planes: {(((1, 3, 4), True, False), 96, 1): 4, (((2, 2, 4), True, True), 128, 2): 3, (((2, 3, 3), False, False), 64, 2): 6}
+  B4 on the set of three (2,2,4)-planes: image order 6
+  B4 on six (2,3,3)-planes: image order 24 ; on four (1,3,4)-planes: 24
+
+== Part 3: Aut(D4) on D4*/D4 and on D4/2D4* (= E/<1>) ==
+  |Aut(D4)| = 1152 ; image on D4*/D4: 6 ; kernel 192
+  image on D4/2D4*: 6 ; kernel 192 ; |kernel1 cap kernel2| = 32
+  P7 (kernels coincide): FAIL
+  W(B4)=signed perms (384) image on D4*/D4: 2 ; on D4/2D4*: 6
+  P4 (B4 image on D4*/D4 has order 2): PASS
+  x2 : D4*/D4 -> 2D4*/2D4 (a Klein plane inside the F2^4 = D4/2D4) is Aut(D4)-equivariant: True
+
+== Part 4: candidate maps ==
+  M1 halving h (lift {0,1}^4) and M2 integer class iota, per used plane:
+    (1, 3, 4) {0001,1110,1111}:  h = [None, None, 's']   iota = ['v', 'v', '0']
+    (1, 3, 4) {0010,1101,1111}:  h = [None, None, 's']   iota = ['v', 'v', '0']
+    (1, 3, 4) {0100,1011,1111}:  h = [None, None, 's']   iota = ['v', 'v', '0']
+    (1, 3, 4) {0111,1000,1111}:  h = [None, None, 's']   iota = ['v', 'v', '0']
+    (2, 2, 4) {0011,1100,1111}:  h = [None, None, 's']   iota = ['0', '0', '0']
+    (2, 2, 4) {0101,1010,1111}:  h = [None, None, 's']   iota = ['0', '0', '0']
+    (2, 2, 4) {0110,1001,1111}:  h = [None, None, 's']   iota = ['0', '0', '0']
+    (2, 3, 3) {0011,1101,1110}:  h = [None, None, None]   iota = ['0', 'v', 'v']
+    (2, 3, 3) {0101,1011,1110}:  h = [None, None, None]   iota = ['0', 'v', 'v']
+    (2, 3, 3) {0110,1011,1101}:  h = [None, None, None]   iota = ['0', 'v', 'v']
+    (2, 3, 3) {0111,1001,1110}:  h = [None, None, None]   iota = ['0', 'v', 'v']
+    (2, 3, 3) {0111,1010,1101}:  h = [None, None, None]   iota = ['0', 'v', 'v']
+    (2, 3, 3) {0111,1011,1100}:  h = [None, None, None]   iota = ['0', 'v', 'v']
+  M1: #w landing in D4* per plane -> #planes: {1: 7, 0: 6} ; M1 is a bijection on 0 planes
+  M2: iota is a homomorphism F2^4 -> D4*/D4 with image ['0', 'v'] ; kernel = E
+  M3 rho o x2 : v->0000  s->1111  c->1111 ; image {0000,1111}
+  P5 (M3 injective): FAIL  -- kernel {0,v} = Z^4/D4 = 2Z^4/2D4 dies under reduction mod 2Z^4
+  planes containing M3's image line: used 7 of 7
+  M4 Phi on (1,3,4)-planes: Phi(1)=h(1), Phi(e_i)=iota(e_i), Phi(1+e_i)=sum
+    {0001,1110,1111}: e_i->v  1111->s  1+e_i->c
+    {0010,1101,1111}: e_i->v  1111->s  1+e_i->c
+    {0100,1011,1111}: e_i->v  1111->s  1+e_i->c
+    {0111,1000,1111}: e_i->v  1111->s  1+e_i->c
+  equivariant bijections per plane: (type, #equivariant of 6) -> #planes: {((1, 3, 4), 0): 4, ((2, 2, 4), 0): 3, ((2, 3, 3), 0): 6}
+  P2 (some used plane has a Stab_B4-equivariant bijection to D4*/D4\0): FAIL
+  obstruction (per type: #pure translations in stab, #odd ones (swap s<->c on D-side, trivial on P), #stab elements moving P): {(1, 3, 4): (16, 8, 0), (2, 2, 4): (16, 8, 64), (2, 3, 3): (16, 8, 32)}
+  M5 phi_R (v,s,c) -> partitions, over all 1152 R = R0*Aut(D4): 6 distinct bijections, counts [192]
+     R0 gives ('0011', '0101', '0110')  (partition 0011={12|34} <-> plane {0011,1100,1111})
+  P6 (phi_R independent of R): FAIL
+  M5 per used plane: P cap E mod <1> -> {'{0001,1110,1111}': '0', '{0010,1101,1111}': '0', '{0011,1100,1111}': '0011', '{0011,1101,1110}': '0011', '{0100,1011,1111}': '0', '{0101,1010,1111}': '0101', '{0101,1011,1110}': '0101', '{0110,1001,1111}': '0110', '{0110,1011,1101}': '0110', '{0111,1000,1111}': '0', '{0111,1001,1110}': '0110', '{0111,1010,1101}': '0101', '{0111,1011,1100}': '0011'}
+
+== Part 5: change of representation ==
+  M1/M4 value at w=1111 over the 16 sign lifts of 1111: {'s': 8, 'c': 8}  (s <-> parity of minus signs)
+  class labels with other representatives (-e2, -1/2*1, ...) unchanged: True
+  plane-type census invariant under all 384 relabellings of the cube: True
+
+== Pre-registered ==
+  P1: FAIL
+  P2: FAIL
+  P3: PASS
+  P4: PASS
+  P5: FAIL
+  P6: FAIL
+  P7: FAIL

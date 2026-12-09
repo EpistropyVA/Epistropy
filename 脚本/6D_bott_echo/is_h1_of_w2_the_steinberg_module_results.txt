@@ -1,0 +1,20 @@
+  [PASS] liveness: |GL(3,2)| = 168
+  [PASS] liveness: dim Z1 = 15, dim B1 = 7, dim H1 = 8
+  [PASS] liveness: 8 complement representatives
+  [PASS] S1 irreducible: all 255 nonzero classes generate the whole 8-dim H1 -- span dims seen [8]
+  [PASS] C1 control: the 7-point permutation module has a proper cyclic submodule
+  [PASS] liveness: Sylow-2 has order 8
+  [PASS] S2 projective: norm of P has rank 1 on H1 (free of rank 1) -- rank N = 1
+  [PASS] C2 control: on the 7-point module P is not free (norm rank != 7/8) -- rank N on C0 = 0
+  [PASS] S3 order-3 element: fixed dim 2, x^2+x+1 kernel dim 6 (Brauer value -1) -- 2, 6
+  [PASS] S3 order-7 element: fixed dim 2, each cubic factor kernel dim 3 (Brauer value 2+eta+eta-bar = 1) -- 2, 3, 3
+  [PASS] liveness: loop is a cycle
+  [PASS] liveness: loop class is nonzero
+  [MEASURED] S4 loop class: G-orbit size / stabiliser order -- 56 / 3
+  [MEASURED] S4 loop as an edge set: stabiliser order in GL(3,2) -- 3, element orders [1, 3, 3]
+  [PASS] C3 control: an edge's orbit has size 21
+  [PASS] S5 a swaps 0<->1 and fixes inf
+  [PASS] S5 m swaps 0<->inf and fixes 1
+  [PASS] S5 t = ama swaps 1<->inf and fixes 0
+
+  PASS: 16 | FAIL: 0 | total verdicts: 16 | MEASURED (no prediction): 2

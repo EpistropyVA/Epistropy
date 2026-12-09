@@ -1,0 +1,72 @@
+== C7 ==
+C7 normal-basis coords computed == given table: True
+C7 |F|=7 ; F == B-type {i,i+2,i+3}: True ; inv(F) == A-type: True ; reading 'multiply by beta^-k' gives only 7 triangles (=F)
+C7 collision centres 4 ; blocked edges 9 ; blocked edges per triangle: [1, 2, 2, 1, 1, 2, 0, 0, 0, 2, 2, 0, 2, 3]
+calib LP: piercing triangle -> improper: False (expect False) ; lifted copy -> True (expect True) ; coplanar opposite across shared edge -> True (expect True) ; coplanar overlapping -> False (expect False)
+C7 triangles with 2 blocked edges: 6 -> 64 diagonal choices enumerated
+C7 sanity: original 14 triangles in x4=0 embedded? False
+C7(a) face-centre order: [(Fraction(1, 2), Fraction(1, 2), Fraction(1, 1)), (Fraction(1, 2), Fraction(1, 1), Fraction(1, 2)), (Fraction(1, 1), Fraction(1, 2), Fraction(1, 2))]
+C7(a) configs (body,f1,f2,f3) -> #diag choices embedded / total:
+    (-1, -1, -1, -1) : 1/64
+    (-1, -1, -1, 1) : 2/64
+    (-1, -1, 1, -1) : 2/64
+    (-1, -1, 1, 1) : 12/64
+    (-1, 1, -1, -1) : 2/64
+    (-1, 1, -1, 1) : 12/64
+    (-1, 1, 1, -1) : 12/64
+    (-1, 1, 1, 1) : 32/64
+    (1, -1, -1, -1) : 32/64
+    (1, -1, -1, 1) : 12/64
+    (1, -1, 1, -1) : 12/64
+    (1, -1, 1, 1) : 2/64
+    (1, 1, -1, -1) : 12/64
+    (1, 1, -1, 1) : 2/64
+    (1, 1, 1, -1) : 2/64
+    (1, 1, 1, 1) : 1/64
+C7(a) embedded for SOME diag: 16/16 [(1, 1, 1, 1), (1, 1, 1, -1), (1, 1, -1, 1), (1, 1, -1, -1), (1, -1, 1, 1), (1, -1, 1, -1), (1, -1, -1, 1), (1, -1, -1, -1), (-1, 1, 1, 1), (-1, 1, 1, -1), (-1, 1, -1, 1), (-1, 1, -1, -1), (-1, -1, 1, 1), (-1, -1, 1, -1), (-1, -1, -1, 1), (-1, -1, -1, -1)] ; for ALL diag: 0/16 []
+C7(b) embedded for SOME diag: 0/512 ; for ALL diag: 0/512
+C7(a) family=stellar (stellar = edge-by-edge stellar subdivision, any local order; all = every triangulation of the subdivided polygon):
+    (1, 1, 1, 1) : 0/192
+    (1, 1, 1, -1) : 4/192
+    (1, 1, -1, 1) : 4/192
+    (1, 1, -1, -1) : 16/192
+    (1, -1, 1, 1) : 4/192
+    (1, -1, 1, -1) : 16/192
+    (1, -1, -1, 1) : 16/192
+    (1, -1, -1, -1) : 48/192
+    (-1, 1, 1, 1) : 48/192
+    (-1, 1, 1, -1) : 16/192
+    (-1, 1, -1, 1) : 16/192
+    (-1, 1, -1, -1) : 4/192
+    (-1, -1, 1, 1) : 16/192
+    (-1, -1, 1, -1) : 4/192
+    (-1, -1, -1, 1) : 4/192
+    (-1, -1, -1, -1) : 0/192
+C7(a) family=stellar: fixed subdivision rules (combos) by #configs embedded: {2: 12, 4: 24, 8: 12} ; rules giving EXACTLY the claimed 2 configs: 12 ; rules where claimed 2 subset of passing: 48
+C7(a) family=stellar: SOME 14/16 [(1, 1, 1, -1), (1, 1, -1, 1), (1, 1, -1, -1), (1, -1, 1, 1), (1, -1, 1, -1), (1, -1, -1, 1), (1, -1, -1, -1), (-1, 1, 1, 1), (-1, 1, 1, -1), (-1, 1, -1, 1), (-1, 1, -1, -1), (-1, -1, 1, 1), (-1, -1, 1, -1), (-1, -1, -1, 1)] ; ALL 0/16 []
+C7(a) family=all (stellar = edge-by-edge stellar subdivision, any local order; all = every triangulation of the subdivided polygon):
+    (1, 1, 1, 1) : 110/218750
+    (1, 1, 1, -1) : 440/218750
+    (1, 1, -1, 1) : 440/218750
+    (1, 1, -1, -1) : 1037/218750
+    (1, -1, 1, 1) : 440/218750
+    (1, -1, 1, -1) : 1037/218750
+    (1, -1, -1, 1) : 1037/218750
+    (1, -1, -1, -1) : 2006/218750
+    (-1, 1, 1, 1) : 2006/218750
+    (-1, 1, 1, -1) : 1037/218750
+    (-1, 1, -1, 1) : 1037/218750
+    (-1, 1, -1, -1) : 440/218750
+    (-1, -1, 1, 1) : 1037/218750
+    (-1, -1, 1, -1) : 440/218750
+    (-1, -1, -1, 1) : 440/218750
+    (-1, -1, -1, -1) : 110/218750
+C7(a) family=all: fixed subdivision rules (combos) by #configs embedded: {2: 2041, 4: 1624, 6: 54, 8: 264, 10: 8} ; rules giving EXACTLY the claimed 2 configs: 659 ; rules where claimed 2 subset of passing: 2006
+C7(a) family=all: SOME 16/16 [(1, 1, 1, 1), (1, 1, 1, -1), (1, 1, -1, 1), (1, 1, -1, -1), (1, -1, 1, 1), (1, -1, 1, -1), (1, -1, -1, 1), (1, -1, -1, -1), (-1, 1, 1, 1), (-1, 1, 1, -1), (-1, 1, -1, 1), (-1, 1, -1, -1), (-1, -1, 1, 1), (-1, -1, 1, -1), (-1, -1, -1, 1), (-1, -1, -1, -1)] ; ALL 0/16 []
+C7 global stellar orders induce 384 distinct local-order patterns
+C7(a) global stellar order: per config (#induced local patterns embedded / #patterns): [((1, 1, 1, 1), 0, 384), ((1, 1, 1, -1), 8, 384), ((1, 1, -1, 1), 8, 384), ((1, 1, -1, -1), 32, 384), ((1, -1, 1, 1), 8, 384), ((1, -1, 1, -1), 32, 384), ((1, -1, -1, 1), 32, 384), ((1, -1, -1, -1), 96, 384), ((-1, 1, 1, 1), 96, 384), ((-1, 1, 1, -1), 32, 384), ((-1, 1, -1, 1), 32, 384), ((-1, 1, -1, -1), 8, 384), ((-1, -1, 1, 1), 32, 384), ((-1, -1, 1, -1), 8, 384), ((-1, -1, -1, 1), 8, 384), ((-1, -1, -1, -1), 0, 384)]
+C7(a) global stellar: SOME 14/16 [(1, 1, 1, -1), (1, 1, -1, 1), (1, 1, -1, -1), (1, -1, 1, 1), (1, -1, 1, -1), (1, -1, -1, 1), (1, -1, -1, -1), (-1, 1, 1, 1), (-1, 1, 1, -1), (-1, 1, -1, 1), (-1, 1, -1, -1), (-1, -1, 1, 1), (-1, -1, 1, -1), (-1, -1, -1, 1)] ; ALL 0/16
+== C8 ==
+C8 calib: m(beta^1)=beta^6 (expect 6), phi(beta^3)=beta^6 (expect 6), s(beta^6)=beta^0 (expect 0)
+C8 group order = 42
+C8 all elements preserve T: True ; sign distribution: +1:42 -1:0

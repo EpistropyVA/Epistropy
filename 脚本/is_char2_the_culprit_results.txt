@@ -1,0 +1,40 @@
+==========================================================================
+IS char 2 THE CULPRIT
+==========================================================================
+[setup] 120 closed surfaces on seven points, orbit sizes [8, 56, 56]
+
+--------------------------------------------------------------------------
+GATE G1 (search): integral homology of all 120, grouped, vs the orbits
+--------------------------------------------------------------------------
+  H_* (b0, b1, torsion, b2) = (1, 2, (), 1)              members per orbit: [8, 56, 56]
+  classes found: 1 ; classes containing more than one orbit: 1
+  => DOES-NOT-SEPARATE : integral homology is constant on all 120
+
+--------------------------------------------------------------------------
+GATE G2 (search): does H_2 take both values across the 120?
+--------------------------------------------------------------------------
+  H_2 free rank values observed: [1]
+  => all 120 are of one orientability type
+
+--------------------------------------------------------------------------
+GATE G3 (control, must break): grid torus vs grid Klein bottle
+--------------------------------------------------------------------------
+  grid, no twist   H_* = (1, 2, (), 1)
+  grid, with twist H_* = (1, 1, (2,), 0)
+  => DIFFER : the machinery has discriminating power
+
+--------------------------------------------------------------------------
+GATE G4 (search): F2 Betti numbers recomputed here, per orbit
+--------------------------------------------------------------------------
+  F2 Betti (1, 2, 1)    members per orbit: [8, 56, 56]
+  distinct F2 readings: 1
+
+==========================================================================
+READING
+==========================================================================
+  integral homology classes : 1
+  F2 homology classes       : 1
+  orbits                    : 3
+  => the coefficient ring is NOT the culprit.  Z sees exactly as much
+     as F2 here, namely nothing.  The difference between the orbits
+     does not live in the homology of the chain complex at all.

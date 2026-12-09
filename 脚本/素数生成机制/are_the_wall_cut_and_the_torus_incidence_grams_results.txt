@@ -1,0 +1,14 @@
+VERDICT: 命题成立 · M=2,3 两恒等式逐元成立 · rank_p N = E (p=5..13) · 臂 FAIL（预期）
+C＋3I ＝ N_CᵀN_C · A_per＋3I ＝ N_perᵀN_per
+M=2 N=4: faces=1280 rep=640 · P1 A_per+3I==N_perᵀN_per True · P2 C+3I==N_CᵀN_C True · #边 per=896 (14N³=896) C=480 (14MN²+2N²=480) · 证伪臂 S₋+3I==N_CᵀN_C False（应 False）
+   p=5: rank N_per=896/896 rank N_C=480/480 ⟹ F−rank: A_per 384 (canon ℚ 384) · C 160 (canon ℚ 160) ✓
+   p=7: rank N_per=896/896 rank N_C=480/480 ⟹ F−rank: A_per 384 (canon ℚ 384) · C 160 (canon ℚ 160) ✓
+   p=11: rank N_per=896/896 rank N_C=480/480 ⟹ F−rank: A_per 384 (canon ℚ 384) · C 160 (canon ℚ 160) ✓
+   p=13: rank N_per=896/896 rank N_C=480/480 ⟹ F−rank: A_per 384 (canon ℚ 384) · C 160 (canon ℚ 160) ✓
+   P4 True · 0.9s
+M=3 N=6: faces=4320 rep=2160 · P1 A_per+3I==N_perᵀN_per True · P2 C+3I==N_CᵀN_C True · #边 per=3024 (14N³=3024) C=1584 (14MN²+2N²=1584) · 证伪臂 S₋+3I==N_CᵀN_C False（应 False）
+   p=5: rank N_per=3024/3024 rank N_C=1584/1584 ⟹ F−rank: A_per 1296 (canon ℚ 1296) · C 576 (canon ℚ 576) ✓
+   p=7: rank N_per=3024/3024 rank N_C=1584/1584 ⟹ F−rank: A_per 1296 (canon ℚ 1296) · C 576 (canon ℚ 576) ✓
+   p=11: rank N_per=3024/3024 rank N_C=1584/1584 ⟹ F−rank: A_per 1296 (canon ℚ 1296) · C 576 (canon ℚ 576) ✓
+   p=13: rank N_per=3024/3024 rank N_C=1584/1584 ⟹ F−rank: A_per 1296 (canon ℚ 1296) · C 576 (canon ℚ 576) ✓
+   P4 True · 13.4s

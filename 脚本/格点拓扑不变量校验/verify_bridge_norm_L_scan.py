@@ -28,8 +28,6 @@ from fractions import Fraction
 from collections import defaultdict
 
 # Force UTF-8 output on Windows
-if hasattr(sys.stdout, 'buffer') and getattr(sys.stdout, 'encoding', '').lower() != 'utf-8':
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
 import numpy as np
 
@@ -811,4 +809,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, 'buffer') and getattr(sys.stdout, 'encoding', '').lower() != 'utf-8':
+        sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
     main()

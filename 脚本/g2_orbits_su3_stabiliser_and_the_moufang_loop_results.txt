@@ -1,0 +1,7 @@
+A dim Der(𝕆) = 14  ⟹ PASS
+B 𝔤₂·e₁ 切空间秩 = 6（dim S⁶ = 6）  ⟹ PASS
+C Stab(e₇): dim 8 · 反对称 True · 完全 True · 中心维数 0  ⟹ PASS（8 维紧半单 ＝ su(3)）
+D Stab(e₇)·e₁ 切空间秩 = 5（dim S⁵ = 5）· Stab(e₇, e₁) dim = 3（su(2) = 3）  ⟹ PASS
+E 𝕆 16 元：结合失败 1344/4096 · Moufang 失败 0；Cl(0,3) 16 元：结合失败 0 · Moufang 失败 0  ⟹ PASS
+M 变异（e₁e₂ 翻号）：Moufang 失败 320  ⟹ 闸 FAIL（预期）
+全部 PASS

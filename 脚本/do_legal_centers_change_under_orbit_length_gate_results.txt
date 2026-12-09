@@ -1,0 +1,25 @@
+VERDICT: ALL PASS -- T1 PASS · T2 PASS · ARM PASS
+Legal centers in F_2^3: transitive (orbit-length gate) vs regular (old operationalisation)
+== AGL(3,2)
+   k=1: transitive-legal 8 · regular-legal 8 · difference 0
+   k=2: transitive-legal 28 · regular-legal 28 · difference 0
+   k=3: transitive-legal 56 · regular-legal 56 · difference 0
+   k=4: transitive-legal 70 · regular-legal 70 · difference 0
+   k=5: transitive-legal 0 · regular-legal 0 · difference 0
+   k=6: transitive-legal 28 · regular-legal 28 · difference 0
+   k=7: transitive-legal 8 · regular-legal 8 · difference 0
+   k=8: transitive-legal 1 · regular-legal 1 · difference 0
+   legal denominators' primes (transitive): [2, 3, 7] ; k=5 legal count 0
+== B3
+   k=1: transitive-legal 8 · regular-legal 8 · difference 0
+   k=2: transitive-legal 28 · regular-legal 28 · difference 0
+   k=3: transitive-legal 8 · regular-legal 8 · difference 0
+   k=4: transitive-legal 14 · regular-legal 14 · difference 0
+   k=5: transitive-legal 0 · regular-legal 0 · difference 0
+   k=6: transitive-legal 4 · regular-legal 4 · difference 0
+   k=7: transitive-legal 0 · regular-legal 0 · difference 0
+   k=8: transitive-legal 1 · regular-legal 1 · difference 0
+   legal denominators' primes (transitive): [2, 3] ; k=5 legal count 0
+ARM S4 on tetrahedron edges: transitive True · regular subgroup False (must be True, False)
+
+VERDICT: ALL PASS -- T1 PASS · T2 PASS · ARM PASS

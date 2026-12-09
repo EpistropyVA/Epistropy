@@ -1,0 +1,75 @@
+HEADLINE: part1 bits==galois all classes YES; hand examples PASS; 21 involutions all (2,1,1): YES
+part2 minima: 1/2: ((-1, -1, 0), (-1, 0, 0)) (B<=3); 1/3: ((-1, -1, -1), (-1, 0, 0)) (B<=3); 8/9: ((-2, -1, -1), (-1, -1, -1)) (B<=3); 3/4: ((-2, -1, -1), (-1, -1, 0)) (B<=3); 9/13: ((-3, -2, 0), (-1, 0, 0)) (B<=3); 6/13: ((-5, -1, 0), (-1, -1, -1)) (B<=5)
+
+## 一 · Tate 上同调 GL(3,2) 循环群
+class | size | n | rk(g-1) | rk N | ker(g-1) | ker N | H^0 | H^-1 | naive | bits==galois
+1 | 1 | 1 | 0 | 3 | 3 | 0 | 0 | 0 | 3 | YES
+2 | 21 | 2 | 1 | 1 | 2 | 2 | 1 | 1 | 1 | YES
+3 | 56 | 3 | 2 | 1 | 1 | 2 | 0 | 0 | -1 | YES
+4 | 42 | 4 | 2 | 0 | 1 | 3 | 1 | 1 | -1 | YES
+7A | 24 | 7 | 3 | 0 | 0 | 3 | 0 | 0 | -3 | YES
+7B | 24 | 7 | 3 | 0 | 0 | 3 | 0 | 0 | -3 | YES
+(class reps g: 1=(1, 2, 4); 2=(1, 2, 5); 3=(1, 4, 6); 4=(1, 3, 6); 7A=(2, 4, 3); 7B=(2, 4, 5))
+hand examples: PASS
+
+involutions: count=21
+triples over 21 involutions (bits): [(2, 1, 1)]; (galois): [(2, 1, 1)]
+all (2,1,1): YES
+
+## 二 · 方向对夹角枚举
+
+target cos^2=1/2  bound |.|<=3  canonical classes total=14  (shown <=8)
+u | v | |u|^2+|v|^2 | class(u) | class(v) | uxv=0
+(-1, -1, 0) | (-1, 0, 0) | 3 | face | axis | no
+(-2, 0, 0) | (-1, -1, 0) | 6 | axis | face | no
+(-2, -2, 0) | (-1, 0, 0) | 9 | face | axis | no
+(-3, 0, 0) | (-1, -1, 0) | 11 | axis | face | no
+(-2, -2, -1) | (-1, 0, -1) | 11 | body | face | no
+(-2, -2, 0) | (-2, 0, 0) | 12 | face | axis | no
+(-3, -1, 0) | (-2, 1, 0) | 15 | face | face | no
+(-3, -1, 0) | (-1, -2, 0) | 15 | face | face | no
+
+target cos^2=1/3  bound |.|<=3  canonical classes total=15  (shown <=8)
+u | v | |u|^2+|v|^2 | class(u) | class(v) | uxv=0
+(-1, -1, -1) | (-1, 0, 0) | 4 | body | axis | no
+(-2, 0, 0) | (-1, -1, -1) | 7 | axis | body | no
+(-2, -1, -1) | (0, -1, -1) | 8 | body | face | no
+(-3, 0, 0) | (-1, -1, -1) | 12 | axis | body | no
+(-2, -2, -1) | (-1, -1, 1) | 12 | body | body | no
+(-2, -2, -2) | (-1, 0, 0) | 13 | body | axis | no
+(-2, -2, 0) | (-1, -1, -2) | 14 | face | body | no
+(-2, -2, -2) | (-2, 0, 0) | 16 | body | axis | no
+
+target cos^2=8/9  bound |.|<=3  canonical classes total=6  (shown <=8)
+u | v | |u|^2+|v|^2 | class(u) | class(v) | uxv=0
+(-2, -1, -1) | (-1, -1, -1) | 9 | body | body | no
+(-2, -2, -1) | (-1, -1, 0) | 11 | body | face | no
+(-2, -2, -1) | (-2, -2, 0) | 17 | body | face | no
+(-2, -2, -2) | (-2, -1, -1) | 18 | body | body | no
+(-3, -3, 0) | (-2, -2, -1) | 27 | face | body | no
+(-3, -3, -3) | (-2, -1, -1) | 33 | body | body | no
+
+target cos^2=3/4  bound |.|<=3  canonical classes total=3  (shown <=8)
+u | v | |u|^2+|v|^2 | class(u) | class(v) | uxv=0
+(-2, -1, -1) | (-1, -1, 0) | 8 | body | face | no
+(-2, -2, 0) | (-2, -1, -1) | 14 | face | body | no
+(-3, -3, 0) | (-2, -1, -1) | 24 | face | body | no
+
+target cos^2=9/13  bound |.|<=3  canonical classes total=3  (shown <=8)
+u | v | |u|^2+|v|^2 | class(u) | class(v) | uxv=0
+(-3, -2, 0) | (-1, 0, 0) | 14 | face | axis | no
+(-3, -2, 0) | (-2, 0, 0) | 17 | face | axis | no
+(-3, -2, 0) | (-3, 0, 0) | 22 | face | axis | no
+
+target cos^2=6/13  bound |.|<=5  canonical classes total=12  (shown <=8)
+u | v | |u|^2+|v|^2 | class(u) | class(v) | uxv=0
+(-5, -1, 0) | (-1, -1, -1) | 29 | face | body | no
+(-4, -3, -1) | (-1, -1, 1) | 29 | body | body | no
+(-5, -1, 0) | (-2, -2, -2) | 38 | face | body | no
+(-4, -3, -1) | (-2, -2, 2) | 38 | body | body | no
+(-5, -1, -1) | (-4, -1, 3) | 53 | body | body | no
+(-5, -1, -1) | (-3, -4, 1) | 53 | body | body | no
+(-5, -1, 0) | (-3, -3, -3) | 53 | face | body | no
+(-4, -3, -1) | (-3, -3, 3) | 53 | body | body | no
+
+time: 4.7s

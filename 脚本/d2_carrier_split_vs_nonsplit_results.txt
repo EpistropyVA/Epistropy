@@ -1,0 +1,70 @@
+============================================================================
+d2_carrier_split_vs_nonsplit.py
+============================================================================
+
+[K1] group cohomology from the bar resolution, F_2 coefficients
+     Z/4 (non-split)        dim H^n for n=0..5 : [1, 1, 1, 1, 1, 1]
+     Z/2 x Z/2 (split)      dim H^n for n=0..5 : [1, 2, 3, 4, 5, 6]
+     J1 (Z/4 gives all ones)        : PASS
+     J2 (Z/2xZ/2 gives n+1)         : PASS
+
+[K2] the E_2 page, identical for both extensions
+     E_2^{p,q} = H^p(Z/2, H^q(Z/2, F_2)) = F_2 in every (p,q)
+     n      E_2 total dim      bidegrees
+     0      1                  [(0, 0)]
+     1      2                  [(0, 1), (1, 0)]
+     2      3                  [(0, 2), (1, 1), (2, 0)]
+     3      4                  [(0, 3), (1, 2), (2, 1), (3, 0)]
+     4      5                  [(0, 4), (1, 3), (2, 2), (3, 1), (4, 0)]
+     5      6                  [(0, 5), (1, 4), (2, 3), (3, 2), (4, 1), (5, 0)]
+
+[K3] the comparison that forces d_2
+     group                    E_2 dim      H^n dim      must cancel    verdict
+     Z/2 x Z/2 (split)        1            1            0              all differentials 0
+                              2            2            0              
+                              3            3            0              
+                              4            4            0              
+                              5            5            0              
+                              6            6            0              
+
+     Z/4 (non-split)          1            1            0              d_2 =/= 0 FORCED
+                              2            1            1              
+                              3            1            2              
+                              4            1            3              
+                              5            1            4              
+                              6            1            5              
+
+     J3 (split collapses, non-split forces d_2) : PASS
+     the two extensions have the SAME E_2 and DIFFERENT
+     answers.  The only input that differs is the 2-cocycle.
+
+[K4] explicit E_3 for the non-split case, d_2(t) = s^2
+     n      E_3 total dim  H^n(Z/4)       match
+     0      1              1              True
+     1      1              1              True
+     2      1              1              True
+     3      1              1              True
+     4      1              1              True
+     5      1              1              True
+     surviving bidegrees on E_3 (p,q) with dim 1 :
+       [(0, 0), (0, 2), (0, 4), (1, 0), (1, 2), (1, 4)]
+     J4 (E_3 = E_infinity) : PASS
+     E_3 = Lambda(s) tensor F_2[t^2] : one class per degree,
+     which is exactly H^*(Z/4, F_2).  The sequence stops at
+     page 3, so d_2 carries the entire difference.
+
+[K5] how many S^0 does a 2D object need
+     K_j : points = 2^j - 1, edges = all pairs,
+           faces = the 2-dimensional subspaces
+     j    V        E        F        chi      note
+     2    3        3        1        1        one triangle: a disc, not closed
+     3    7        21       7        -7       Fano: chi = -7, the tension of W2 section 4.3
+     4    15       105      35       -55      
+     5    31       465      155      -279     
+     J5 (no j gives a closed surface) : PASS
+     -> 2 S^0 give 3 points = one triangle = a 2D face.
+        3 S^0 give the Fano complex, chi = -7, which is
+        where the deformation tension comes from.  No number
+        of S^0 closes the surface inside this construction.
+
+============================================================================

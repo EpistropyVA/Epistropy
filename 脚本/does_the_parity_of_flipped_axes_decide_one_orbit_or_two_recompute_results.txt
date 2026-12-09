@@ -1,0 +1,26 @@
+== Cross n=2: |V|=4 facets=4 rank=1 nullspace_z_ok=True propagate_ok=True agree=True
+   #Aut=8 #rev=4 orbits=1
+== Cross n=3: |V|=6 facets=8 rank=1 nullspace_z_ok=True propagate_ok=True agree=True
+   #Aut=48 #rev=24 orbits=1
+CALIBRATION square: PASS
+== C(7,2): |V|=7 facets=7 rank=1 nullspace_z_ok=True propagate_ok=True agree=True
+   #Aut=14 #rev=7 orbits=1
+== C(7,4): |V|=7 facets=14 rank=1 nullspace_z_ok=True propagate_ok=True agree=True
+   #Aut=14 #rev=0 orbits=2
+== C(8,4): |V|=8 facets=20 rank=1 nullspace_z_ok=True propagate_ok=True agree=True
+   #Aut=16 #rev=0 orbits=2
+== C(9,4): |V|=9 facets=27 rank=1 nullspace_z_ok=True propagate_ok=True agree=True
+   #Aut=18 #rev=0 orbits=2
+== C(9,6): |V|=9 facets=30 rank=1 nullspace_z_ok=True propagate_ok=True agree=True
+   #Aut=18 #rev=9 orbits=1
+== C(6,4): |V|=6 facets=9 rank=1 nullspace_z_ok=True propagate_ok=True agree=True
+   #Aut=72 #rev=36 orbits=1
+== T: |V|=7 facets=14 rank=1 nullspace_z_ok=True propagate_ok=True agree=True
+   #Aut=42 #rev=0 orbits=2
+== S0*T: |V|=9 facets=28 rank=1 nullspace_z_ok=True propagate_ok=True agree=True
+   #Aut=84 #rev=42 orbits=1
+== dDelta6: |V|=7 facets=7 rank=1 nullspace_z_ok=True propagate_ok=True agree=True
+   #Aut=5040 #rev=2520 orbits=1
+SPECIAL1: k->-k mod 7  on dDelta6: -z | on T: +z | T-facet check: True
+SPECIAL2: S0*T (swapNS, sign on T, sign on whole z) counts: {('fixNS', 'T:+', 'total:+'): 42, ('swapNS', 'T:+', 'total:-'): 42} | g not preserving T: 0
+RECOMPUTE: 校准 PASS · 两算法一致 11/11

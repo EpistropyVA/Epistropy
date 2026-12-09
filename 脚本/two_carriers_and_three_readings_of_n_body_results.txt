@@ -1,0 +1,61 @@
+==========================================================================
+TWO CARRIERS, THREE READINGS OF n-BODY
+==========================================================================
+[setup] carrier 1: seven points, 120 closed surfaces, orbit sizes [8, 56, 56]
+[setup] carrier 2: Z^3/2Z^3 cubical, cell counts [8, 24, 24, 8]
+
+--------------------------------------------------------------------------
+GATE G1 (search): do the three readings of n-body agree?
+--------------------------------------------------------------------------
+  carrier 1 (simplicial, cells are subsets of the seven points)
+     dim 0 cell: vertices touched 1, k+1 = 1, 2^k = 1  agree
+     dim 1 cell: vertices touched 2, k+1 = 2, 2^k = 2  agree
+     dim 2 cell: vertices touched 3, k+1 = 3, 2^k = 4  DISAGREE
+  carrier 2 (cubical, cells are (v, direction set))
+     dim 0 cell: vertices touched 1, k+1 = 1, 2^k = 1  agree
+     dim 1 cell: vertices touched 2, k+1 = 2, 2^k = 2  agree
+     dim 2 cell: vertices touched 4, k+1 = 3, 2^k = 4  DISAGREE
+     dim 3 cell: vertices touched 8, k+1 = 4, 2^k = 8  DISAGREE
+  disagreements: carrier 1 -> 1, carrier 2 -> 2
+  => the two readings coincide only where 2^k = k+1, that is k = 0 and k = 1; from dim 2 up 'n-body' names two different things
+
+--------------------------------------------------------------------------
+GATE G2 (search): content layer on the seven-point carrier
+--------------------------------------------------------------------------
+  body order | occupied | dim ker d | dim im d(from above) | H
+  orbit size 8, f=7
+     1-body: occupied  7 | ker  7 | im  6 | H 1
+     2-body: occupied 21 | ker 15 | im 13 | H 2
+     3-body: occupied 14 | ker  1 | im  0 | H 1
+  orbit size 56, f=1
+     1-body: occupied  7 | ker  7 | im  6 | H 1
+     2-body: occupied 21 | ker 15 | im 13 | H 2
+     3-body: occupied 14 | ker  1 | im  0 | H 1
+  orbit size 56, f=4
+     1-body: occupied  7 | ker  7 | im  6 | H 1
+     2-body: occupied 21 | ker 15 | im 13 | H 2
+     3-body: occupied 14 | ker  1 | im  0 | H 1
+  => the content layer (ker and im) is identical across the three orbits; occupancy and homology both fail to separate them
+
+--------------------------------------------------------------------------
+GATE G3 (search): content layer on the eight-point cubical carrier
+--------------------------------------------------------------------------
+  body order (vertices touched) | cells | dim ker d | dim im d | H
+     1-body (dim 0): cells  8 | ker  8 | im  7 | H 1
+     2-body (dim 1): cells 24 | ker 17 | im 14 | H 3
+     4-body (dim 2): cells 24 | ker 10 | im  7 | H 3
+     8-body (dim 3): cells  8 | ker  1 | im  0 | H 1
+  F2 Betti computed: [1, 3, 3, 1]
+  quoted standard reading for T^3: [1, 3, 3, 1] -- cross-check only, not an independent verification arm
+  => every body order is occupied here; the top layer is not empty, unlike carrier 1
+
+--------------------------------------------------------------------------
+GATE G4 (search): coordination on the eight-point carrier
+--------------------------------------------------------------------------
+  per vertex: (edges incident, distinct neighbours)
+     [(6, 3)]
+  => coordination by incident edges = 6; distinct neighbours = 3
+  hub plus neighbours as a body count: 1 + 6 = 7
+  NOTE: in Z^3/2Z^3 each direction wraps onto the same neighbour, so
+        incident-edge count and distinct-neighbour count differ; the
+        W2 statement Z = 6 is about the unquotiented Z^3 lattice.

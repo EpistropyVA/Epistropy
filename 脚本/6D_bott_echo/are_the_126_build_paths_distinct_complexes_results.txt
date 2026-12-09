@@ -1,0 +1,62 @@
+==============================================================================
+Are the 126 build paths 126 complexes, or 1 complex counted 126 times?
+==============================================================================
+8D base: betti=(1, 0, 3, 0) stats=(13, 41, 32, 0)
+
+re-enumerated: 9D=1 subset(s), 10D=18 subset(s), complete paths=126
+[PASS] F-4: re-enumeration reproduces 1 / 18 / 126: expected=(1, 18, 126) got=(1, 18, 126)
+
+invariant buckets: 43  (lower bound on isomorphism classes)
+  size   6 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   6 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   6 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   6 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   6 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   6 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   6 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   6 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   3 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   3 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   3 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   3 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   3 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   3 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   3 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   3 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   3 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   3 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   3 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   3 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   3 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   3 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   3 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   3 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   3 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   3 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   2 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   2 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   2 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   2 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   2 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   2 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   2 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   1 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   1 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   1 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   1 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   1 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   1 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   1 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   1 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   1 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+  size   1 | stats=(16, 71, 90, 0) betti=(1, 0, 34, 0)
+
+isomorphism classes: 54
+class size profile: [6, 6, 6, 6, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[ANOMALY -> F-3: 54 genuinely distinct complexes, sizes [6, 6, 6, 6, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], indistinguishable downstream] F-3: distinct complexes, identical downstream readings: expected=1 got=54
+
+==============================================================================
+PASS: 1 | FAIL: 0 | ANOMALY: 1 | TOTAL: 2
+==============================================================================
+  PASS | F-4: re-enumeration reproduces 1 / 18 / 126 | expected=(1, 18, 126) got=(1, 18, 126)
+  ANOMALY -> F-3: 54 genuinely distinct complexes, sizes [6, 6, 6, 6, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], indistinguishable downstream | F-3: distinct complexes, identical downstream readings | expected=1 got=54

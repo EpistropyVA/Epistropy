@@ -1,0 +1,9 @@
+T1 every Fano has 8 line-disjoint partners: True · pairs 120
+T2 closed surfaces 120/120 · tori (H2_Q = Z, H1 torsion-free) 120/120
+X1 RP^2_6: surface True · H2(Q) = 0 · H2(F2) = 1 · torsion-free False
+O1 torus orientation on F's lines gives an alternative (octonion) table: 120/120 · on G's lines: 120/120
+O1 control: random orientations of one Fano that are alternative 18/200 (expect 16/128 = 1/8)
+B1 alternative orientations of one Fano (exhaustive 128): 16
+   补出处 MATCH
+B1 induced by 8 partners x 2 signs: 16 distinct · equal to the alternative set: True
+   补出处 MATCH

@@ -1,0 +1,39 @@
+[part 1] a filtered complex over F_2 with a differential on page 5
+  cells: v at level 0, e at level 5, de = v
+  persistence pairs (birth, death): [(0, 5)]
+  bar lengths => pages with a nonzero differential: [5]
+  => d_5 != 0. 'At most 3 pages' is NOT a theorem about filtered
+     complexes. Any bound has to come from the complexes at hand.
+
+[part 2] n-cube complexes, two subcomplex filtrations
+
+  filtration               n    #cells   flag len   pages with d_r != 0          max r
+  max free coordinate      2    9        3          [1, 2]                       2
+  max free coordinate      3    27       4          [1, 2, 3]                    3
+  max free coordinate      4    81       5          [1, 2, 3, 4]                 4
+  max free coordinate      5    243      6          [1, 2, 3, 4, 5]              5
+  max vertex weight        2    9        3          none (all d_r = 0)           0
+  max vertex weight        3    27       4          none (all d_r = 0)           0
+  max vertex weight        4    81       5          none (all d_r = 0)           0
+  max vertex weight        5    243      6          none (all d_r = 0)           0
+
+[read] under 'max free coordinate' the deepest firing page is r = n, so it
+  GROWS LINEARLY with the cube's dimension: d_4 fires at n = 4, d_5 at
+  n = 5. Under 'max vertex weight' every differential vanishes.
+  Same complexes, two filtrations, page depths n and 0. So on cube
+  complexes the page depth is a property of the FILTRATION, not of the
+  cube, and there is no cube-level gate at 3.
+  In particular d_4 and d_5 DO fire on cubes -- which the framework's
+  measured examples (topping out at d_3) had not shown either way.
+
+[consequence for the proposal] the surplus ladder s = n-4 does not stop
+  at 2 (surplus 3 exists at n = 7 and grows), and the page count does not
+  stop at 3 either, once the filtration is allowed to be long. So 'the
+  page gate is what stops the ladder' cannot be sustained by a general
+  bound. It could still hold for the framework's SPECIFIC filtration --
+  that is exactly the 8-阶元配矮复形 item, still open, and this script
+  does not touch it.
+
+[what would settle it] a filtration natural to the pair-of-2-subspaces
+  setup whose flag length is forced to be <= 3. Then s <= 2 would follow
+  rather than be observed. Nothing here supplies one.

@@ -1,0 +1,36 @@
+==============================================================================
+Registering the cube surface: what it costs, and what tags it
+==============================================================================
+cube f-vector: V=8 E=12 F=6 (body 1)
+[PASS] T-0: cube f-vector is (8, 12, 6, 1): expected=(8, 12, 6) got=(8, 12, 6)
+
+Fano: 7 points, 7 lines, 21 point-pairs
+
+1D: 12 cube edges = 9 inside the Fano 7 points + 3 touching the origin 000
+[ANOMALY -> T-2: the residual S^0 {000,001} IS a cube edge; the surface consumes it] T-1/T-2 (t=001): every cube edge is supplied by the pushout: expected=0 got=1
+[ANOMALY -> T-2: the residual S^0 {000,010} IS a cube edge; the surface consumes it] T-1/T-2 (t=010): every cube edge is supplied by the pushout: expected=0 got=1
+[ANOMALY -> T-2: the residual S^0 {000,100} IS a cube edge; the surface consumes it] T-1/T-2 (t=100): every cube edge is supplied by the pushout: expected=0 got=1
+[ANOMALY -> T-2: for those t the residual S^0 is consumed by the cube surface] T-2: the residual S^0 {000,t} is a cube edge for some t: expected=none got=['001', '010', '100']
+
+2D: XOR of each Fano line   -> [0]
+    XOR of each cube square -> [0]
+[ANOMALY -> T-4: both read the same value; XOR is blind here. What separates them is CARDINALITY (3-point line vs 4-point square), not the XOR sum] T-3/T-4: the XOR label separates Fano lines from cube squares: expected=disjoint value sets got=([0], [0])
+
+------------------------------------------------------------------------------
+registration cost of the cube surface, by degree
+------------------------------------------------------------------------------
+  0D  8 vertices  = F_2^3 = e_1..e_7 + origin   -> already resident (Fano 7) + 1 origin, NOT new
+  1D  12 edges    = 12 D^1, i.e. 12 S^0 as their boundaries (one per edge, not two)
+        of which 9 lie inside the Fano 7 points and 3 touch the origin
+  2D  6 squares   = 6 four-point cells; the Fano lines are 3-point cells, so no square is a line
+  3D  1 body
+
+==============================================================================
+PASS: 1 | FAIL: 0 | ANOMALY: 5 | TOTAL: 6
+==============================================================================
+  PASS | T-0: cube f-vector is (8, 12, 6, 1) | expected=(8, 12, 6) got=(8, 12, 6)
+  ANOMALY -> T-2: the residual S^0 {000,001} IS a cube edge; the surface consumes it | T-1/T-2 (t=001): every cube edge is supplied by the pushout | expected=0 got=1
+  ANOMALY -> T-2: the residual S^0 {000,010} IS a cube edge; the surface consumes it | T-1/T-2 (t=010): every cube edge is supplied by the pushout | expected=0 got=1
+  ANOMALY -> T-2: the residual S^0 {000,100} IS a cube edge; the surface consumes it | T-1/T-2 (t=100): every cube edge is supplied by the pushout | expected=0 got=1
+  ANOMALY -> T-2: for those t the residual S^0 is consumed by the cube surface | T-2: the residual S^0 {000,t} is a cube edge for some t | expected=none got=['001', '010', '100']
+  ANOMALY -> T-4: both read the same value; XOR is blind here. What separates them is CARDINALITY (3-point line vs 4-point square), not the XOR sum | T-3/T-4: the XOR label separates Fano lines from cube squares | expected=disjoint value sets got=([0], [0])

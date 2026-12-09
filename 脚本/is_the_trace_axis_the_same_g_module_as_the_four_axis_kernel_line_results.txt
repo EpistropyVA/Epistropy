@@ -1,0 +1,25 @@
+# is_the_trace_axis_the_same_g_module_as_the_four_axis_kernel_line — results
+# group: O_h (48), V4 actions rho_eps = eps·P_pi (W³ four axes) / rho_pi = P_pi (unsigned)
+
+PASS | P1 T∘rho_eps == g∘T | 48/48
+FAIL | F1 T∘rho_pi == g∘T (unsigned) | 24/48 hold; failures all eps=-1: True; #eps=-1: 24
+PASS | ker_Q T == Q·1 (rank T = 3 and T·1 = 0) | rank=3
+PASS | P2 rho_eps(g)·1 == eps(g)·1 | 48/48; eps nontrivial on 24
+PASS |    rho_pi(g)·1 == 1 (unsigned: trivial) | 48/48
+PASS | P3 rho_eps I4 rho_eps^-1 == I4 (trace axis trivial) | 48/48
+PASS |    tr invariant under conjugation | 48/48
+PASS |    1⊗1 in V4⊗V4 fixed (eps^2=1) | 48/48
+PASS | P4 |ker eps| = 24 and eps|ker eps trivial on 1 | |ker eps|=24
+PASS |    #elements mapping {t_i} to itself == 24 == |ker eps| | 24
+PASS |    pi: ker eps -> S4 bijective | 
+PASS |    pi: O=ker det -> S4 bijective | 
+FAIL | F2 O (rotations ≅ S4) fixes 1 under rho_eps | 12/24; on O char of 1 == sgn pi: True
+PASS |    on G=ker sgn pi: char of 1 == det3 (= eps), nontrivial | |G|=24, eps=-1 on 12
+PASS | Q: <triv, eps> (0 => non-isomorphic) | 0.0
+PASS | Z: Hom_G(Z_triv, Z_eps) == {0} | [0]
+PASS | P5 F2: eps, det, sgn all ≡ 1 mod 2 | 
+PASS |    F2: rho_eps ≡ rho_pi (mod 2) as matrices | 
+FAIL | F3 ker(T mod 2) == F2·1 | dim ker = 3 (= even-weight vectors: True); image = [(np.int64(0), np.int64(0), np.int64(0)), (np.int64(1), np.int64(1), np.int64(1))]
+PASS |    coker_Z T ≅ (Z/2)^2 (image = {a≡b≡c mod 2}, index 4) -> Tor term explains dim 3 | image vectors all same parity: True; e.g. t1+t2=(np.int64(2), np.int64(0), np.int64(0))
+FAIL | F4 Q·(1,1,1) O_h-invariant line in V3 | line stabiliser 12/48
+PASS |    F2·(111) in F2^3 fixed by O_h mod 2 | 48/48

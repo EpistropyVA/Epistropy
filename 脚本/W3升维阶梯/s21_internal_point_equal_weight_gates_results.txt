@@ -1,0 +1,116 @@
+======================================================================
+s21: internal-point equal-weight gates -- does extra structure
+     break homogeneity of the 21 internal points?
+======================================================================
+
+  |points|=57 check: True
+  shell(on-conic)=8  internal=21  external=28
+
+  |PGL(2,7)| = 336 (expect 336)
+  |Phi(PGL(2,7))| (conic group, 3x3 images) = 336 (expect 336)
+
+======================================================================
+[GATE-1] baseline homogeneity reconfirmation
+======================================================================
+
+  orbit of base internal point (0, 0, 1): size 21 (expect 21)
+  orbit == set of 21 internal points: True -> PASS
+
+  stabilizer order for every internal point == 16: True
+
+  conjugacy spot-checks (3 pairs, explicit transporting element g found and used):
+    pair p=(0, 0, 1) q=(0, 1, 3): |Stab(p)|=16 |Stab(q)|=16 g.Stab(p).g^-1==Stab(q): True -> PASS
+    pair p=(0, 0, 1) q=(1, 3, 0): |Stab(p)|=16 |Stab(q)|=16 g.Stab(p).g^-1==Stab(q): True -> PASS
+    pair p=(1, 1, 2) q=(1, 6, 5): |Stab(p)|=16 |Stab(q)|=16 g.Stab(p).g^-1==Stab(q): True -> PASS
+
+  GATE-1 VERDICT: PASS
+  BASELINE = HOMOGENEOUS, ALL-21-EQUAL-WEIGHT-UNDER-FULL-GROUP
+
+======================================================================
+[GATE-2] break by marking one shell point
+======================================================================
+
+  fixed shell point p0 = (0, 1, 1) (first in sorted point-index order among the 8 shell points)
+  |Stab(p0)| = 42 (expect 336/8 = 42)
+
+  Stab(p0) orbits on the 21 internal points: sizes = [21]
+  sum check: 21 == 21 -> True
+
+  STILL-HOMOGENEOUS-UNDER-SHELL-MARK (legal negative outcome)
+
+  GATE-2 VERDICT: PASS
+
+======================================================================
+[GATE-3] break by marking the infinity line instead
+======================================================================
+
+  ell_inf = (0, 0, 1), pole(ell_inf) = (0, 0, 1)
+  pole(ell_inf) classified INTERNAL: True
+
+  |Stab(ell_inf)| = 16 (expect 16)
+  pole(ell_inf) fixed by every element of Stab(ell_inf): True -> singleton orbit
+
+  Stab(ell_inf) orbits on remaining 20 internal points: sizes = [8, 8, 4]
+  sum check: 20 == 20 -> True
+
+  full partition of 21 (including the pole singleton): 21 = 1 + 8 + 8 + 4
+  incidence diagnosis per orbit (line through pole,q classified via line_class):
+    orbit #1 size=8 representative q=(1, 2, 3) line(pole,q) classes across orbit: ['EXTERNAL']
+    orbit #2 size=8 representative q=(0, 1, 3) line(pole,q) classes across orbit: ['SECANT']
+    orbit #3 size=4 representative q=(1, 2, 0) line(pole,q) classes across orbit: ['EXTERNAL']
+
+  comparison to GATE-2 partition: G2=[21]  G3(with pole)=[8, 8, 4, 1]
+  identical partition shape: False
+
+  GATE-3 VERDICT: PASS
+
+======================================================================
+[GATE-4] break by marking a chosen Z8 addressing (sharpest cut)
+======================================================================
+
+  |Stab(ell_inf) as 2x2 PGL elements| = 16 (expect 16)
+  order-8 elements found: 4 (expect 4, forming Aut(Z8) choices)
+
+  fixed generator g0 (3x3 image) = ((1, 1, 0), (6, 1, 0), (0, 0, 3))
+  |Centralizer(g0)| in conic group = 8
+  g0 fixes pole(ell_inf): True
+
+  Centralizer(g0) orbits on remaining 20 internal points: sizes = [8, 8, 4]
+  sum check: 20 == 20 -> True
+
+  full partition of 21: 21 = 1 + 8 + 8 + 4
+
+  |Centralizer(g0)|=8 vs |Stab(ell_inf)|=16: generator-fix breaks MORE symmetry: True
+  partition comparison: G3(with pole)=[8, 8, 4, 1]  G4(with pole)=[8, 8, 4, 1]  identical: True
+
+  GATE-4 VERDICT: PASS
+
+======================================================================
+[GATE-5] summary verdict
+======================================================================
+
+  Extra structure fixed          -> residual group order -> partition of 21
+  none (full conic group)        -> 336             -> 21 = 21 (homogeneous)
+  1 shell point                  ->  42             -> 21 = 21
+  1 external line / its pole     ->  16             -> 21 = 1+8+8+4
+  pole + specific Z8 generator   ->   8             -> 21 = 1+8+8+4
+
+  WHAT CAUSES INEQUALITY: the amount of extra discrete choice injected.
+  Each additional bit of chosen structure (a marked shell point, a marked
+  infinity line/pole, a marked specific Z8 generator among the 4 Aut(Z8)
+  choices) shrinks the residual symmetry group and can further split the 21
+  internal points into unequal orbits. With ZERO extra structure the 21 are
+  exactly equal (single orbit, all stabilizers conjugate of order 16),
+  confirming s17 GATE-5's finding as the ground truth -- this does NOT
+  contradict it, it locates where the inequality actually enters: at the
+  moment extra structure (e.g. an addressing/gluing choice) is imposed.
+
+======================================================================
+FINAL SUMMARY
+======================================================================
+  GATE-1 (baseline homogeneity):            PASS
+  GATE-2 (break by shell-point mark):        PASS
+  GATE-3 (break by infinity-line mark):      PASS
+  GATE-4 (break by Z8-generator mark):       PASS
+
+  ALL GATES: PASS

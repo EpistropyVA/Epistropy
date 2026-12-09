@@ -1,0 +1,19 @@
+nimber_tower_plus_one.py — plus-one class of each nimber tower level; Frobenius in two coordinate systems.
+Scope: exact nim arithmetic, fields up to 256 elements, exhaustive.
+
+level K=2      deg=1   c=F*F+F=1      (=F/2? True)  log2 c=0   log2 F=1   Tr(c)=1  c in im? False   Tr(1)=1  1 in im? False
+level K=4      deg=2   c=F*F+F=2      (=F/2? True)  log2 c=1   log2 F=2   Tr(c)=1  c in im? False   Tr(1)=0  1 in im? True
+level K=16     deg=4   c=F*F+F=8      (=F/2? True)  log2 c=3   log2 F=4   Tr(c)=1  c in im? False   Tr(1)=0  1 in im? True
+level K=256    deg=8   c=F*F+F=128    (=F/2? True)  log2 c=7   log2 F=8   Tr(c)=1  c in im? False   Tr(1)=0  1 in im? True
+--- Frobenius of K_{n+1}/K_n in two coordinate systems ---
+K_4/K_2: Frobenius(root=2) = 3  (= root+1 ? True)   |ker N|=3 (=q+1? True)  z^q = z^-1 on all? True
+K_16/K_4: Frobenius(root=4) = 5  (= root+1 ? True)   |ker N|=5 (=q+1? True)  z^q = z^-1 on all? True
+K_256/K_16: Frobenius(root=16) = 17  (= root+1 ? True)   |ker N|=17 (=q+1? True)  z^q = z^-1 on all? True
+
+Appended check (same nim_mul, run inline): c_n = F_0 (x) ... (x) F_{n-1}
+1 prod_nim=2      c_n=2      True
+2 prod_nim=8      c_n=8      True
+3 prod_nim=128    c_n=128    True
+4 prod_nim=32768  c_n=32768  True
+
+Companion (galois, F_{2^n}, n=1..8): Tr(1) = n mod 2; |im(x^2+x)| = 2^(n-1); 1 in im(x^2+x) iff n even.

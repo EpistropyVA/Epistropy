@@ -1,0 +1,36 @@
+A ∅              𝔽₂        H̃≠0 处 {-1: 1} · id 是边界 False
+A ∅              𝔽₁₀₀₀₇    H̃≠0 处 {-1: 1} · id 是边界 False
+A pt             𝔽₂        H̃≠0 处 无 · id 是边界 True
+A pt             𝔽₁₀₀₀₇    H̃≠0 处 无 · id 是边界 True
+A S⁰             𝔽₂        H̃≠0 处 {0: 1} · id 是边界 False
+A S⁰             𝔽₁₀₀₀₇    H̃≠0 处 {0: 1} · id 是边界 False
+A D¹=C(pt)       𝔽₂        H̃≠0 处 无 · id 是边界 True
+A D¹=C(pt)       𝔽₁₀₀₀₇    H̃≠0 处 无 · id 是边界 True
+A C(S⁰)=sd D¹    𝔽₂        H̃≠0 处 无 · id 是边界 True
+A C(S⁰)=sd D¹    𝔽₁₀₀₀₇    H̃≠0 处 无 · id 是边界 True
+A S¹=∂Δ²         𝔽₂        H̃≠0 处 {1: 1} · id 是边界 False
+A S¹=∂Δ²         𝔽₁₀₀₀₇    H̃≠0 处 {1: 1} · id 是边界 False
+A Δ²=C(D¹)       𝔽₂        H̃≠0 处 无 · id 是边界 True
+A Δ²=C(D¹)       𝔽₁₀₀₀₇    H̃≠0 处 无 · id 是边界 True
+A C(S¹)          𝔽₂        H̃≠0 处 无 · id 是边界 True
+A C(S¹)          𝔽₁₀₀₀₇    H̃≠0 处 无 · id 是边界 True
+A RP²₆           𝔽₂        H̃≠0 处 {1: 1, 2: 1} · id 是边界 False
+A RP²₆           𝔽₁₀₀₀₇    H̃≠0 处 无 · id 是边界 True
+A C(RP²₆)        𝔽₂        H̃≠0 处 无 · id 是边界 True
+A C(RP²₆)        𝔽₁₀₀₀₇    H̃≠0 处 无 · id 是边界 True
+   A 可解 ⟺ H̃ = 0（逐对象逐系数）: HIT
+   A 无环清单与预注册一致（含 RP²₆ 系数依赖判决格）: HIT
+B 每个 C(X) 两系数皆无环 · C(∅) = pt：True
+   B: HIT
+C sd(Δ1)：顶面 2 · (n+1)! = 2 · 皆含重心 True · link(b) 的 H̃ {-1: 0, 0: 1} · sd 无环 True
+C sd(Δ2)：顶面 6 · (n+1)! = 6 · 皆含重心 True · link(b) 的 H̃ {-1: 0, 0: 0, 1: 1} · sd 无环 True
+C sd(Δ3)：顶面 24 · (n+1)! = 24 · 皆含重心 True · link(b) 的 H̃ {-1: 0, 0: 0, 1: 0, 2: 1} · sd 无环 True
+   C: HIT
+D End_ch(pt)：dim 1 · 幂等元 2 · 交换 True
+D End_ch(D¹=C(pt))：dim 3 · 幂等元 6 · 交换 False
+D End_ch(Δ²=C(D¹))：dim 10 · 幂等元 146 · 交换 False
+   D pt：dim 1 · 幂等 2: HIT
+   D D¹：dim 3 · 幂等 6 · 非交换: HIT
+   D Δ²：dim 10: HIT
+D 探索读数（未预注册）：End_ch(Δ̃²) 幂等元 146 个
+—— 汇总：A 可解 ⟺ H̃ = 0（逐对象逐系数） HIT · A 无环清单与预注册一致（含 RP²₆ 系数依赖判决格） HIT · B HIT · C HIT · D pt：dim 1 · 幂等 2 HIT · D D¹：dim 3 · 幂等 6 · 非交换 HIT · D Δ²：dim 10 HIT

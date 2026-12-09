@@ -1,0 +1,65 @@
+﻿
+=== A. p-adic valuation and norm  (|n|_p = p^{-v_p(n)}) ===
+
+[PASS] A1 v_2(12): v_2(12) = 2, expected 2  (12 = 2^2 · 3)
+[PASS] A2 |12|_2: |12|_2 = 0.250000, expected 0.25
+[PASS] A3 |12|_3: |12|_3 = 0.333333, expected 0.333333
+[PASS] A4 |12|_5: |12|_5 = 1.000000, expected 1.0
+[PASS] A5 v_2(1/2): v_2(1/2) = -1, expected -1
+[PASS] A6 |1/2|_2: |1/2|_2 = 2.000000, expected 2.0  (denominators are p-adically large)
+[PASS] A7 v_p(p^k) = k: verified for p∈{2,3,5}, k∈{1,2,3}
+
+=== B. Ultrametric inequality  d(x,y) ≤ max(d(x,z), d(y,z)) ===
+
+[PASS] B1 ultrametric p=2 (0,1/4,1/2): |0-1/4|_2 = 4.0000 ≤ max(2.0000, 4.0000) = 4.0000  (p=2)
+[PASS] B2 ultrametric p=3 (1,3,9): |1-3|_3 = 1.0000 ≤ max(1.0000, 0.3333) = 1.0000  (p=3)
+[PASS] B3 ultrametric stress test (200 random triples, p∈{2,3,5,7}): all 800 triples satisfy ultrametric inequality
+
+=== C. Strong triangle inequality  |x+y|_p ≤ max(|x|_p, |y|_p) ===
+
+[PASS] C1 |3/4 + 1/4|_2 = |1|_2 = 1: |3/4+1/4|_2 = 1.0000 ≤ max(4.0000,4.0000) = 4.0000
+[PASS] C2 |1/9 + 2/9|_3 = |1/3|_3: |1/9+2/9|_3 = 3.0000 ≤ max(9.0000,9.0000) = 9.0000
+[PASS] C3 |5 + (-5)|_5 = 0: |5+-5|_5 = 0.0000 ≤ max(0.2000,0.2000) = 0.2000
+[PASS] C4 large exponent contrast p=5: |25+1/25|_5 = 25.0000 ≤ max(0.0400,25.0000) = 25.0000
+[PASS] C5 strong triangle stress test (500 pairs, p∈{2,3,5,7,11}): all cases satisfy |x+y|_p ≤ max(|x|_p,|y|_p)
+
+=== D. Product formula  ∏_v |x|_v = 1  for x ∈ Q* ===
+
+[PASS] D product formula x = 1: ∏_v |1/1|_v = 1.0000000000, expected 1.0
+[PASS] D product formula x = 2: ∏_v |2/1|_v = 1.0000000000, expected 1.0
+[PASS] D product formula x = 3: ∏_v |3/1|_v = 1.0000000000, expected 1.0
+[PASS] D product formula x = 6 = 2·3: ∏_v |6/1|_v = 1.0000000000, expected 1.0
+[PASS] D product formula x = 1/2: ∏_v |1/2|_v = 1.0000000000, expected 1.0
+[PASS] D product formula x = 3/4: ∏_v |3/4|_v = 1.0000000000, expected 1.0
+[PASS] D product formula x = 12/5: ∏_v |12/5|_v = 1.0000000000, expected 1.0
+[PASS] D product formula x = -7/3: ∏_v |-7/3|_v = 1.0000000000, expected 1.0
+[PASS] D product formula x = 100 = 2^2·5^2: ∏_v |100/1|_v = 1.0000000000, expected 1.0
+[PASS] D product formula x = 360/49: ∏_v |360/49|_v = 1.0000000000, expected 1.0
+
+=== E. Adele ring — restricted product condition ===
+
+(Q_p 'already present' = Q embeds into each completion; |x|_p = 1 for almost all p)
+
+[PASS] E1 restricted product — 12/5 is non-unit at finitely many places: non-trivial primes for 12/5: [2, 3, 5], expected [2, 3, 5]
+[PASS] E2 restricted product — 1/30 is non-unit at {2,3,5} only: non-trivial primes for 1/30: [2, 3, 5]
+[PASS] E3 restricted product — 1/97: non-unit only at p=97 (outside our list of first 11): primes in [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31] that are non-trivial for 1/97: []  (97 is prime, not in our test list → correctly shows 0 non-trivial in range)
+
+=== F. Hasse principle examples ===
+
+[PASS] F1 Hasse: x^2=2 has real solution but fails at Q_2 (predicts no rational solution): R-solvable=True, Q_2-solvable=False -> local obstruction at 2 -> x=sqrt(2) not in Q
+[PASS] F2 Hasse: x^2=4 solvable globally and locally everywhere: R=True, all-local=True, Q-global=True
+[PASS] F3 Hasse: x^2=-1 fails over R → no global Q solution (consistent): D=-1 < 0: archimedean place blocks global solvability, local Q_p may differ
+[PASS] F4 Hasse: x^2=9 solvable everywhere (x=3): all-local=True, global=True
+[PASS] F5 Hasse consistency: perfect squares are p-adically square for all odd primes tested: tested D∈[1, 4, 9, 16, 25, 49, 100] vs p∈{3,5,7,11,13}
+
+=== G. Non-archimedean: p^n → 0 in Q_p as n→∞ ===
+
+[PASS] G1 |2^n|_2 → 0 as n→∞ (2-adic integers: powers of 2 are small): norms: ['0.500000', '0.250000', '0.125000', '0.062500', '0.031250']... last=0.00195312
+[PASS] G2 |3^n|_3 → 0 as n→∞ (3-adic integers: powers of 3 are small): norms: ['0.333333', '0.111111', '0.037037', '0.012346', '0.004115']... last=0.00005081
+[PASS] G3 |2^n|_∞ → ∞ in R (archimedean place: opposite behavior): arch norms: [2.0, 4.0, 8.0, 16.0, 32.0]... diverge in R, converge in Q_2
+
+============================================================
+SUMMARY: 36/36 tests passed
+All claims in §16 verified numerically.
+============================================================
+

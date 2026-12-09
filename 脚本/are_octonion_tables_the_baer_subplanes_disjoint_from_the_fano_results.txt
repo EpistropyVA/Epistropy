@@ -1,0 +1,61 @@
+=== M1: GL(3,2) orbits ===
+orbits on 21 points: [7, 14]
+orbits on 21 lines: [7, 14]
+orbits on 21 edges of Fano A: [21]
+
+=== M2: phi(p,q) = [p + w q] ===
+image equals 14 points outside B: True | |image|= 14 | |outside_B|= 14
+all fibres size 3: True
+each fibre = cyclic class {(p,q),(q,p+q),(p+q,p)}: True
+phi commutes with GL(3,2): True
+
+=== M3: Baer subplanes of PG(2,4) ===
+total Baer subplanes found: 360
+control: B itself is among them: True
+Baer subplanes disjoint from B: 16
+each disjoint Baer subplane meets every extended B-line outside-pair exactly once: True
+octonionic orientations total (from is_alternative over all 2^7): 16
+disjoint Baer subplanes whose induced orientation is octonionic: 16 of 16
+distinct octonionic sign-patterns hit by disjoint Baer subplanes: 16
+octonionic orientations not hit by any disjoint Baer subplane: 0
+partitions B u B' u B'' found among pairs of disjoint Baer subplanes: 8
+  partition 0: flips(B')=(0, 0, 0, 0, 1, 0, 1) flips(B'')=(1, 1, 1, 1, 0, 1, 0) B''=full-reverse-of-B': True
+  partition 1: flips(B')=(1, 0, 0, 1, 0, 0, 0) flips(B'')=(0, 1, 1, 0, 1, 1, 1) B''=full-reverse-of-B': True
+  partition 2: flips(B')=(0, 0, 0, 1, 0, 1, 1) flips(B'')=(1, 1, 1, 0, 1, 0, 0) B''=full-reverse-of-B': True
+  partition 3: flips(B')=(1, 0, 0, 0, 1, 1, 0) flips(B'')=(0, 1, 1, 1, 0, 0, 1) B''=full-reverse-of-B': True
+  partition 4: flips(B')=(0, 1, 0, 1, 1, 0, 0) flips(B'')=(1, 0, 1, 0, 0, 1, 1) B''=full-reverse-of-B': True
+  partition 5: flips(B')=(1, 1, 0, 0, 0, 0, 1) flips(B'')=(0, 0, 1, 1, 1, 1, 0) B''=full-reverse-of-B': True
+  partition 6: flips(B')=(0, 1, 0, 0, 0, 1, 0) flips(B'')=(1, 0, 1, 1, 1, 0, 1) B''=full-reverse-of-B': True
+  partition 7: flips(B')=(1, 1, 0, 1, 1, 1, 1) flips(B'')=(0, 0, 1, 0, 0, 0, 0) B''=full-reverse-of-B': True
+
+=== M4: octonionic orientation -> fixed no-common-block partner ===
+no-common-block partners of A: 8
+disjoint Baer subplane (point idx set): [3, 7, 11, 13, 18, 19, 20] | |pure autos|= 21 | fixed partner idx (should be singleton): [3]
+disjoint Baer subplane (point idx set): [3, 7, 11, 14, 15, 16, 17] | |pure autos|= 21 | fixed partner idx (should be singleton): [5]
+disjoint Baer subplane (point idx set): [3, 7, 12, 13, 14, 15, 19] | |pure autos|= 21 | fixed partner idx (should be singleton): [6]
+disjoint Baer subplane (point idx set): [3, 7, 12, 16, 17, 18, 20] | |pure autos|= 21 | fixed partner idx (should be singleton): [7]
+disjoint Baer subplane (point idx set): [3, 8, 11, 13, 14, 16, 20] | |pure autos|= 21 | fixed partner idx (should be singleton): [1]
+disjoint Baer subplane (point idx set): [3, 8, 11, 15, 17, 18, 19] | |pure autos|= 21 | fixed partner idx (should be singleton): [4]
+disjoint Baer subplane (point idx set): [3, 8, 12, 13, 15, 16, 18] | |pure autos|= 21 | fixed partner idx (should be singleton): [0]
+disjoint Baer subplane (point idx set): [3, 8, 12, 14, 17, 19, 20] | |pure autos|= 21 | fixed partner idx (should be singleton): [2]
+disjoint Baer subplane (point idx set): [4, 7, 11, 13, 15, 16, 18] | |pure autos|= 21 | fixed partner idx (should be singleton): [2]
+disjoint Baer subplane (point idx set): [4, 7, 11, 14, 17, 19, 20] | |pure autos|= 21 | fixed partner idx (should be singleton): [0]
+disjoint Baer subplane (point idx set): [4, 7, 12, 13, 14, 16, 20] | |pure autos|= 21 | fixed partner idx (should be singleton): [4]
+disjoint Baer subplane (point idx set): [4, 7, 12, 15, 17, 18, 19] | |pure autos|= 21 | fixed partner idx (should be singleton): [1]
+disjoint Baer subplane (point idx set): [4, 8, 11, 13, 14, 15, 19] | |pure autos|= 21 | fixed partner idx (should be singleton): [7]
+disjoint Baer subplane (point idx set): [4, 8, 11, 16, 17, 18, 20] | |pure autos|= 21 | fixed partner idx (should be singleton): [6]
+disjoint Baer subplane (point idx set): [4, 8, 12, 13, 18, 19, 20] | |pure autos|= 21 | fixed partner idx (should be singleton): [5]
+disjoint Baer subplane (point idx set): [4, 8, 12, 14, 15, 16, 17] | |pure autos|= 21 | fixed partner idx (should be singleton): [3]
+  partition 0: B' fixes partner(s) [3] B'' fixes partner(s) [3] | same partner: True
+  partition 1: B' fixes partner(s) [5] B'' fixes partner(s) [5] | same partner: True
+  partition 2: B' fixes partner(s) [6] B'' fixes partner(s) [6] | same partner: True
+  partition 3: B' fixes partner(s) [7] B'' fixes partner(s) [7] | same partner: True
+  partition 4: B' fixes partner(s) [1] B'' fixes partner(s) [1] | same partner: True
+  partition 5: B' fixes partner(s) [4] B'' fixes partner(s) [4] | same partner: True
+  partition 6: B' fixes partner(s) [0] B'' fixes partner(s) [0] | same partner: True
+  partition 7: B' fixes partner(s) [2] B'' fixes partner(s) [2] | same partner: True
+
+=== element-by-element correspondence check ===
+all disjoint Baer subplanes give octonionic orientations: True
+all octonionic orientations are hit by some disjoint Baer subplane: True
+bijection disjoint-Baer <-> octonionic-orientation (set equality, not just count match): True

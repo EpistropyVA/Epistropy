@@ -1,0 +1,137 @@
+F2 angle defect = Whitney chain of sd(K), pushed back by one vertex choice per face.
+Pre-registration is in the module docstring.
+AUDIT NOTE: 2D G2 = chi mod 2 by counting (not Whitney evidence); G4 is an
+identity; G5 arms share inputs; max==min in G3 is structural (link duality).
+Full note in the module docstring.
+
+==============================================================================
+  RP^2   (n=2, f=[6, 15, 10], chi=1)
+==============================================================================
+[PASS] G0 RP^2 pseudomanifold + chi: expected=True and chi=1 got=True and chi=1
+  (k=0: every 0-chain is a cycle; G1 vacuous by dimension, not by measurement)
+  [g_*W] != 0 per choice : {'max-order': True, 'min-order': True, 'random-1': True, 'random-2': True, 'random-3': True}
+[PASS] G2 RP^2 [W]!=0 matches w_2 prediction (True): expected=True got=True
+[PASS] G5 RP^2 galois rank == bitmask rank (5 vs 5, all augmented): expected=True got=True
+  distinct chains among 5 choices : 4   (SEARCH: non-canonical iff > 1)
+  coinciding choice pairs : [('max-order', 'min-order')]
+[PASS] G3 RP^2 all 5 choices give the SAME class: expected=True got=True
+  naive defect sum (6-deg v) v mod 2 : class 0 ; Whitney class 1 ; chi mod 2 = 1
+[PASS] G4 RP^2 naive mod-2 defect == boundary(sum of all edges): expected=True got=True
+  wall time 0.1 s
+
+==============================================================================
+  T^2   (n=2, f=[7, 21, 14], chi=0)
+==============================================================================
+[PASS] G0 T^2 pseudomanifold + chi: expected=True and chi=0 got=True and chi=0
+  (k=0: every 0-chain is a cycle; G1 vacuous by dimension, not by measurement)
+  [g_*W] != 0 per choice : {'max-order': False, 'min-order': False, 'random-1': False, 'random-2': False, 'random-3': False}
+[PASS] G2 T^2 [W]!=0 matches w_2 prediction (False): expected=False got=False
+[PASS] G5 T^2 galois rank == bitmask rank (6 vs 6, all augmented): expected=True got=True
+  distinct chains among 5 choices : 4   (SEARCH: non-canonical iff > 1)
+  coinciding choice pairs : [('max-order', 'min-order')]
+[PASS] G3 T^2 all 5 choices give the SAME class: expected=True got=True
+  naive defect sum (6-deg v) v mod 2 : class 0 ; Whitney class 0 ; chi mod 2 = 0
+[PASS] G4 T^2 naive mod-2 defect == boundary(sum of all edges): expected=True got=True
+  wall time 0.0 s
+
+==============================================================================
+  S^2 x S^2   (n=4, f=[36, 288, 832, 960, 384], chi=4)
+==============================================================================
+[PASS] G0 S^2 x S^2 pseudomanifold + chi: expected=True and chi=4 got=True and chi=4
+[PASS] G1 S^2 x S^2 boundary(g_*W)=0 for all 5 choices: expected=[] got=[]
+[PASS] G1c S^2 x S^2 uniform random chain is NOT a cycle: expected=True got=True
+  support of g_*W (max-order) : 832 of 832 faces
+  [g_*W] != 0 per choice : {'max-order': False, 'min-order': False, 'random-1': False, 'random-2': False, 'random-3': False}
+[PASS] G2 S^2 x S^2 [W]!=0 matches w_2 prediction (False): expected=False got=False
+[PASS] G5 S^2 x S^2 galois rank == bitmask rank (577 vs 577, all augmented): expected=True got=True
+  distinct chains among 5 choices : 4   (SEARCH: non-canonical iff > 1)
+  coinciding choice pairs : [('max-order', 'min-order')]
+[PASS] G3 S^2 x S^2 all 5 choices give the SAME class: expected=True got=True
+  wall time 0.9 s
+
+==============================================================================
+  RP^2 x S^2   (n=4, f=[36, 342, 1028, 1200, 480], chi=2)
+==============================================================================
+[PASS] G0 RP^2 x S^2 pseudomanifold + chi: expected=True and chi=2 got=True and chi=2
+[PASS] G1 RP^2 x S^2 boundary(g_*W)=0 for all 5 choices: expected=[] got=[]
+[PASS] G1c RP^2 x S^2 uniform random chain is NOT a cycle: expected=True got=True
+  support of g_*W (max-order) : 804 of 1028 faces
+  [g_*W] != 0 per choice : {'max-order': True, 'min-order': True, 'random-1': True, 'random-2': True, 'random-3': True}
+[PASS] G2 RP^2 x S^2 [W]!=0 matches w_2 prediction (True): expected=True got=True
+[PASS] G5 RP^2 x S^2 galois rank == bitmask rank (720 vs 720, all augmented): expected=True got=True
+  distinct chains among 5 choices : 4   (SEARCH: non-canonical iff > 1)
+  coinciding choice pairs : [('max-order', 'min-order')]
+[PASS] G3 RP^2 x S^2 all 5 choices give the SAME class: expected=True got=True
+  wall time 1.3 s
+
+==============================================================================
+  RP^2 x RP^2   (n=4, f=[36, 405, 1270, 1500, 600], chi=1)
+==============================================================================
+[PASS] G0 RP^2 x RP^2 pseudomanifold + chi: expected=True and chi=1 got=True and chi=1
+[PASS] G1 RP^2 x RP^2 boundary(g_*W)=0 for all 5 choices: expected=[] got=[]
+[PASS] G1c RP^2 x RP^2 uniform random chain is NOT a cycle: expected=True got=True
+  support of g_*W (max-order) : 758 of 1270 faces
+  [g_*W] != 0 per choice : {'max-order': True, 'min-order': True, 'random-1': True, 'random-2': True, 'random-3': True}
+[PASS] G2 RP^2 x RP^2 [W]!=0 matches w_2 prediction (True): expected=True got=True
+[PASS] G5 RP^2 x RP^2 galois rank == bitmask rank (899 vs 899, all augmented): expected=True got=True
+  distinct chains among 5 choices : 4   (SEARCH: non-canonical iff > 1)
+  coinciding choice pairs : [('max-order', 'min-order')]
+[PASS] G3 RP^2 x RP^2 all 5 choices give the SAME class: expected=True got=True
+  wall time 1.8 s
+
+quotient build: 1200 top simplices, 0 degenerate
+
+==============================================================================
+  (S^2 x S^2)/diag antipodal   (n=4, f=[72, 810, 2540, 3000, 1200], chi=2)
+==============================================================================
+[PASS] G0 (S^2 x S^2)/diag antipodal pseudomanifold + chi: expected=True and chi=2 got=True and chi=2
+[PASS] G1 (S^2 x S^2)/diag antipodal boundary(g_*W)=0 for all 5 choices: expected=[] got=[]
+[PASS] G1c (S^2 x S^2)/diag antipodal uniform random chain is NOT a cycle: expected=True got=True
+  support of g_*W (max-order) : 942 of 2540 faces
+  [g_*W] != 0 per choice : {'max-order': True, 'min-order': True, 'random-1': True, 'random-2': True, 'random-3': True}
+[PASS] G2 (S^2 x S^2)/diag antipodal [W]!=0 matches w_2 prediction (True): expected=True got=True
+[PASS] G5 (S^2 x S^2)/diag antipodal galois rank == bitmask rank (1800 vs 1800, all augmented): expected=True got=True
+  distinct chains among 5 choices : 4   (SEARCH: non-canonical iff > 1)
+  coinciding choice pairs : [('max-order', 'min-order')]
+[PASS] G3 (S^2 x S^2)/diag antipodal all 5 choices give the SAME class: expected=True got=True
+  wall time 7.1 s
+
+==============================================================================
+SUMMARY
+==============================================================================
+  [PASS] G0 RP^2 pseudomanifold + chi
+  [PASS] G2 RP^2 [W]!=0 matches w_2 prediction (True)
+  [PASS] G5 RP^2 galois rank == bitmask rank (5 vs 5, all augmented)
+  [PASS] G3 RP^2 all 5 choices give the SAME class
+  [PASS] G4 RP^2 naive mod-2 defect == boundary(sum of all edges)
+  [PASS] G0 T^2 pseudomanifold + chi
+  [PASS] G2 T^2 [W]!=0 matches w_2 prediction (False)
+  [PASS] G5 T^2 galois rank == bitmask rank (6 vs 6, all augmented)
+  [PASS] G3 T^2 all 5 choices give the SAME class
+  [PASS] G4 T^2 naive mod-2 defect == boundary(sum of all edges)
+  [PASS] G0 S^2 x S^2 pseudomanifold + chi
+  [PASS] G1 S^2 x S^2 boundary(g_*W)=0 for all 5 choices
+  [PASS] G1c S^2 x S^2 uniform random chain is NOT a cycle
+  [PASS] G2 S^2 x S^2 [W]!=0 matches w_2 prediction (False)
+  [PASS] G5 S^2 x S^2 galois rank == bitmask rank (577 vs 577, all augmented)
+  [PASS] G3 S^2 x S^2 all 5 choices give the SAME class
+  [PASS] G0 RP^2 x S^2 pseudomanifold + chi
+  [PASS] G1 RP^2 x S^2 boundary(g_*W)=0 for all 5 choices
+  [PASS] G1c RP^2 x S^2 uniform random chain is NOT a cycle
+  [PASS] G2 RP^2 x S^2 [W]!=0 matches w_2 prediction (True)
+  [PASS] G5 RP^2 x S^2 galois rank == bitmask rank (720 vs 720, all augmented)
+  [PASS] G3 RP^2 x S^2 all 5 choices give the SAME class
+  [PASS] G0 RP^2 x RP^2 pseudomanifold + chi
+  [PASS] G1 RP^2 x RP^2 boundary(g_*W)=0 for all 5 choices
+  [PASS] G1c RP^2 x RP^2 uniform random chain is NOT a cycle
+  [PASS] G2 RP^2 x RP^2 [W]!=0 matches w_2 prediction (True)
+  [PASS] G5 RP^2 x RP^2 galois rank == bitmask rank (899 vs 899, all augmented)
+  [PASS] G3 RP^2 x RP^2 all 5 choices give the SAME class
+  [PASS] G0 (S^2 x S^2)/diag antipodal pseudomanifold + chi
+  [PASS] G1 (S^2 x S^2)/diag antipodal boundary(g_*W)=0 for all 5 choices
+  [PASS] G1c (S^2 x S^2)/diag antipodal uniform random chain is NOT a cycle
+  [PASS] G2 (S^2 x S^2)/diag antipodal [W]!=0 matches w_2 prediction (True)
+  [PASS] G5 (S^2 x S^2)/diag antipodal galois rank == bitmask rank (1800 vs 1800, all augmented)
+  [PASS] G3 (S^2 x S^2)/diag antipodal all 5 choices give the SAME class
+
+  34 pass / 0 fail

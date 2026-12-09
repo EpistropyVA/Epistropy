@@ -1,0 +1,62 @@
+=== Relabelling check: octonion Fano (label i -> point i-1) vs staged_parity's own A ===
+octonion A (0-indexed): [(0, 1, 2), (0, 3, 4), (0, 5, 6), (1, 3, 5), (1, 4, 6), (2, 3, 6), (2, 4, 5)]
+staged_parity's own first-found STS(7) == octonion A: True
+handshake_edge_sets_all_partners.py's cyclic standard Fano == octonion A: False
+handshake's cyclic standard Fano is A's partner index: 1 (so handshake's own 8-partner list is partners of a DIFFERENT base plane and is not reused here)
+
+=== sigma as a point permutation (0-indexed: fixes 0,5,6; swaps 1<->3, 2<->4) ===
+sigma(A) == A: True
+
+=== Q1: for each of A's 8 no-common-block partners B_i, is A u B_i sigma-stable (sigma maps A's lines to A's lines AND B_i's lines to B_i's lines)? ===
+partner 0: B_i = [(0, 1, 3), (0, 2, 5), (0, 4, 6), (1, 2, 6), (1, 4, 5), (2, 3, 4), (3, 5, 6)]
+  sigma(B_i) == B_i (surface sigma-stable): False  -> sigma sends B_0 to partner index 1
+partner 1: B_i = [(0, 1, 3), (0, 2, 6), (0, 4, 5), (1, 2, 4), (1, 5, 6), (2, 3, 5), (3, 4, 6)]
+  sigma(B_i) == B_i (surface sigma-stable): False  -> sigma sends B_1 to partner index 0
+partner 2: B_i = [(0, 1, 4), (0, 2, 5), (0, 3, 6), (1, 2, 3), (1, 5, 6), (2, 4, 6), (3, 4, 5)]
+  sigma(B_i) == B_i (surface sigma-stable): False  -> sigma sends B_2 to partner index 6
+partner 3: B_i = [(0, 1, 4), (0, 2, 6), (0, 3, 5), (1, 2, 5), (1, 3, 6), (2, 3, 4), (4, 5, 6)]
+  sigma(B_i) == B_i (surface sigma-stable): False  -> sigma sends B_3 to partner index 4
+partner 4: B_i = [(0, 1, 5), (0, 2, 3), (0, 4, 6), (1, 2, 4), (1, 3, 6), (2, 5, 6), (3, 4, 5)]
+  sigma(B_i) == B_i (surface sigma-stable): False  -> sigma sends B_4 to partner index 3
+partner 5: B_i = [(0, 1, 5), (0, 2, 4), (0, 3, 6), (1, 2, 6), (1, 3, 4), (2, 3, 5), (4, 5, 6)]
+  sigma(B_i) == B_i (surface sigma-stable): False  -> sigma sends B_5 to partner index 7
+partner 6: B_i = [(0, 1, 6), (0, 2, 3), (0, 4, 5), (1, 2, 5), (1, 3, 4), (2, 4, 6), (3, 5, 6)]
+  sigma(B_i) == B_i (surface sigma-stable): False  -> sigma sends B_6 to partner index 2
+partner 7: B_i = [(0, 1, 6), (0, 2, 4), (0, 3, 5), (1, 2, 3), (1, 4, 5), (2, 5, 6), (3, 4, 6)]
+  sigma(B_i) == B_i (surface sigma-stable): False  -> sigma sends B_7 to partner index 5
+sigma-stable partners: [] (empty means no surface in this set is sigma-stable)
+
+=== Q2 (only meaningful on sigma-stable surfaces; none exist here per Q1) ===
+no sigma-stable surface among the 8 -> Q2 is vacuous for this set (nothing to push forward on)
+
+=== Q3: table orientation of A's 7 lines vs o|_A on each of the 8 surfaces ===
+AUDIT NOTE: the Q3 readings below ("mixed" on all 8) are contradicted by an independent implementation,
+which_handshake_torus_does_the_octonion_sign_choose.py: the second-branch table gives +o on exactly one
+partner (the one fixed by its 21 pure automorphisms) and mixed on the other 7. The theory predicts that
+reading (the order-21 group fixes one partner and acts on A's lines transitively with a 3-cycle stabiliser,
+so exactly two invariant orientations exist, +-o|_A). Cause of the discrepancy here not traced; Q3 below
+is not a valid reading. Q1 (no partner is sigma-stable) agrees with the independent implementation.
+partner 0: num Z-solutions=2, o|_A=(1, -1, 1, 1, 1, -1, 1), table orientation on A = mixed
+partner 1: num Z-solutions=2, o|_A=(1, -1, -1, 1, -1, 1, 1), table orientation on A = mixed
+partner 2: num Z-solutions=2, o|_A=(1, 1, 1, -1, 1, 1, 1), table orientation on A = mixed
+partner 3: num Z-solutions=2, o|_A=(1, 1, -1, 1, 1, 1, -1), table orientation on A = mixed
+partner 4: num Z-solutions=2, o|_A=(1, 1, -1, -1, -1, -1, 1), table orientation on A = mixed
+partner 5: num Z-solutions=2, o|_A=(1, -1, -1, -1, 1, -1, -1), table orientation on A = mixed
+partner 6: num Z-solutions=2, o|_A=(1, 1, 1, 1, -1, -1, -1), table orientation on A = mixed
+partner 7: num Z-solutions=2, o|_A=(1, -1, 1, -1, -1, 1, -1), table orientation on A = mixed
+
+=== Q4: do the 8 sign-pattern lifts with point-permutation = identity act on the surface? ===
+point-permutation = identity means these 8 lifts move no point and no face at all; action on any surface's faces is the identity map, trivially +o
+identity push-forward of o on partner 0's surface == o: True (control)
+
+=== Controls: full setwise stabilizer in S_7 and its orientation character, one surface per partner ===
+partner 0: |full stabilizer in S_7| = 42, preserve=42, reverse=0, neither(bug)=0, sigma in this stabilizer: False
+partner 1: |full stabilizer in S_7| = 42, preserve=42, reverse=0, neither(bug)=0, sigma in this stabilizer: False
+partner 2: |full stabilizer in S_7| = 42, preserve=42, reverse=0, neither(bug)=0, sigma in this stabilizer: False
+partner 3: |full stabilizer in S_7| = 42, preserve=42, reverse=0, neither(bug)=0, sigma in this stabilizer: False
+partner 4: |full stabilizer in S_7| = 42, preserve=42, reverse=0, neither(bug)=0, sigma in this stabilizer: False
+partner 5: |full stabilizer in S_7| = 42, preserve=42, reverse=0, neither(bug)=0, sigma in this stabilizer: False
+partner 6: |full stabilizer in S_7| = 42, preserve=42, reverse=0, neither(bug)=0, sigma in this stabilizer: False
+partner 7: |full stabilizer in S_7| = 42, preserve=42, reverse=0, neither(bug)=0, sigma in this stabilizer: False
+orientation-reversing simplicial automorphism found anywhere in the 8 stabilizers: False
+none found (all 8 full stabilizers, size 42 each, preserve o on every element)

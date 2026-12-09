@@ -1,0 +1,154 @@
+============================================================================
+twentyone_twentyeight_in_1d_and_sqrt.py
+============================================================================
+
+Q1  21 AND 28 AS 1D DATA
+
+[1a] 21 = flags = edges of K_7, and the map is canonical
+     A flag (p, L) has p in L, so L minus p is an unordered PAIR of
+     points. Conversely a pair {a,b} spans the line {a, b, a xor b} and
+     names the point a xor b. Test that this is a bijection:
+     flags 21   unordered pairs of distinct points 21
+     map is injective : True
+     map is onto       : True
+     inverse recovers the point (a xor b == p) : True
+     -> a FLAG IS AN EDGE. Its 0-level point is the edge's F_2 sum,
+        i.e. the edge's own closure. Nothing 2D is needed to state it.
+
+[1b] is 28 = C(8,2), i.e. edges of K_8 with the origin included?
+     Numerically yes. Structurally only if GL(3,2) acts the same way
+     on both. GL(3,2) is transitive on the 28 anti-flags; check the
+     28 unordered pairs from the 8 vectors:
+     |pairs from 8| = 28
+     GL(3,2) orbit sizes on pairs-from-8 : [7, 21]
+     GL(3,2) orbit sizes on anti-flags   : [28]
+     -> the pair set splits 7 + 21 (pairs containing the origin, and
+        pairs of two nonzero vectors) while the anti-flags form ONE
+        orbit of 28. No equivariant bijection can exist.
+     VERDICT: 28 = C(8,2) is a LOOK-ALIKE, not a structure. Do not use
+        it. The 21 inside it is the real one -- it is exactly the flag
+        set again, and the leftover 7 are the pairs {0, e_k}, i.e. the
+        real unit paired with each imaginary unit.
+
+[1c] what 28 IS, canonically: 7 lines x 4 affine points
+     An anti-flag is (a line, a point off it) = (a line at infinity, an
+     origin for the remaining affine plane AG(2,2)). 7 x 4 = 28.
+     In octonion terms: a quaternion subalgebra H = span(1, L) together
+     with a unit OUTSIDE it, i.e. a pointed Cayley-Dickson splitting
+     O = H + H e_p. So 28 = the number of pointed CD splittings.
+     recount 7 x 4 = 28 : True
+     and 21 = 7 lines x 3 points ON the line = (H, a unit INSIDE H).
+     -> per quaternion subalgebra the 7 imaginary units split 3 + 4:
+        3 inside H, 4 outside. THAT is the incidence 7 = 3 + 4.
+
+[1d] warning: sec 11's 7 = 4+3 is the SAME PARTITION on the doc table
+     Sec 11 derives 7 = 4+3 from the cocycle (line-positive set) and
+     says it equals the first F_2 coordinate. But 'first coordinate = 0'
+     IS the line (2,4,6). So the split is available from incidence alone
+     -- no cocycle needed -- and the cocycle reading of it dies on
+     repair (measured earlier: 7+0 or 0+7, never 4+3) while the
+     incidence reading survives trivially.
+     line (2,4,6) as a set        : {2, 4, 6}
+     first-coordinate-zero points : {2, 4, 6}
+     same partition : True
+     -> sec 11 credits the cocycle with a split that incidence gives
+        for free. Same-source: the two are not two witnesses.
+
+[1e] the 3D reading of the same two numbers (cube {0,1}^3)
+     Hamming distance 1 : 12 pairs   (cube edges)
+     Hamming distance 2 : 12 pairs   (face diagonals)
+     Hamming distance 3 :  4 pairs   (body diagonals)
+     total 28 = 12 + 12 + 4
+     removing the origin removes the 7 pairs through it, leaving 21
+     -> 3D: 28 = every vertex pair of the cube; 21 = the same after the
+        origin is deleted (W^2 sec 4.1 deletes exactly that vertex).
+     -> so 28 and 21 differ by the REAL UNIT in every reading: 1D as
+        the 7 pairs {0, e_k}, 3D as the 7 pairs through the origin.
+        This is the corpus line 'the real unit is not in the span of
+        the 7 imaginary units, it is cast out by closure'.
+
+[1f] the ratio 3/4 -- registered, NOT welded
+     21/28 = 3/4 because 21 = 7*3 and 28 = 7*4 (lines through a point
+     vs lines missing it). W^2 sec 3.4 also reports 3/4 as
+     star-angle-sum / circle-holonomy = |T_even| / |T_odd|.
+     star(e_7) = [(1, 6, 7), (2, 5, 7), (3, 4, 7)]
+     each star line meets T_even = [3, 5, 6] in exactly one point : [[6], [5], [3]]
+     -> the correspondence is real but FRAME-DEPENDENT (T_even/T_odd is
+        defined by the R^3 embedding). The 3/4 of 21/28 is pure
+        incidence and frame-free. Same number, two objects. Do not
+        cite one as evidence for the other.
+
+============================================================================
+Q2  THE SQUARE ROOT: sqrt(2), OR X^2 = X ?
+
+[2a] X^2 = X inside a group has only the trivial solution
+     If X^2 = X and X is invertible then X = 1. So in GL(3,2), in the
+     signed extension, and in any holonomy group, the idempotent
+     equation picks out the identity and nothing else.
+     elements of GL(3,2) with g^2 = g : 1  identity only
+     -> this matches sec 1b.14 verbatim: idempotence is the fourth
+        TAUTOLOGICAL probe, zero discriminating power, all the power in
+        the invertible half; and sec 1b.15, the only idempotent unit is
+        1. So sqrt(1) = 1 is TRUE but carries no information.
+     VERDICT on the conjecture: the coincidence solution exists but
+        cannot do the descent -- a zero-discrimination probe cannot
+        distinguish the closed case from the open one. The equation
+        that does the work is X^2 = epsilon (order 4), not X^2 = X.
+
+[2b] but sqrt(2) does not appear either, and for a sharper reason
+     char 2: the squaring map on F_2 is the Frobenius, x -> x^2 = x,
+     a BIJECTION. Every scalar has a unique square root and sqrt(1)=1.
+     There is no metric on F_2^3, hence no diagonal, hence no sqrt(2).
+     The corpus places sqrt(2) as a genuine cross-layer obstruction
+     (a continuous diagonal measured by a discrete unit edge) and i as
+     algebraic, one orthogonal rotation, NOT crossing that boundary.
+     scalars of F_2 and their squares : {0: 0, 1: 1}
+     -> the 2D -> 1D descent here is not metric. Nothing is measured,
+        so nothing irrational is incurred.
+
+[2c] what the descent actually costs: the squaring map on the group
+     |image of g -> g^2| = 126 out of 168
+     (order of the square, number of square roots) -> how many targets:
+       order 1  with 22  square roots : 1 targets
+       order 2  with 2   square roots : 21 targets
+       order 3  with 1   square roots : 56 targets
+       order 7  with 1   square roots : 48 targets
+     -> involutions ARE squares: each has 2 square roots, both of order
+        4. So on the 2-torsion side the square root never leaves the
+        group. The only place squaring is many-to-one is over the
+        identity, whose fibre is 1 + 21 = 22 (itself plus every
+        involution).
+     -> orders 3 and 7 are odd, so squaring is a bijection on them:
+        their square roots are free too, but they are just powers, not
+        an i. Free is not the same as informative.
+
+[2d] the named bridge candidate
+     Lifting a Z/2 datum to a Z/4 datum is exactly asking for an i,
+     since Z/4 = <i> and i^2 = the Z/2 generator = epsilon. The
+     obstruction to that lift is the mod-2 Bockstein of
+     0 -> Z/2 -> Z/4 -> Z/2 -> 0, which the corpus records as Sq^1,
+     with x cup x = Sq^1 for deg x = 1.
+     ==> 'can I take the square root' and 'is Sq^1 zero' are the same
+         question, and the cup square IS the squaring.
+     ⚠ v473 correction applies: the INTEGRAL Bockstein beta~ from
+       0 -> Z -> Z -> Z/2 -> 0 is a different operator. The Z/4 lifting
+       obstruction is Sq^1 = r . beta~, not beta~. Citing 'im beta~ =
+       2-torsion' here would be the wrong object.
+     ⚠ REGISTERED, NOT WELDED: the corpus i is a holonomy of loops in
+       W^3 sec 2; the i measured here is an element of a signed
+       extension of GL(3,2). Both have order 4 and both square to a
+       sign register. No map between them is constructed. i^2 = epsilon
+       reading identically on both sides is precisely the kind of
+       look-alike that has to be earned, not assumed.
+
+[3] NOT SETTLED HERE
+    - whether the 28 and the 21 are dual in some stronger sense than
+      'complementary torsion primes' is still open; this script only
+      killed one candidate (C(8,2)).
+    - sec 1b.29's 'a square root in the multiplicative layer is a
+      halving in the additive layer' is on file as shape-only and is
+      not used above.
+    - no claim is made about whether the holonomy i and the extension i
+      are the same object.
+
+============================================================================

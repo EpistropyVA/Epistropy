@@ -1,0 +1,26 @@
+# which_hats_of_the_one_axis_carry_a_sign_and_why — results
+# group: O_h (48) signed 3x3 perms; rho_eps on Q^4 via four body diagonals; S_n x {±1} on Z^n for n=2..6
+
+PASS | setup T∘rho_eps == g∘T | 48/48
+PASS | kernel hat: char of Q·1 in Q^4 == eps | 
+FAIL | kernel hat: char == det3 ? | agree on 24/48
+PASS | trace hat: rho I4 rho^-1 == I4 (trivial) | 
+PASS | trace hat 3D: g I3 g^-1 == I3 | 
+PASS | top of Q^4: det rho_eps == sgn pi (axis sign) | 
+FAIL | top of Q^4: det rho_eps == det3 ? | agree on 24/48
+PASS | H3(n=4): eps == det(Q^4) * det(Q^3 complement) | 
+PASS | obs axis: |line stabiliser| == 12, |ray stabiliser| == 6 | 
+PASS | obs axis: line char == eps| on stabiliser | 
+FAIL | obs axis: line char == det3| on stabiliser ? | agree on 6/12
+PASS | obs axis: ray stabiliser (C3v) acts trivially on ray | 
+PASS | obs axis: det3 nontrivial on C3v (ray-stab sees det, not on the ray) | 
+PASS | obs axis: Ind_{D3d}^{Oh}(line char) == char(rho_eps) | 
+PASS | AM-GM n=2: positive-orthant preservers == unsigned S_n (no -id, no sign) | 2 of 8
+PASS | AM-GM n=3: positive-orthant preservers == unsigned S_n (no -id, no sign) | 6 of 48
+PASS | AM-GM n=4: positive-orthant preservers == unsigned S_n (no -id, no sign) | 24 of 384
+PASS | n=2: 1 carries eps (signed) | I_n trivial | H3 eps == det(R^n)·det(complement) | 1->eps:True I:True H3:True
+PASS | n=3: 1 carries eps (signed) | I_n trivial | H3 eps == det(R^n)·det(complement) | 1->eps:True I:True H3:True
+PASS | n=4: 1 carries eps (signed) | I_n trivial | H3 eps == det(R^n)·det(complement) | 1->eps:True I:True H3:True
+PASS | n=5: 1 carries eps (signed) | I_n trivial | H3 eps == det(R^n)·det(complement) | 1->eps:True I:True H3:True
+PASS | n=6: 1 carries eps (signed) | I_n trivial | H3 eps == det(R^n)·det(complement) | 1->eps:True I:True H3:True
+PASS | F2: eps, det3, sgn pi all trivial mod 2 | 

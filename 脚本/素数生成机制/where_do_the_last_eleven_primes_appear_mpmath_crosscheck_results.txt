@@ -1,0 +1,11 @@
+p=37 L=9 f=1 lit   n=(0, 2, 4): Norm=3385371172685988002936865694044044251889664 (|frac|<1e-30: True) p|Norm=True  OK
+p=37 L=9 f=1 unlit n=(1, 1, 1): Norm=630237444122190605665064291981440271253504 (|frac|<1e-30: True) p|Norm=False  OK
+p=79 L=8 f=2 lit   n=(1, 1, 2): Norm=14650883845159658786910109696 (|frac|<1e-30: True) p|Norm=True  OK
+p=79 L=8 f=2 unlit n=(1, 1, 1): Norm=7551503234386661889892417536 (|frac|<1e-30: True) p|Norm=False  OK
+p=71 L=7 f=1 lit   n=(0, 0, 2): Norm=1370971580527953271837379281131084967837696 (|frac|<1e-30: True) p|Norm=True  OK
+p=71 L=7 f=1 unlit n=(1, 1, 2): Norm=2592197749415933485409155701357223037894656 (|frac|<1e-30: True) p|Norm=False  OK
+p=53 L=9 f=2 lit   n=(0, 0, 4): Norm=976764748006729981859730399804703924813824 (|frac|<1e-30: True) p|Norm=True  OK
+p=53 L=9 f=2 unlit n=(1, 1, 2): Norm=2758976358177323006076256639076074524770304 (|frac|<1e-30: True) p|Norm=False  OK
+p=73 L=9 f=1 lit   n=(0, 1, 1): Norm=1637358345003397673815545137127070592139264 (|frac|<1e-30: True) p|Norm=True  OK
+p=73 L=9 f=1 unlit n=(1, 1, 1): Norm=630237444122190605665064291981440271253504 (|frac|<1e-30: True) p|Norm=False  OK
+CROSSCHECK PASS

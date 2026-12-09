@@ -1,0 +1,7 @@
+affine planes (4-sets, zero sum): 14
+every 3 points lie in exactly one affine plane (4th = a^b^c): True
+direction sets are Fano lines: True | lines hit: 7 | each line used by [2] planes (a plane and its translate)
+every plane ∪ its line at infinity is a Fano plane: True
+  diagonal rectangle   <- star (through e7) : 6
+  face(square)         <- edge line         : 6
+  regular tetrahedron  <- circle {e3,e5,e6} : 2

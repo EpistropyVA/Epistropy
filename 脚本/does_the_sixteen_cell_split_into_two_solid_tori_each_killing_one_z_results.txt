@@ -1,0 +1,9 @@
+T: V=16 E=32 F=16 chi=0 b1=2 torsion=[]
+fundamental cycles: 17
+rank K_A=1  rank K_B=1
+Psi rank=2  gcd 2x2 minors=1
+negative control (phi_A, phi_A): rank=1  gcd=0
+G1 torus: PASS
+G2 each side kills rank 1: PASS
+G3 kernels span H_1 over Z: PASS
+G4 negative control fails G3: PASS

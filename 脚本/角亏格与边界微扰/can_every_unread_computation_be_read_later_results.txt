@@ -1,0 +1,12 @@
+========================================================================
+can_every_unread_computation_be_read_later.py
+========================================================================
+  [PASS] control: T_x continued by T_X gives B_x != 0 (machinery can find a read)
+  unread computations (disp != 0, not nilpotent, length <= 4): 1578
+  minimal continuation length: {1: 432, 2: 630, 3: 396, 4: 120}
+  never read within horizon (continuations <= 4): 0  sample []
+  reading composite W·V still a computation (not nilpotent): 1560/1578
+  [PASS] liveness: unread set non-empty and every found continuation verified nonzero
+  DISCRIMINATING: never-read count = 0 -> deferred reading always available within horizon
+
+  2/2 PASS  (discriminating count reported, not gated)

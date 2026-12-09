@@ -1,0 +1,60 @@
+============================================================================
+one_axis_prime_flag_depth.py
+============================================================================
+
+[L1] v_p(n) as depth in the flag Z > pZ > p^2 Z > ...
+     checked n = 1..3000 against p = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+     mismatches : 0
+     sample depths :
+       n = 1      depth vector {}   total depth Omega = 0
+       n = 2      depth vector {2: 1}   total depth Omega = 1
+       n = 4      depth vector {2: 2}   total depth Omega = 2
+       n = 8      depth vector {2: 3}   total depth Omega = 3
+       n = 12     depth vector {2: 2, 3: 1}   total depth Omega = 3
+       n = 96     depth vector {2: 5, 3: 1}   total depth Omega = 6
+       n = 1024   depth vector {2: 10}   total depth Omega = 10
+       n = 4375   depth vector {5: 4, 7: 1}   total depth Omega = 5
+     M1 : PASS
+
+[L2] does one axis carry all the prime axes?
+     n = 1..20000, distinct depth vectors : 20000
+     collisions : 0
+     -> the depth vector determines the point, so stringing
+        the prime axes onto one axis is an ISOMORPHISM
+        (N* = free commutative monoid on the primes), not a
+        compression.  Nothing is lost by the stringing.
+     M2 : PASS
+
+[L3] does the order along the axis respect depth?
+     steps n -> n+1 over 1..20000 : 19999
+     Omega decreases : 8596  (0.430)
+     Omega increases : 8580  (0.429)
+     Omega unchanged : 2823  (0.141)
+     example: Omega(1024) = 10  but Omega(1025) = 3
+     M3 (descending fraction >= 0.30) : PASS
+     -> magnitude order and depth order are unrelated.
+        Stringing the primes 'by size' destroys the depth
+        reading; stringing them by something else does not.
+
+[L4] which primes actually have a dimension assigned
+     p      table A (open-problems:126) table B (mutual-coh(2) 25)     Galois account
+     2      0D->1D                     lattice prime (L=3), no interface yes
+     3      1D->2D                     lattice prime (L=3), no interface yes
+     5      2D->3D (as '>=5')          4D                             yes
+     7      2D->3D (as '>=5')          6D                             yes
+     11     2D->3D (as '>=5')          10D = 2D                       yes
+     13     -                          -                              yes
+     17     -                          -                              yes
+     41     -                          -                              yes
+     primes with SOME dimension assignment : [2, 3, 5, 7, 11]
+     primes with a Galois-norm account     : [2, 3, 5, 7, 11, 13, 17, 41]
+     have an account but no dimension      : [13, 17, 41]
+     A and B disagree on                   : [2, 3, 5, 7, 11]
+     M4 : PASS
+     -> a 'string the primes by dimension' ordering can only
+        be written for five primes.  That five is exactly the
+        set mutual-coherence(2) 27 calls the whole Galois
+        exceptional set, 'not to be added to or removed
+        from'.  Beyond it the ordering has no defined key.
+
+============================================================================

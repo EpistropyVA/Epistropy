@@ -1,0 +1,80 @@
+============================================================================
+two_towers_only_one_of_them_resets.py -- measured output
+============================================================================
+
+----------------------------------------------------------------------------
+P31  DOES THE CD TOWER RECOVER PAST 8D
+----------------------------------------------------------------------------
+Fraction of ordered independent index triples carrying a nonzero
+associator.  Through O this was 1.  The curve is read off.
+
+  k   dim   alg   |assoc supp|   |ind triples|   ratio    supp <= ind
+  1     2   C                 0                0      nan        True
+  2     4   H                 0                0      nan        True
+  3     8   O               168              168   1.0000        True
+  4    16   S              1848             2520   0.7333        True
+  5    32   P(32)         15960            26040   0.6129        True
+  6    64   (64)         130200           234360   0.5556        True
+
+  levels with a defined ratio : 4 of 6  (k=1,2 have no independent triples)
+  ratio never increases : True
+  any recovery towards 1 : False
+  verdict P31 : PASS -- the CD tower declines and does not come back; there is no period-8 restoration on this tower
+
+----------------------------------------------------------------------------
+P32  DOES THE CLIFFORD TOWER HAVE A LAW LADDER AT ALL
+----------------------------------------------------------------------------
+Cl(0,n) built with e_i^2 = -1 and e_i e_j = -e_j e_i.  Sanity checks
+first, then the associator on all basis triples.
+
+   n   dim   e_i^2 = -1   anticommuting   |assoc supp|   |comm supp|
+   1     2         True            True              0             0
+   2     4         True            True              0             6
+   3     8         True            True              0            24
+   4    16         True            True              0           120
+   5    32         True            True              0           480
+   6    64         True            True              0          2016
+   7   128         True            True              0          8064
+
+  verdict P32 : PASS -- the associator vanishes on every basis triple at every n. Cl(0,n) is associative all the way up, so the 3-ary law never fails and there is nothing for a period to restore
+
+----------------------------------------------------------------------------
+P33  THE TWO TOWERS SIDE BY SIDE
+----------------------------------------------------------------------------
+
+  laws that have FAILED by the given level (2-ary = commutativity,
+  3-ary = associativity), counted on basis elements:
+
+   level   CD: 2-ary failed   CD: 3-ary failed   Cl: 2-ary   Cl: 3-ary
+      1                 no                 no          no          no
+      2                yes                 no         yes          no
+      3                yes                yes         yes          no
+      4                yes                yes         yes          no
+      5                yes                yes         yes          no
+      6                yes                yes         yes          no
+
+  Reading: the CD tower's 3-ary law fails from O onward and never comes
+  back.  The Clifford tower's 3-ary law never fails at all.  So the
+  ladder measured in the previous script is a CD-tower phenomenon, and
+  the period-8 reset the corpus attributes to Cl(n+8) = Cl(n) x M_16(R)
+  acts on a tower where that ladder does not exist.
+
+============================================================================
+WHAT THIS SETTLES AND WHAT IT DOES NOT
+============================================================================
+- SETTLED: on the CD tower the arity/span correspondence does not
+  return at k = 5 or 6.  The objection 'Bott is mod 8 so it comes back'
+  does not apply to the tower on which the correspondence was measured.
+- SETTLED: Cl(0,n) is associative at every n tested, so it carries no
+  law ladder for a period to restore.
+- NOT SETTLED: Bott periodicity itself.  Cl(n+8) = Cl(n) x M_16(R) is
+  quoted from the corpus and from the literature; it is NOT verified
+  here.  Verifying it needs the Morita type of each Cl(0,n), which is
+  not computed.
+- NOT SETTLED: what the CD law ladder becomes after it is pushed
+  through the corpus's own bridge (边界层析:326, 'O -> left multiplication
+  -> Cl(0,8) -> 16-register chain').  That bridge exists in the corpus
+  and is the natural place to look next; it is not travelled here.
+- The CD tables are generated recursively from R.  No sign convention
+  is typed in, but the CD doubling convention itself is a choice, and
+  the corpus records that 16 sign conventions give valid octonions.

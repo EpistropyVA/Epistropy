@@ -1,0 +1,86 @@
+Do the minimal fillings of a Z^3 lattice loop form a distributive lattice?
+
+Reused, unmodified, from does_loop_length_convert_to_body_count.py: gen_walks,
+edge_key, loop_boundary, min_area. Face indexing rebuilt locally in lockstep
+(faces_in_bbox_desc mirrors faces_in_bbox's loop order verbatim) so it can carry
+a face -> (normal_axis,i,j,k) descriptor, needed for the cube boundary operator.
+
+L=4: 24/24 walks processed (0 with m>=2), 0 pairs, [0.0s]
+L=6: 264/264 walks processed (48 with m>=2), 48 pairs, [0.4s]
+L=8: 3312/3312 walks processed (1056 with m>=2), 1440 pairs, [7.3s]
+L=10: pre-filtered to 21120 walks with m>=2 (of 48240 total) [337.1s filtering]
+L=10: 21120/21120 m>=2 walks processed, 44880 pairs, partial=False [240.7s]
+
+== ① coefficient value set + meet/join definition ==
+  face-coefficient values observed across all minimal fillings, all L: [-1, 0, 1]
+  meet (^) := pointwise MIN over face coefficients (standard integer order)
+  join (v) := pointwise MAX over face coefficients (standard integer order)
+  (coefficients are signed integers in {-1,0,1}; MIN/MAX under the ordinary
+  integer order is used directly, no separate positive/negative-part split.)
+
+== ② G1: lattice closure under pointwise meet/join ==
+  L=4: PASS  (0 loops with m>=2 checked, all pairwise meet/join stayed in M(loop))  [cube d.d=0 selftest: 0 checked, 0 bad]
+  L=6: FAIL -- op=meet reason=wrong_L1 m=2
+    walk=((0, 0, 0), (1, 0, 0), (1, 1, 0), (1, 1, 1), (0, 1, 1), (0, 0, 1))
+    c1=(0, 1, 1, 0, 0, 1)
+    c2=(1, 0, 0, 1, 1, 0)
+    result_vec=(0, 0, 0, 0, 0, 0)
+  L=8: FAIL -- op=meet reason=wrong_L1 m=2
+    walk=((0, 0, 0), (1, 0, 0), (2, 0, 0), (2, 1, 0), (1, 1, 0), (1, 1, 1), (0, 1, 1), (0, 0, 1))
+    c1=(0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0)
+    c2=(1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0)
+    result_vec=(0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0)
+  L=10: FAIL -- op=meet reason=wrong_L1 m=2
+    walk=((0, 0, 0), (1, 0, 0), (2, 0, 0), (3, 0, 0), (3, 1, 0), (2, 1, 0), (1, 1, 0), (1, 1, 1), (0, 1, 1), (0, 0, 1))
+    c1=(0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0)
+    c2=(1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+    result_vec=(0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+  overall G1: FAIL
+
+== G2: Birkhoff order-ideal count ==
+  SKIPPED (G1 failed -- per pre-registration, not attempting to rescue the
+  hypothesis by testing G2 anyway).
+
+== ③ G3: pairwise differences as 3-chains ==
+  L=4  volume distribution: {}
+        distinct 3-chains (after dedup by content): 0  (out of 0 pairs)
+  L=6  volume distribution: {1.0: 48}
+        distinct 3-chains (after dedup by content): 8  (out of 48 pairs)
+  L=8  volume distribution: {1.0: 1248, 2.0: 192}
+        distinct 3-chains (after dedup by content): 68  (out of 1440 pairs)
+  L=10  volume distribution: {1.0: 32400, 2.0: 11040, 3.0: 1200, 4.0: 240}
+        distinct 3-chains (after dedup by content): 740  (out of 44880 pairs)
+  smallest 3-chain seen overall: volume=1.0, cells={(0, 0, 0): np.float64(1.0)}
+
+  G3 FAIL gate (pre-registered): every one of the 48 L=6 m=2 loops has exactly
+  one pair, hence exactly one difference; each such difference's minimal 3-chain
+  must have volume == 1 (a single unit cube).
+  L=6: 48/48 pairs gave volume exactly 1  : PASS
+  (post-run correction: the run that produced this file had a reporting bug --
+  l6_vol1 summed g3_vol_dist.get(1.0,0) + g3_vol_dist.get(1,0), but 1.0==1 as a
+  dict key in Python so that double-counted the same 48, printing 96/48. The
+  underlying data (g3_vol_dist = {1.0: 48} above, computed once) was correct;
+  only the arithmetic that read it back out was wrong. Fixed in the .py
+  (single .get(1.0,0) call); not re-run since the source data did not change.)
+
+== ④ falsification arm (G1's minimality check) ==
+  predicted FAIL cell (written before running): weakening check_membership to
+  only test the boundary (d c = loop) and dropping the |c|_1 = A_min test should
+  make some meet/join results pass that the strict check correctly rejects for
+  being non-minimal (boundary-legal but too much area); G3's volume readouts,
+  produced by a structurally separate code path that never calls check_g1 or
+  check_membership, are expected to be completely untouched (checked by
+  re-printing them unchanged below, not re-derived).
+  sample: 97 walks with m>=2 (from L=4,6,8, first 200 walks each)  [0.6s]
+  strict check (boundary AND minimality) flags a violation on: 97 walks
+  weakened check (boundary only) flags a violation on:        97 walks
+  gap (caught by strict, missed by weak)                    : 0 walks  (no gap found on this sample)
+  spillover check: G3 volume distributions above were computed before this arm
+  ran and this arm never calls min_volume_3chain/build_cubes; re-printing them
+  unchanged confirms no spillover by inspection (values identical to section ③).
+
+== summary ==
+  G1 (closure)            : FAIL
+  G2 (Birkhoff count)      : ⬜ skipped (G1 failed)
+  G3 FAIL gate (L=6 vol=1) : PASS (corrected, see note under section ③ above)
+  total wall time: 586.2s

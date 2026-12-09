@@ -1,0 +1,48 @@
+!! AUDIT NOTE -- READ BEFORE QUOTING ANY LINE BELOW (added v494, numbers untouched)
+!! Full note lives in the .py header of the same name. Gate G2 is dead:
+!!   "dim ker d1 = |E|-|V|+components ... match True" is an ALGEBRAIC IDENTITY, not a test.
+!!   comps = |V| - r1, so |E|-|V|+comps = |E|-r1, which is literally the left side.
+!!   It prints match True for any complex, any t, and any bug in rank().
+!!   The fact is true (union-find verified c=1 independently), but this gate carries zero bits.
+
+==========================================================================
+CAN ANY INVARIANT ORDER THE TWO SHEETS
+==========================================================================
+--------------------------------------------------------------------------
+GATE G1 (search): does an automorphism swap the two sheets?
+--------------------------------------------------------------------------
+  t=1: |Aut| =  96 ;  sheet-preserving  24 ;  sheet-swapping  24
+  t=2: |Aut| =  96 ;  sheet-preserving  24 ;  sheet-swapping  24
+  t=3: |Aut| =  96 ;  sheet-preserving  24 ;  sheet-swapping  24
+  t=4: |Aut| =  96 ;  sheet-preserving  24 ;  sheet-swapping  24
+  t=5: |Aut| =  96 ;  sheet-preserving  24 ;  sheet-swapping  24
+  t=6: |Aut| =  96 ;  sheet-preserving  24 ;  sheet-swapping  24
+  t=7: |Aut| =  96 ;  sheet-preserving  24 ;  sheet-swapping  24
+       example swapping permutation (image of 0..7): (7, 1, 2, 4, 3, 5, 6, 0)
+  => a sheet-swapping automorphism exists, so nothing inside the complex orders the two sheets; an order must be imported
+
+--------------------------------------------------------------------------
+GATE G2 (search): where does the capacity come from?
+--------------------------------------------------------------------------
+  merged, channel closed             |V|= 8 |E|=27 |F|=14
+       dim ker d1 = 20 ;  |E|-|V|+components = 27- 8+1 = 20 ;  match True
+       poured in (rank d2) = 13 ;  hole left b1 =  7 ;  retained ker d2 =  1
+  merged, channel open               |V|= 8 |E|=28 |F|=14
+       dim ker d1 = 21 ;  |E|-|V|+components = 28- 8+1 = 21 ;  match True
+       poured in (rank d2) = 13 ;  hole left b1 =  8 ;  retained ker d2 =  1
+  capacity change on opening the single missing edge: 20 -> 21  (+1)
+  => the capacity is the cycle rank of the 1-skeleton alone; building one
+     more edge grants one more unit of it, with no 2-cell involved
+
+--------------------------------------------------------------------------
+GATE G3 (search): how much of the sheet label survives pi, per degree
+--------------------------------------------------------------------------
+  t=7
+     degree 0: in A only 1, in B only 1, in both 6
+     degree 1: in A only 6, in B only 6, in both 15
+     degree 2: in A only 7, in B only 7, in both 0
+     degree-2 label (vertex XOR sum): A -> [0], B -> [7]
+  NOTE: the document's degree table reports degree 0 and degree 1 as
+        carrying no sheet invariant.  This run counts set membership
+        before any quotient, so the two are not the same question; the
+        difference in convention is reported, not reconciled.

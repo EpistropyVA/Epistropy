@@ -1,0 +1,30 @@
+O  f | dim0 | alt | zd inside deg0 | zd same-deg | zd mixed | canonical
+   (1, 4, True, 0, 0, 0, False)
+   (2, 4, True, 0, 0, 0, False)
+   (3, 4, True, 0, 0, 0, False)
+   (4, 4, True, 0, 0, 0, True)
+   (5, 4, True, 0, 0, 0, False)
+   (6, 4, True, 0, 0, 0, False)
+   (7, 4, True, 0, 0, 0, False)
+S  f | dim0 | alt | zd inside deg0 | zd same-deg | zd mixed | canonical
+   (1, 8, True, 0, 36, 48, False)
+   (2, 8, True, 0, 36, 48, False)
+   (3, 8, True, 0, 36, 48, False)
+   (4, 8, True, 0, 36, 48, False)
+   (5, 8, True, 0, 36, 48, False)
+   (6, 8, True, 0, 36, 48, False)
+   (7, 8, True, 0, 36, 48, False)
+   (8, 8, True, 0, 0, 84, True)
+   (9, 8, False, 24, 48, 36, False)
+   (10, 8, False, 24, 48, 36, False)
+   (11, 8, False, 24, 48, 36, False)
+   (12, 8, False, 24, 48, 36, False)
+   (13, 8, False, 24, 48, 36, False)
+   (14, 8, False, 24, 48, 36, False)
+   (15, 8, False, 24, 48, 36, False)
+S: alternative deg0 among 15: 8
+PASS G1 O: all 7 f give an alternative 4-dim deg0 with no zero divisors anywhere
+PASS G2 S canonical split: deg0 = O (alternative, no zd inside), zero divisors only mixed, 84 signed
+PASS G4 S: the canonical split is the only f whose deg0 is alternative AND whose zero divisors are all mixed
+PASS F  without conjugations O acquires zero divisors (G1 must fail under this arm)
+TOTAL 4/4

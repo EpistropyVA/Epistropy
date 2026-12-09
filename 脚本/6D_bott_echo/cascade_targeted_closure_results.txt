@@ -1,0 +1,86 @@
+
+================================================================================
+                CASCADE TARGETED CLOSURE DECOMPOSITION TABLE
+================================================================================
+
+--- Step 0: 8D base (9V) ---
+  Simplices Count: V=9   | E=20  | T=12  | Tet=0  
+  Subspace dims:   C0+ = 5 , C0- = 4  | C1+ = 10, C1- = 10 | C2+ = 6 , C2- = 6  | C3+ = 0 , C3- = 0 
+  Betti numbers:   beta0(C+) = 1 , beta0(C-) = 0  | Total = 1
+                   beta1(C+) = 0 , beta1(C-) = 0  | Total = 0
+                   beta2(C+) = 0 , beta2(C-) = 0  | Total = 0
+                   beta3(C+) = 0 , beta3(C-) = 0  | Total = 0
+
+--- Step 1: Add v9/v19 ---
+  Simplices Count: V=11  | E=26  | T=12  | Tet=0  
+  Subspace dims:   C0+ = 6 , C0- = 5  | C1+ = 13, C1- = 13 | C2+ = 6 , C2- = 6  | C3+ = 0 , C3- = 0 
+  Betti numbers:   beta0(C+) = 1 , beta0(C-) = 0  | Total = 1
+                   beta1(C+) = 2 , beta1(C-) = 2  | Total = 4
+                   beta2(C+) = 0 , beta2(C-) = 0  | Total = 0
+                   beta3(C+) = 0 , beta3(C-) = 0  | Total = 0
+  Evolution:       beta1(C+) increases (+2), beta1(C-) increases (+2)
+
+--- Step 2: Add v10/v20 ---
+  Simplices Count: V=13  | E=34  | T=12  | Tet=0  
+  Subspace dims:   C0+ = 7 , C0- = 6  | C1+ = 17, C1- = 17 | C2+ = 6 , C2- = 6  | C3+ = 0 , C3- = 0 
+  Betti numbers:   beta0(C+) = 1 , beta0(C-) = 0  | Total = 1
+                   beta1(C+) = 5 , beta1(C-) = 5  | Total = 10
+                   beta2(C+) = 0 , beta2(C-) = 0  | Total = 0
+                   beta3(C+) = 0 , beta3(C-) = 0  | Total = 0
+  Evolution:       beta1(C+) increases (+3), beta1(C-) increases (+3)
+
+--- Step 3: Add v11/v21 ---
+  Simplices Count: V=15  | E=42  | T=12  | Tet=0  
+  Subspace dims:   C0+ = 8 , C0- = 7  | C1+ = 21, C1- = 21 | C2+ = 6 , C2- = 6  | C3+ = 0 , C3- = 0 
+  Betti numbers:   beta0(C+) = 1 , beta0(C-) = 0  | Total = 1
+                   beta1(C+) = 8 , beta1(C-) = 8  | Total = 16
+                   beta2(C+) = 0 , beta2(C-) = 0  | Total = 0
+                   beta3(C+) = 0 , beta3(C-) = 0  | Total = 0
+  Evolution:       beta1(C+) increases (+3), beta1(C-) increases (+3)
+
+--- Step 4: Add v12/v22 + cube faces ---
+  Simplices Count: V=17  | E=68  | T=64  | Tet=0  
+  Subspace dims:   C0+ = 9 , C0- = 8  | C1+ = 34, C1- = 34 | C2+ = 32, C2- = 32 | C3+ = 0 , C3- = 0 
+  Betti numbers:   beta0(C+) = 1 , beta0(C-) = 0  | Total = 1
+                   beta1(C+) = 0 , beta1(C-) = 0  | Total = 0
+                   beta2(C+) = 6 , beta2(C-) = 6  | Total = 12
+                   beta3(C+) = 0 , beta3(C-) = 0  | Total = 0
+  Evolution:       beta2(C+) increases (+6), beta2(C-) increases (+6), beta1(C+) decreases (-8), beta1(C-) decreases (-8)
+
+--- Step 5: Add v13/v23 ---
+  Simplices Count: V=19  | E=90  | T=122 | Tet=24 
+  Subspace dims:   C0+ = 10, C0- = 9  | C1+ = 45, C1- = 45 | C2+ = 61, C2- = 61 | C3+ = 12, C3- = 12
+  Betti numbers:   beta0(C+) = 1 , beta0(C-) = 0  | Total = 1
+                   beta1(C+) = 0 , beta1(C-) = 0  | Total = 0
+                   beta2(C+) = 14, beta2(C-) = 13 | Total = 27
+                   beta3(C+) = 1 , beta3(C-) = 0  | Total = 1
+  Evolution:       beta2(C+) increases (+8), beta2(C-) increases (+7)
+
+--- Step 6: Add v14/v24 ---
+  Simplices Count: V=21  | E=108 | T=158 | Tet=32 
+  Subspace dims:   C0+ = 11, C0- = 10 | C1+ = 54, C1- = 54 | C2+ = 79, C2- = 79 | C3+ = 16, C3- = 16
+  Betti numbers:   beta0(C+) = 1 , beta0(C-) = 0  | Total = 1
+                   beta1(C+) = 0 , beta1(C-) = 0  | Total = 0
+                   beta2(C+) = 20, beta2(C-) = 19 | Total = 39
+                   beta3(C+) = 1 , beta3(C-) = 0  | Total = 1
+  Evolution:       beta2(C+) increases (+6), beta2(C-) increases (+6)
+
+--- Step 7: Add v15/v25 ---
+  Simplices Count: V=23  | E=128 | T=208 | Tet=56 
+  Subspace dims:   C0+ = 12, C0- = 11 | C1+ = 64, C1- = 64 | C2+ = 104, C2- = 104 | C3+ = 28, C3- = 28
+  Betti numbers:   beta0(C+) = 1 , beta0(C-) = 0  | Total = 1
+                   beta1(C+) = 0 , beta1(C-) = 0  | Total = 0
+                   beta2(C+) = 25, beta2(C-) = 24 | Total = 49
+                   beta3(C+) = 2 , beta3(C-) = 1  | Total = 3
+  Evolution:       beta2(C+) increases (+5), beta2(C-) increases (+5)
+
+--- Step 8: Add v8-v12 / v8-v22 (Targeted Close) ---
+  Simplices Count: V=23  | E=130 | T=222 | Tet=74 
+  Subspace dims:   C0+ = 12, C0- = 11 | C1+ = 65, C1- = 65 | C2+ = 111, C2- = 111 | C3+ = 37, C3- = 37
+  Betti numbers:   beta0(C+) = 1 , beta0(C-) = 0  | Total = 1
+                   beta1(C+) = 0 , beta1(C-) = 0  | Total = 0
+                   beta2(C+) = 22, beta2(C-) = 21 | Total = 43
+                   beta3(C+) = 2 , beta3(C-) = 1  | Total = 3
+  Evolution:       beta2(C+) decreases (-3), beta2(C-) decreases (-3)
+
+================================================================================

@@ -1,0 +1,8 @@
+﻿orientations enumerated: 128
+octonionic (alternating associator): 16
+torus restrictions (distinct): 16 | partners per restriction: [1]
+octonionic == torus-extendable: True | oct - T: 0 | T - oct: 0
+|Aut(A)|: 168
+orbits on 8 partners: [8]
+even sign patterns: 8 | orbits under Aut(A): [1, 7]
+partner 5: |Stab_AutA(B)|=21 |Aut(table)|=21 equal: True

@@ -1,0 +1,27 @@
+n=1 dim=2 zero-divisor pairs(signed)=0 classes(sizes)=[1] top-split invariant=(0, 0, 0) top alone=True
+      (same, mixed, inside deg0) = (0, 0, 0): 1 f -> [1]
+n=2 dim=4 zero-divisor pairs(signed)=0 classes(sizes)=[3] top-split invariant=(0, 0, 0) top alone=False
+      (same, mixed, inside deg0) = (0, 0, 0): 3 f -> [1, 2, 3]
+n=3 dim=8 zero-divisor pairs(signed)=0 classes(sizes)=[7] top-split invariant=(0, 0, 0) top alone=False
+      (same, mixed, inside deg0) = (0, 0, 0): 7 f -> [1, 2, 3, 4, 5, 6, 7]
+n=4 dim=16 zero-divisor pairs(signed)=84 classes(sizes)=[1, 7, 7] top-split invariant=(0, 84, 0) top alone=True
+      (same, mixed, inside deg0) = (0, 84, 0): 1 f -> [8]
+      (same, mixed, inside deg0) = (36, 48, 0): 7 f -> [1, 2, 3, 4, 5, 6, 7]
+      (same, mixed, inside deg0) = (48, 36, 24): 7 f -> [9, 10, 11, 12, 13, 14, 15]
+n=5 dim=32 zero-divisor pairs(signed)=588 classes(sizes)=[1, 1, 1, 7, 7, 7, 7] top-split invariant=(168, 420, 84) top alone=True
+      (same, mixed, inside deg0) = (196, 392, 84): 1 f -> [8]
+      (same, mixed, inside deg0) = (168, 420, 84): 1 f -> [16]
+      (same, mixed, inside deg0) = (224, 364, 112): 1 f -> [24]
+      (same, mixed, inside deg0) = (268, 320, 84): 7 f -> [1, 2, 3, 4, 5, 6, 7]
+      (same, mixed, inside deg0) = (292, 296, 84): 7 f -> [9, 10, 11, 12, 13, 14, 15]
+      (same, mixed, inside deg0) = (296, 292, 148): 7 f -> [17, 18, 19, 20, 21, 22, 23]
+      (same, mixed, inside deg0) = (320, 268, 160): 7 f -> [25, 26, 27, 28, 29, 30, 31]
+W4 reading: n=5 top alone = True
+n=6 dim=64 zero-divisor pairs(signed)=3036 classes(sizes)=[1, 1, 1, 1, 1, 1, 1, 7, 7, 7, 7, 7, 7, 7, 7] singletons=[8, 16, 24, 32, 40, 48, 56]
+PASS W1 n=1: single grading, deg0 = R*1 (theta_3 split)
+PASS W2 n=2,3: one class, top split not alone (gauge)
+PASS W3 n=4: top split alone in its class
+PASS W4 n=5: top split alone? (reported)
+PASS W5 n=6: singletons = {8,16,...,56}, all other classes of size 7
+PASS W5' n=5 obeys the same rule: singletons = {8,16,24}
+TOTAL 6/6  (W4 is a report row, not a gate)

@@ -1,0 +1,38 @@
+==========================================================================
+WHERE THE SECOND AXIS CARRIES A BIT
+==========================================================================
+
+--------------------------------------------------------------------------
+GATE G1 (control): the 2-flat census of F2^3
+--------------------------------------------------------------------------
+  criterion: a 4-set is a 2-flat iff the XOR of its four points is zero
+  2-flats found: 14   through the origin: 7   not: 7
+  origin-flats minus the origin == the canonical Fano lines: True
+  recorded in §1b.35: 14, split 7 / 7
+G1: PASS
+
+--------------------------------------------------------------------------
+GATE G2 (search): the E_2 support as (s, n), and the sum s + n
+--------------------------------------------------------------------------
+  orbit 8   f=7 : (s=0,n=2)dim7 s+n=2  (s=2,n=1)dim8 s+n=3  (s=3,n=0)dim1 s+n=3
+  orbit 56  f=1 : (s=0,n=2)dim1 s+n=2  (s=2,n=1)dim2 s+n=3  (s=3,n=0)dim1 s+n=3
+  orbit 56  f=4 : (s=0,n=2)dim4 s+n=2  (s=2,n=1)dim5 s+n=3  (s=3,n=0)dim1 s+n=3
+  set of s+n values over all populated cells: [2, 3]
+
+--------------------------------------------------------------------------
+GATE G3/G4/G5 (search + control): the lateral row (s=1, n=2)
+--------------------------------------------------------------------------
+  orbit   faces at level 0 (Fano)   at level 1 (affine)   E_2(0,2)   E_2(1,2)
+  8       7                        7                     7          0
+  56      1                        13                    1          0
+  56      4                        10                    4          0
+  single Fano carrier: level-0 faces 7, level-1 faces 0, E_2(0,2)=7, E_2(1,2)=0
+G4: PASS -- the reader does return non-zero somewhere
+
+==========================================================================
+SUMMARY
+==========================================================================
+  G1 PASS | G4 PASS
+  populated cells satisfy s+n in [2, 3]
+  the affine (level-1) face row is populated as cells but reads
+  E_2(1,2) = [0, 0, 0] on the three orbits

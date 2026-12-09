@@ -1,0 +1,102 @@
+==========================================================================
+INTEGER ACCOUNT vs REAL ACCOUNT: WHAT SURVIVES THE UNIT CHANGE
+==========================================================================
+
+--------------------------------------------------------------------------
+GATE G1 (control, must reproduce S⁰串联 §1b.21 tax table)
+--------------------------------------------------------------------------
+  n        k      tax      2^k            power of 2?
+  2        1      0        2              True      
+  3        2      1        4              False     
+  4        2      0        4              True      
+  7        3      1        8              False     
+  8        3      0        8              True      
+  10       4      6        16             False     
+  16       4      0        16             True      
+  30       5      2        32             False     
+  168      8      88       256            False     
+  5040     13     3152     8192           False     
+  tax = 0 exactly on powers of two : True
+  Fano row k = 3, tax = 1          : True
+G1: PASS
+
+--------------------------------------------------------------------------
+GATE G2 (search): is the integer account lossless?
+--------------------------------------------------------------------------
+  n -> (k, tau) over n = 1..20000
+  collisions: 0
+  -> the pair determines n exactly (n = 2^k - tau), so nothing is lost
+G2: PASS
+
+--------------------------------------------------------------------------
+GATE G3 (THE AUDIT): today's verdicts, recomputed in integers
+--------------------------------------------------------------------------
+  verdict                                    real      k (int)  tax      budget   agree? 
+  total order on 7 points, flat budget       12.299    13       3152     7        yes    
+  total order on 7 points, cumulative budget 12.299    13       3152     28       yes    
+  cyclic order on 7 points, flat budget      9.492     10       304      7        yes    
+  cyclic order on 7 points, cumulative       9.492     10       304      28       yes    
+  wholeness declaration (which STS)          4.907     5        2        7        yes    
+  labelling inside the plane (GL(3,2))       7.392     8        88       7        yes    
+  which block, 7 components                  2.807     3        1        7        yes    
+  which block, 8 components                  3.000     3        0        8        yes    
+
+  every verdict survives the unit change: True
+G3: PASS
+
+  the two readings of the SAME quantity, side by side:
+    total order on 7 points, flat budget       log2 = 12.299      (k, tau) = (13, 3152)
+    total order on 7 points, cumulative budget log2 = 12.299      (k, tau) = (13, 3152)
+    cyclic order on 7 points, flat budget      log2 = 9.492       (k, tau) = (10, 304)
+    cyclic order on 7 points, cumulative       log2 = 9.492       (k, tau) = (10, 304)
+    wholeness declaration (which STS)          log2 = 4.907       (k, tau) = (5, 2)
+    labelling inside the plane (GL(3,2))       log2 = 7.392       (k, tau) = (8, 88)
+
+--------------------------------------------------------------------------
+GATE G4 (search): is the integer account ADDITIVE?
+--------------------------------------------------------------------------
+  §8.3 headline, real account   : log2(30) + log2(168) = log2(5040)
+    4.906891 + 7.392317 = 12.299208   equal: True
+  §8.3 headline, integer account: 30 x 168 = 5040   equal to 7!: True
+    k(30) + k(168) = 5 + 8 = 13   k(5040) = 13   equal: True
+
+  scanning for failures of k(ab) = k(a) + k(b):
+  pairs (a,b) in [2,39]^2 where additivity FAILS: 595 of 1444
+    a=3   b=5    k(a)+k(b) = 2+3 = 5   but k(ab=15) = 4
+    a=3   b=9    k(a)+k(b) = 2+4 = 6   but k(ab=27) = 5
+    a=3   b=10   k(a)+k(b) = 2+4 = 6   but k(ab=30) = 5
+    a=3   b=17   k(a)+k(b) = 2+5 = 7   but k(ab=51) = 6
+    a=3   b=18   k(a)+k(b) = 2+5 = 7   but k(ab=54) = 6
+    a=3   b=19   k(a)+k(b) = 2+5 = 7   but k(ab=57) = 6
+
+  -> the integer account is NOT additive.  The §8.3 split is an addition
+     only in the real account; in integers the content is a PRODUCT,
+     and the fact that k(30)+k(168) happens to equal k(5040) is a
+     coincidence of that pair, not a law.
+G4 (non-additivity exhibited): PASS
+
+--------------------------------------------------------------------------
+GATE G5 (control, MUST BREAK): a nearest counterexample
+--------------------------------------------------------------------------
+  a = b = 5 :  k(5) = 3, so k(a)+k(b) = 6
+               a*b = 25, k(25) = 5
+               additivity holds: False
+
+  real account : log2(5) + log2(5) = 4.643856 = log2(25) = 4.643856  (exact)
+  integer      : 3 + 3 = 6  vs  5   -> OFF BY 1
+G5: PASS
+
+--------------------------------------------------------------------------
+SUMMARY
+--------------------------------------------------------------------------
+  G1: PASS
+  G2: PASS
+  G3: PASS
+  G4: PASS
+  G5: PASS
+
+  READING.  The integer account is lossless (G2) and reproduces every
+  verdict reached today (G3), so log2 was never load-bearing for the
+  conclusions -- it was a unit.  But it is not additive (G4, G5), so the
+  ADDITIVE form of the §8.3 split does not survive; the surviving form is
+  the product 30 x 168 = 5040.

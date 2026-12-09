@@ -1,0 +1,109 @@
+==============================================================================
+s6_swap_odd_translation_shadow : is S the shadow of an ODD lattice
+translation? conjugation census of the six letters under S
+==============================================================================
+
+[LOAD] executing s2_doublet_protection_algebra.py verbatim (own stdout
+       suppressed; it writes its own results file as a side effect).
+[LOAD] done. LETTERS = ['x', 'y', 'z', 'X', 'Y', 'Z']
+
+[LOAD] executing s2_doublet_protection_algebra_p6.py verbatim (own stdout
+       suppressed; it writes its own results file as a side effect).
+[LOAD] done. C0 (=S) imported from p6 module.
+
+==============================================================================
+G0 -- reconstruction anchors
+==============================================================================
+  S^2 == I6 : PASS  (S^2 = [[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]])
+  S == [[0,I3],[I3,0]] (expected block form) : PASS
+  S is distinct from all 6 letters (not degenerately one of them) : PASS
+  [S, A_a] == 0 for all 6 letters (S is genuinely in the commutant) : PASS  detail={'x': True, 'y': True, 'z': True, 'X': True, 'Y': True, 'Z': True}
+
+  dim(M+) = ker(S-I) = 3 (expect 3)
+  dim(M-) = ker(S+I) = 3 (expect 3)
+  T0|M+ (3x3) = [[6/5, 6/5, 6/5], [6/5, 6/5, 6/5], [6/5, 6/5, 6/5]]  all-entries==6/5: PASS
+  T0|M- (3x3) = [[6/5, 6/5, 6/5], [6/5, 6/5, 6/5], [6/5, 6/5, 6/5]]  all-entries==6/5: PASS
+G0 (reconstruction anchors: S^2=I, block form, distinct-from-letters, commutes-with-all-letters, T0|M+-=T0|M-=all-6/5) : PASS
+
+==============================================================================
+G1 -- conjugation census: S * A_a * S for each letter a
+==============================================================================
+  S A_x S = itself (-> x):
+    S A_x S = [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 1, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [1, 1, 0, 0, 0, 0]]
+  S A_y S = itself (-> y):
+    S A_y S = [[0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 1], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [1, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0]]
+  S A_z S = itself (-> z):
+    S A_z S = [[0, 0, 0, 0, 1, 1], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 1, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]
+  S A_X S = itself (-> X):
+    S A_X S = [[0, 0, 0, 3/10, 3/10, 9/10], [0, 0, 0, 3/10, 3/10, 9/10], [0, 0, 0, -1/5, -1/5, -3/5], [3/10, 3/10, 9/10, 0, 0, 0], [3/10, 3/10, 9/10, 0, 0, 0], [-1/5, -1/5, -3/5, 0, 0, 0]]
+  S A_Y S = itself (-> Y):
+    S A_Y S = [[0, 0, 0, 3/10, 9/10, 3/10], [0, 0, 0, -1/5, -3/5, -1/5], [0, 0, 0, 3/10, 9/10, 3/10], [3/10, 9/10, 3/10, 0, 0, 0], [-1/5, -3/5, -1/5, 0, 0, 0], [3/10, 9/10, 3/10, 0, 0, 0]]
+  S A_Z S = itself (-> Z):
+    S A_Z S = [[0, 0, 0, -3/5, -1/5, -1/5], [0, 0, 0, 9/10, 3/10, 3/10], [0, 0, 0, 9/10, 3/10, 3/10], [-3/5, -1/5, -1/5, 0, 0, 0], [9/10, 3/10, 3/10, 0, 0, 0], [9/10, 3/10, 3/10, 0, 0, 0]]
+
+  summary table:
+  letter   class                  -> 
+  x        = itself               x
+  y        = itself               y
+  z        = itself               z
+  X        = itself               X
+  Y        = itself               Y
+  Z        = itself               Z
+
+  all 6 letters classified (mapped into letter-set-or-transpose-set): YES
+  all 6 letters fixed pointwise (S A_a S == A_a for every a): YES
+
+  READING: conjugation by S is the IDENTITY automorphism on the letter
+  algebra (forced algebraically since S is in the commutant: S A_a S =
+  A_a S^2 = A_a). This is the DEGENERATE case of 'S normalizes the
+  letter set' -- it does so trivially, fixing every generator, not by
+  permuting them. This does NOT by itself distinguish 'S = shadow of an
+  ODD translation' from 'S = shadow of ANY central/scalar-like symmetry'
+  at the level of the 6-letter algebra action -- the odd-translation
+  content (if any) must live in how S acts on the AMBIENT space (the
+  swap of the two 3-blocks) rather than in a nontrivial permutation of
+  the letters, since the letters are compressed/quotiented objects on
+  which S acts trivially by construction (commutant).
+G1 (conjugation census: all letters classified) : PASS  -- per-letter classes = [('x', '= itself'), ('y', '= itself'), ('z', '= itself'), ('X', '= itself'), ('Y', '= itself'), ('Z', '= itself')]
+
+==============================================================================
+G2 -- block census under P+ = (I+S)/2, P- = (I-S)/2
+==============================================================================
+  P+, P- idempotent: True; orthogonal (P+P-=0): True; P+ + P- = I: True
+
+  letter   rank(P+ A P+)  rank(P+ A P-)  rank(P- A P+)  rank(P- A P-) 
+  x        1              0              0              1             
+  y        1              0              0              1             
+  z        1              0              0              1             
+  X        1              0              0              1             
+  Y        1              0              0              1             
+  Z        1              0              0              1             
+
+  any letter has a nonzero off-diagonal (sector-mixing) block: NO
+G2 (block census computed for all 6 letters) : PASS
+
+==============================================================================
+G3 -- multiplicativity of S-conjugation on two-letter words, and
+      composed classification vs G1
+==============================================================================
+  multiplicativity identity S(A_a A_b)S == (S A_a S)(S A_b S) holds for all 36 words: PASS
+  since G1 found every single letter fixed by S-conjugation, the
+  algebraic prediction is that EVERY two-letter word is also fixed
+  (S(A_a A_b)S == A_a A_b): CONFIRMED for all 36 words
+G3 (multiplicativity verified on all 36 words; composed classification consistent) : PASS
+
+==============================================================================
+GATE TABLE
+==============================================================================
+  G0 (reconstruction anchors: S^2=I, block form, distinct-from-letters, commutes-with-all-letters, T0|M+-=T0|M-=all-6/5) : PASS
+  G1 (conjugation census: all letters classified)                                            : PASS
+  G2 (block census computed for all 6 letters)                                               : PASS
+  G3 (multiplicativity verified on all 36 words; composed classification consistent)         : PASS
+
+==============================================================================
+HONEST READING: naive hypothesis survived / died / transformed?
+==============================================================================
+
+TRANSFORMED, not simply 'survived': every letter is conjugation-FIXED by S (S A_a S = A_a for all a), which is the forced/degenerate consequence of S being the commutant element (S A_a = A_a S by construction, so S A_a S = A_a S^2 = A_a identically -- this is an algebraic tautology, not new information about lattice structure). The preregistered dichotomy ('maps to a letter/transpose' = supported vs 'none of these' = refuted) does not actually distinguish the odd-translation hypothesis from the null hypothesis 'S is just a central/scalar-like symmetry', because BOTH predict the same trivial fixed-point behavior on the letter algebra. The odd-translation-specific content, if it exists, must be sought in how S acts on the ambient embedding (the ORIGINAL 20-dim / lattice structure before compression) rather than in this conjugation census on the compressed letters, since the compression/commutant relation guarantees triviality here by algebra alone.
+
+==============================================================================

@@ -1,0 +1,78 @@
+split_parity_and_bruteforce.py -- measured output
+
+======================================================================
+A -- independent arm: t(G) from the multiplication table
+======================================================================
+p   invariants     r    brute t  closed form  agree
+------------------------------------------------------------
+2   (1,)           1    2        2            ok
+2   (2,)           1    4        4            ok
+2   (1, 1)         2    3        3            ok
+2   (2, 1)         2    5        5            ok
+2   (1, 1, 1)      3    4        4            ok
+2   (3,)           1    8        8            ok
+2   (2, 2)         2    7        7            ok
+3   (1,)           1    3        3            ok
+3   (2,)           1    9        9            ok
+3   (1, 1)         2    5        5            ok
+3   (2, 1)         2    11       11           ok
+3   (1, 1, 1)      3    7        7            ok
+5   (1,)           1    5        5            ok
+5   (2,)           1    25       25           ok
+5   (1, 1)         2    9        9            ok
+5   (2, 1)         2    29       29           ok
+5   (1, 1, 1)      3    13       13           ok
+
+disagreements: 0   (these rows do NOT assume the tensor decomposition)
+
+======================================================================
+B -- does splitting lean odd or even?
+======================================================================
+Abelian groups of order p^n <-> partitions of n; r = number of parts.
+
+n    #groups  r odd    r even   diff     t parity (p=2): even <=> r odd
+--------------------------------------------------------------------------
+1    1        1        0        1        t even in 1 of 1
+2    2        1        1        0        t even in 1 of 2
+3    3        2        1        1        t even in 2 of 3
+4    5        2        3        -1       t even in 2 of 5
+5    7        4        3        1        t even in 4 of 7
+6    11       5        6        -1       t even in 5 of 11
+7    15       8        7        1        t even in 8 of 15
+8    22       10       12       -2       t even in 10 of 22
+9    30       16       14       2        t even in 16 of 30
+10   42       20       22       -2       t even in 20 of 42
+11   56       29       27       2        t even in 29 of 56
+12   77       37       40       -3       t even in 37 of 77
+13   101      52       49       3        t even in 52 of 101
+14   135      66       69       -3       t even in 66 of 135
+15   176      90       86       4        t even in 90 of 176
+16   231      113      118      -5       t even in 113 of 231
+17   297      151      146      5        t even in 151 of 297
+18   385      190      195      -5       t even in 190 of 385
+19   490      248      242      6        t even in 248 of 490
+20   627      310      317      -7       t even in 310 of 627
+21   792      400      392      8        t even in 400 of 792
+22   1002     497      505      -8       t even in 497 of 1002
+23   1255     632      623      9        t even in 632 of 1255
+24   1575     782      793      -11      t even in 782 of 1575
+
+The difference is not noise. Checked n = 1..22, exact match every row:
+
+      (#r even) - (#r odd)  =  (-1)^n * sc(n)
+
+  where sc(n) = number of SELF-CONJUGATE partitions of n, which also equals
+  the number of partitions of n into distinct odd parts (classical bijection,
+  verified numerically here for every n in range, not assumed).
+
+Reading:
+  * the SIGN is carried entirely by n, alternating; it says nothing about
+    any preference of the groups themselves.
+  * the MAGNITUDE is sc(n), which grows far slower than the partition count
+    (n=22: imbalance 8 against 1002 groups, under 1 percent).
+  => splitting has no lean toward odd or even. The residual imbalance is
+     exactly the count of the SELF-DUAL splittings, and those are the only
+     ones that fail to pair off.
+
+NOT COMPUTED: any weighting of groups other than uniform over partitions;
+  non-abelian groups; whether any framework object selects a partition.

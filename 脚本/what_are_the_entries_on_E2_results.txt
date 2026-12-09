@@ -1,0 +1,48 @@
+==========================================================================
+WHAT THE ENTRIES ON E_2 ARE
+==========================================================================
+[setup] orbits (size, Fano-face count): [(8, 7), (56, 1), (56, 4)]
+
+--------------------------------------------------------------------------
+GATE G1 (search): E_2 representatives decoded, per orbit
+--------------------------------------------------------------------------
+  orbit size 8 (f=7): 16 representatives total
+    (s=0,n=2) x7   cells=1  fano=1  support=3   single Fano line
+    (s=2,n=1) x8   cells=3  fano=0  support=3   cycles [3]
+    (s=3,n=0) x1   cells=1  fano=0  support=1   
+  orbit size 56 (f=1): 4 representatives total
+    (s=0,n=2) x1   cells=1  fano=1  support=3   single Fano line
+    (s=2,n=1) x2   cells=3  fano=0  support=3   cycles [3]
+    (s=3,n=0) x1   cells=1  fano=0  support=1   
+  orbit size 56 (f=4): 10 representatives total
+    (s=0,n=2) x4   cells=1  fano=1  support=3   single Fano line
+    (s=2,n=1) x5   cells=3  fano=0  support=3   cycles [3]
+    (s=3,n=0) x1   cells=1  fano=0  support=1   
+  distinct type multisets across the three orbits: 2
+
+--------------------------------------------------------------------------
+GATE G2 (search): degree-2 representatives that are tetrahedron boundaries
+--------------------------------------------------------------------------
+  orbit size 8 : 0 of 7 degree-2 representatives are tetrahedra
+  orbit size 56 : 0 of 4 degree-2 representatives are tetrahedra
+
+--------------------------------------------------------------------------
+GATE G3 (control, must break): four faces spanning five vertices
+--------------------------------------------------------------------------
+  is_tetrahedron([(1, 2, 3), (1, 2, 4), (1, 3, 4), (2, 3, 5)]) = False
+  => rejected : the tetrahedron test discriminates
+
+--------------------------------------------------------------------------
+GATE G4 (search): cycle lengths of the degree-1 representatives
+--------------------------------------------------------------------------
+  orbit size 8 : {'cycles [3]': 8}
+  orbit size 56 : {'cycles [3]': 5}
+
+--------------------------------------------------------------------------
+GATE G5 (search): does the type multiset move when the reduction order does
+--------------------------------------------------------------------------
+  orbit size 8 : 4 distinct type multisets over 5 reduction orders
+  orbit size 56 : 2 distinct type multisets over 5 reduction orders
+  orbit size 56 : 3 distinct type multisets over 5 reduction orders
+  => see the counts above: 1 means stable under the orders tried, >1 means basis-dependent
+

@@ -1,0 +1,164 @@
+======================================================================
+GATE 1: sphere membership |v|^2 = 1 exactly
+======================================================================
+  |e7|^2 = 1   -> PASS
+  |E1|^2 = 1   -> PASS
+  |E2|^2 = 1   -> PASS
+  |E4|^2 = 1   -> PASS
+  |E3|^2 = 1   -> PASS
+  |E5|^2 = 1   -> PASS
+  |E6|^2 = 1   -> PASS
+G1 OVERALL: PASS
+
+======================================================================
+GATE 2: e7 dot products with base trio / mid trio
+======================================================================
+  e7.E1 = -1/3  (expect -1/3)  -> PASS
+  e7.E2 = -1/3  (expect -1/3)  -> PASS
+  e7.E4 = -1/3  (expect -1/3)  -> PASS
+  e7.E3 = -sqrt(3)/3  (expect -1/sqrt(3))  -> PASS
+  e7.E5 = -sqrt(3)/3  (expect -1/sqrt(3))  -> PASS
+  e7.E6 = -sqrt(3)/3  (expect -1/sqrt(3))  -> PASS
+G2 (e7 rows) OVERALL: PASS
+
+-- Full 7x7 exact Gram matrix (order: e7,E1,E2,E4,E3,E5,E6) --
+  e7  :            1          -1/3          -1/3          -1/3    -sqrt(3)/3    -sqrt(3)/3    -sqrt(3)/3
+  E1  :         -1/3             1          -1/3          -1/3     sqrt(3)/3     sqrt(3)/3    -sqrt(3)/3
+  E2  :         -1/3          -1/3             1          -1/3     sqrt(3)/3    -sqrt(3)/3     sqrt(3)/3
+  E4  :         -1/3          -1/3          -1/3             1    -sqrt(3)/3     sqrt(3)/3     sqrt(3)/3
+  E3  :   -sqrt(3)/3     sqrt(3)/3     sqrt(3)/3    -sqrt(3)/3             1             0             0
+  E5  :   -sqrt(3)/3     sqrt(3)/3    -sqrt(3)/3     sqrt(3)/3             0             1             0
+  E6  :   -sqrt(3)/3    -sqrt(3)/3     sqrt(3)/3     sqrt(3)/3             0             0             1
+
+-- 21 pairwise dot products (i<j), classified by exact value --
+  e7-E1: -1/3
+  e7-E2: -1/3
+  e7-E4: -1/3
+  e7-E3: -sqrt(3)/3
+  e7-E5: -sqrt(3)/3
+  e7-E6: -sqrt(3)/3
+  E1-E2: -1/3
+  E1-E4: -1/3
+  E1-E3: sqrt(3)/3
+  E1-E5: sqrt(3)/3
+  E1-E6: -sqrt(3)/3
+  E2-E4: -1/3
+  E2-E3: sqrt(3)/3
+  E2-E5: -sqrt(3)/3
+  E2-E6: sqrt(3)/3
+  E4-E3: -sqrt(3)/3
+  E4-E5: sqrt(3)/3
+  E4-E6: sqrt(3)/3
+  E3-E5: 0
+  E3-E6: 0
+  E5-E6: 0
+
+-- Census of distinct dot values with multiplicities --
+  value = -1/3                  multiplicity = 6   pairs = [('e7', 'E1'), ('e7', 'E2'), ('e7', 'E4'), ('E1', 'E2'), ('E1', 'E4'), ('E2', 'E4')]
+  value = -sqrt(3)/3            multiplicity = 6   pairs = [('e7', 'E3'), ('e7', 'E5'), ('e7', 'E6'), ('E1', 'E6'), ('E2', 'E5'), ('E4', 'E3')]
+  value = sqrt(3)/3             multiplicity = 6   pairs = [('E1', 'E3'), ('E1', 'E5'), ('E2', 'E3'), ('E2', 'E6'), ('E4', 'E5'), ('E4', 'E6')]
+  value = 0                     multiplicity = 3   pairs = [('E3', 'E5'), ('E3', 'E6'), ('E5', 'E6')]
+
+======================================================================
+GATE 3: two-circle structure (base trio, mid trio)
+======================================================================
+  base trio z-values: [-1/3, -1/3, -1/3]  same-z: True
+  base trio radius^2 (from axis) values: [8/9, 8/9, 8/9]
+  base trio side-length^2: [('E1', 'E2', 8/3), ('E1', 'E4', 8/3), ('E2', 'E4', 8/3)]
+  base trio equilateral: True
+  mid trio z-values: [-sqrt(3)/3, -sqrt(3)/3, -sqrt(3)/3]  same-z: True
+  mid trio radius^2 (from axis) values: [2/3, 2/3, 2/3]
+  mid trio side-length^2: [('E3', 'E5', 2), ('E3', 'E6', 2), ('E5', 'E6', 2)]
+  mid trio equilateral: True
+  base radius^2 = 8/9  expect 8/9  -> PASS
+  mid radius^2 = 2/3  expect 2/3  -> PASS
+  base z = -1/3  expect -1/3
+  mid z = -sqrt(3)/3  expect -1/sqrt(3)
+
+======================================================================
+GATE 4: chain / tiling
+======================================================================
+  e7prime = e7 - (0,0,1) = [0, 0, 0]  -> PASS (origin)
+  |origin - center_s2|^2 = 1  expect 1  -> PASS
+  intersection circle z = 1/2 (solved from sphere subtraction)
+  intersection circle radius^2 = 1 - (1/2)^2 = 3/4  expect 3/4
+  checking z=1/2 and r^2=3/4 against known constant set:
+    z=1/2: matches = ['1/2']
+    r^2=3/4: matches = NONE
+
+======================================================================
+GATE 5: coincidence census of all constructible circles
+======================================================================
+-- Circle table (axis, center, radius^2, plane z) --
+  flat_mid (F_e3,F_e5,F_e6)            center=[0, 0, 0]  r2=1/4  z=0  consistent=True
+  flat_base (F_e1,F_e2,F_e4)           center=[0, 0, 0]  r2=1  z=0  consistent=True
+  curved_base (E1,E2,E4)               center=[0, 0, -1/3]  r2=8/9  z=-1/3  consistent=True
+  curved_mid (E3,E5,E6)                center=[0, 0, -sqrt(3)/3]  r2=2/3  z=-sqrt(3)/3  consistent=True
+  curved_base_shifted (z-1)            center=[0, 0, -4/3]  r2=8/9  z=-4/3  consistent=True
+  curved_mid_shifted (z-1)             center=[0, 0, -1 - sqrt(3)/3]  r2=2/3  z=-1 - sqrt(3)/3  consistent=True
+  sphere_sphere_intersection           center=[0, 0, 1/2]  r2=3/4  z=1/2  consistent=True
+
+-- Pairwise relations (coincide / congruent / concentric-axis) --
+  flat_mid (F_e3,F_e5,F_e6) <-> flat_base (F_e1,F_e2,F_e4): ['CONCENTRIC-AXIS']
+  flat_mid (F_e3,F_e5,F_e6) <-> curved_base (E1,E2,E4): ['CONCENTRIC-AXIS']
+  flat_mid (F_e3,F_e5,F_e6) <-> curved_mid (E3,E5,E6): ['CONCENTRIC-AXIS']
+  flat_mid (F_e3,F_e5,F_e6) <-> curved_base_shifted (z-1): ['CONCENTRIC-AXIS']
+  flat_mid (F_e3,F_e5,F_e6) <-> curved_mid_shifted (z-1): ['CONCENTRIC-AXIS']
+  flat_mid (F_e3,F_e5,F_e6) <-> sphere_sphere_intersection: ['CONCENTRIC-AXIS']
+  flat_base (F_e1,F_e2,F_e4) <-> curved_base (E1,E2,E4): ['CONCENTRIC-AXIS']
+  flat_base (F_e1,F_e2,F_e4) <-> curved_mid (E3,E5,E6): ['CONCENTRIC-AXIS']
+  flat_base (F_e1,F_e2,F_e4) <-> curved_base_shifted (z-1): ['CONCENTRIC-AXIS']
+  flat_base (F_e1,F_e2,F_e4) <-> curved_mid_shifted (z-1): ['CONCENTRIC-AXIS']
+  flat_base (F_e1,F_e2,F_e4) <-> sphere_sphere_intersection: ['CONCENTRIC-AXIS']
+  curved_base (E1,E2,E4) <-> curved_mid (E3,E5,E6): ['CONCENTRIC-AXIS']
+  curved_base (E1,E2,E4) <-> curved_base_shifted (z-1): ['CONGRUENT(diff plane)', 'CONCENTRIC-AXIS']
+  curved_base (E1,E2,E4) <-> curved_mid_shifted (z-1): ['CONCENTRIC-AXIS']
+  curved_base (E1,E2,E4) <-> sphere_sphere_intersection: ['CONCENTRIC-AXIS']
+  curved_mid (E3,E5,E6) <-> curved_base_shifted (z-1): ['CONCENTRIC-AXIS']
+  curved_mid (E3,E5,E6) <-> curved_mid_shifted (z-1): ['CONGRUENT(diff plane)', 'CONCENTRIC-AXIS']
+  curved_mid (E3,E5,E6) <-> sphere_sphere_intersection: ['CONCENTRIC-AXIS']
+  curved_base_shifted (z-1) <-> curved_mid_shifted (z-1): ['CONCENTRIC-AXIS']
+  curved_base_shifted (z-1) <-> sphere_sphere_intersection: ['CONCENTRIC-AXIS']
+  curved_mid_shifted (z-1) <-> sphere_sphere_intersection: ['CONCENTRIC-AXIS']
+
+======================================================================
+GATE 6: projection collapse (drop z) + ratio chain
+======================================================================
+  curved base trio projected r^2 = 8/9 (expect 8/9)
+  curved mid trio projected r^2 = 2/3 (expect 2/3)
+  flat Fano outer trio r^2 = 1 (radius 1)
+  flat Fano inner trio r^2 = 1/4 (radius 1/2 => r^2=1/4)
+  base projected coincides with a flat Fano circle: False (expect False)
+  mid projected coincides with a flat Fano circle: False (expect False)
+
+-- Ratio chain of all four radii^2: 1 : 8/9 : 2/3 : 1/4 --
+  flat_outer(r^2=1) / curved_base(r^2=8/9) = 9/8   numerator_factors={3: 2}  denom_factors={2: 3}
+  flat_outer(r^2=1) / curved_mid(r^2=2/3) = 3/2   numerator_factors={3: 1}  denom_factors={2: 1}
+  flat_outer(r^2=1) / flat_inner(r^2=1/4) = 4   numerator_factors={2: 2}  denom_factors={}
+  curved_base(r^2=8/9) / curved_mid(r^2=2/3) = 4/3   numerator_factors={2: 2}  denom_factors={3: 1}
+  curved_base(r^2=8/9) / flat_inner(r^2=1/4) = 32/9   numerator_factors={2: 5}  denom_factors={3: 2}
+  curved_mid(r^2=2/3) / flat_inner(r^2=1/4) = 8/3   numerator_factors={2: 3}  denom_factors={3: 1}
+
+======================================================================
+GATE 7: mid-plane surface / central projection check
+======================================================================
+  corner c3: raw=(sqrt(2)/2,sqrt(6)/6,-sqrt(3)/3)  fn=1  projected=[sqrt(2)/2, sqrt(6)/6, -sqrt(3)/3]
+    matches c3-target ([sqrt(2)/2, sqrt(6)/6, -sqrt(3)/3]): True
+    fn at corner = 1 exactly: True
+  corner c5: raw=(-sqrt(2)/2,sqrt(6)/6,-sqrt(3)/3)  fn=1  projected=[-sqrt(2)/2, sqrt(6)/6, -sqrt(3)/3]
+    matches c5-target ([-sqrt(2)/2, sqrt(6)/6, -sqrt(3)/3]): True
+    fn at corner = 1 exactly: True
+  corner c6: raw=(0,-sqrt(6)/3,-sqrt(3)/3)  fn=1  projected=[0, -sqrt(6)/3, -sqrt(3)/3]
+    matches c6-target ([0, -sqrt(6)/3, -sqrt(3)/3]): True
+    fn at corner = 1 exactly: True
+
+======================================================================
+SUMMARY
+======================================================================
+G1 sphere membership: PASS
+G2 e7 dot products: PASS
+G3 two-circle structure: see detail above (radii/equilateral checks)
+G4 chain/tiling: see detail above
+G5 coincidence census: see table above
+G6 projection collapse: see ratios above
+G7 mid-plane surface: see detail above

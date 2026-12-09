@@ -1,0 +1,44 @@
+==========================================================================
+WHAT THE HANDSHAKE PAYS FOR H_2
+==========================================================================
+[G1 search] dual-face sets closing every edge to 2: 8
+[G1] set used: [(1, 2, 4), (1, 3, 6), (1, 5, 7), (2, 3, 7), (2, 5, 6), (3, 4, 5), (4, 6, 7)]
+
+[setup] |GL(3,2)| = 168
+
+--------------------------------------------------------------------------
+GATE G2 (search): which elements of GL(3,2) preserve each object?
+--------------------------------------------------------------------------
+A single Fano
+    cells by dim: [7, 21, 7]   F2 Betti: [1, 8, 0]
+    stabiliser order: 168
+    element order distribution: {1: 1, 2: 21, 3: 56, 4: 42, 7: 48}
+    elements of 2-power order > 1: 63
+
+B handshake
+    cells by dim: [7, 21, 14]   F2 Betti: [1, 2, 1]
+    stabiliser order: 21
+    element order distribution: {1: 1, 3: 14, 7: 6}
+    elements of 2-power order > 1: 0
+
+--------------------------------------------------------------------------
+GATE G3 (search): nilpotency index of N = g - id, per chain group
+--------------------------------------------------------------------------
+A single Fano
+    representative g of order 2
+    degree 0: dim   7   nilpotency index of N = 2
+    degree 1: dim  21   nilpotency index of N = 2
+    degree 2: dim   7   nilpotency index of N = 2
+    => flag exists, filtration length = 2
+
+B handshake
+    no element of 2-power order > 1 in the stabiliser
+    => N = g - id is never nilpotent => NO FLAG, no filtration,
+       the nilpotent-flag spectral sequence does not run here
+
+--------------------------------------------------------------------------
+LEDGER
+--------------------------------------------------------------------------
+object                    stabiliser  2-power elts   b_2   flag machine
+A single Fano                    168            63     0   runs
+B handshake                       21             0     1   does not run

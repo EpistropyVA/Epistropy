@@ -1,0 +1,59 @@
+interp: fit pts 86, check pts 24, all match: True, deg of z^OFF*g = 48
+g(z) = Qt(z) / z^6   (z^36 cancelled)
+Qt degree 12 ; coeffs high->low: [-576, 0, 47232, 0, -1215936, 0, 9416448, 0, -1215936, 0, 47232, 0, -576]
+leading -576 ; trailing -576
+factor_list: (-576, [(z**2 - 4*z + 1, 1), (z**2 + 4*z + 1, 1), (z**2 - 6*z + 1, 2), (z**2 + 6*z + 1, 2)])
+--- factor table: factor | mult | deg | reciprocal | w-form | root | dim ker B^j j=1..5 ---
+z**2 - 4*z + 1 | 1 | 2 | yes | w - 4 | sqrt(3) + 2 | [6, 7, 7, 7, 7]
+z**2 + 4*z + 1 | 1 | 2 | yes | w + 4 | -2 + sqrt(3) | [6, 7, 7, 7, 7]
+z**2 - 6*z + 1 | 2 | 2 | yes | w - 6 | 2*sqrt(2) + 3 | [6, 8, 10, 10, 10]
+z**2 + 6*z + 1 | 2 | 2 | yes | w + 6 | -3 + 2*sqrt(2) | [6, 8, 10, 10, 10]
+--- calibration points ---
+z=3+2sqrt2 : [6, 8, 10, 10, 10] ; Qt(z)=0
+z=-(3+2sqrt2) : [6, 8, 10, 10, 10] ; Qt(z)=0
+z=2 : [6, 6, 6, 6, 6] ; Qt(z)=318112704
+z=1+sqrt2 : [6, 6, 6, 6, 6] ; Qt(z)=252887040*sqrt(2) + 357654528
+z=1 : [6, 6, 6, 6, 6] ; Qt(z)=7077888
+mod 7: Qt = -2*z**12 + 3*z**10 - z**8 - z**6 - z**4 + 3*z**2 - 2 ; roots in mu3={1,2,4}: [2, 4] (count 2)
+upstream 7,3: diagonal idx [0, 13, 26], in zidx [13, 26] (count 2) -> CONSISTENT
+elapsed 14.6s
+
+=== ROUND 2: symmetry lines (x=-3) ===
+P6 PASS | P7 PASS | control(c)==(a) PASS | Qt(1) a,c,b = [7077888, 7077888, 7077888], body=7077888 (Qt(1)=Laurent g(1)) -> agree: True
+## a
+=== line e=(1, 1, 0) (H(z)=sum_R T(R) z^(R.e)), OFF=28 ===
+interp: fit pts 58, check pts 20, all match: True, deg of z^OFF*g = 32
+g(z) = Qt(z) / z^4   (z^24 cancelled)
+Qt degree 8 ; coeffs high->low: [1792, 51200, -388096, -1689600, 11127296, -1689600, -388096, 51200, 1792]
+leading 1792 ; trailing 1792 ; Qt(1)=7077888
+factor_list: (256, [(z**2 - 6*z + 1, 1), (z**2 + 6*z + 1, 1), (z**2 + 34*z + 1, 1), (7*z**2 - 38*z + 7, 1)])
+--- factor table: factor | mult | deg | reciprocal | w-form | root | dim ker B^j j=1..5 ---
+z**2 - 6*z + 1 | 1 | 2 | yes | w - 6 | 2*sqrt(2) + 3 | [6, 7, 8, 8, 8]
+z**2 + 6*z + 1 | 1 | 2 | yes | w + 6 | -3 + 2*sqrt(2) | [6, 7, 8, 8, 8]
+z**2 + 34*z + 1 | 1 | 2 | yes | w + 34 | -17 + 12*sqrt(2) | [6, 7, 7, 7, 7]
+7*z**2 - 38*z + 7 | 1 | 2 | yes | 7*w - 38 | 2*sqrt(78)/7 + 19/7 | [6, 7, 7, 7, 7]
+elapsed 4.8s
+## c
+=== line e=(1, 0, 1) (H(z)=sum_R T(R) z^(R.e)), OFF=28 ===
+interp: fit pts 58, check pts 20, all match: True, deg of z^OFF*g = 32
+g(z) = Qt(z) / z^4   (z^24 cancelled)
+Qt degree 8 ; coeffs high->low: [1792, 51200, -388096, -1689600, 11127296, -1689600, -388096, 51200, 1792]
+leading 1792 ; trailing 1792 ; Qt(1)=7077888
+factor_list: (256, [(z**2 - 6*z + 1, 1), (z**2 + 6*z + 1, 1), (z**2 + 34*z + 1, 1), (7*z**2 - 38*z + 7, 1)])
+--- factor table: factor | mult | deg | reciprocal | w-form | root | dim ker B^j j=1..5 ---
+z**2 - 6*z + 1 | 1 | 2 | yes | w - 6 | 2*sqrt(2) + 3 | [6, 7, 8, 8, 8]
+z**2 + 6*z + 1 | 1 | 2 | yes | w + 6 | -3 + 2*sqrt(2) | [6, 7, 8, 8, 8]
+z**2 + 34*z + 1 | 1 | 2 | yes | w + 34 | -17 + 12*sqrt(2) | [6, 7, 7, 7, 7]
+7*z**2 - 38*z + 7 | 1 | 2 | yes | 7*w - 38 | 2*sqrt(78)/7 + 19/7 | [6, 7, 7, 7, 7]
+elapsed 0.8s
+## b
+=== line e=(1, 0, 0) (H(z)=sum_R T(R) z^(R.e)), OFF=14 ===
+interp: fit pts 30, check pts 20, all match: True, deg of z^OFF*g = 16
+g(z) = Qt(z) / z^2   (z^12 cancelled)
+Qt degree 4 ; coeffs high->low: [65536, -1638400, 10223616, -1638400, 65536]
+leading 65536 ; trailing 65536 ; Qt(1)=7077888
+factor_list: (65536, [(z**2 - 14*z + 1, 1), (z**2 - 11*z + 1, 1)])
+--- factor table: factor | mult | deg | reciprocal | w-form | root | dim ker B^j j=1..5 ---
+z**2 - 14*z + 1 | 1 | 2 | yes | w - 14 | 4*sqrt(3) + 7 | [6, 7, 7, 7, 7]
+z**2 - 11*z + 1 | 1 | 2 | yes | w - 11 | 3*sqrt(13)/2 + 11/2 | [6, 7, 7, 7, 7]
+elapsed 0.9s

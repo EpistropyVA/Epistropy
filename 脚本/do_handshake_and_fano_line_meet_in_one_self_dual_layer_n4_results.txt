@@ -1,0 +1,10 @@
+P1 lines of PG(3,2): 35 (expect 35)
+P2 affine lines (S0 pairs of the cube) / lines at infinity (Fano): 28 / 7 (expect 28/7)
+P3 wedge pairing violations under AGL(3,2): 0
+P3 arm: dot product on Plücker coords, violations under AGL(3,2): 417024 (expect > 0)
+P3 wedge pairing violations under 300 random GL(4,2): 0
+P4 ℓ∧ℓ'=0 ⟺ lines meet (35x35): True | no line is orthogonal to all: True
+P5 handshake {000,111} meets Fano lines at infinity: [['e1', 'e6', 'e7'], ['e2', 'e5', 'e7'], ['e3', 'e4', 'e7']] (expect exactly the 3 star lines through e7)
+    cube edge {000,e1} meets: [['e1', 'e2', 'e3'], ['e1', 'e4', 'e5'], ['e1', 'e6', 'e7']]
+P6 cube group orbit of vertex 000: 8 | distinct pairing profiles over the 8 vertices: 1
+    => pairing distinguishes corners: False (Turn-18 prediction said: yes)

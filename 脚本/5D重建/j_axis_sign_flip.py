@@ -4,7 +4,7 @@
 # Compare two coupling matrix definitions on the same 22-orbit BCC graph.
 # Identify the 3 eigenvector directions that flip sign between:
 #   C_F (Frobenius norm)  signature 13+/9-
-#   C_E (Edge count)      signature 10+/1⁰/11-
+#   C_E (Edge count)      signature 12+/0⁰/10-
 # These flipping directions are candidates for the "j-axis".
 
 import itertools

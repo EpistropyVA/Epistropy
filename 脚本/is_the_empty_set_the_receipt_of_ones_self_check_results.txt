@@ -1,0 +1,12 @@
+L1 Cone(id_X) χ=0 且无环（5 对象 × 2 系数）：True · χ̃ = {'∅': -1.0, 'pt': 0.0, 'S⁰': 1.0, 'D¹': 0.0, 'S¹': -1.0}
+   L1: HIT
+L2 rank δ {'∅': 0, 'pt': 1, 'S⁰': 1, 'D¹': 1} · dim ker δ {'∅': 0, 'pt': 0, 'S⁰': 1, 'D¹': 0} · coker δ（= H̃₋₁）{'∅': 1, 'pt': 0, 'S⁰': 0, 'D¹': 0}
+   L2: HIT
+L3 N²=2N·Δ²=2Δ·NΔ=0（ℤ,𝔽₂,𝔽₃,ℤ/4,ℤ/8,𝔽₅）True · ℚ 劈分 True · 𝔽₃ 劈分 True · 𝔽₂ N=Δ 且 N²=0 True · 幂零次数 ℤ/4 3 ℤ/8 4 · ℤ 上 N^m=2^(m−1)N True · ℤ 上 N 幂等？False
+   L3: HIT
+   L3 证伪臂「N 在 ℤ 上幂等」（预期 MISS）: MISS
+L4 ℚ：N/2 像 {(Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 1))} · 幂等 True · 𝔽₂：N 像 {(1, 1, 1, 0)} · N²=0 True · 对偶等变 True
+   L4: HIT
+L5 周期消解正合 True · ε(N) = 2 · ε(Δ) = 0 · 1/ε(N) = 1/2 · 体心坐标 1/2 · h₁（R2 读数）= 1/2
+   L5: HIT
+—— 汇总：L1 HIT · L2 HIT · L3 HIT · L3 证伪臂「N 在 ℤ 上幂等」（预期 MISS） MISS · L4 HIT · L5 HIT

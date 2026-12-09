@@ -1,0 +1,83 @@
+============================================================================
+char2_family_ledger_sphere.py -- run the ledger across q = 2,4,8
+============================================================================
+
+[G1] point set of P^n(F_q), q even
+q    e    n    |P^n(Fq)|    odd?     power of 2?    G1
+2    1    1    3            yes      no             ok
+2    1    2    7            yes      no             ok
+2    1    3    15           yes      no             ok
+2    1    4    31           yes      no             ok
+4    2    1    5            yes      no             ok
+4    2    2    21           yes      no             ok
+4    2    3    85           yes      no             ok
+4    2    4    341          yes      no             ok
+8    3    1    9            yes      no             ok
+8    3    2    73           yes      no             ok
+8    3    3    585          yes      no             ok
+8    3    4    4681         yes      no             ok
+     point set is always odd -> no S^0 address book on POINTS -> PASS
+
+[G2] homogeneous coordinate space F_q^{n+1}
+q    e    n    q^(n+1)        = 2^?          flag index G2
+2    1    1    4              2^2            2          ok
+2    1    2    8              2^3            2          ok
+2    1    3    16             2^4            2          ok
+4    2    1    16             2^4            2          ok
+4    2    2    64             2^6            2          ok
+4    2    3    256            2^8            2          ok
+8    3    1    64             2^6            2          ok
+8    3    2    512            2^9            2          ok
+8    3    3    4096           2^12           2          ok
+     coordinate space is a power of 2, elementwise index 2 -> PASS
+
+[G3] Singer cycle: order = |P^n(F_q)|, and can S^0 read it?
+     GL(3,2) element orders: {1: 1, 2: 21, 3: 56, 4: 42, 7: 48}
+     order 1   count 1    nilpotent yes   expected yes   ok  im=[7, 0]
+     order 2   count 21   nilpotent yes   expected yes   ok  im=[7, 2, 0]
+     order 3   count 56   nilpotent no    expected no    ok  im=[7, 4, 4, 4]
+     order 4   count 42   nilpotent yes   expected yes   ok  im=[7, 4, 2, 1, 0]
+     order 7   count 48   nilpotent no    expected no    ok  im=[7, 6, 6, 6]
+     Singer cycle = the order-7 class: |P^2(F2)| = 7, odd,
+     no flag, S^0-blind -> PASS
+
+[G4] value domain vs operator depth -- where do they coincide?
+k      min ord for k    max k for that ord coincide   G4
+1      1                1                  yes        ok
+2      2                2                  yes        ok
+3      4                4                  no         ok
+4      4                4                  yes        ok
+5      8                8                  no         ok
+6      8                8                  no         ok
+7      8                8                  no         ok
+8      8                8                  yes        ok
+9      16               16                 no         ok
+12     16               16                 no         ok
+16     16               16                 yes        ok
+17     32               32                 no         ok
+32     32               32                 yes        ok
+     coincide exactly at k = 2^m -> PASS
+
+[G5] ledger sphere across the char-2 family
+q    e    n    a=n+1    S^0 count e*a  ledger sphere    note
+2    1    1    2        2              S^1              matches S^{a-1}
+2    1    2    3        3              S^2              matches S^{a-1}
+2    1    3    4        4              S^3              matches S^{a-1}
+4    2    1    2        4              S^3              e enters, NOT S^{a-1}
+4    2    2    3        6              S^5              e enters, NOT S^{a-1}
+4    2    3    4        8              S^7              e enters, NOT S^{a-1}
+8    3    1    2        6              S^5              e enters, NOT S^{a-1}
+8    3    2    3        9              S^8              e enters, NOT S^{a-1}
+8    3    3    4        12             S^11             e enters, NOT S^{a-1}
+     => 'ledger sphere = S^{a-1}' is the e = 1 special case.
+        general form: S^{e*a - 1}, built on the COORDINATE space,
+        never on the point set (G1: that one is odd).
+
+============================================================================
+READING (scope: char 2, n<=4)
+  two axes, not one: a = n+1 counts POSITIONS (q-independent),
+  e = log2 q counts VALUES PER POSITION (n-independent).
+  ledger sphere dimension = e*a - 1, the product of the two axes.
+  the multiplicative side (Singer, order |P^n|) is always odd in
+  char 2 and therefore permanently outside S^0's reach.
+============================================================================

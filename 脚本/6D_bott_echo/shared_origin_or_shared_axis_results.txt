@@ -1,0 +1,34 @@
+﻿  [PASS] liveness: normal basis is a basis, e7 = 1 has label 111
+  [PASS] liveness: T has 14 faces, every edge of K7 in exactly 2
+  [PASS] check: e7 of copy b sits on sigma = -(1-2b)
+  [PASS] S2 A and B agree on every label of weight != 2 (identical by construction of loc_B; recorded, not evidence)
+  [PASS] S3 every copy in B has exactly the six inner-product blocks of W² §4.5a and the F2-dot sign rule -- failing copies []
+  [PASS] control: realization A does not match the W² block table -- A midpoint-midpoint cosines [-1/3]
+
+  --- 8 W² (Fano faces only) ---
+  [MEASURED] B / W²: V, E, F, chi, face multiplicities, face-edge multiplicities -- V=14 E=72 F=32 chi=-26 face mult {1: 8, 2: 24} edge mult {1: 48, 2: 24}
+  [MEASURED] B / W²: Betti numbers of the union 2-complex (F2) -- b0=1 b1=28 b2=1
+  [MEASURED] B / W²: faces with odd multiplicity (boundary of the 8-block 3-chain) -- 8
+  [PASS] S1 B reproduces §1.6: V=14 E=72 F=32 chi=-26, face-edge mult {1:48, 2:24}
+  [PASS] S1 8 singly-owned faces, all with label set {110,101,011}; shared faces only between sign vectors at distance 2 -- distance histogram of sharing pairs {2: 24}
+  [PASS] control: closure test returns 'not closed' on 8 W² in B
+  [MEASURED] A / W²: V, E, F, chi, face multiplicities, face-edge multiplicities -- V=8 E=28 F=56 chi=36 face mult {1: 56} edge mult {6: 28}
+  [MEASURED] A / W²: Betti numbers of the union 2-complex (F2) -- b0=1 b1=0 b2=35
+  [MEASURED] A / W²: faces with odd multiplicity (boundary of the 8-block 3-chain) -- 56
+
+  --- 8 handshake tori T = Fano ∪ twin ---
+  [MEASURED] A / T: V, E, F, chi, face multiplicities, face-edge multiplicities -- V=8 E=28 F=56 chi=36 face mult {2: 56} edge mult {6: 28}
+  [MEASURED] A / T: Betti numbers of the union 2-complex (F2) -- b0=1 b1=0 b2=35
+  [MEASURED] A / T: faces with odd multiplicity (boundary of the 8-block 3-chain) -- 0
+  [PASS] control: closure test returns 'closed' on 8 T in A (known)
+  [MEASURED] B / T: V, E, F, chi, face multiplicities, face-edge multiplicities -- V=14 E=72 F=88 chi=30 face mult {1: 64, 2: 24} edge mult {3: 48, 4: 12, 6: 12}
+  [MEASURED] B / T: Betti numbers of the union 2-complex (F2) -- b0=1 b1=0 b2=29
+  [MEASURED] B / T: faces with odd multiplicity (boundary of the 8-block 3-chain) -- 64
+  [MEASURED] S5 closure of the 8 T in B (no prior) -- NOT closed
+  [MEASURED] S5 B / T: shared faces that are twin faces -- 0 (the 24 shared faces of B / T vs the 24 of B / W²: same set)
+  [MEASURED] S4 A: hub of copy -sigma at copy sigma's 000 / link == hole / vertex sets disjoint -- True / 8/8 / 0/8
+  [PASS] S4 A: hub-link == hole 8/8 (re-derivation of W5)
+  [MEASURED] S4 B: hub of copy -sigma at copy sigma's 000 / link == hole / vertex sets disjoint -- True / 0/8 / 8/8
+  [PASS] S4 B: hub sits at the hole centre 8/8, hub-link ≠ hole and on a disjoint vertex set 8/8
+
+  PASS: 12 | FAIL: 0 | total verdicts: 12 | MEASURED (no prediction): 16

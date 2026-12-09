@@ -3,6 +3,29 @@
 #
 # Verifies the RH geometric proof skeleton in the discrete d-cascade framework.
 #
+# =========================================================================
+# THIS SCRIPT IS NOT A VERIFICATION. ITS OUTPUT CARRIES NO EVIDENTIAL WEIGHT.
+#
+# All three computational steps are tautologies: no input can make it print
+# FAIL.
+#
+#   Step 2:  critical_height = Fraction(1, 2)
+#            is_fixed_point  = (critical_height == Fraction(1, 2))
+#            -> assigns 1/2, then tests whether 1/2 equals 1/2.
+#            The other two branches set is_fixed_point = True outright.
+#   Step 1:  possible_heights is fixed to 0 or 1 by the if/else itself,
+#            then checked against `<= 1`. True by construction.
+#   Step 3:  global heights are CONSTRUCTED as (2i+1)/(2k), then their gaps
+#            are checked to be integer multiples of 1/k -- guaranteed by
+#            that very formula.
+#
+# DIM_DATA is copied from vertex_promotion_census_16D.py, so no independent
+# data is read either.
+#
+# Retained unmodified below as a record. Supporting the h=1/2 claim requires
+# a test whose PASS/FAIL depends on data the test does not itself choose.
+# =========================================================================
+#
 # CLAIM: In a discrete d-cascade (boundary operator cascade), all Morse critical
 # points lie at height h=1/2 in each cobordism. This is the geometric equivalent
 # of the Riemann Hypothesis.

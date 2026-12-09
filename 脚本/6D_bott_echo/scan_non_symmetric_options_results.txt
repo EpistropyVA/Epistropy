@@ -1,0 +1,56 @@
+================================================================================
+ SCAN 1: WITHOUT CUBE FACES (ORIGINAL)
+================================================================================
+Base complex (with_cube_faces=False):
+  Simplices: V=16, E=71, T=90, Tet=0
+  F3-Betti:  beta = (1, 0, 34, 0)
+  K-Closure   | Simplices: V=17, E=87 , T=161, Tet=90  | beta = (1, 0, 0, 0)
+  Exclude v0  | Simplices: V=17, E=86 , T=152, Tet=71  | beta = (1, 0, 11, 0)
+  Exclude v1  | Simplices: V=17, E=86 , T=152, Tet=73  | beta = (1, 0, 9, 0)
+  Exclude v2  | Simplices: V=17, E=86 , T=152, Tet=73  | beta = (1, 0, 9, 0)
+  Exclude v3  | Simplices: V=17, E=86 , T=152, Tet=73  | beta = (1, 0, 9, 0)
+  Exclude v4  | Simplices: V=17, E=86 , T=152, Tet=72  | beta = (1, 0, 10, 0)
+  Exclude v5  | Simplices: V=17, E=86 , T=151, Tet=69  | beta = (1, 0, 12, 0)
+  Exclude v6  | Simplices: V=17, E=86 , T=151, Tet=69  | beta = (1, 0, 12, 0)
+  Exclude v7  | Simplices: V=17, E=86 , T=155, Tet=81  | beta = (1, 0, 4, 0)
+  Exclude v8  | Simplices: V=17, E=86 , T=153, Tet=78  | beta = (1, 0, 5, 0)
+  Exclude v9  | Simplices: V=17, E=86 , T=153, Tet=76  | beta = (1, 0, 7, 0)
+  Exclude v10 | Simplices: V=17, E=86 , T=154, Tet=78  | beta = (1, 0, 6, 0)
+  Exclude v11 | Simplices: V=17, E=86 , T=153, Tet=75  | beta = (1, 0, 8, 0)
+  Exclude v12 | Simplices: V=17, E=86 , T=151, Tet=70  | beta = (1, 0, 11, 0)
+  Exclude v13 | Simplices: V=17, E=86 , T=150, Tet=67  | beta = (1, 0, 13, 0)
+  Exclude v14 | Simplices: V=17, E=86 , T=152, Tet=74  | beta = (1, 0, 8, 0)
+  Exclude v15 | Simplices: V=17, E=86 , T=151, Tet=71  | beta = (1, 0, 10, 0)
+------------------------------------------------------------
+Candidates with minimal beta_2 (4):
+  Exclude v7  | beta = (1, 0, 4, 0) | Tet = 81
+
+
+================================================================================
+ SCAN 2: WITH CUBE FACES
+================================================================================
+Base complex (with_cube_faces=True):
+  Simplices: V=16, E=77, T=116, Tet=28
+  F3-Betti:  beta = (1, 0, 27, 1)
+  K-Closure   | Simplices: V=17, E=93 , T=193, Tet=144 | beta = (1, 0, 0, 28)
+  Exclude v0  | Simplices: V=17, E=92 , T=181, Tet=111 | beta = (1, 0, 7, 13)
+  Exclude v1  | Simplices: V=17, E=92 , T=183, Tet=121 | beta = (1, 0, 6, 20)
+  Exclude v2  | Simplices: V=17, E=92 , T=183, Tet=121 | beta = (1, 0, 6, 20)
+  Exclude v3  | Simplices: V=17, E=92 , T=183, Tet=121 | beta = (1, 0, 7, 21)
+  Exclude v4  | Simplices: V=17, E=92 , T=183, Tet=120 | beta = (1, 0, 6, 19)
+  Exclude v5  | Simplices: V=17, E=92 , T=182, Tet=116 | beta = (1, 0, 9, 19)
+  Exclude v6  | Simplices: V=17, E=92 , T=182, Tet=116 | beta = (1, 0, 9, 19)
+  Exclude v7  | Simplices: V=17, E=92 , T=184, Tet=123 | beta = (1, 0, 2, 17)
+  Exclude v8  | Simplices: V=17, E=92 , T=185, Tet=132 | beta = (1, 0, 5, 28)
+  Exclude v9  | Simplices: V=17, E=92 , T=185, Tet=130 | beta = (1, 0, 7, 28)
+  Exclude v10 | Simplices: V=17, E=92 , T=186, Tet=132 | beta = (1, 0, 6, 28)
+  Exclude v11 | Simplices: V=17, E=92 , T=185, Tet=129 | beta = (1, 0, 8, 28)
+  Exclude v12 | Simplices: V=17, E=92 , T=183, Tet=124 | beta = (1, 0, 11, 28)
+  Exclude v13 | Simplices: V=17, E=92 , T=182, Tet=115 | beta = (1, 0, 8, 17)
+  Exclude v14 | Simplices: V=17, E=92 , T=184, Tet=126 | beta = (1, 0, 6, 24)
+  Exclude v15 | Simplices: V=17, E=92 , T=183, Tet=119 | beta = (1, 0, 5, 17)
+------------------------------------------------------------
+Candidates with minimal beta_2 (2):
+  Exclude v7  | beta = (1, 0, 2, 17) | Tet = 123
+
+

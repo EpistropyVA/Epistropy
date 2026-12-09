@@ -1,0 +1,77 @@
+[F_4] addition is XOR on 2 bits; multiplication via w^2 = w+1
+[F_4] check field axioms: every nonzero element invertible: True
+[F_4] distributive on all triples: True
+
+[A] 账本球 = S^{ea-1},  e = log2 q,  a = n+1
+    q    e    n    a      |P^n(F_q)|     coord space size sphere  
+    2    1    1    2      3              4                S^1
+    2    1    2    3      7              8                S^2
+    2    1    3    4      15             16               S^3
+    4    2    1    2      5              16               S^3
+    4    2    2    3      21             64               S^5
+    4    2    3    4      85             256              S^7
+    8    3    1    2      9              64               S^5
+    8    3    2    3      73             512              S^8
+    8    3    3    4      585            4096             S^11
+    coordinate-space size = q^a = 2^{ea} for every row => the sphere
+    index ea-1 is consistent with the coordinate space, at q = 4 as at 2.
+
+[A] cell decomposition of P^n(F_4) by leading-coordinate position
+    n=1  |P^n(F_4)| = 5     cell sizes [4, 1]               predicted [4, 1]               match True
+        every projective point has exactly q-1 = 3 vectors over it: True
+        flag layer i has q^{i-1}(q-1) vectors, cell has q^{i-1}: True
+        |P^n(F_4)| odd (multiplicative ledger blind): True
+    n=2  |P^n(F_4)| = 21    cell sizes [16, 4, 1]           predicted [16, 4, 1]           match True
+        every projective point has exactly q-1 = 3 vectors over it: True
+        flag layer i has q^{i-1}(q-1) vectors, cell has q^{i-1}: True
+        |P^n(F_4)| odd (multiplicative ledger blind): True
+    n=3  |P^n(F_4)| = 85    cell sizes [64, 16, 4, 1]       predicted [64, 16, 4, 1]       match True
+        every projective point has exactly q-1 = 3 vectors over it: True
+        flag layer i has q^{i-1}(q-1) vectors, cell has q^{i-1}: True
+        |P^n(F_4)| odd (multiplicative ledger blind): True
+    => the q=2 literal bijection extends to q=4 as a literal cell
+       partition by leading position, with the (q-1)=3 fibres exactly the
+       multiplicative ledger being divided out. The open item is closed
+       for q=4 at n<=3.
+    CAUTION: what is verified is the CELL/FLAG correspondence and the
+       fibre count, i.e. the same statement the doc makes at q=2. It is
+       NOT a verification that S^{ea-1} carries any further framework
+       reading at q=4; that is a separate claim.
+
+[B] membership test for 56 in the three-column ledger
+    column 位账 a = n+1: small integers, a = 56 would need n = 55.
+    column 值账 e = log2 q: e = 56 would need q = 2^56.
+    column 乘法账 = Singer order = |P^n(F_q)| = sum q^i:
+       values under 200: [3, 5, 7, 9, 15, 17, 21, 31, 63, 73, 85, 127]
+       any equal to 56? no
+    parity argument (doc: |P^n(F_q)| odd in char 2, zero exceptions for
+       q in {2,4,8}, n<=4): 56 is even, so it cannot be a Singer order.
+    cell sizes are powers of q: 56 is not a power of 2 or 4.
+    => 56 is not in ANY column of this ledger.
+
+[B] so the worry about 'two ledgers coinciding exactly' does not arise
+    here: the two ledgers do not overlap, 56 simply never entered this
+    one. The four 56s seen this session are counts in other structures.
+    What WOULD need a conversion is two quantities inside the SAME ledger
+    landing on one value; that has not happened.
+[B] one thing the 56 spreads DO have, by theorem not by search:
+    GL(4,2) = A_8, and 56 = C(8,3). Stab(spread) has order 20160/56 = 360,
+    and the stabiliser of a 3-subset in A_8 has order 3! x 5! / 2 = 360.
+    Equal orders; the identification of the two A_8-sets is standard.
+    The other three 56s carry GL(3,2) (order 168), a different group.
+    No homomorphism has been exhibited, so: registered, not welded.
+
+[C] meeting vs skew, tested as a statement about the span
+    over all 595 line pairs: (meet) <=> (span is 3-dimensional): True
+    => skew lines are exactly those that span the whole of F_2^4.
+       Two lines meet iff they lie in a common plane. The conjecture that
+       skewness is 'the plane pinning things down' is confirmed in this
+       form: meeting IS coplanarity.
+    planes of PG(3,2): 15, each with 7 points
+    planes through a fixed line: 3
+    lines lying in one of those planes (excluding L itself): 18
+    lines meeting L: 18   -- identical set? True
+    => 18 = 3 planes x 6 lines each. Not '4 lines close a plane':
+       a plane of PG(3,2) contains 7 lines, and 2 intersecting lines
+       already span it. The 3 here is the number of planes through a
+       line, which is [2 choose 1]_2 = q+1 = 3.

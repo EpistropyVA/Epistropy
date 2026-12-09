@@ -1,0 +1,9 @@
+m=2: minimal masks 1 (sizes {3: 1}); 3/4-circuits 1; C1 equal: PASS
+   every mask contains a 3/4-circuit: True
+m=3: minimal masks 14 (sizes {3: 7, 4: 7}); 3/4-circuits 14; C1 equal: PASS
+   every mask contains a 3/4-circuit: True
+   C2 size-4 masks == 7 frames of PG(2,2): PASS (7 frames)
+m=4: minimal masks 140 (sizes {3: 35, 4: 105}); 3/4-circuits 140; C1 equal: PASS
+   every mask contains a 3/4-circuit: True
+   C3 frame is a 5-circuit and not a mask: PASS
+all held: True

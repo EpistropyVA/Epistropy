@@ -1,0 +1,47 @@
+=== (Z/4)^3, 64 points: every reading of `记` (deck map D x line rule L) ===
+D=x+1*1    L=a+b+O=0      lifts_deck=True  invol=False #pairs= 64 max axes on one origin=  8 | cube 4 pairs are D-pairs=False common valid origin=-
+D=x+1*1    L=O=a+b        lifts_deck=True  invol=False #pairs= 64 max axes on one origin=  8 | cube 4 pairs are D-pairs=False common valid origin=-
+D=x+1*1    L=a+b=2O(mid)  lifts_deck=True  invol=False #pairs= 64 max axes on one origin=  0 | cube 4 pairs are D-pairs=False common valid origin=-
+D=x+2*1    L=a+b+O=0      lifts_deck=False invol=True  #pairs= 32 max axes on one origin=  4 | cube 4 pairs are D-pairs=False common valid origin=-
+D=x+2*1    L=O=a+b        lifts_deck=False invol=True  #pairs= 32 max axes on one origin=  4 | cube 4 pairs are D-pairs=False common valid origin=-
+D=x+2*1    L=a+b=2O(mid)  lifts_deck=False invol=True  #pairs= 32 max axes on one origin=  4 | cube 4 pairs are D-pairs=False common valid origin=-
+D=x+3*1    L=a+b+O=0      lifts_deck=True  invol=False #pairs= 64 max axes on one origin=  8 | cube 4 pairs are D-pairs=False common valid origin=-
+D=x+3*1    L=O=a+b        lifts_deck=True  invol=False #pairs= 64 max axes on one origin=  8 | cube 4 pairs are D-pairs=False common valid origin=-
+D=x+3*1    L=a+b=2O(mid)  lifts_deck=True  invol=False #pairs= 64 max axes on one origin=  0 | cube 4 pairs are D-pairs=False common valid origin=-
+D=-x       L=a+b+O=0      lifts_deck=False invol=True  #pairs= 28 max axes on one origin= 28 | cube 4 pairs are D-pairs=False common valid origin=-
+D=-x       L=O=a+b        lifts_deck=False invol=True  #pairs= 28 max axes on one origin= 28 | cube 4 pairs are D-pairs=False common valid origin=-
+D=-x       L=a+b=2O(mid)  lifts_deck=False invol=True  #pairs= 28 max axes on one origin= 28 | cube 4 pairs are D-pairs=False common valid origin=-
+D=-x+1*1   L=a+b+O=0      lifts_deck=True  invol=True  #pairs= 32 max axes on one origin= 31 | cube 4 pairs are D-pairs=True  common valid origin=[(3, 3, 3)]
+D=-x+1*1   L=O=a+b        lifts_deck=True  invol=True  #pairs= 32 max axes on one origin= 31 | cube 4 pairs are D-pairs=True  common valid origin=[]
+D=-x+1*1   L=a+b=2O(mid)  lifts_deck=True  invol=True  #pairs= 32 max axes on one origin=  0 | cube 4 pairs are D-pairs=True  common valid origin=[]
+D=-x+2*1   L=a+b+O=0      lifts_deck=False invol=True  #pairs= 28 max axes on one origin= 27 | cube 4 pairs are D-pairs=False common valid origin=-
+D=-x+2*1   L=O=a+b        lifts_deck=False invol=True  #pairs= 28 max axes on one origin= 27 | cube 4 pairs are D-pairs=False common valid origin=-
+D=-x+2*1   L=a+b=2O(mid)  lifts_deck=False invol=True  #pairs= 28 max axes on one origin= 28 | cube 4 pairs are D-pairs=False common valid origin=-
+D=-x+3*1   L=a+b+O=0      lifts_deck=True  invol=True  #pairs= 32 max axes on one origin= 31 | cube 4 pairs are D-pairs=False common valid origin=-
+D=-x+3*1   L=O=a+b        lifts_deck=True  invol=True  #pairs= 32 max axes on one origin= 31 | cube 4 pairs are D-pairs=False common valid origin=-
+D=-x+3*1   L=a+b=2O(mid)  lifts_deck=True  invol=True  #pairs= 32 max axes on one origin=  0 | cube 4 pairs are D-pairs=False common valid origin=-
+
+mod-2 reduction of origin 333 = (1, 1, 1) ; 333 = -1 = f(1) = f^2(0) in Z/4: True
+
+=== D3* = Z^3 u (Z^3 + 1/2*1), window coords in [-2, 3] step 1/2 ===
+L=a+b+O=0      origins of 4 cube deck pairs (complement deck x -> 1-x): [('-1', '-1', '-1'), ('-1', '-1', '-1'), ('-1', '-1', '-1'), ('-1', '-1', '-1')] | in D3*: [True, True, True, True] | not an end: [True, True, True, True] | common: True
+L=O=a+b        origins of 4 cube deck pairs (complement deck x -> 1-x): [('1', '1', '1'), ('1', '1', '1'), ('1', '1', '1'), ('1', '1', '1')] | in D3*: [True, True, True, True] | not an end: [False, True, True, True] | common: True
+L=a+b=2O(mid)  origins of 4 cube deck pairs (complement deck x -> 1-x): [('1/2', '1/2', '1/2'), ('1/2', '1/2', '1/2'), ('1/2', '1/2', '1/2'), ('1/2', '1/2', '1/2')] | in D3*: [True, True, True, True] | not an end: [True, True, True, True] | common: True
+s=1/2*1: 2s = ('1', '1', '1') ; weight(2s)=3 odd => 2s not in D3 (checkerboard), class of e_i
+order of s in D3*/Z^3: 2 ; in D3*/2Z^3: 2s=(1,1,1) not in 2Z^3 => order 4 (non-split over the e7 bit)
+
+=== F8 = F2[t]/(t^3+t^2+1): +, *, Frobenius closure ===
+deck pairs {x, x+1}: [(0, 1), (2, 3), (4, 5), (6, 7)]
+line rule a+b+O=0 origins: [1, 1, 1, 1]
+Frobenius on deck pairs: {(0, 1): (0, 1), (2, 3): (4, 5), (4, 5): (6, 7), (6, 7): (2, 3)}
+Frobenius-equivariant origin assignments: 16 ; with O({0,1}) not an end: 0 ; with all 4 valid: 0
+solutions of x^2+x=1 in F8: []
+fixed points of Frobenius in F8: [0, 1]
+
+=== cone: F2^3 u {v} (9 points) ===
+deck pair ('000', '111') common neighbours (path a-O-b): ['v']
+deck pair ('100', '011') common neighbours (path a-O-b): ['v']
+deck pair ('010', '101') common neighbours (path a-O-b): ['v']
+deck pair ('001', '110') common neighbours (path a-O-b): ['v']
+pairs of cube vertices having v as common neighbour: 28 / 28
+|cone vertex set| = 9 ; 9 is a power of 2: False

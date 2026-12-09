@@ -1,0 +1,40 @@
+==========================================================================
+IS THE SIZE-8 ORBIT THE FANO BIEMBEDDING FAMILY
+==========================================================================
+[setup] 120 surfaces, orbit sizes [8, 56, 56], Fano-face counts [7, 1, 4]
+
+--------------------------------------------------------------------------
+GATE G1 (search): which surfaces split into two Steiner triple systems
+--------------------------------------------------------------------------
+  orbit 0 (size  8, f=7): 8 of 8 admit a two-STS split
+  orbit 1 (size 56, f=1): 56 of 56 admit a two-STS split
+  orbit 2 (size 56, f=4): 56 of 56 admit a two-STS split
+
+--------------------------------------------------------------------------
+GATE G2 (search): is one of the two blocks the F2^3 Fano plane itself
+--------------------------------------------------------------------------
+  orbit 0 (size  8): 8 of 8 contain the Fano plane AND have the complementary seven faces forming an STS
+  orbit 1 (size 56): 0 of 56 contain the Fano plane AND have the complementary seven faces forming an STS
+  orbit 2 (size 56): 0 of 56 contain the Fano plane AND have the complementary seven faces forming an STS
+
+--------------------------------------------------------------------------
+GATE G3 (search): stabiliser orders in GL(3,2)
+--------------------------------------------------------------------------
+  orbit 0: size  8, |Stab| =  21, size x |Stab| = 168  (|GL(3,2)| = 168)
+  orbit 1: size 56, |Stab| =   3, size x |Stab| = 168  (|GL(3,2)| = 168)
+  orbit 2: size 56, |Stab| =   3, size x |Stab| = 168  (|GL(3,2)| = 168)
+  literature comparison: the colour-preserving automorphism group of a
+  triangular embedding of K7 is reported as the Frobenius group of order 21
+
+--------------------------------------------------------------------------
+GATE G4 (control, must break): feed the STS test a non-STS block
+--------------------------------------------------------------------------
+  block with a repeated pair accepted by is_sts? False
+  => rejected : the STS test has discriminating power
+
+==========================================================================
+READING
+==========================================================================
+  orbit 0 : size  8, f = 7, two-STS split on 8 of 8
+  orbit 1 : size 56, f = 1, two-STS split on 56 of 56
+  orbit 2 : size 56, f = 4, two-STS split on 56 of 56

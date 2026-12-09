@@ -1,0 +1,54 @@
+P1 closure versus merging
+[PASS] P1a N*D = 0 over Z on every C_n
+[PASS] P1b D == N exactly at (2,2) -- merged cells [(2, 2)]
+
+P2 residual at the joint, C_2, (|H^0|, |H^-1|)
+  Q    trivial  (1, 1)
+  Q    sign     (1, 1)
+  Z    trivial  (2, 1)
+  Z    sign     (1, 2)
+  Z/4  trivial  (2, 2)
+  Z/4  sign     (2, 2)
+  F_3  trivial  (1, 1)
+  F_3  sign     (1, 1)
+  F_2  trivial  (2, 2)
+  F_2  sign     (2, 2)
+[PASS] P2a Q and F_3 vanish
+[PASS] P2b Z alternates and the sign module is the shift
+[PASS] P2c F_2 is constant, trivial and sign read the same
+[PASS] P2d Z/4 is nonzero in both slots
+
+P3 syzygy: (n, p): dim Omega(k), Omega(k) = k?, dim Omega^2(k), Omega^2(k) = k?
+  (2,2): 1 True 1 True
+  (4,2): 3 False 1 True
+  (8,2): 7 False 1 True
+  (3,3): 2 False 1 True
+  (9,3): 8 False 1 True
+  (5,5): 4 False 1 True
+[PASS] P3a dim Omega(k) = n-1
+[PASS] P3b Omega^2(k) = k on every case
+[PASS] P3c Omega(k) = k exactly at (2,2) -- cells [(2, 2)]
+
+P4 weight scan
+  pairs 155; pairs where sum and difference are one point: {None: 0, 3: 0, 2: 155}
+[PASS] P4a distinct over Q and F_3 on every pair
+[PASS] P4b one point over F_2 on every pair
+
+P5 centre among the labels
+[PASS] P5a fixed label exists iff 2 is a unit, then unique -- exceptions []
+[PASS] P5b f is constant mod 2 -- image {(1, 1, 1)}
+[PASS] P5c f of the cube sums to the origin over Z
+
+P6 RP^n, antipodal quotient of the cross-polytope boundary
+  n=2 f=[3, 6, 4] b(F2)=[1, 1, 1] b(Q)=[1, 0, 0] b(F3)=[1, 0, 0]
+  n=3 f=[4, 12, 16, 8] b(F2)=[1, 1, 1, 1] b(Q)=[1, 0, 0, 1] b(F3)=[1, 0, 0, 1]
+  n=4 f=[5, 20, 40, 40, 16] b(F2)=[1, 1, 1, 1, 1] b(Q)=[1, 0, 0, 0, 0] b(F3)=[1, 0, 0, 0, 0]
+  n=5 f=[6, 30, 80, 120, 96, 32] b(F2)=[1, 1, 1, 1, 1, 1] b(Q)=[1, 0, 0, 0, 0, 1] b(F3)=[1, 0, 0, 0, 0, 1]
+[PASS] P6a d^2 = 0 over Z, no 2 = 0 used
+[PASS] P6b b_k(F_2) = 1 for all k
+[PASS] P6c b(Q) = b(F_3) as predicted
+[PASS] P6d F_2 ranks agree, bitmask and galois
+  RP^2 two models: f=[3, 6, 4] and f=[6, 15, 10]; 6-vertex b(F2)=[1, 1, 1] b(Q)=[1, 0, 0] closed=True
+[PASS] P6e same homology, different complex
+
+PASS 19 / 19

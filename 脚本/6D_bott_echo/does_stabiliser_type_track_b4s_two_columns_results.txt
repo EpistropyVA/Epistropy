@@ -1,0 +1,88 @@
+==============================================================================
+Does stabiliser type track B4's two columns?
+==============================================================================
+|Aut_{8,12}(base)| = 6
+admissible build paths: 126
+[PASS] J-5: the doc's own v15 path reproduces the archived 'depth-1 only' reading: expected='depth-1 only' present got=['depth-1 only', 'full chain']
+
+filtration type census: {'depth-1 only': 103, 'full chain': 23}
+
+cross-tabulation  |Stab| x filtration type
+  |Stab| |  depth-1 only |    full chain | total
+       1 |            24 |             0 |    24
+       2 |            63 |            15 |    78
+       6 |            16 |             8 |    24
+
+expected under independence (|Stab| _||_ filtration):
+       1 |          19.6 |           4.4
+       2 |          63.8 |          14.2
+       6 |          19.6 |           4.4
+[ANOMALY -> neither implication holds, but the deviation from independence is large; the association is real but is not the claimed equivalence] J-1: |Stab| and filtration type are independent: expected=max relative deviation from independence got=1.00
+
+distance from 逐维取极值 (greedy) at each step:
+  10D: max-minus-taken census [(5, 126)]
+  11D: max-minus-taken census [(3, 126)]
+[PASS -> consistent with the euler-arm verdict] C: paths that are extremal at BOTH steps (the doc's stated 'max-beta_2' rule): expected=0 expected -- the rule was already judged false got=0
+
+==============================================================================
+PASS: 2 | FAIL: 0 | ANOMALY: 1 | TOTAL: 3
+==============================================================================
+  PASS | J-5: the doc's own v15 path reproduces the archived 'depth-1 only' reading | expected='depth-1 only' present got=['depth-1 only', 'full chain']
+  ANOMALY -> neither implication holds, but the deviation from independence is large; the association is real but is not the claimed equivalence | J-1: |Stab| and filtration type are independent | expected=max relative deviation from independence got=1.00
+  PASS -> consistent with the euler-arm verdict | C: paths that are extremal at BOTH steps (the doc's stated 'max-beta_2' rule) | expected=0 expected -- the rule was already judged false got=0
+
+
+================================================================================
+CAUTION (v504, added after the run)
+================================================================================
+The quantity printed above as "rank d_2" is NOT rank d_2.
+
+The routine that produced it took Z_r from the ORIGINAL complex at every r
+instead of recursing page by page, so what earlier pages had already killed was
+counted again.  The defect was caught by an independent conservation gate:
+sum_r rank d_r must equal (cells - sum betti)/2, and this routine overshot it
+(50 and 56 against a target of 28) -- see
+three_axes_three_boundaries_on_Z3_mod_2_results.txt.
+
+WHAT SURVIVES: the SEPARATION is real.  One computation, 126 inputs, two values
+(9 on the 23 full chains, 13 on the 103 non-chains), no overlap.  Some quantity
+determined by the chain property does take exactly two values here.
+
+WHAT DOES NOT SURVIVE: its NAME.  Do not quote this as rank d_2, and do not
+quote the numbers 9 and 13 as page ranks.
+
+The corrected routine (page-by-page, cross-checked by two arms) lives in
+same_action_more_relations_koszul_n_axes.py.  The 126 complexes have NOT been
+re-run under it.  Until they are, this reading has no name and must not enter
+product/.
+================================================================================
+
+================================================================================
+CORRECTION to the CAUTION above (later session, by reproduction not by reading)
+================================================================================
+The 126 complexes HAVE now been re-run under the corrected page-by-page routine:
+  rerun_126_under_corrected_page_routine.py            d_2 = 0 (x23) / 3 (x103)
+  why_the_old_routine_read_nine.py                     reproduces 9 / 13 exactly
+
+Two things in the CAUTION above are imprecise and must not be quoted as written.
+
+1. "took Z_r from the ORIGINAL complex at every r" -- the two routines use
+   BIT-IDENTICAL Z_r.  The defect is entirely in the TARGET that d Z_r is
+   measured against: the old routine used the raw filtration stage
+   F_{s-r-1}C instead of the page boundary B_r.  At r = 2, s = 2 the index
+   s-r-1 = -1, so the target is the ZERO space and the reading degenerates
+   into dim d Z_r itself.  That single cell (q=1, s=2) supplies the whole of
+   the 9: rank F_{-1}C = 0, rank B_2 = 9, contribution OLD 9, NEW 0.
+
+2. The conservation gate must include r = 0.  Summing only r >= 1 gives 13
+   against a target of 71 and fails on 126/126; including r = 0 closes exactly
+   (gap 0) on 126/126.
+
+3. "the SEPARATION is real" survives the routine correction but NOT gap
+   compression: re-index the filtration by occupied levels only and all 126
+   collapse to ONE profile.  The 23/103 split registers WHERE each complex has
+   an unoccupied filtration level (23 empty at level 1, 103 empty at level 2),
+   nothing more.  See what_survives_when_the_empty_levels_are_compressed_out.py.
+   The 58/45 line found under the symmetric scheme DOES survive compression and
+   is named by e(S14 & S15) = 13 vs 12.
+================================================================================

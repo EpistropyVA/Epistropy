@@ -1,0 +1,7 @@
+A newest=highest: even line = W∩pi_inf in 0/7 ; P0 labels [4, 4, 4, 4, 4, 4, 4] ; e7 points [11, 11, 13, 14, 15, 15, 15] distinct=4
+B newest=lowest: even line = W∩pi_inf in 7/7 ; P0 labels [1, 1, 1, 1, 1, 1, 1] ; e7 points [11, 11, 13, 14, 15, 15, 15] distinct=4
+B: e7 set == the 7 affine points other than P0 : False
+B: P0 label in every plane: {1}
+PASS A: 0/7 planes compatible
+PASS B: 7/7 planes compatible
+TOTAL 2/2

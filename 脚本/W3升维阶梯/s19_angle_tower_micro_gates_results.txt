@@ -1,0 +1,43 @@
+=== GATE-1: tower matrices ===
+R2 = [[0, 6, 0], [1, 0, 0], [0, 0, 1]]
+R4 = [[6, 0, 0], [0, 6, 0], [0, 0, 1]]
+R8 = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+R2 ~ standard 90 rotation: True
+R4 ~ diag(-1,-1,1): True
+R8 ~ I: True
+|<R>|=8, |<R2>|=4, |<R4>|=2
+GATE-1: PASS
+TOWER: 45deg -> 90deg -> 180deg -> 360deg = Z8 > Z4 > Z2 > Z1
+
+=== GATE-2: i^2 = eps literal ===
+(R2)^2 == R4 (up to scalar): True
+<R2> cyclic order 4: True, unique involution = ['R4']
+GATE-2: PASS
+HOLONOMY-Z4 = {+-1, +-i}, ADDRESSING = DOUBLE COVER, i^2 = eps = deck
+
+=== GATE-3: carry at every level (Z2) ===
+2-cocycle identity holds on all 8 triples: True
+carry2 table: {(0, 0): 0, (0, 1): 0, (1, 0): 0, (1, 1): 1}
+coboundaries (from 4 functions f:Z2->Z2): [{(0, 0): 0, (0, 1): 0, (1, 0): 0, (1, 1): 0}, {(0, 0): 0, (0, 1): 0, (1, 0): 0, (1, 1): 0}, {(0, 0): 1, (0, 1): 1, (1, 0): 1, (1, 1): 1}, {(0, 0): 1, (0, 1): 1, (1, 0): 1, (1, 1): 1}]
+carry2 is a coboundary: False
+distinct coboundary tables count: 2
+carry2 not a coboundary AND |H2(Z2,Z2)|=2 consistent: True
+E_carry2 element orders: {(0, 0): 1, (0, 1): 2, (1, 0): 4, (1, 1): 4} -> has order-4 element: True
+E_zero element orders: {(0, 0): 1, (0, 1): 2, (1, 0): 2, (1, 1): 2} -> has order-4 element: False
+E_carry2 = Z4, E_zero = Klein (no order-4): True
+GATE-3: PASS
+TOWER = ITERATED NONTRIVIAL Z2-EXTENSION (each level short one carry); base level Z2 over Z1 = trivial floor.
+
+=== GATE-4: tower cap (D16 exponent, cited Sylow-2=D16 from s12) ===
+D16 element orders: [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 8, 8, 8, 8]
+max element order in D16: 8
+GATE-4: PASS
+CITED: Sylow-2(PGL(2,7)) ~ D16 (s12 GATE-C, non-abelian, only D4/Z8 regular subgroups)
+COMPUTED: D16 exponent = 8 (max 2-element order)
+=> No order-16 element in PGL(2,7). TOWER-CAPPED-AT-Z8-IN-PG27 -- pi/8 has no home in this plane.
+
+=== SUMMARY ===
+GATE-1: PASS
+GATE-2: PASS
+GATE-3: PASS
+GATE-4: PASS

@@ -1,0 +1,51 @@
+== sentinels ==
+  29 sentinel checks, all pass: True
+
+== C3 ==
+  script Sprime == §2.1 S  : True
+  script Sprime == §2.1 S' : False
+  S == S' ? False ; max|S-S'| = 9
+  charpoly S: lambda**14*(lambda - 15)**2*(lambda - 6)**4
+  charpoly S': lambda**14*(lambda - 15)**2*(lambda - 6)**4
+  im T_x ⊆ im S: True ; im T_x ⊆ im S': False ; im T_X ⊆ im S': True
+  T0 orth-compressed to im S: dim=6 trace=36/5 charpoly=lambda**4*(5*lambda - 18)**2/25 spectrum={18/5: 2, 0: 4}
+  T0 orth-compressed to im S': dim=6 trace=36/5 charpoly=lambda**4*(5*lambda - 18)**2/25 spectrum={18/5: 2, 0: 4}
+  spectra equal: True
+  [cross] P T0 P on 20D for im S: eigen = {0: 18, 18/5: 2}  Tr = 36/5
+  [cross] P T0 P on 20D for im S': eigen = {18/5: 2, 0: 18}  Tr = 36/5
+  R_iota: involution True, fixed points 0
+  R T_a R = T_(-a) all six: True
+  R T0 R = T0: True ;  R S R = S': True
+  direct-sum basis dims: 6,6,8  rank=20
+  oblique block spectra: imS {58/21: 2, -2/3: 4}  imM {58/21: 2, -2/3: 4}  D {15/7: 2, -5/3: 6}
+
+== C4 ==
+  Ehat table built: 72 cells (36 first/last x 2 parities), from b=0 reps
+  transition consistency: 432/432 ok ; failures []
+  base l=1: T_c == Ehat^1_cc for all 6: True   (=> normal form for every l>=1 by induction if TC all ok)
+  nonzero cells 72/72 ; pairwise-distinct matrices 72/72
+  tr Ehat odd cells (set): [0]
+  tr Ehat even cells (set): [0, 2, 6]   factorizations: [(2, {2: 1}), (6, {2: 1, 3: 1})]
+  even-cell trace table rows=first, cols=last  (x X y Y z Z):
+    x :   0   6   2   2   2   2
+    X :   6   0   2   2   2   2
+    y :   2   2   0   6   2   2
+    Y :   2   2   6   0   2   2
+    z :   2   2   2   2   0   6
+    Z :   2   2   2   2   6   0
+  cells with tr not {2,3}-smooth: []
+  exhaustive DFS l=1..8 (nonzero words = no adjacent repeat):
+    l=1: words=     6 cells hit= 6 (cumulative 6/72)  normal-form violations=0  tr primes=[]  max tr=0  #distinct tr=1
+    l=2: words=    30 cells hit=30 (cumulative 36/72)  normal-form violations=0  tr primes=[2, 3]  max tr=18  #distinct tr=2
+    l=3: words=   150 cells hit=36 (cumulative 66/72)  normal-form violations=0  tr primes=[]  max tr=0  #distinct tr=1
+    l=4: words=   750 cells hit=36 (cumulative 72/72)  normal-form violations=0  tr primes=[2, 3]  max tr=162  #distinct tr=5
+    l=5: words=  3750 cells hit=36 (cumulative 72/72)  normal-form violations=0  tr primes=[]  max tr=0  #distinct tr=1
+    l=6: words= 18750 cells hit=36 (cumulative 72/72)  normal-form violations=0  tr primes=[2, 3]  max tr=1458  #distinct tr=7
+    l=7: words= 93750 cells hit=36 (cumulative 72/72)  normal-form violations=0  tr primes=[]  max tr=0  #distinct tr=1
+    l=8: words=468750 cells hit=36 (cumulative 72/72)  normal-form violations=0  tr primes=[2, 3]  max tr=13122  #distinct tr=9
+  all 72 cells realized by l<=7: True
+  first l at which all 72 realized (cumulative): 4
+  random l=9 uniform: n=3000 distinct=2998 b-range=[0,6]  normal-form violations=0  tr prime factors=[]  #distinct tr=1 max tr=0
+  random l=9 bounce-biased p=0.6: n=1000 distinct=898 b-range=[0,8]  normal-form violations=0  tr prime factors=[]  #distinct tr=1 max tr=0
+  random l=10 uniform: n=3000 distinct=3000 b-range=[0,6]  normal-form violations=0  tr prime factors=[2, 3]  #distinct tr=8 max tr=1458
+  random l=10 bounce-biased p=0.6: n=1000 distinct=926 b-range=[2,9]  normal-form violations=0  tr prime factors=[2, 3]  #distinct tr=9 max tr=118098

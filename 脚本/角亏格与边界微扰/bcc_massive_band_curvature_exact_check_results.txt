@@ -1,6 +1,0 @@
-[setup] matrices loaded, 0.0s
-[nondegenerate bands]
-  E=3                                dir=(1, 0, 0) mult=1  PRED [-2]  ->  REFUTED  (0.1s)
-    charpoly found: lam + 1
-  E=3                                dir=(1, 1, 1) mult=1  PRED [-2]  ->  REFUTED  (0.0s)
-    charpoly found: lam + 1

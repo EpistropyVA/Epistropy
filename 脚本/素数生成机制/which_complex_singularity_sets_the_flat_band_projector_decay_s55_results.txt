@@ -1,0 +1,47 @@
+## scripts (all *_s55): dump_T_s55 -> flatband_T_blocks_s55.npz ; G_coeffs_s55 / Gint_check_s55 (exact G) ; what_is_the_flat_band_projector_norm_along_body_diagonal_on_two_grids_s55 (C1, unshifted N=32,48) ; which_complex_singularity_bounds_the_flat_band_projector_s55 + sphere_scan_s55 (amoeba-component ray shooting) ; how_fast_does_the_shifted_contour_projector_decay_s55 + fit_s55 (shifted-contour P(R), n<=60) ; does_the_support_function_give_the_decay_rate_in_a_1D_toy_s55 (C3)
+## H(k)=sum_R T(R) e^{ik.R}, only R=0,+-e_j nonzero (7 blocks), z_j=e^{ik_j}; R=(n,n,n) => phase (z1 z2 z3)^n = z^{3n} on the diagonal (confirmed)
+
+## G(-3;z1,z2,z3) exact integer Laurent poly, 63 terms, exps in [-2,2]^3 (gcd 64)
+diag -576*(z**2 - 6*z + 1)**2*(z**2 - 4*z + 1)*(z**2 + 4*z + 1)*(z**2 + 6*z + 1)**2/z**6
+facediag 256*(z**2 - 6*z + 1)*(z**2 + 6*z + 1)*(z**2 + 34*z + 1)*(7*z**2 - 38*z + 7)/z**4
+axis 65536*(z**2 - 14*z + 1)*(z**2 - 11*z + 1)/z**2
+
+## C1 unshifted grids
+(1, 1, 1) 32 norms 1.795424e+00 2.951734e-02 2.684467e-04 3.500957e-06 5.066528e-08 7.806567e-10 1.251498e-11 2.062824e-13 3.769528e-15 ratios 0.01644 0.00909 0.01304 0.01447 0.01541 0.01603 0.01648 0.01827 (2s)
+(1, 1, 1) 48 norms 1.795424e+00 2.951734e-02 2.684467e-04 3.500957e-06 5.066528e-08 7.806568e-10 1.251498e-11 2.062871e-13 3.577798e-15 ratios 0.01644 0.00909 0.01304 0.01447 0.01541 0.01603 0.01648 0.01734 (6s)
+(1, 1, 0) 32 norms 1.795424e+00 1.279254e-01 2.957532e-03 7.714736e-05 2.106187e-06 5.905607e-08 1.689219e-09 4.915583e-11 1.453835e-12 ratios 0.07125 0.02312 0.02609 0.02730 0.02804 0.02860 0.02910 0.02958 (2s)
+(1, 1, 0) 48 norms 1.795424e+00 1.279254e-01 2.957532e-03 7.714736e-05 2.106187e-06 5.905607e-08 1.689219e-09 4.915584e-11 1.453801e-12 ratios 0.07125 0.02312 0.02609 0.02730 0.02804 0.02860 0.02910 0.02958 (6s)
+(1, 0, 0) 32 norms 1.795424e+00 6.539034e-01 2.057781e-02 1.709628e-03 8.912014e-05 7.570669e-06 4.805850e-07 4.120814e-08 2.936946e-09 ratios 0.36421 0.03147 0.08308 0.05213 0.08495 0.06348 0.08575 0.07127 (2s)
+(1, 0, 0) 48 norms 1.795424e+00 6.539034e-01 2.057781e-02 1.709628e-03 8.912014e-05 7.570669e-06 4.805850e-07 4.120814e-08 2.936946e-09 ratios 0.36421 0.03147 0.08308 0.05213 0.08495 0.06348 0.08575 0.07127 (6s)
+
+## amoeba component ray shooting (support function h(u)=sup_{L in C} u.L, L=log|z|)
+G(1,1,1)= (7077888+0j)
+111 t* 2.2820379188505266 point L= [1.31753521 1.31753521 1.31753521] e^L= [3.73420598 3.73420598 3.73420598]
+110 t* 2.3427332049709255 point L= [1.65656254 1.65656254 0.        ] e^L= [5.24126319 5.24126319 1.        ]
+100 t* 2.389551020880877 point L= [2.38955102 0.         0.        ] e^L= [10.90859511  1.          1.        ]
+28 of 28
+111 h= 3.9512840330708023 at v= (np.float64(0.57735), np.float64(0.57735), np.float64(0.57735))
+110 h= 3.311799194664621 at v= (np.float64(0.707107), np.float64(0.707107), np.float64(0.0))
+100 h= 2.38954312801361 at v= (np.float64(1.0), np.float64(0.0), np.float64(0.0))
+
+## shifted contour ratios
+shifted_111_N64_tau1.0000_s55.npy
+n>= 8 kappa= 3.950559548022206 a=-c1= 1.0139908140439728
+n>= 12 kappa= 3.9506597356300617 a=-c1= 1.0106465841769323
+n>= 16 kappa= 3.950571795093803 a=-c1= 1.0141656523192166
+shifted_110_N96_tau1.5000_s55.npy
+n>= 8 kappa= 3.305338969993152 a=-c1= 1.1558553896511237
+n>= 12 kappa= 3.320505883883152 a=-c1= 0.2679212682988398
+n>= 16 kappa= 3.320628879415342 a=-c1= 0.26479392000119195
+shifted_100_N96_tau2.2000_s55.npy
+n>= 8 kappa= 2.389004187664105 a=-c1= 1.0176868256083003
+n>= 12 kappa= 2.3893170367617382 a=-c1= 1.0071111157177601
+n>= 16 kappa= 2.3893885212025885 a=-c1= 1.0059661554874233
+
+## C3 toy
+a= 0.4 hand kappa=-ln a = 0.916290731874155
+numeric fit kappa= 0.9150659024519012  exponent a_pow= 0.5537294648024041  (hand: 1/2)
+ratios n=10,20,30: 0.379838170138195 0.3899561689326743 0.3933120262753534  a= 0.4
+
+## 110 refit with power a=1 fixed (free-a fit above is unstable: ratios still rising at n=60, 0.03583 vs predicted 0.03647): kappa = 3.3085 (n>=15), 3.3111 (n>=25), 3.3116 (n>=35); 4-param 3.3095-3.3116. Prediction 2 ln z0 = 3.31174, z0 root of 7z^2-38z+7.
+## PREDICTIONS (exact roots): 111: 3 ln(2+sqrt3)=3.950874 ; 110: 2 ln((19+2 sqrt78)/7)=3.311744 ; 100: ln((11+3 sqrt13)/2)=2.389526

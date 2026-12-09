@@ -1,0 +1,4 @@
+ℤ/3：gap₊ 1 · gap₋ 1 —— 模型 (1, 1) PASS
+ℤ/6：gap₊ 2 · gap₋ 2 —— 模型 (2, 2) PASS
+ℤ/8：gap₊ 2 · gap₋ 2 —— 模型 (2, 2) PASS
+总判 : PASS

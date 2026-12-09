@@ -1,0 +1,37 @@
+============================================================================
+doc_cocycle_alternativity_audit.py
+============================================================================
+
+[A1] appendix B vs the section-11 triple list
+     mismatched anchors: 0 -> IDENTICAL (reading is faithful)
+
+[A2] alternator antisymmetry (the correct alternativity test)
+     document table       : 192 violations
+     Cayley-Dickson table : 0 violations
+     document table is alternative -> NO
+     ! the earlier weak test only checked (aa)b = a(ab) on basis
+       elements and passed BOTH tables.  That condition does not
+       imply antisymmetry of the trilinear alternator.
+
+[A3] orientation census over the 2^7 sign choices of these 7 lines
+     orientations giving an alternative algebra: 16 / 128
+     document's own orientation (flips = 0) is among them: False
+     minimal repairs, by number of triples reversed:
+        reverse 1 triple(s): [(2, 4, 6)]
+        reverse 2 triple(s): [(1, 2, 3), (2, 5, 7)]
+        reverse 2 triple(s): [(1, 4, 5), (3, 4, 7)]
+        reverse 2 triple(s): [(1, 6, 7), (3, 5, 6)]
+
+============================================================================
+READING
+  the 7 UNORDERED lines are correct and match the octonions.
+  the ORIENTATION as listed is not one of the 16 that give an
+  octonion algebra; exactly one triple has to be reversed, and the
+  minimal repair reverses (2,4,6) -- which is the very line that
+  section 12 singles out as the unique L_inf.
+  CONSEQUENCE: anything downstream that invokes O or G2 (section 13's
+  SU(3) = Stab_{G2}(e_1), the H matter base, 'o0')
+  needs re-checking after the repair.  The chi computation itself is
+  well defined on any table; the identification of that table as the
+  octonions is what fails.
+============================================================================

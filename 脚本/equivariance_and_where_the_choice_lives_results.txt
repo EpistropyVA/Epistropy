@@ -1,0 +1,125 @@
+============================================================================
+equivariance_and_where_the_choice_lives.py -- measured output
+============================================================================
+
+  dim span{L_i} = 7      dim span{D} = 21      together = 28
+
+----------------------------------------------------------------------------
+P61  THE SIGNED-PERMUTATION AUTOMORPHISM GROUP, CONSTRUCTED
+----------------------------------------------------------------------------
+Every map e_i |-> s_i e_{sigma(i)}, s_i = +-1, tested for
+phi(e_i e_j) = phi(e_i) phi(e_j) on all 21 unordered pairs.
+
+  signed-permutation automorphisms of O : 1344
+  corpus's registered claim             : 1344
+  match : True        1344 = 8 x 168 : True
+  underlying permutations that occur    : 168
+  sign patterns per permutation         : [8]
+
+  verdict P61 : PASS -- the group is constructed and has order 1344, closing the open item that recorded it as claimed-but-unconstructed
+
+----------------------------------------------------------------------------
+P62  IS THE 7 + 21 SPLIT EQUIVARIANT
+----------------------------------------------------------------------------
+phi acts on M_8(R) by conjugation with its matrix P.  Both subspaces
+are tested for invariance, on every group element.
+
+  leaks out of the 7-dim span  : 0 of 9408
+  leaks out of the 21-dim span : 0 of 28224
+  verdict P62 : PASS -- both summands are invariant under the whole group of order 1344, so so(8) = 7 + 21 is an equivariant decomposition
+
+----------------------------------------------------------------------------
+P63  WHERE THE EIGHTH GENERATOR'S FREEDOM LIVES
+----------------------------------------------------------------------------
+
+  Space of X in M_16(R) anticommuting with all seven Gamma_i:
+    unknowns : 256      constraints : 1792
+    rank of the constraint matrix : 254
+    dimension of the anticommuting space : 2
+
+  Any J in that space with J^2 = -I extends the seven Gammas to a
+  representation of Cl(0,8) on R^16.  Cl(0,8) is simple of dimension
+  256, and M_16(R) has dimension 256, so any such representation is
+  faithful and the reset holds for EVERY valid choice.
+    the chosen G_8 lies in that space : True
+    G_8^2 = -I : True
+
+  Which part of degree 2 depends on the choice:
+    span{Gamma_i Gamma_j}, i<j<=7   : dim 21   choice-FREE
+    span{Gamma_i Gamma_8}           : dim 7   choice-DEPENDENT
+    together                        : dim 28
+
+  verdict P63 : the reset does not depend on the choice -- every valid
+  eighth generator gives the same isomorphism type.  The choice moves
+  only the 7-dimensional part of degree 2; the 21 (the flags) is
+  untouched by it.
+
+  ⚠ So the proposal that a wrong choice would break the reset is NOT
+    borne out for the reset itself.  What IS true is narrower: the
+    choice is confined to 7 of the 28 dimensions.  Whether some other
+    property that must transmit is broken by a bad choice is not
+    tested here, because no such property has been named yet.
+
+----------------------------------------------------------------------------
+P64  CAN O ABSORB ITS OWN DEFECT
+----------------------------------------------------------------------------
+
+  dim of L(O) = span{I, L_1..L_7} : 8
+  dim of the defect space          : 21
+  dim of the two together          : 29
+  8 + 21 = 29, so the intersection is 0-dimensional
+  verdict P64 : PASS -- L(O) and the defect space meet only in 0.  No octonion is a defect; O cannot express its own associator as a left multiplication.
+
+----------------------------------------------------------------------------
+P65  CAN CLIFFORD OPERATE ON IT
+----------------------------------------------------------------------------
+Commutator brackets inside so(8), checked against the two summands.
+
+  [D, D] leaves D   : 0 of 441
+  [V1, V1] leaves D : 42 of 49
+  [D, V1] leaves V1 : 126 of 147
+
+  verdict P65 : FAIL -- see the three counts
+
+  Arm by arm, since the verdict is mixed and a single word would hide
+  which half held:
+    [D, D] in D      : HELD, 0 leaks of 441.  The defect space IS a
+                       21-dimensional Lie subalgebra of so(8).
+    [V1, V1] in D    : FAILED, 42 leaks of 49.  Mechanism: L_a and L_b
+                       anticommute, so [L_a, L_b] = 2 L_a L_b =
+                       2(+- L_{a^b} + D(a,b)), which has a component in
+                       V1.  The 7 that did not leak are a = b.
+    [D, V1] in V1    : FAILED, 126 leaks of 147.
+
+  ⟹ Corrected reading.  so(8) = V1 + D is a direct sum of VECTOR
+    spaces, equivariant under the group of order 1344 (P62), and D is
+    a Lie subalgebra.  It is NOT the symmetric-space splitting
+    so(7) + R^7 that was predicted: V1 is not a module complement.
+
+  What survives of the proposal, stated at its measured strength:
+      in O        the defect is outside L(O) entirely (P64)
+      in so(8)    the defect is closed under its own bracket (P65a)
+    Same 21 dimensions.  O has nowhere to put them; in the Clifford
+    picture they compose with each other.  The further claim that they
+    act on the 7 octonion directions as a module is REFUTED here.
+
+============================================================================
+WHAT THIS SETTLES AND WHAT IT DOES NOT
+============================================================================
+- SETTLED: the signed-permutation automorphism group is constructed
+  and counted.  The 7 + 21 split is invariant under all of it.
+- SETTLED: O cannot absorb its defect, and the defect space is a
+  21-dimensional Lie subalgebra of so(8).
+- REFUTED: V1 is not a module complement, so so(8) = V1 + D is a direct
+  sum of vector spaces but not the splitting so(7) + R^7 predicted.
+- CORRECTED: the eighth generator's freedom does NOT break the reset.
+  It is confined to 7 of degree 2's 28 dimensions.
+- NOT SETTLED: 'im#C cannot be handled by ker#O'.  No object in this
+  script is labelled im#C, and the claim is not tested.  It needs the
+  complex-structure level named as a specific subspace before it can be
+  measured.
+- NOT SETTLED: whether some property required to transmit along a
+  cobordism singles out one eighth generator.  No such property has
+  been specified, so nothing was tested against it.
+- The equivariance is under the finite signed-permutation group only.
+  G_2 itself is not used; a continuous check is not performed.

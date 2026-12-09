@@ -1,0 +1,44 @@
+============================================================
+Discrete Laplacian Delta = d1* d1 + d2 d2* Verification
+============================================================
+
+Raw eigenvalues of Delta on C1:
+  -0.000000
+  -0.000000
+  -0.000000
+  -0.000000
+  0.000000
+  0.000000
+  0.000000
+  0.000000
+  3.000000
+  3.000000
+  3.000000
+  3.000000
+  3.000000
+  3.000000
+  3.000000
+  7.000000
+  7.000000
+  7.000000
+  7.000000
+  7.000000
+  7.000000
+
+Verifying Schur's Lemma on Hodge subspaces:
+  Gradient subspace (rho_6):
+    Expected scalar eigenvalue lambda_6 = 7.0000
+    Schur scalar mapping error norm: 3.16e-15
+  Boundary subspace (rho_7):
+    Expected scalar eigenvalue lambda_7 = 3.0000
+    Schur scalar mapping error norm: 0.00e+00
+  Harmonic subspace (rho_8):
+    Expected scalar eigenvalue lambda_8 = -0.0000
+    Schur scalar mapping error norm: 6.96e-15
+
+============================================================
+Detail matrices verification:
+  Trace(d1^T * d1) = 42.0
+  Trace(d2 * d2^T) = 21.0
+  Total Trace(Delta) = 63.0
+============================================================

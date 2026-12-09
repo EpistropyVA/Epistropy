@@ -1,0 +1,11 @@
+  [PASS] N1 control: {a,a^2,a^4} for t^3+t+1 is NOT a basis -- rank 2
+  [PASS] N1 {b,b^2,b^4} for t^3+t^2+1 IS a basis (normal basis)
+  [PASS] N2 Frobenius in normal-basis coordinates is a cyclic permutation of the 3 axes -- direction (x,y,z)->(z,x,y)
+  [PASS] N3 Frobenius fixes exactly 000 and 111 -- [(0, 0, 0), (1, 1, 1)]
+  [PASS] N3 the vertex 111 is the field element 1
+  [PASS] N4 kernel of x -> x^2+x is F2 = {0,1}
+  [PASS] N4 image is the trace-0 plane (4 elements) -- image [0, 3, 5, 6], trace-0 [0, 3, 5, 6]
+  [PASS] N4 vertices split 1+1+3+3 under the rotation -- [[(0, 0, 0)], [(1, 1, 1)], [(0, 0, 1), (0, 1, 0), (1, 0, 0)], [(0, 1, 1), (1, 0, 1), (1, 1, 0)]]
+  [PASS] N5 zeta -> zeta^-1 swaps the two cubic factors of Phi_7 mod 2 (reciprocal polynomials)
+
+  PASS: 9 | FAIL: 0 | total verdicts: 9

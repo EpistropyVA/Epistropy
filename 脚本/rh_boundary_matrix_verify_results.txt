@@ -1,0 +1,270 @@
+﻿======================================================================
+  rh_boundary_matrix_verify.py
+  Cell complex boundary matrices over F_2 — computed from scratch
+======================================================================
+
+  All matrix operations are over F_2 (mod 2 arithmetic).
+  Ranks computed by Gaussian elimination over F_2.
+  No hand-filled tables. Everything derived from definitions.
+
+======================================================================
+  Fano plane PG(2,2)
+======================================================================
+
+  [Construction]
+    Vertices (0-cells): 7
+    Edges    (1-cells): 21
+    Faces    (2-cells): 7
+    Vertex list: [0, 1, 2, 3, 4, 5, 6]
+    Edge list: [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (0, 6), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (2, 3), (2, 4), (2, 5), (2, 6), (3, 4), (3, 5), (3, 6), (4, 5), (4, 6), (5, 6)]
+    Face list: [[0, 1, 3], [1, 2, 4], [2, 3, 5], [3, 4, 6], [0, 4, 5], [1, 5, 6], [0, 2, 6]]
+
+  [Boundary matrices over F_2]
+    d_1: 7 x 21  (vertices x edges)
+    d_2: 21 x 7  (edges x faces)
+  d_1 (7 x 21):
+    [1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+    [1 0 0 0 0 0 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0]
+    [0 1 0 0 0 0 1 0 0 0 0 1 1 1 1 0 0 0 0 0 0]
+    [0 0 1 0 0 0 0 1 0 0 0 1 0 0 0 1 1 1 0 0 0]
+    [0 0 0 1 0 0 0 0 1 0 0 0 1 0 0 1 0 0 1 1 0]
+    [0 0 0 0 1 0 0 0 0 1 0 0 0 1 0 0 1 0 1 0 1]
+    [0 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0 0 1 0 1 1]
+  d_2 (21 x 7):
+    [1 0 0 0 0 0 0]
+    [0 0 0 0 0 0 1]
+    [1 0 0 0 0 0 0]
+    [0 0 0 0 1 0 0]
+    [0 0 0 0 1 0 0]
+    [0 0 0 0 0 0 1]
+    [0 1 0 0 0 0 0]
+    [1 0 0 0 0 0 0]
+    [0 1 0 0 0 0 0]
+    [0 0 0 0 0 1 0]
+    [0 0 0 0 0 1 0]
+    [0 0 1 0 0 0 0]
+    [0 1 0 0 0 0 0]
+    [0 0 1 0 0 0 0]
+    [0 0 0 0 0 0 1]
+    [0 0 0 1 0 0 0]
+    [0 0 1 0 0 0 0]
+    [0 0 0 1 0 0 0]
+    [0 0 0 0 1 0 0]
+    [0 0 0 1 0 0 0]
+    [0 0 0 0 0 1 0]
+
+  [d^2 = 0 verification]
+    d_1 . d_2 = 0 (mod 2)?  [PASS]
+    Product is the 7 x 7 zero matrix.
+
+  [Ranks and Betti numbers (F_2 coefficients)]
+    rank(d_1) = 6
+    rank(d_2) = 7
+    nullity(d_1) = ker(d_1) dim = 15
+    nullity(d_2) = ker(d_2) dim = 0
+
+    beta_0 = dim H_0 = 7 - 6 = 1
+    beta_1 = dim H_1 = 15 - 7 = 8
+    beta_2 = dim H_2 = 0 (no 3-cells) = 0
+
+    Euler characteristic (cells): 7 - 21 + 7 = -7
+    Euler characteristic (Betti): 1 - 8 + 0 = -7
+    Euler characteristic match?  [PASS]
+
+  [Chain complex exactness]
+    im(d_2) <= ker(d_1)?  rank(d_2) = 7 <= nullity(d_1) = 15
+    [PASS]  (d^2=0 guarantees this; consistency check)
+
+======================================================================
+  Simple Cubic (SC) unit cell
+======================================================================
+
+  [Construction]
+    Vertices (0-cells): 8
+    Edges    (1-cells): 12
+    Faces    (2-cells): 6
+    Vertex list: [(0, 0, 0), (0, 0, 1), (0, 1, 0), (0, 1, 1), (1, 0, 0), (1, 0, 1), (1, 1, 0), (1, 1, 1)]
+    Edge list: [(0, 1), (0, 2), (0, 4), (1, 3), (1, 5), (2, 3), (2, 6), (3, 7), (4, 5), (4, 6), (5, 7), (6, 7)]
+    Face list: [[(0, 1), (0, 2), (1, 3), (2, 3)], [(4, 5), (4, 6), (5, 7), (6, 7)], [(0, 1), (0, 4), (1, 5), (4, 5)], [(2, 3), (2, 6), (3, 7), (6, 7)], [(0, 2), (0, 4), (2, 6), (4, 6)], [(1, 3), (1, 5), (3, 7), (5, 7)]]
+
+  [Boundary matrices over F_2]
+    d_1: 8 x 12  (vertices x edges)
+    d_2: 12 x 6  (edges x faces)
+  d_1 (8 x 12):
+    [1 1 1 0 0 0 0 0 0 0 0 0]
+    [1 0 0 1 1 0 0 0 0 0 0 0]
+    [0 1 0 0 0 1 1 0 0 0 0 0]
+    [0 0 0 1 0 1 0 1 0 0 0 0]
+    [0 0 1 0 0 0 0 0 1 1 0 0]
+    [0 0 0 0 1 0 0 0 1 0 1 0]
+    [0 0 0 0 0 0 1 0 0 1 0 1]
+    [0 0 0 0 0 0 0 1 0 0 1 1]
+  d_2 (12 x 6):
+    [1 0 1 0 0 0]
+    [1 0 0 0 1 0]
+    [0 0 1 0 1 0]
+    [1 0 0 0 0 1]
+    [0 0 1 0 0 1]
+    [1 0 0 1 0 0]
+    [0 0 0 1 1 0]
+    [0 0 0 1 0 1]
+    [0 1 1 0 0 0]
+    [0 1 0 0 1 0]
+    [0 1 0 0 0 1]
+    [0 1 0 1 0 0]
+
+  [d^2 = 0 verification]
+    d_1 . d_2 = 0 (mod 2)?  [PASS]
+    Product is the 8 x 6 zero matrix.
+
+  [Ranks and Betti numbers (F_2 coefficients)]
+    rank(d_1) = 7
+    rank(d_2) = 5
+    nullity(d_1) = ker(d_1) dim = 5
+    nullity(d_2) = ker(d_2) dim = 1
+
+    beta_0 = dim H_0 = 8 - 7 = 1
+    beta_1 = dim H_1 = 5 - 5 = 0
+    beta_2 = dim H_2 = 1 (no 3-cells) = 1
+
+    Euler characteristic (cells): 8 - 12 + 6 = 2
+    Euler characteristic (Betti): 1 - 0 + 1 = 2
+    Euler characteristic match?  [PASS]
+
+  [Chain complex exactness]
+    im(d_2) <= ker(d_1)?  rank(d_2) = 5 <= nullity(d_1) = 5
+    [PASS]  (d^2=0 guarantees this; consistency check)
+
+======================================================================
+  BCC (Body-Centered Cubic)
+======================================================================
+
+  [Construction]
+    Vertices (0-cells): 9
+    Edges    (1-cells): 20
+    Faces    (2-cells): 18
+    Vertex list: [(0, 0, 0), (0, 0, 1), (0, 1, 0), (0, 1, 1), (1, 0, 0), (1, 0, 1), (1, 1, 0), (1, 1, 1), (0.5, 0.5, 0.5)]
+    Edge list: [(0, 1), (0, 2), (0, 4), (0, 8), (1, 3), (1, 5), (1, 8), (2, 3), (2, 6), (2, 8), (3, 7), (3, 8), (4, 5), (4, 6), (4, 8), (5, 7), (5, 8), (6, 7), (6, 8), (7, 8)]
+    Face types: 12 triangles + 6 squares = 18 total
+
+  [Boundary matrices over F_2]
+    d_1: 9 x 20  (vertices x edges)
+    d_2: 20 x 18  (edges x faces)
+  d_1 (9 x 20):
+    [1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+    [1 0 0 0 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0]
+    [0 1 0 0 0 0 0 1 1 1 0 0 0 0 0 0 0 0 0 0]
+    [0 0 0 0 1 0 0 1 0 0 1 1 0 0 0 0 0 0 0 0]
+    [0 0 1 0 0 0 0 0 0 0 0 0 1 1 1 0 0 0 0 0]
+    [0 0 0 0 0 1 0 0 0 0 0 0 1 0 0 1 1 0 0 0]
+    [0 0 0 0 0 0 0 0 1 0 0 0 0 1 0 0 0 1 1 0]
+    [0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 1 0 1 0 1]
+    [0 0 0 1 0 0 1 0 0 1 0 1 0 0 1 0 1 0 1 1]
+  d_2 (20 x 18):
+    [1 0 0 0 0 0 0 0 0 0 0 0 1 0 1 0 0 0]
+    [0 1 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0]
+    [0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0 1 0]
+    [1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+    [0 0 0 1 0 0 0 0 0 0 0 0 1 0 0 0 0 1]
+    [0 0 0 0 1 0 0 0 0 0 0 0 0 0 1 0 0 1]
+    [1 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0]
+    [0 0 0 0 0 1 0 0 0 0 0 0 1 0 0 1 0 0]
+    [0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 1 0]
+    [0 1 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0]
+    [0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 1 0 1]
+    [0 0 0 1 0 1 0 1 0 0 0 0 0 0 0 0 0 0]
+    [0 0 0 0 0 0 0 0 1 0 0 0 0 1 1 0 0 0]
+    [0 0 0 0 0 0 0 0 0 1 0 0 0 1 0 0 1 0]
+    [0 0 1 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0]
+    [0 0 0 0 0 0 0 0 0 0 1 0 0 1 0 0 0 1]
+    [0 0 0 0 1 0 0 0 1 0 1 0 0 0 0 0 0 0]
+    [0 0 0 0 0 0 0 0 0 0 0 1 0 1 0 1 0 0]
+    [0 0 0 0 0 0 1 0 0 1 0 1 0 0 0 0 0 0]
+    [0 0 0 0 0 0 0 1 0 0 1 1 0 0 0 0 0 0]
+
+  [d^2 = 0 verification]
+    d_1 . d_2 = 0 (mod 2)?  [PASS]
+    Product is the 9 x 18 zero matrix.
+
+  [Ranks and Betti numbers (F_2 coefficients)]
+    rank(d_1) = 8
+    rank(d_2) = 12
+    nullity(d_1) = ker(d_1) dim = 12
+    nullity(d_2) = ker(d_2) dim = 6
+
+    beta_0 = dim H_0 = 9 - 8 = 1
+    beta_1 = dim H_1 = 12 - 12 = 0
+    beta_2 = dim H_2 = 6 (no 3-cells) = 6
+
+    Euler characteristic (cells): 9 - 20 + 18 = 7
+    Euler characteristic (Betti): 1 - 0 + 6 = 7
+    Euler characteristic match?  [PASS]
+
+  [Chain complex exactness]
+    im(d_2) <= ker(d_1)?  rank(d_2) = 12 <= nullity(d_1) = 12
+    [PASS]  (d^2=0 guarantees this; consistency check)
+
+======================================================================
+  Z_2 Involutions and Fixed Points
+======================================================================
+
+  [Fano plane PG(2,2)]
+    Computing Aut(PG(2,2)) = GL(3,2)...
+    |Aut(PG(2,2))| = 168  (expected: 168)
+    [PASS]
+    Number of involutions (order-2 elements): 21
+    21 involutions with 3 fixed point(s)
+      Example: [2, 1, 0, 4, 3, 5, 6] fixes [1, 5, 6]
+
+  [Simple Cubic — antipodal involution]
+    sigma(x,y,z) = (1-x, 1-y, 1-z)
+    Permutation: [7, 6, 5, 4, 3, 2, 1, 0]
+    Fixed vertices: []  (count: 0)
+    Geometric fixed point: (0.5, 0.5, 0.5) = BCC body center
+    No vertex fixed?  [PASS]
+
+  [BCC — antipodal involution]
+    Permutation (9 vertices, index 8 = center): [7, 6, 5, 4, 3, 2, 1, 0, 8]
+    Fixed vertices: [8]  (count: 1)
+    Unique fixed point = body center (index 8)?  [PASS]
+    -> The BCC body center is the Z_2-invariant point of the
+       antipodal involution: the 'Morse critical point at h=1/2'.
+
+======================================================================
+  Comparison: Computed vs Old Hand-Filled Data
+======================================================================
+
+  Old scripts used tables like:
+    Fano: V=7, E=21, F=7    (these were hand-filled)
+    SC:   V=8, E=12, F=6
+    BCC:  V=9, E=20, F=24   (note: F=24 in old data!)
+
+  This script COMPUTED from definitions:
+    Fano: V=7, E=21, F=7     <- matches
+    SC:   V=8, E=12, F=6     <- matches
+    BCC:  V=9, E=20, F=18    <- DIFFERS from old F=24
+
+  The discrepancy in BCC faces:
+    Old scripts assumed F=24 (fully triangulated: 12 center-triangles
+    + 12 triangulated-square-face triangles using added diagonals).
+    This script uses the natural CW complex with 12 triangles + 6 squares
+    = 18 faces, because diagonal edges don't exist in the BCC edge set.
+
+    To get F=24, one would need to add 6 diagonal edges (one per square
+    face), which changes the complex (E=26, F=24 is a different space).
+    The F=24 count was likely an error in the hand-filled data — it
+    assumed triangulation without adding the required extra edges.
+
+  Homology comparison:
+    Fano : beta_0=1, beta_1=8, beta_2=0, chi=-7
+    SC   : beta_0=1, beta_1=0, beta_2=1, chi=2
+    BCC  : beta_0=1, beta_1=0, beta_2=6, chi=7
+
+======================================================================
+  Summary of all d^2=0 checks
+======================================================================
+    Fano plane PG(2,2)                   d_1.d_2 = 0?  [PASS]
+    Simple Cubic (SC) unit cell          d_1.d_2 = 0?  [PASS]
+    BCC (Body-Centered Cubic)            d_1.d_2 = 0?  [PASS]
+
+

@@ -1,0 +1,8 @@
+PASS  7+1  AGL(3,2) on F2^3                      |G|= 1344 |Stab|= 168 shells=[1, 7] rank=2
+PASS  2^3  O_h on cube                           |G|=   48 |Stab|=   6 shells=[1, 3, 3, 1] rank=4
+PASS  2^3  O (rotations) on cube [falsifier]     |G|=   24 |Stab|=   3 shells=[1, 3, 3, 1] rank=4
+PASS  4x2  B4 on ±e_i                            |G|=  384 |Stab|=  48 shells=[1, 1, 6] rank=3
+PASS  Z/8  D8 on octagon                         |G|=   16 |Stab|=   2 shells=[1, 2, 2, 2, 1] rank=5
+PASS  S8 [falsifier]                             |G|=40320 |Stab|=5040 shells=[1, 7] rank=2
+PASS  7+1  GL(3,2), origin at 0                  |G|=  168 |Stab|= 168 shells=[1, 7] rank=2
+PASS  7+1  GL(3,2), origin at nonzero point      |G|=  168 |Stab|=  24 shells=[1, 1, 6] rank=3

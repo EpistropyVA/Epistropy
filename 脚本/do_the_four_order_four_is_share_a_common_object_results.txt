@@ -1,0 +1,136 @@
+============================================================================
+do_the_four_order_four_is_share_a_common_object.py
+============================================================================
+
+[0] the s8 point set in the frame u = (-E3, -E5, -E6)
+  [PASS] (-E3,-E5,-E6) orthonormal
+    e7  -> (0+1/3r3, 0+1/3r3, 0+1/3r3)
+    E1  -> (0+-1/3r3, 0+-1/3r3, 0+1/3r3)
+    E2  -> (0+-1/3r3, 0+1/3r3, 0+-1/3r3)
+    E3  -> (-1+0r3, 0+0r3, 0+0r3)
+    E4  -> (0+1/3r3, 0+-1/3r3, 0+-1/3r3)
+    E5  -> (0+0r3, -1+0r3, 0+0r3)
+    E6  -> (0+0r3, 0+0r3, -1+0r3)
+    f1  -> (0+1/3r3, 0+1/3r3, 0+-1/3r3)
+    f2  -> (0+1/3r3, 0+-1/3r3, 0+1/3r3)
+    f4  -> (0+-1/3r3, 0+1/3r3, 0+1/3r3)
+    f7  -> (0+-1/3r3, 0+-1/3r3, 0+-1/3r3)
+  [PASS] 8 non-mid points = cube vertices (+-1,+-1,+-1)/sqrt3
+  [PASS] E3,E5,E6 = -e_x,-e_y,-e_z (face centres)
+
+[1] circuit census (re-derived, exact): length pi + 2a,  a = 2*beta
+  [PASS] cos(2 beta) = -1/3 exactly, so a = 2 beta
+    circuits 72  with antipodal edge 24  antipode-free 48
+  [PASS] 72 / 24 / 48 as in s8
+  [PASS] every antipode-free circuit passes exactly 1 mid (s8 'each passes exactly 1 mid')
+
+[2] C1  holonomy based at the mid of each antipode-free circuit
+    H p = p, H t = +-(p x t) on T_p, H^2 = R_p(pi) = 2pp^T - I (= -1 on T_p), H^4 = I : all 48 -> True
+    sign split  +pi/2 : 24   -pi/2 (=3pi/2) : 24
+    s8 table, simple rows: 48  pi/2: 24  3pi/2: 24  other: 0
+  [PASS] C1  value set {+-pi/2} on all 48, i^2 = R_p(pi) acting as -1 on T_p
+  [PASS] C1  split matches s8 (24/24, no other value)
+    distinct holonomy matrices (base = mid): 6
+  [PASS] each is a signed permutation matrix (integer entries) = a C4 rotation of the cube
+    same loops based at a cube vertex instead: 144/144 do NOT preserve the 8 octant points
+  [PASS] octant-preservation holds only with the base at the mid (base choice is forced, not free)
+
+[3] O1 <-> O3a   common object X = the 8 octant points (cube vertices of W^3)
+    each of the 6 holonomies, acting on octants: F2-affine, linear part of order 2, t not in Fix, square = pure translation of Hamming weight 2 (face diagonal) -> True
+  [PASS] O1 -> O3a: every holonomy IS an order-4 cube isometry (i -> i, eps -> eps_box), element-wise
+    |O_h| = 48, order-4 elements = 12, hit by holonomy = 6
+  [PASS] image = the 6 rotations C4; the 6 rotoreflections S4 are not reached (det -1, not a holonomy)
+  [PASS] hol^2 != deck: -I3 acts on octants as weight-3 translation, hol^2 as weight-2
+
+[4] O1 <-> O2   common object X = PG(2,2) = (11 W^3 points mod +-) = P(L/2L),
+    L = Z-span of the 8 cube-vertex vectors (scaled by sqrt3) = {x in Z^3 : x1=x2=x3 mod 2} (BCC)
+    class of each named point in L/2L: {1: 7, 2: 6, 3: 1, 4: 5, 5: 2, 6: 3, 7: 4}
+  [PASS] the corpus labels u (index a+2b+4c) ARE L/2L: u -> class is F2-linear, +P and -P same class
+    each holonomy acts on the 7 labels as a LINEAR map; flag ranks (rk N, rk N^2, rk N^3) = (2,1,0);
+    order 4, orbits [1,2,4]; square = transvection, orbits [1,1,1,2,2]; centre of the square = label of the base mid
+  [PASS] O1 -> O2: holonomy i -> staircase g (J3), eps_hol -> g^2 (transvection), all 48
+    distinct staircase elements reached: 6 (of the 42 order-4 elements of GL(3,2))
+    control: same rotations on Z^3 (span of the 3 mids) mod 2 -> orders [2]
+  [PASS] lattice choice matters: SC (mids) gives Z/2 only, BCC (vertices) gives the full Z/4
+
+[5] O2 <-> O3a   (both inside AGL(3,2) <= GL(4,2))
+    |GL(3,2)| = 168, order 4: 42, involutions: 21
+  [PASS] each transvection sigma has exactly 2 square roots {g, g^-1}: one cyclic <g> per sigma
+    AGL(3,2) order-4 elements: 420 = 84 (linear part order 2: cube-i type, O3a) + 336 (linear part order 4: O2 type)
+  [PASS] 420 = 84 + 336, the split recorded in S0 sec 1b.33
+    map O3a -> O2: h = (t, sigma) -> the unique <g> with g^2 = sigma;  h -> g^2,  h^2 = eps_box -> 1
+    = a homomorphism Z/4 -> Z/4 with image <eps_2>, kernel <eps_3a>: a ONE-LEVEL SHIFT, not an isomorphism
+    (quotient of O3a = kernel of O2, the same shape as nim level n vs n-1: phi_n|K_n = phi_{n-1}^2)
+    cycle types on 8 points: O3a h [4, 4], O2 g (incl. 0) [1, 1, 2, 4]
+    bijections psi with psi h = g psi (8! searched): 0
+  [PASS] C2 witness #1: abstract Z/4 ~ Z/4 exists, but no bijection of the 8-point sets intertwines
+    in GL(4,2): h -> [[sigma,t],[0,1]], g -> g (+) 1; nilpotent ranks of N = X - 1:
+      O3a (2, 1, 0)   O2 (2, 1, 0)   -> both J3 (+) J1, conjugate in GL(4,2)
+      |GL(4,2)| = 20160; conjugators X h X^-1 = g: 16; of these preserving the hyperplane x0 = 0: 0
+  [PASS] GL(4,2) link exists but only by moving the translation hyperplane (0 conjugators keep it)
+
+[6] O4  nim tower, F2-Jordan type of phi_n on K_{n+1}
+    n=1: dim_F2 K_(n+1) = 4; rk N, N^2, N^3, N^4 = [3, 2, 1, 0]  -> J4 x 1
+    n=2: dim_F2 K_(n+1) = 8; rk N, N^2, N^3, N^4 = [6, 4, 2, 0]  -> J4 x 2
+    n=3: dim_F2 K_(n+1) = 16; rk N, N^2, N^3, N^4 = [12, 8, 4, 0]  -> J4 x 4
+  [PASS] phi_n is F2-linear of type J4^(2^(n-1)) (regular rep of Z/4), never J3 (+) J1
+
+[7] O4 (n=1) <-> O2 and O1   K_2 = F_16 (nimbers < 16), phi = x^2, eps = x^4
+    trace-0 hyperplane T0 = [0, 1, 2, 3, 4, 5, 6, 7]; trace-1 coset T1 = [8, 9, 10, 11, 12, 13, 14, 15]
+  [PASS] Tr takes values in F2, |T0| = |T1| = 8, phi preserves both
+  [PASS] AS generator F_1 = 4 lies in T0 and eps(F_1) = F_1 + 1
+    phi|T0 ranks (2, 1, 0), order 4; eps|T0 centre (coords) {1} = element 1 of F_16: 1
+  [PASS] phi|T0 is J3 = an O2 element; eps|T0 = transvection with centre 1 (x -> x+1 is that transvection)
+    linear isos psi: L/2L -> T0 with psi g = phi psi : 4;  with psi g = phi^-1 psi : 4
+  [PASS] O1 -> O4|T0 exists; set-level map is a <g>-torsor (4); generator map i -> phi^(+-1) NOT fixed (4 + 4)
+    eps level: any such psi sends eps_hol mod 2 (centre = base-mid label) to eps_4|T0 (centre = 1). canonical.
+    cycle types: O1 on octants [4, 4], phi on T1 [4, 4]
+    bijections octants -> T1 intertwining: 32; of these affine: 0
+    reason: O1 on octants has linear part of order 2 (type A); phi on T1 has linear part phi|T0 of order 4 (type B)
+  [PASS] C2 witness #2: free Z/4-sets, 32 set-intertwiners, 0 respect the affine structure
+
+[8] O1 <-> O3b   G = signed monomial automorphisms of O
+    |G| = 1344
+    (order of image in GL(3,2), order in G) -> count: {(1, 1): 1, (1, 2): 7, (2, 2): 84, (2, 4): 84, (3, 3): 224, (3, 6): 224, (4, 8): 336, (7, 7): 384}
+  [PASS] every element of G over an order-4 image has order 8 (no Z/4 over J3 in G)
+    holonomy as signed permutation of {+-e_u}: order 4; members of G over all 6 x 128 sign gauges: 0
+  [PASS] O1 -/-> O3b: holonomy is order 4 over J3, G has only order 8 there; 0 of 768 gauged copies in G
+    and eps: G's order-4 elements square into T (pure signs, label perm = id); hol^2 moves labels (transvection). Different operator type.
+
+[9] O1 <-> O3s   q = (1 + p)/sqrt2 in Spin(3), p = base-mid axis
+    for every circuit exactly one of q_+- = (1 +- p)/sqrt2 has Ad(q) = H; q^2 = +-p (Ad = H^2 = eps_hol), q^4 = -1 = eps_spin
+  [PASS] O3s -> O1: q -> i, q^2 -> eps_hol, q^4 = eps_spin -> 1 (O1 = <q>/<eps_spin>, <q> = Z/8)
+    the Z/4 whose square is eps_spin is <q^2> = <p>; its image in SO(3) is <eps_hol> = Z/2 -> one-level shift
+
+============================================================================
+GATE SUMMARY
+  PASS  (-E3,-E5,-E6) orthonormal
+  PASS  8 non-mid points = cube vertices (+-1,+-1,+-1)/sqrt3
+  PASS  E3,E5,E6 = -e_x,-e_y,-e_z (face centres)
+  PASS  cos(2 beta) = -1/3 exactly, so a = 2 beta
+  PASS  72 / 24 / 48 as in s8
+  PASS  every antipode-free circuit passes exactly 1 mid (s8 'each passes exactly 1 mid')
+  PASS  C1  value set {+-pi/2} on all 48, i^2 = R_p(pi) acting as -1 on T_p
+  PASS  C1  split matches s8 (24/24, no other value)
+  PASS  each is a signed permutation matrix (integer entries) = a C4 rotation of the cube
+  PASS  octant-preservation holds only with the base at the mid (base choice is forced, not free)
+  PASS  O1 -> O3a: every holonomy IS an order-4 cube isometry (i -> i, eps -> eps_box), element-wise
+  PASS  image = the 6 rotations C4; the 6 rotoreflections S4 are not reached (det -1, not a holonomy)
+  PASS  hol^2 != deck: -I3 acts on octants as weight-3 translation, hol^2 as weight-2
+  PASS  the corpus labels u (index a+2b+4c) ARE L/2L: u -> class is F2-linear, +P and -P same class
+  PASS  O1 -> O2: holonomy i -> staircase g (J3), eps_hol -> g^2 (transvection), all 48
+  PASS  lattice choice matters: SC (mids) gives Z/2 only, BCC (vertices) gives the full Z/4
+  PASS  each transvection sigma has exactly 2 square roots {g, g^-1}: one cyclic <g> per sigma
+  PASS  420 = 84 + 336, the split recorded in S0 sec 1b.33
+  PASS  C2 witness #1: abstract Z/4 ~ Z/4 exists, but no bijection of the 8-point sets intertwines
+  PASS  GL(4,2) link exists but only by moving the translation hyperplane (0 conjugators keep it)
+  PASS  phi_n is F2-linear of type J4^(2^(n-1)) (regular rep of Z/4), never J3 (+) J1
+  PASS  Tr takes values in F2, |T0| = |T1| = 8, phi preserves both
+  PASS  AS generator F_1 = 4 lies in T0 and eps(F_1) = F_1 + 1
+  PASS  phi|T0 is J3 = an O2 element; eps|T0 = transvection with centre 1 (x -> x+1 is that transvection)
+  PASS  O1 -> O4|T0 exists; set-level map is a <g>-torsor (4); generator map i -> phi^(+-1) NOT fixed (4 + 4)
+  PASS  C2 witness #2: free Z/4-sets, 32 set-intertwiners, 0 respect the affine structure
+  PASS  every element of G over an order-4 image has order 8 (no Z/4 over J3 in G)
+  PASS  O1 -/-> O3b: holonomy is order 4 over J3, G has only order 8 there; 0 of 768 gauged copies in G
+  PASS  O3s -> O1: q -> i, q^2 -> eps_hol, q^4 = eps_spin -> 1 (O1 = <q>/<eps_spin>, <q> = Z/8)
+  29/29 PASS

@@ -1,0 +1,31 @@
+p=  3  n=ord_p(2)=  2  d=p-1=  2  virtual ahead by 0
+p=  5  n=ord_p(2)=  4  d=p-1=  4  virtual ahead by 0
+p=  7  n=ord_p(2)=  3  d=p-1=  6  virtual ahead by 3
+p= 11  n=ord_p(2)= 10  d=p-1= 10  virtual ahead by 0
+p= 13  n=ord_p(2)= 12  d=p-1= 12  virtual ahead by 0
+p= 17  n=ord_p(2)=  8  d=p-1= 16  virtual ahead by 8
+p= 19  n=ord_p(2)= 18  d=p-1= 18  virtual ahead by 0
+p= 23  n=ord_p(2)= 11  d=p-1= 22  virtual ahead by 11
+p= 29  n=ord_p(2)= 28  d=p-1= 28  virtual ahead by 0
+p= 31  n=ord_p(2)=  5  d=p-1= 30  virtual ahead by 25
+p= 37  n=ord_p(2)= 36  d=p-1= 36  virtual ahead by 0
+p= 41  n=ord_p(2)= 20  d=p-1= 40  virtual ahead by 20
+p= 43  n=ord_p(2)= 14  d=p-1= 42  virtual ahead by 28
+p= 47  n=ord_p(2)= 23  d=p-1= 46  virtual ahead by 23
+p= 53  n=ord_p(2)= 52  d=p-1= 52  virtual ahead by 0
+p= 59  n=ord_p(2)= 58  d=p-1= 58  virtual ahead by 0
+p= 61  n=ord_p(2)= 60  d=p-1= 60  virtual ahead by 0
+p= 67  n=ord_p(2)= 66  d=p-1= 66  virtual ahead by 0
+p= 71  n=ord_p(2)= 35  d=p-1= 70  virtual ahead by 35
+p= 73  n=ord_p(2)=  9  d=p-1= 72  virtual ahead by 63
+p= 79  n=ord_p(2)= 39  d=p-1= 78  virtual ahead by 39
+p= 83  n=ord_p(2)= 82  d=p-1= 82  virtual ahead by 0
+p= 89  n=ord_p(2)= 11  d=p-1= 88  virtual ahead by 77
+p= 97  n=ord_p(2)= 48  d=p-1= 96  virtual ahead by 48
+p=101  n=ord_p(2)=100  d=p-1=100  virtual ahead by 0
+p=103  n=ord_p(2)= 51  d=p-1=102  virtual ahead by 51
+p=107  n=ord_p(2)=106  d=p-1=106  virtual ahead by 0
+p=109  n=ord_p(2)= 36  d=p-1=108  virtual ahead by 72
+p=113  n=ord_p(2)= 28  d=p-1=112  virtual ahead by 84
+p=127  n=ord_p(2)=  7  d=p-1=126  virtual ahead by 119
+FAIL cell p=7 -> n=3: PASS

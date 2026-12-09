@@ -1,0 +1,39 @@
+Pre-registration is in the module docstring.
+
+|GL(3,F2)| = 168   (expected 168)
+Fano lines  = 7   (expected 7)
+
+==========================================================================
+  A.  action on F2^3  --  the 8 = 7 + 1 interface
+==========================================================================
+  orbits           : [1, 7]
+  singleton orbits : 1  ->  [(0, 0, 0)]
+  the singleton IS the additive zero : True
+
+==========================================================================
+  B.  action on the 128 probe configurations F2^7
+==========================================================================
+  orbit count      : 10   (S0-chain 1b.21 reports 10)
+  orbit sizes      : [1, 1, 7, 7, 7, 7, 21, 21, 28, 28]
+  singleton orbits : 2  ->  weights [0, 7]
+  => the remainder reading returns 2 candidate(s); the zero reading returns 1.
+
+==========================================================================
+  C.  R2 (lines sum 0)  vs  R3 (lines sum 1)  --  blind vs grounded
+==========================================================================
+  R2   size=8  G-invariant=True   has zero=True   closed under + =True 
+       G-fixed element(s): 1   weight [0]
+  R3   size=8  G-invariant=True   has zero=False  closed under + =False
+       G-fixed element(s): 1   weight [7]
+
+==========================================================================
+VERDICT
+==========================================================================
+  counting alone separates R2 from R3 : False
+  zero/closure separates them         : True
+
+  => CONFIRMED as stated. At the interface (A) the two readings
+     coincide: the leftover IS the zero. One level up (B) the
+     remainder reading returns two fixed points and can no longer
+     name which is the origin; (C) shows the two sets it cannot
+     separate. Remainder = zero with the source unidentified.

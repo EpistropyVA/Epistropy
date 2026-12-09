@@ -55,7 +55,7 @@
   <button onclick="show(2)">③ 纤维丛侧视图</button>
   <button onclick="show(3)">④ 格点刷新</button>
   <button onclick="show(4)">⑤ 穿衣链</button>
-  <button onclick="show(5)">⑥ ∞|NULL</button>
+  <button onclick="show(5)">⑥ ∞|ᵰ</button>
   <button onclick="show(6)">⑦ 协边塔</button>
 </nav>
 
@@ -128,7 +128,7 @@
   <div class="frame-label" id="frameLabel">t = 0</div>
   <div class="legend" style="max-width:700px;margin:20px auto 0;">
     <span class="red">★</span> = 激发态（粒子）· 格点/像素本身不动<br>
-    <b>圆成实</b> = 格点 + 代数态 · <b>遍计所执</b> = "粒子在跑" · <b>依他起</b> = 刷新规则（协边链）
+    <b>〔强制〕</b> = 格点 + 代数态 · <b>〔偏视域〕</b> = "粒子在跑" · <b>〔条件〕</b> = 刷新规则（协边链）
   </div>
 </div>
 
@@ -164,14 +164,14 @@
 
 <!-- Panel 5: Enso Symbol -->
 <div class="panel" id="p5">
-  <h2>∞|NULL · 碰撞源符号</h2>
+  <h2>∞|ᵰ · 碰撞源符号</h2>
   <p class="subtitle">一笔画 · 笔顺 = 因果序 · 反向@</p>
   <div class="viz-container">
     <svg id="enso" width="600" height="460" viewBox="0 0 600 460"></svg>
   </div>
   <div class="legend">
-    <span class="yellow">●</span> <b>奇点</b>（起笔 = 存在·自指·区分的同一反复）→ <b>∞</b>（自指遍历·交叉 = 碰撞产生非功信息）→ <b>外螺旋</b>（回不去·被迫向外）→ <b>不闭合弧</b>（NULL = 真边界不可表示）<br>
-    三个不可约部件：∞双瓣+交叉（自指） · 交叉→外螺旋（不可逆增量 ln2×步长） · 不闭合弧（NULL边界）<br>
+    <span class="yellow">●</span> <b>奇点</b>（起笔 = 存在·自指·区分的同一反复）→ <b>∞</b>（自指遍历·交叉 = 碰撞产生非功信息）→ <b>外螺旋</b>（回不去·被迫向外）→ <b>不闭合弧</b>（ᵰ = 真边界不可表示）<br>
+    三个不可约部件：∞双瓣+交叉（自指） · 交叉→外螺旋（不可逆增量 ln2×步长） · 不闭合弧（ᵰ边界）<br>
     去掉任一 → 信息丢失。符号 = 自身的最小表示。
   </div>
 </div>
@@ -184,7 +184,7 @@
     <svg id="tower" width="600" height="780" viewBox="0 0 600 780"></svg>
   </div>
   <div class="legend">
-    <b>读法（自下而上）</b>：<span class="yellow">∞|NULL</span>（0D碰撞源）→ 1D态射 → 弯曲 → <span class="blue">circle S¹闭合</span>（1D↔2D界面）→ Fano 2-复形（被21条敞开边向上撕扯）→ <span class="yellow">e₇</span>（2D↔3D界面锚点）→ <span class="green">两个Fano立方体 1+1 对接</span>（3D SC平铺）<br>
+    <b>读法（自下而上）</b>：<span class="yellow">∞|ᵰ</span>（0D碰撞源）→ 1D态射 → 弯曲 → <span class="blue">circle S¹闭合</span>（1D↔2D界面）→ Fano 2-复形（被21条敞开边向上撕扯）→ <span class="yellow">e₇</span>（2D↔3D界面锚点）→ <span class="green">两个Fano立方体 1+1 对接</span>（3D SC平铺）<br>
     χ = -7 · b₁ = 8 · Z = 6 · FILLING = 4/3
   </div>
 </div>
@@ -518,7 +518,7 @@ function svgEl(tag, attrs) {
 
   // 0D symbol
   const sym = svgEl('text', { x:40, y:scy+4, fill:'#556', 'font-size':'20', 'text-anchor':'middle' });
-  sym.textContent = '∞|NULL';
+  sym.textContent = '∞|ᵰ';
   svg.appendChild(sym);
 
   // Labels
@@ -713,7 +713,7 @@ drawLattice();
   // Singularity point (起笔 = origin of the stroke)
   svg.appendChild(svgEl('circle', { cx: cx, cy: cy, r: 5, fill: '#e8c850' }));
 
-  // Outward spiral from ♾️ right edge — breaks near the end (NULL boundary)
+  // Outward spiral from ♾️ right edge — breaks near the end (ᵰ boundary)
   const startAngle = -Math.PI / 4;
   const spiralPts = [];
   for (let i = 0; i <= 400; i++) {
@@ -734,7 +734,7 @@ drawLattice();
     }));
   });
 
-  // NULL mark at spiral end (unclosed)
+  // ᵰ mark at spiral end (unclosed)
   const last = spiralPts[spiralPts.length - 1];
   svg.appendChild(svgEl('line', {
     x1: last[0], y1: last[1], x2: last[0] + 8, y2: last[1] - 12,
@@ -751,12 +751,12 @@ drawLattice();
     x: cx, y: cy - 100, fill: '#8899cc', 'font-size': '11',
     'text-anchor': 'middle', 'font-family': 'Consolas,monospace'
   });
-  ann.textContent = '奇点 → ♾️(自指遍历) → 外螺旋(非功信息) → 断 → 不闭合(NULL)';
+  ann.textContent = '奇点 → ♾️(自指遍历) → 外螺旋(非功信息) → 断 → 不闭合(ᵰ)';
   svg.appendChild(ann);
 
   [
     { x: cx + 10, y: cy - 55, text: '♾️ 自指', color: '#8899cc' },
-    { x: last[0], y: last[1] - 16, text: '⌇ NULL', color: '#666' }
+    { x: last[0], y: last[1] - 16, text: '⌇ ᵰ', color: '#666' }
   ].forEach(m => {
     const t = svgEl('text', { x: m.x, y: m.y, fill: m.color, 'font-size': '12', 'font-family': 'Consolas,monospace' });
     t.textContent = m.text; svg.appendChild(t);
@@ -801,7 +801,7 @@ drawLattice();
   }));
   svg.appendChild(svgEl('circle', { cx: ep[0][0], cy: ep[0][1], r: 2, fill: '#e8c850' }));
   const e0l = svgEl('text', { x: cx + eR + 15, y: e0y + 4, fill: '#556', 'font-size': '13', 'font-family': 'Consolas,monospace' });
-  e0l.textContent = '∞|NULL'; svg.appendChild(e0l);
+  e0l.textContent = '∞|ᵰ'; svg.appendChild(e0l);
 
   // ---- 1D: vertical lines converging upward (ALL SOLID — connectivity unbroken) ----
   const lineConf = [

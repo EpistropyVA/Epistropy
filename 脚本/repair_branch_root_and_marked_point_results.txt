@@ -1,0 +1,81 @@
+============================================================================
+repair_branch_root_and_marked_point.py
+============================================================================
+
+[a] BRANCH STRUCTURE of the minimal repairs
+     document orientation, minimal repair size : 1
+     repairs (as line-index sets):
+       (2,)       = [(2, 4, 6)]
+     predicted shape, root = (2, 4, 6) :
+       (0, 3)     = [(1, 2, 3), (2, 5, 7)]
+       (1, 5)     = [(1, 4, 5), (3, 4, 7)]
+       (2,)       = [(2, 4, 6)]
+       (4, 6)     = [(1, 6, 7), (3, 5, 6)]
+     Q1 (root + three point-branches, root=(2,4,6)) : FAIL
+
+[a2] Q2 -- same shape for every non-alternative orientation?
+     (min size, #repairs, branch-shape ok) -> count
+       (1, 1, False)          112
+     root line distribution over the 112 non-alternative:
+     Q2 : FAIL
+     first counterexamples:
+       flips=(0, 0, 0, 0, 0, 0, 0) size=1 repairs=[(2,)]
+       flips=(0, 0, 0, 0, 0, 0, 1) size=1 repairs=[(4,)]
+       flips=(0, 0, 0, 0, 0, 1, 0) size=1 repairs=[(1,)]
+
+[a3] is the alternative set an affine subspace of F_2^7?
+     |A| = 16   translated set closed under XOR : True
+     it is a coset of a linear subspace of dim 4
+     weights occurring in that subspace : [0, 3, 4, 7]
+
+[b] THE EVEN SET AND THE MISSING 8
+     even nonzero indices, F_2^3 : [2, 4, 6]   (count 3)
+     even nonzero indices, F_2^4 : [2, 4, 6, 8, 10, 12, 14]   (count 7)
+     -> 8 first occurs at n = 4, i.e. at the 16-dim level
+     {0,2,4,6} closed under multiplication (document table) : True
+     {0,2,4,6} closed under multiplication (repaired 246)   : True
+     so the even set + 0 is a 4-dim subalgebra (H), and the
+     next member is not a fourth even index but a doubling.
+     Q4 -- sedenion alternator violations : 1344
+     Q4 (sedenions not alternative) : PASS
+
+[c] SECTION 9 (marked centre) VERSUS SECTION 11 (bare Fano)
+     |GL(3,2)|                         = 168
+     |Stab_GL(3,2)(e_7)|               = 24
+     orbits of the full group on 7 pts = [(1, 2, 3, 4, 5, 6, 7)]
+     orbits of Stab(e_7) on 7 pts      = [(1, 2, 3, 4, 5, 6), (7,)]
+     sigma(x) = x xor 7 :
+       elements of GL(3,2) commuting with sigma : 24 / 168
+       elements of Stab(e_7) commuting with it  : 24 / 24
+     -> sigma is an invariant pairing for the marked state,
+        not for the bare Fano state.
+
+[c2] Q3 -- joint symmetry: octonion table AND marked centre e_7
+     orientation            |aut|  |stab7|  orbits of stab7
+     (0, 0, 0, 0, 1, 0, 1)  21     3        [(1, 4, 5), (2, 3, 6), (7,)]
+     (0, 0, 0, 1, 0, 1, 1)  21     3        [(1, 4, 5), (2, 3, 6), (7,)]
+     (0, 0, 1, 0, 0, 0, 0)  21     3        [(1, 2, 3), (4, 5, 6), (7,)]
+     (0, 0, 1, 1, 1, 1, 0)  21     3        [(1, 2, 3), (4, 5, 6), (7,)]
+     (0, 1, 0, 0, 0, 1, 0)  21     3        [(1, 2, 4), (3, 5, 6), (7,)]
+     (0, 1, 0, 1, 1, 0, 0)  21     3        [(1, 2, 4), (3, 5, 6), (7,)]
+     (0, 1, 1, 0, 1, 1, 1)  21     3        [(1, 3, 5), (2, 4, 6), (7,)]
+     (0, 1, 1, 1, 0, 0, 1)  21     3        [(1, 3, 5), (2, 4, 6), (7,)]
+     (1, 0, 0, 0, 1, 1, 0)  21     3        [(1, 3, 5), (2, 4, 6), (7,)]
+     (1, 0, 0, 1, 0, 0, 0)  21     3        [(1, 3, 5), (2, 4, 6), (7,)]
+     (1, 0, 1, 0, 0, 1, 1)  21     3        [(1, 2, 4), (3, 5, 6), (7,)]
+     (1, 0, 1, 1, 1, 0, 1)  21     3        [(1, 2, 4), (3, 5, 6), (7,)]
+     (1, 1, 0, 0, 0, 0, 1)  21     3        [(1, 2, 3), (4, 5, 6), (7,)]
+     (1, 1, 0, 1, 1, 1, 1)  21     3        [(1, 2, 3), (4, 5, 6), (7,)]
+     (1, 1, 1, 0, 1, 0, 0)  21     3        [(1, 4, 5), (2, 3, 6), (7,)]
+     (1, 1, 1, 1, 0, 1, 0)  21     3        [(1, 4, 5), (2, 3, 6), (7,)]
+     stabiliser orders seen : [3]
+     orbit-size shapes seen :
+       (3, 3, 1)        count 16
+     Q3 : FAIL
+
+[c3] for the CD table specifically, name the two orbits
+     CD orientation flips=(0, 0, 0, 0, 1, 0, 1)
+     orbits of Stab(e_7) : [(1, 4, 5), (2, 3, 6), (7,)]
+     compare section 12's split [1][2,4,6][3,5,7]
+
+============================================================================

@@ -1,0 +1,160 @@
+
+===== n = 3 =====
+pairwise distinctness check: 6 pairs enumerated, all distinct mod D_n
+q(v)=1  q(s)=3/4  q(c)=3/4   (two arms agree: direct dot product == closed form n/4, 1)
+addition table built by vector sum + coset lookup, 16 entries enumerated (4x4=16)
+element orders: {'0': 1, 'v': 2, 's': 4, 'c': 4}  =>  A_n = Z/4 (cyclic C4)
+value-domain granularity: Z/8 level (至少一个 q(x) in (1/4)Z \ (1/2)Z)
+2q is Z/4-valued (2q(x) in Z for all x): False
+core judgment: existence of tq: A -> Z/4 with tq(x+y)=tq(x)+tq(y)+2b(x,y) mod 4
+  FAIL at the necessary-condition stage: any Z/4-valued tq with q(x)=tq(x)/2 mod 2Z forces tq(x)/2 in (1/2)Z, i.e. 2q(x) in Z, for ALL x. Counterexample: x=s, q(s)=3/4, 2*q(s)=3/2 not in Z. => no Z/4-valued quadratic refinement exists for n=3.
+CORE JUDGMENT n=3: 否 (不存在)
+Milgram: sum_x exp(i*pi*q(x)) = sqrt(2)*(-1 + I)
+Milgram: sqrt(|A|)*exp(2*pi*i*sigma/8), sigma=n=3: sqrt(2)*(-1 + I)
+Milgram exact equality (sympy simplify(diff)==0): True
+
+===== n = 4 =====
+pairwise distinctness check: 6 pairs enumerated, all distinct mod D_n
+q(v)=1  q(s)=1  q(c)=1   (two arms agree: direct dot product == closed form n/4, 1)
+addition table built by vector sum + coset lookup, 16 entries enumerated (4x4=16)
+element orders: {'0': 1, 'v': 2, 's': 2, 'c': 2}  =>  A_n = Z/2 x Z/2 (Klein four)
+value-domain granularity: Z/2 level (全部 q(x) in Z)
+2q is Z/4-valued (2q(x) in Z for all x): True
+core judgment: existence of tq: A -> Z/4 with tq(x+y)=tq(x)+tq(y)+2b(x,y) mod 4
+  cocycle checked exhaustively over 16 (x,y) pairs (4x4=16), all_ok=True
+  tq(x)=2*q(x) mod 4 values: 0:0, v:2, s:2, c:2
+CORE JUDGMENT n=4: 是 (存在)
+Milgram: sum_x exp(i*pi*q(x)) = -2
+Milgram: sqrt(|A|)*exp(2*pi*i*sigma/8), sigma=n=4: -2
+Milgram exact equality (sympy simplify(diff)==0): True
+
+===== n = 5 =====
+pairwise distinctness check: 6 pairs enumerated, all distinct mod D_n
+q(v)=1  q(s)=5/4  q(c)=5/4   (two arms agree: direct dot product == closed form n/4, 1)
+addition table built by vector sum + coset lookup, 16 entries enumerated (4x4=16)
+element orders: {'0': 1, 'v': 2, 's': 4, 'c': 4}  =>  A_n = Z/4 (cyclic C4)
+value-domain granularity: Z/8 level (至少一个 q(x) in (1/4)Z \ (1/2)Z)
+2q is Z/4-valued (2q(x) in Z for all x): False
+core judgment: existence of tq: A -> Z/4 with tq(x+y)=tq(x)+tq(y)+2b(x,y) mod 4
+  FAIL at the necessary-condition stage: any Z/4-valued tq with q(x)=tq(x)/2 mod 2Z forces tq(x)/2 in (1/2)Z, i.e. 2q(x) in Z, for ALL x. Counterexample: x=s, q(s)=5/4, 2*q(s)=5/2 not in Z. => no Z/4-valued quadratic refinement exists for n=5.
+CORE JUDGMENT n=5: 否 (不存在)
+Milgram: sum_x exp(i*pi*q(x)) = sqrt(2)*(-1 - I)
+Milgram: sqrt(|A|)*exp(2*pi*i*sigma/8), sigma=n=5: sqrt(2)*(-1 - I)
+Milgram exact equality (sympy simplify(diff)==0): True
+
+===== n = 6 =====
+pairwise distinctness check: 6 pairs enumerated, all distinct mod D_n
+q(v)=1  q(s)=3/2  q(c)=3/2   (two arms agree: direct dot product == closed form n/4, 1)
+addition table built by vector sum + coset lookup, 16 entries enumerated (4x4=16)
+element orders: {'0': 1, 'v': 2, 's': 2, 'c': 2}  =>  A_n = Z/2 x Z/2 (Klein four)
+value-domain granularity: Z/4 level (全部 q(x) in (1/2)Z, 至少一个不在 Z)
+2q is Z/4-valued (2q(x) in Z for all x): True
+core judgment: existence of tq: A -> Z/4 with tq(x+y)=tq(x)+tq(y)+2b(x,y) mod 4
+  cocycle checked exhaustively over 16 (x,y) pairs (4x4=16), all_ok=True
+  tq(x)=2*q(x) mod 4 values: 0:0, v:2, s:3, c:3
+CORE JUDGMENT n=6: 是 (存在)
+Milgram: sum_x exp(i*pi*q(x)) = -2*I
+Milgram: sqrt(|A|)*exp(2*pi*i*sigma/8), sigma=n=6: -2*I
+Milgram exact equality (sympy simplify(diff)==0): True
+
+===== n = 7 =====
+pairwise distinctness check: 6 pairs enumerated, all distinct mod D_n
+q(v)=1  q(s)=7/4  q(c)=7/4   (two arms agree: direct dot product == closed form n/4, 1)
+addition table built by vector sum + coset lookup, 16 entries enumerated (4x4=16)
+element orders: {'0': 1, 'v': 2, 's': 4, 'c': 4}  =>  A_n = Z/4 (cyclic C4)
+value-domain granularity: Z/8 level (至少一个 q(x) in (1/4)Z \ (1/2)Z)
+2q is Z/4-valued (2q(x) in Z for all x): False
+core judgment: existence of tq: A -> Z/4 with tq(x+y)=tq(x)+tq(y)+2b(x,y) mod 4
+  FAIL at the necessary-condition stage: any Z/4-valued tq with q(x)=tq(x)/2 mod 2Z forces tq(x)/2 in (1/2)Z, i.e. 2q(x) in Z, for ALL x. Counterexample: x=s, q(s)=7/4, 2*q(s)=7/2 not in Z. => no Z/4-valued quadratic refinement exists for n=7.
+CORE JUDGMENT n=7: 否 (不存在)
+Milgram: sum_x exp(i*pi*q(x)) = sqrt(2)*(1 - I)
+Milgram: sqrt(|A|)*exp(2*pi*i*sigma/8), sigma=n=7: sqrt(2)*(1 - I)
+Milgram exact equality (sympy simplify(diff)==0): True
+
+===== n = 8 =====
+pairwise distinctness check: 6 pairs enumerated, all distinct mod D_n
+q(v)=1  q(s)=0  q(c)=0   (two arms agree: direct dot product == closed form n/4, 1)
+addition table built by vector sum + coset lookup, 16 entries enumerated (4x4=16)
+element orders: {'0': 1, 'v': 2, 's': 2, 'c': 2}  =>  A_n = Z/2 x Z/2 (Klein four)
+value-domain granularity: Z/2 level (全部 q(x) in Z)
+2q is Z/4-valued (2q(x) in Z for all x): True
+core judgment: existence of tq: A -> Z/4 with tq(x+y)=tq(x)+tq(y)+2b(x,y) mod 4
+  cocycle checked exhaustively over 16 (x,y) pairs (4x4=16), all_ok=True
+  tq(x)=2*q(x) mod 4 values: 0:0, v:2, s:0, c:0
+CORE JUDGMENT n=8: 是 (存在)
+Milgram: sum_x exp(i*pi*q(x)) = 2
+Milgram: sqrt(|A|)*exp(2*pi*i*sigma/8), sigma=n=8: 2
+Milgram exact equality (sympy simplify(diff)==0): True
+
+===== n = 9 =====
+pairwise distinctness check: 6 pairs enumerated, all distinct mod D_n
+q(v)=1  q(s)=1/4  q(c)=1/4   (two arms agree: direct dot product == closed form n/4, 1)
+addition table built by vector sum + coset lookup, 16 entries enumerated (4x4=16)
+element orders: {'0': 1, 'v': 2, 's': 4, 'c': 4}  =>  A_n = Z/4 (cyclic C4)
+value-domain granularity: Z/8 level (至少一个 q(x) in (1/4)Z \ (1/2)Z)
+2q is Z/4-valued (2q(x) in Z for all x): False
+core judgment: existence of tq: A -> Z/4 with tq(x+y)=tq(x)+tq(y)+2b(x,y) mod 4
+  FAIL at the necessary-condition stage: any Z/4-valued tq with q(x)=tq(x)/2 mod 2Z forces tq(x)/2 in (1/2)Z, i.e. 2q(x) in Z, for ALL x. Counterexample: x=s, q(s)=1/4, 2*q(s)=1/2 not in Z. => no Z/4-valued quadratic refinement exists for n=9.
+CORE JUDGMENT n=9: 否 (不存在)
+Milgram: sum_x exp(i*pi*q(x)) = sqrt(2)*(1 + I)
+Milgram: sqrt(|A|)*exp(2*pi*i*sigma/8), sigma=n=9: sqrt(2)*(1 + I)
+Milgram exact equality (sympy simplify(diff)==0): True
+
+===== n = 10 =====
+pairwise distinctness check: 6 pairs enumerated, all distinct mod D_n
+q(v)=1  q(s)=1/2  q(c)=1/2   (two arms agree: direct dot product == closed form n/4, 1)
+addition table built by vector sum + coset lookup, 16 entries enumerated (4x4=16)
+element orders: {'0': 1, 'v': 2, 's': 2, 'c': 2}  =>  A_n = Z/2 x Z/2 (Klein four)
+value-domain granularity: Z/4 level (全部 q(x) in (1/2)Z, 至少一个不在 Z)
+2q is Z/4-valued (2q(x) in Z for all x): True
+core judgment: existence of tq: A -> Z/4 with tq(x+y)=tq(x)+tq(y)+2b(x,y) mod 4
+  cocycle checked exhaustively over 16 (x,y) pairs (4x4=16), all_ok=True
+  tq(x)=2*q(x) mod 4 values: 0:0, v:2, s:1, c:1
+CORE JUDGMENT n=10: 是 (存在)
+Milgram: sum_x exp(i*pi*q(x)) = 2*I
+Milgram: sqrt(|A|)*exp(2*pi*i*sigma/8), sigma=n=10: 2*I
+Milgram exact equality (sympy simplify(diff)==0): True
+
+===== n = 11 =====
+pairwise distinctness check: 6 pairs enumerated, all distinct mod D_n
+q(v)=1  q(s)=3/4  q(c)=3/4   (two arms agree: direct dot product == closed form n/4, 1)
+addition table built by vector sum + coset lookup, 16 entries enumerated (4x4=16)
+element orders: {'0': 1, 'v': 2, 's': 4, 'c': 4}  =>  A_n = Z/4 (cyclic C4)
+value-domain granularity: Z/8 level (至少一个 q(x) in (1/4)Z \ (1/2)Z)
+2q is Z/4-valued (2q(x) in Z for all x): False
+core judgment: existence of tq: A -> Z/4 with tq(x+y)=tq(x)+tq(y)+2b(x,y) mod 4
+  FAIL at the necessary-condition stage: any Z/4-valued tq with q(x)=tq(x)/2 mod 2Z forces tq(x)/2 in (1/2)Z, i.e. 2q(x) in Z, for ALL x. Counterexample: x=s, q(s)=3/4, 2*q(s)=3/2 not in Z. => no Z/4-valued quadratic refinement exists for n=11.
+CORE JUDGMENT n=11: 否 (不存在)
+Milgram: sum_x exp(i*pi*q(x)) = sqrt(2)*(-1 + I)
+Milgram: sqrt(|A|)*exp(2*pi*i*sigma/8), sigma=n=11: sqrt(2)*(-1 + I)
+Milgram exact equality (sympy simplify(diff)==0): True
+
+===== n = 12 =====
+pairwise distinctness check: 6 pairs enumerated, all distinct mod D_n
+q(v)=1  q(s)=1  q(c)=1   (two arms agree: direct dot product == closed form n/4, 1)
+addition table built by vector sum + coset lookup, 16 entries enumerated (4x4=16)
+element orders: {'0': 1, 'v': 2, 's': 2, 'c': 2}  =>  A_n = Z/2 x Z/2 (Klein four)
+value-domain granularity: Z/2 level (全部 q(x) in Z)
+2q is Z/4-valued (2q(x) in Z for all x): True
+core judgment: existence of tq: A -> Z/4 with tq(x+y)=tq(x)+tq(y)+2b(x,y) mod 4
+  cocycle checked exhaustively over 16 (x,y) pairs (4x4=16), all_ok=True
+  tq(x)=2*q(x) mod 4 values: 0:0, v:2, s:2, c:2
+CORE JUDGMENT n=12: 是 (存在)
+Milgram: sum_x exp(i*pi*q(x)) = -2
+Milgram: sqrt(|A|)*exp(2*pi*i*sigma/8), sigma=n=12: -2
+Milgram exact equality (sympy simplify(diff)==0): True
+
+
+===== SUMMARY TABLE =====
+| n | A_n | q(v),q(s),q(c) | granularity | 2q in Z/4 | core judgment | Milgram equal |
+|---|---|---|---|---|---|---|
+| 3 | Z/4 (cyclic C4) | 1, 3/4, 3/4 | Z/8 level (至少一个 q(x) in (1/4)Z \ (1/2)Z) | False | 否 (不存在) | True |
+| 4 | Z/2 x Z/2 (Klein four) | 1, 1, 1 | Z/2 level (全部 q(x) in Z) | True | 是 (存在) | True |
+| 5 | Z/4 (cyclic C4) | 1, 5/4, 5/4 | Z/8 level (至少一个 q(x) in (1/4)Z \ (1/2)Z) | False | 否 (不存在) | True |
+| 6 | Z/2 x Z/2 (Klein four) | 1, 3/2, 3/2 | Z/4 level (全部 q(x) in (1/2)Z, 至少一个不在 Z) | True | 是 (存在) | True |
+| 7 | Z/4 (cyclic C4) | 1, 7/4, 7/4 | Z/8 level (至少一个 q(x) in (1/4)Z \ (1/2)Z) | False | 否 (不存在) | True |
+| 8 | Z/2 x Z/2 (Klein four) | 1, 0, 0 | Z/2 level (全部 q(x) in Z) | True | 是 (存在) | True |
+| 9 | Z/4 (cyclic C4) | 1, 1/4, 1/4 | Z/8 level (至少一个 q(x) in (1/4)Z \ (1/2)Z) | False | 否 (不存在) | True |
+| 10 | Z/2 x Z/2 (Klein four) | 1, 1/2, 1/2 | Z/4 level (全部 q(x) in (1/2)Z, 至少一个不在 Z) | True | 是 (存在) | True |
+| 11 | Z/4 (cyclic C4) | 1, 3/4, 3/4 | Z/8 level (至少一个 q(x) in (1/4)Z \ (1/2)Z) | False | 否 (不存在) | True |
+| 12 | Z/2 x Z/2 (Klein four) | 1, 1, 1 | Z/2 level (全部 q(x) in Z) | True | 是 (存在) | True |

@@ -1,0 +1,67 @@
+======================================================================
+G1: parity homomorphism wt(a^b) == wt(a)+wt(b) mod 2, all 64 pairs
+======================================================================
+pairs checked: 64 (expect 64)
+G1 verdict: PASS
+
+======================================================================
+G2: translation split into T_even (Klein V4) and T_odd (nontrivial coset)
+======================================================================
+T_even (as declared) = ['110', '101', '011', '000']
+T_odd  (as declared) = ['100', '010', '001', '111']
+All T_even elements have parity 0: True
+All T_odd elements have parity 1: True
+T_even closed under xor: True
+Identity (000) present in T_even: True
+Every non-identity element of T_even has order 2 (v^v=0): True
+T_even isomorphic to Klein V4: True
+
+odd^odd = even exhaustive check (16 pairs): PASS
+odd^even = odd exhaustive check (16 pairs): PASS
+T_odd set equality to {100,010,001,111}: True
+G2 verdict: PASS
+
+======================================================================
+G3: Oh (48 signed permutation matrices) mod 2 preserves parity
+======================================================================
+Total Oh matrices constructed: 48 (expect 48)
+Distinct reduced (mod 2) matrices: 6 (expect 6, = |S3|)
+Kernel size of Oh -> S3 reduction: 8 (expect 8)
+Total (matrix, vector) cases checked: 384 (expect 384)
+G3 parity-preservation verdict: PASS
+
+======================================================================
+G4: no linear (point-group) swap of parity classes; affine (translation) supplies it
+======================================================================
+|T_odd| = 4, |T_even \ {0}| = 3 -> sizes differ (4 != 3), wholesale swap already forbidden by counting
+No reduced point-group element changes any vector's parity (subsumed by G3): True
+Every odd translation changes every vector's parity (32 cases): PASS
+Every even translation preserves every vector's parity (32 cases): PASS
+G4 verdict: PASS
+
+======================================================================
+G5: Fano origin-exclusion for all 8 translated Fano planes
+======================================================================
+Standard Fano lines found: 7 (expect 7)
+Lines: [['001', '010', '011'], ['001', '100', '101'], ['001', '110', '111'], ['010', '100', '110'], ['010', '101', '111'], ['011', '100', '111'], ['011', '101', '110']]
+origin t=000: valid Fano plane = True, origin excluded from points = True, origin appears in some translated line = False
+origin t=001: valid Fano plane = True, origin excluded from points = True, origin appears in some translated line = False
+origin t=010: valid Fano plane = True, origin excluded from points = True, origin appears in some translated line = False
+origin t=011: valid Fano plane = True, origin excluded from points = True, origin appears in some translated line = False
+origin t=100: valid Fano plane = True, origin excluded from points = True, origin appears in some translated line = False
+origin t=101: valid Fano plane = True, origin excluded from points = True, origin appears in some translated line = False
+origin t=110: valid Fano plane = True, origin excluded from points = True, origin appears in some translated line = False
+origin t=111: valid Fano plane = True, origin excluded from points = True, origin appears in some translated line = False
+G5 verdict (all 8 origins valid Fano planes with origin excluded): PASS
+
+======================================================================
+FINAL VERDICT TABLE
+======================================================================
+G1 (parity homomorphism, 64 pairs):          PASS
+G2 (translation split, Klein V4 + coset):    PASS
+G3 (point-group parity preservation, 384):   PASS
+    kernel size of Oh -> S3: 8 (expect 8)
+G4 (no linear swap, affine supplies change): PASS
+G5 (Fano origin-exclusion, 8 origins):       PASS
+
+ALL GATES: PASS

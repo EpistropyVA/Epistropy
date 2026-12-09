@@ -1,0 +1,44 @@
+==============================================================================
+zero_homology_is_a_full_slot_not_an_absent_one.py
+==============================================================================
+
+  H_1 = ker(d_1) / im(d_2).  the question is whether H_1 = 0 means the
+  numerator was empty, or that the denominator filled it.
+
+  object            | rank ker d_1 | rank im d_2 | index | H_1 computed | H_1 expected
+  --------------------------------------------------------------------------
+  S^2 (octahedron)  | 7            | 7           | 1     | 0            | 0            OK
+  RP^2 (6 vertices) | 10           | 10          | 2     | Z/2          | Z/2          OK
+  T^2 (7 vertices)  | 15           | 13          | inf   | Z^2          | Z^2          OK
+  S^1 (triangle)    | 1            | 0           | inf   | Z            | Z            OK
+
+  computation and hand-written expected values agree everywhere : True
+
+==============================================================================
+READING
+==============================================================================
+
+  three regimes, and only the third is 'nothing there':
+
+    rank not filled      -> H_1 has a free part      (T^2, S^1)
+    rank filled, index>1 -> H_1 is pure torsion      (RP^2, index 2)
+    rank filled, index=1 -> H_1 = 0                  (S^2)
+
+  on S^2 the slot ker(d_1) is NOT empty. it carries rank 7. the eight
+  triangles supply boundaries of rank 7 as well, and the index is 1, so
+  every cycle is already a boundary. the reading 'there is no slot' is
+  wrong; the correct one is 'the slot is exactly filled'.
+
+  on RP^2 the ranks also match -- the slot is filled to full rank -- but
+  the index is 2. torsion is precisely the regime 'filled in rank, short
+  by an index'. it is not a leftover hole; it is a defect of one bit in
+  how the filling sits inside the slot.
+
+  CAVEAT  index is only defined when the two ranks agree; the table prints
+          inf otherwise and the free rank is the quantity to read there.
+  CAVEAT  this run is degree 1 only. nothing here licenses the same
+          trichotomy at other degrees without recomputing it.
+
+==============================================================================
+END
+==============================================================================

@@ -1,0 +1,57 @@
+CALIBRATION
+PASS  Fp hand value p=23,L=11: 160/1331 (expect 160/1331)
+PASS  Fp hand value p=7,L=3: 20/27 (expect 20/27)
+PASS  Fp hand value p=13,L=4: 6/64 (expect 6/64)
+PASS  Fp hand value p=13,L=3: 0/27 (expect 0/27)
+PASS  F_p2 vs scalar F_p, 40 f=1 cells: counts equal all=True; pointwise-equal zero sets all=True
+PASS  flatness violations (coef 0..5 of (x+3)-basis nonzero) over all cells: 0
+PASS  L=3 lit set in table = [5, 7, 11]; expected [5, 7, 11]
+PASS  L=4 lit set in table = [7, 11, 13, 17, 19, 29]; expected [7, 11, 13, 17, 19, 29]
+PASS  L=6 lit set in table = [5, 7, 11, 13, 17, 31, 41, 47, 61]; expected [5, 7, 11, 13, 17, 31, 41, 47, 61] (61 included per task)
+PASS  '+'-side cell p=5,L=3 f=2: 26/27 lit?
+PASS  '+'-side cell p=11,L=3 f=2: 12/27 lit?
+PASS  '+'-side cell p=19,L=4 f=2: 24/64 lit?
+PASS  '+'-side cell p=47,L=6 f=2: 48/216 lit?
+PASS  p=23 L=3..10 dark on computed cells: {3: 0, 4: 0, 5: None, 6: 0, 7: None, 8: 0, 9: None, 10: None} (None = f>2, not computed)
+
+TABLE: cell = side zeros/L^3 ; side '-' f=1 (L|p-1), '+' f=2 (L|p+1, L not| p-1), 'x' f>2 not computed, '.' p|L skipped
+p\L                3             4             5             6             7             8             9            10            11            12
+5            + 26/27        - 0/64             .     + 208/216             x       + 0/512             x             .             x   + 1216/1728
+7            - 20/27       + 12/64             x     - 112/216             .     + 112/512             x             x             x    + 316/1728
+11           + 12/27       + 12/64      - 26/125      + 48/216             x      + 60/512             x    - 196/1000             .    + 412/1728
+13            - 0/27        - 6/64             x      - 66/216     + 116/343       + 6/512             x             x             x    - 226/1728
+17            + 0/27       - 24/64             x      + 48/216             x     - 196/512     + 134/729             x             x     + 72/1728
+19            - 0/27       + 24/64      + 26/125       - 0/216             x      + 24/512      - 72/729     + 52/1000             x    + 120/1728
+23            + 0/27        + 0/64             x       + 0/216             x       + 0/512             x             x    - 160/1331    + 144/1728
+29            + 0/27       - 12/64      + 44/125       + 0/216       - 0/343      + 12/512             x    + 232/1000             x    + 108/1728
+31            - 0/27        + 0/64       - 0/125      - 24/216             x       + 0/512             x      - 0/1000             x     + 24/1728
+37            - 0/27        - 0/64             x       - 0/216             x       + 0/512      - 72/729             x             x     - 48/1728
+41            + 0/27        - 0/64      - 44/125      + 48/216      + 14/343       - 0/512             x    - 232/1000             x     + 48/1728
+43            - 0/27        + 0/64             x       - 0/216       - 0/343       + 0/512             x             x     + 74/1331      + 0/1728
+47            + 0/27        + 0/64             x      + 48/216             x       + 0/512             x             x             x     + 72/1728
+53            + 0/27        - 0/64             x       + 0/216             x       + 0/512      + 38/729             x             x     + 96/1728
+59            + 0/27        + 0/64      + 36/125       + 0/216             x       + 0/512             x    + 120/1000             x     + 12/1728
+61            - 0/27        - 0/64       - 0/125      - 24/216             x       + 0/512             x      - 0/1000             x     - 72/1728
+
+SIDE SUMMARY (cells = (p,L), p|L skipped, f>2 excluded)
+side '-' (f=1): lit cells 19/40 ; zero points 1632/16396
+side '+' (f=2): lit cells 38/64 ; zero points 4226/39181
+f>2 cells not computed: 52
+
+FIRST LIT L per p (over computed cells; f>2 cells at smaller L are unknown)
+p=5   first lit L=3 side '+'
+p=7   first lit L=3 side '-'
+p=11  first lit L=3 side '+'
+p=13  first lit L=4 side '-'
+p=17  first lit L=4 side '-'
+p=19  first lit L=4 side '+'
+p=23  first lit L=11 side '-' ; uncomputed f>2 L below first: [5, 7, 9, 10]
+p=29  first lit L=4 side '-'
+p=31  first lit L=6 side '-'
+p=37  first lit L=9 side '-' ; uncomputed f>2 L below first: [5, 7]
+p=41  first lit L=5 side '-'
+p=43  first lit L=11 side '+' ; uncomputed f>2 L below first: [5, 9, 10]
+p=47  first lit L=6 side '+' ; uncomputed f>2 L below first: [5]
+p=53  first lit L=9 side '+' ; uncomputed f>2 L below first: [5, 7]
+p=59  first lit L=5 side '+'
+p=61  first lit L=6 side '-'

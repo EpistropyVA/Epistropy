@@ -1,0 +1,62 @@
+==========================================================================
+TWO DECOMPOSITIONS OF 21: WHAT EACH ONE IS A FUNCTION OF
+==========================================================================
+
+--------------------------------------------------------------------------
+GATE G1 (control, must reproduce 同名登记 §9)
+--------------------------------------------------------------------------
+  |GL(3,F2)|            = 168   (recorded 168)
+  Fano lines            = 7   (recorded 7)
+  Fano flags            = 21   (recorded 21)
+  point pairs           = 21   (recorded 21)
+  transvections         = 21   (recorded 21)
+G1: PASS
+
+--------------------------------------------------------------------------
+GATE G2 (control, must reproduce §8.1 and §8.2 on K7)
+--------------------------------------------------------------------------
+  supply : 21 = 6 + 15   (recorded 21 = 6 + 15)
+  labels : 7 labels, sizes [3]   (recorded 7 labels of size 3)
+  control, a+b label : 11 labels, sizes [1, 2, 3]   (recorded 11 labels, sizes 1/2/3)
+G2: PASS
+
+--------------------------------------------------------------------------
+GATE G3 (search): the F2^k family, both readings side by side
+--------------------------------------------------------------------------
+  k    |V|      supply  |E| = conn + cap labels  count x size    
+  3    8        28 = 7 + 21              7 x 4                   
+  4    16       120 = 15 + 105           15 x 8                  
+  5    32       496 = 31 + 465           31 x 16                 
+
+  on this family both readings are functions of k alone, so the family
+  cannot separate them.  G4 does the separating.
+
+--------------------------------------------------------------------------
+GATE G4 (search, THE SEPARATOR): random connected subgraphs of K8
+--------------------------------------------------------------------------
+  400 random connected subgraphs of K8
+  supply decomposition |E| = conn + cap holds : 400 / 400
+  XOR label distribution still uniform        : 0 / 400
+  distinct label-size counts seen             : {2: 125, 3: 225, 4: 50}
+
+  reading: the supply decomposition survives every graph -- it is a
+  function of (|V|, |E|, rank d_1).  The label decomposition survives
+  almost none -- it needs the vertex set to BE the group.
+G4: PASS
+
+--------------------------------------------------------------------------
+GATE G5 (control, must break): Z/7 structure with the a+b mod 7 label
+--------------------------------------------------------------------------
+  supply : 21 = 6 + 15   (unchanged, as predicted)
+  a+b mod 7 labels : 7 labels, sizes [3, 3, 3, 3, 3, 3, 3]
+  supply untouched AND uniformity broken: False
+G5: FAIL
+
+--------------------------------------------------------------------------
+SUMMARY
+--------------------------------------------------------------------------
+  G1: PASS
+  G2: PASS
+  G4: PASS
+  G5: FAIL
+  G3 is a search arm -- read the table above.

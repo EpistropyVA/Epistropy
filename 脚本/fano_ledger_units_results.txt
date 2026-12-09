@@ -1,0 +1,58 @@
+==========================================================================
+fano_ledger_units.py -- what is the incomplete bit, and whose ledger
+==========================================================================
+
+[F1] |GL(3,2)| = 168
+     orbit size spectrum: [1, 1, 7, 7, 7, 7, 21, 21, 28, 28]
+     matches 1b.27 quoted spectrum -> PASS
+
+     by weight:
+       w=0  total 1    orbits [1]
+       w=1  total 7    orbits [7]
+       w=2  total 21   orbits [21]
+       w=3  total 35   orbits [7, 28]  <-- SPLIT (1 bit)
+       w=4  total 35   orbits [7, 28]  <-- SPLIT (1 bit)
+       w=5  total 21   orbits [21]
+       w=6  total 7    orbits [7]
+       w=7  total 1    orbits [1]
+     splits occur exactly at w=3 and w=4 -> PASS
+
+[F2] 4-dimensional invariant subspace found: True
+     |code| = 16
+     union of the four small orbits (w=0,3,4,7, sizes 1,7,7,1): 16
+     code == that union -> PASS
+     the seven w=3 codewords, as point sets:
+         [1, 2, 3]
+         [1, 4, 5]
+         [2, 4, 6]
+         [3, 5, 6]
+         [3, 4, 7]
+         [2, 5, 7]
+         [1, 6, 7]
+     these are exactly the 7 Fano lines -> PASS
+
+[F3] two partitions of 7, two ledgers
+n      q    |P^n(Fq)|  cell ledger (n+1 parts) hyperplane (2)   a = n+1
+1      2    3          1+2                    2+1              2
+2      2    7          1+2+4                  4+3              3
+3      2    15         1+2+4+8                8+7              4
+2      3    13         1+3+9                  9+4              3
+2      4    21         1+4+16                 16+5             3
+4      2    31         1+2+4+8+16             16+15            5
+
+     cell count = n+1 = a (polynomial ring, N=n+1 vars, d=0)
+     hyperplane split always has 2 parts, independent of n
+     => same object, two ledgers, different part counts:
+        a counts CELLS; 7=4+3 counts POINTS on either side of a line
+
+[LEDGER UNIT] 1b.27: (S^0)^{*j} = S^{j-1}
+n      a = n+1    j = a          ledger sphere
+1      2          2              S^1
+2      3          3              S^2
+3      4          4              S^3
+4      5          5              S^4
+     => for P^2 the ledger sphere is S^2, i.e. three S^0 joined.
+     NOT WELDED: this is a dimension match (a = n+1 = cells),
+     no map has been constructed between the two sides.
+
+==========================================================================

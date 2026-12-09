@@ -1,0 +1,4 @@
+F1 rim is a flag for all 21: True · bijection onto 21 flags: True
+Klein groups: 14
+F2 points and normals each 'same' or 'a^b=c'   14/14
+F3 types (points, normals):  {('a^b=c', 'same'): 7, ('same', 'a^b=c'): 7}

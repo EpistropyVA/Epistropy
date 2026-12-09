@@ -1,0 +1,142 @@
+
+division_is_flat_on_rigidity.py
+
+Three measurements, one question
+--------------------------------
+Question: does adding division to (+, x) produce anything new, measured by
+the framework's own ruler (S0-series section 1b.22: rigidity = log2|Aut|)?
+
+Part A -- the word model of "simplified division"
+    b^a is realised as the set of length-a words over an alphabet of size b.
+    The pop map  X_a -> X_{a-1}  deletes the last letter.
+    Measures: fibre size, injectivity, surjectivity, number of sections.
+    Claim under test: fibre size = b, so the pop map is invertible iff b = 1,
+    and has no section at all iff b = 0. No logarithm is used anywhere.
+
+Part B -- does divisibility add automorphisms? (finite rings Z/n)
+    Z/n is a field exactly when n is prime, i.e. exactly when every nonzero
+    element is invertible. Brute-force count of unital ring automorphisms.
+    Claim under test: |Aut| = 1 for every n, prime or not, so the presence of
+    division changes nothing on the ruler.
+
+Part C -- where do automorphisms actually come from? (fields F_{p^k})
+    Brute-force count of field automorphisms of F_{p^k} built as
+    F_p[x]/(f) for an irreducible f of degree k.
+    Claim under test: |Aut| = k = the extension degree = the stack depth.
+    Automorphisms scale with stacking, not with divisibility.
+
+Scope
+-----
+Finite objects only. The infinite claims (Aut(Q,+,x) = Aut(R,+,x) = 1,
+Aut(C,+,x) continuous = Z/2, Aut(Q,<) huge) are literature facts and are NOT
+computed here; they are listed in the closing note as external, not measured.
+
+========================================================================
+PART A -- pop map on words: the operation that looks like division
+========================================================================
+  b = alphabet size (the base) ; a = word length (the exponent)
+
+  b   a    |X_a|  |X_{a-1}|        fibre  injective  surjective  sections
+  0   1        0          1            0      False       False         0
+  0   2        0          0            0       True        True         1
+  0   3        0          0            0       True        True         1
+  1   1        1          1            1       True        True         1
+  1   2        1          1            1       True        True         1
+  1   3        1          1            1       True        True         1
+  2   1        2          1            2      False        True         2
+  2   2        4          2            2      False        True         4
+  2   3        8          4            2      False        True        16
+  3   1        3          1            3      False        True         3
+  3   2        9          3            3      False        True        27
+  3   3       27          9            3      False        True     19683
+  4   1        4          1            4      False        True         4
+  4   2       16          4            4      False        True       256
+  4   3       64         16            4      False        True 4294967296
+
+  fibre size equals b for every b > 0 tested : True
+  bases where the pop map is invertible      : [0, 1]
+  bases where no section exists              : [0]
+
+  READING: invertibility of the pop map is decided by one integer,
+  the fibre size, which equals the base. No logarithm is involved.
+  b=0 has an empty fibre, hence no section -- this is 0^0.
+
+========================================================================
+PART B -- does divisibility add automorphisms?  (rings Z/n)
+========================================================================
+  Z/n is a field  <=>  n prime  <=>  every nonzero element invertible
+
+   n   prime?     field?   units (n-1?)      |Aut|
+   2     True       True          1 yes          1
+   3     True       True          2 yes          1
+   4    False      False           2 no          1
+   5     True       True          4 yes          1
+   6    False      False           2 no          1
+   7     True       True          6 yes          1
+   8    False      False           4 no          1
+   9    False      False           6 no          1
+  10    False      False           4 no          1
+  11     True       True         10 yes          1
+  12    False      False           4 no          1
+  13     True       True         12 yes          1
+  14    False      False           6 no          1
+  15    False      False           8 no          1
+  16    False      False           8 no          1
+  17     True       True         16 yes          1
+  18    False      False           6 no          1
+  19     True       True         18 yes          1
+  20    False      False           8 no          1
+  21    False      False          12 no          1
+  22    False      False          10 no          1
+  23     True       True         22 yes          1
+  24    False      False           8 no          1
+  25    False      False          20 no          1
+
+  |Aut| values over fields (n prime)     : [1]
+  |Aut| values over non-fields           : [1]
+  all |Aut| values seen                  : [1]
+
+  READING: the two columns are identical. Turning Z/n into a field
+  -- i.e. switching division on -- moves the ruler by zero.
+
+========================================================================
+PART C -- where automorphisms actually come from  (fields F_{p^k})
+========================================================================
+  every F_{p^k} has full division; only the stack depth k varies
+
+   p    k      p^k          irreducible f    |Aut|   |Aut| == k ?
+   2    1        2                 [0, 1]        1           True
+   2    2        4              [1, 1, 1]        2           True
+   2    3        8           [1, 0, 1, 1]        3           True
+   2    4       16        [1, 0, 0, 1, 1]        4           True
+   3    1        3                 [0, 1]        1           True
+   3    2        9              [1, 0, 1]        2           True
+   3    3       27           [1, 0, 2, 1]        3           True
+   5    1        5                 [0, 1]        1           True
+   5    2       25              [1, 1, 1]        2           True
+
+  |Aut(F_{p^k})| == k in every case tested : True
+
+  READING: division is present at every row and constant. The
+  automorphism count tracks k, the number of times the base field
+  was extended -- the stack depth. Overflow comes from stacking.
+
+========================================================================
+SUMMARY
+========================================================================
+A  pop map invertible only for base 1        : False
+   no section exactly at base 0              : True
+   fibre size = base, no logarithm needed    : True
+B  |Aut| identical with and without division : True
+C  |Aut(F_{p^k})| = k = stack depth          : True
+
+Measured conclusion: on the rigidity ruler, switching division on
+is a zero step (B). Every automorphism counted came from stacking
+(C). And the invertibility of the operation that looks like
+division is decided by a fibre cardinality (A), an integer, with
+no logarithm and no continuum anywhere in the statement.
+
+NOT MEASURED HERE -- external, listed for the record only:
+  Aut(Q,+,x) = Aut(R,+,x) = 1 ; Aut(C,+,x) continuous = Z/2 ;
+  Aut(Z,<) = Z (translations) ; Aut(Q,<) is highly transitive.
+  The last pair is the one the algebraic ruler cannot see.

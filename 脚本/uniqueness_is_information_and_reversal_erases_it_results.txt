@@ -1,0 +1,93 @@
+============================================================================
+uniqueness_is_information_and_reversal_erases_it.py -- measured output
+============================================================================
+
+----------------------------------------------------------------------------
+P79  IS THE FORWARD IDENTIFIER LOSSLESS
+----------------------------------------------------------------------------
+
+  maximal forward chains        : 21
+  distinct visited-SETS         : 21
+  collisions                    : 0
+  dimension injective on a chain: True
+  verdict P79 : PASS -- the visited set identifies the path with no collisions, and the order is recoverable from dimension alone
+
+----------------------------------------------------------------------------
+P80  DOES REVERSAL COLLIDE THE IDENTIFIER
+----------------------------------------------------------------------------
+
+  length L   walks 0 -> F_2^3   distinct visited-sets   erasure factor
+         3                 21                      21             1.00
+         5                483                     315             1.53
+         7              10080                    2037             4.95
+         9             208173                    7287            28.57
+
+  erasure factor strictly increasing in L : True
+  verdict P80 : PASS -- allowing a step to be undone collides the identifier, and the collision count grows with the length allowed
+
+----------------------------------------------------------------------------
+P81  WHAT SURVIVES REVERSAL
+----------------------------------------------------------------------------
+For walks of a fixed length, which features are constant across all of
+them (0 bits) and which still vary?
+
+  length   endpoint   dims visited   max dim reached   visited-set
+       3    1 value        1 value           1 value     21 values
+       5    1 value        1 value           1 value    315 values
+       7    1 value        1 value           1 value   2037 values
+       9    1 value        1 value           1 value   7287 values
+
+  Reading: the endpoint, the set of dimensions visited and the maximum
+  dimension reached all collapse to a single value, so they carry 0
+  bits about which walk happened.  The visited-set still varies, so it
+  is not fully erased -- it is degraded, by the factor in P80.
+  ⚠ 'Not fully erased' is what was measured.  The proposal said the
+    information is erased; at these lengths it is compressed, not
+    destroyed.  Whether it goes to zero as L grows is NOT measured.
+
+----------------------------------------------------------------------------
+P82  WHY THE FORWARD IDENTIFIER IS FREE
+----------------------------------------------------------------------------
+
+  forward chains: dimension injective on the visited set   : True
+  reversible walks with a repeated dimension, per length   : found at every length tested : False
+
+  verdict P82 : under monotonicity the order costs nothing to store,
+  because dimension already carries it.  Once a step may be undone,
+  dimension repeats and the order has to be recorded separately.
+  That is the same shape this session measured on the cup product: the
+  ordering is free where it is forced and is content where it is not.
+  ⚠ 'Same shape' is a reading.  No map is built between the two.
+
+----------------------------------------------------------------------------
+P83  HOW MUCH INFORMATION 'WHICH PATH' CARRIES
+----------------------------------------------------------------------------
+
+  forward paths          : 21      log2 = 4.3923 bit
+  orbits under GL(3,2)   : 1       log2 = 0.0000 bit
+
+  Two numbers, on purpose.  'The path is unique' is a statement about
+  the orbit and carries 0 bits.  'Which path' is a statement about the
+  21 labelled chains and carries 4.39 bits.  A claim that uniqueness is
+  information has to say which of the two it means; they differ by
+  everything.
+
+============================================================================
+WHAT THIS SETTLES AND WHAT IT DOES NOT
+============================================================================
+- SETTLED: the visited set is a collision-free identifier for a
+  monotone path, and the order is recoverable from dimension.
+- SETTLED: reversal collides that identifier, by a factor that grows
+  with the length allowed.
+- CORRECTED: at the lengths tested the identifier is DEGRADED, not
+  erased.  Several features do go to 0 bits (endpoint, dimensions
+  visited, maximum dimension), but the visited set itself still
+  separates walks.  The proposal as stated is stronger than what was
+  measured.
+- NOT SETTLED: the limit as the length grows.  Whether the visited-set
+  identifier degrades to 0 bits is not computed.
+- NOT SETTLED: any connection to hashing beyond the analogy.  Nothing
+  here has the properties a hash function is chosen for; 'visited set'
+  is just an invariant.
+- The whole measurement is inside the subspace lattice of F_2^3, the
+  same choice of the word 'path' made in the previous script.

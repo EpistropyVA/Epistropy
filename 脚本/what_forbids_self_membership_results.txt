@@ -1,0 +1,117 @@
+
+what_forbids_self_membership.py
+
+Question under test
+-------------------
+A row of the framework's cobordism table (row 0.1.1) carries, in its
+cobordism column, the entry
+
+    x not-in x (axiom of foundation) => process/product separation
+
+on a row whose flow is  "dd = 0 => operator/operand orthogonal", i.e. with
+d d = 0 as the upstream. This script asks whether d^2 = 0 is in fact what
+forbids a basis element from appearing in its own boundary.
+
+Three tests.
+
+PART A  Does d^2 = 0 forbid self-appearance?
+        Brute-force search over small integer matrices N with N^2 = 0,
+        looking for a nonzero diagonal entry. A nonzero diagonal entry
+        means basis element e_i occurs in d(e_i) -- the chain-level form
+        of "x in x".
+        PRE-REGISTERED: such matrices exist, so d^2 = 0 does NOT forbid it.
+
+PART B  Does the grading forbid it?
+        With d of degree -1 on a graded module, a basis element in degree n
+        has its boundary in degree n-1, so it cannot occur there. Verified
+        on an explicit graded d with d^2 NOT zero, to show the grading does
+        the work on its own.
+        PRE-REGISTERED: no self-appearance, even though d^2 != 0.
+
+PART C  Does d^2 = 0 give well-foundedness?
+        A Z-graded complex unbounded below with d = 0 satisfies d^2 = 0 but
+        has no minimal degree, so the degree order is not well-founded and
+        no rank function exists.
+        PRE-REGISTERED: d^2 = 0 holds and well-foundedness fails.
+
+If all three land as written, the attribution in row 0.1.1 routes through
+the wrong upstream: what forbids self-membership is the grading, and what
+gives well-foundedness is the grading having a bottom.
+
+Scope
+-----
+Small integer matrices and finitely presented graded modules. This tests
+one arrow of one table row. It says nothing about whether the row's
+conclusion (process/product separation) is true by some other route.
+
+==========================================================================
+PART A -- does d^2 = 0 forbid a basis element from appearing
+          in its own boundary?
+==========================================================================
+  search space: all 2x2 matrices with entries in {-1,0,1}
+  nonzero N with N^2 = 0 and a nonzero diagonal entry: 4 found
+
+    N = [[-1, -1], [1, 1]]   N^2 = [[0, 0], [0, 0]]   diagonal = [-1, 1]
+    N = [[-1, 1], [-1, 1]]   N^2 = [[0, 0], [0, 0]]   diagonal = [-1, 1]
+    N = [[1, -1], [1, -1]]   N^2 = [[0, 0], [0, 0]]   diagonal = [1, -1]
+    N = [[1, 1], [-1, -1]]   N^2 = [[0, 0], [0, 0]]   diagonal = [1, -1]
+
+  same search at 3x3, first two witnesses:
+    N = [[-1, -1, -1], [0, 0, 0], [1, 1, 1]]   diagonal = [-1, 0, 1]
+    N = [[-1, -1, -1], [1, 1, 1], [0, 0, 0]]   diagonal = [-1, 1, 0]
+
+  ARM A : d^2 = 0 permits self-appearance -> CONFIRMED
+
+  READING: with N = [[1,-1],[1,-1]] the boundary of e_1 is
+  e_1 - e_2, so e_1 occurs in its own boundary, and N^2 = 0
+  throughout. Nilpotency of the operator does not, by itself,
+  rule out self-membership.
+
+==========================================================================
+PART B -- does the grading forbid it, on its own?
+==========================================================================
+  d with d^2 = 0      d^2 = 0 : True    self-appearance : none      every term drops degree by 1 : True
+  d with d^2 != 0     d^2 = 0 : False   self-appearance : none      every term drops degree by 1 : True
+
+  ARM B : self-appearance is absent in BOTH cases -> the grading
+          is what excludes it, not the nilpotency
+
+==========================================================================
+PART C -- does d^2 = 0 give well-foundedness?
+==========================================================================
+  Complex: C_n = Z for every n in Z (unbounded below), d = 0.
+
+  d^2 = 0                                   : True (d = 0)
+  degrees present                           : ..., -2, -1, 0, 1, 2, ...
+  a minimal degree exists                   : False
+  rank function exists (needs a bottom)     : False
+
+  Compare: C_n = Z for n >= 0 only, same d = 0.
+  d^2 = 0                                   : True
+  a minimal degree exists                   : True  (n = 0)
+  rank function exists                      : True
+
+  ARM C : d^2 = 0 is identical in the two rows while
+          well-foundedness differs -> d^2 = 0 does not decide it.
+          What decides it is whether the grading has a bottom.
+
+==========================================================================
+VERDICT
+==========================================================================
+  A  d^2 = 0 permits self-appearance          : True
+  B  the grading excludes it by itself        : True
+  C  d^2 = 0 does not decide well-foundedness : True
+
+  The two properties the table row hangs on d d = 0 both come
+  from elsewhere:
+    no self-membership   <-  d lowers degree by one (the grading)
+    well-foundedness     <-  the grading has a bottom
+
+  In the framework's own terms the bottom is supplied by the
+  axiom's third lock (S = 1, blocking collapse to empty) together
+  with theta_3 fixing the first step d(1) = S^0. So the two
+  clusters of 'a count cannot sit inside what it counts' do share
+  an upstream -- but it is the axiom itself, not d d = 0.
+
+  SCOPE: this tests one arrow of one row. Whether that row's
+  conclusion holds by another route is not addressed here.

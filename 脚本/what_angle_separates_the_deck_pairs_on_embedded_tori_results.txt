@@ -1,0 +1,2 @@
+embedded 193: Delta in (60,180) 193 · range [60.6, 178.4]
+not embedded 407: Delta in (60,180) 1

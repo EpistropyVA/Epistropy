@@ -1,0 +1,21 @@
+== AGL(3,2): legal denominators' primes [2, 3, 7]
+   k=1: (legal, half-test pass) -> {(True, True): 8}   regular types (order, abelian, cyclic): {(1, True, True): 8}
+   k=2: (legal, half-test pass) -> {(True, True): 28}   regular types (order, abelian, cyclic): {(2, True, True): 28}
+   k=3: (legal, half-test pass) -> {(True, False): 56}   regular types (order, abelian, cyclic): {(3, True, True): 56}
+   k=4: (legal, half-test pass) -> {(True, True): 14, (True, False): 56}   regular types (order, abelian, cyclic): {(4, True, False): 70, (4, True, True): 70}
+   k=5: (legal, half-test pass) -> {(False, False): 56}   regular types (order, abelian, cyclic): {}
+   k=6: (legal, half-test pass) -> {(True, False): 24, (True, True): 4}   regular types (order, abelian, cyclic): {(6, True, True): 28, (6, False, False): 28}
+   k=7: (legal, half-test pass) -> {(True, False): 8}   regular types (order, abelian, cyclic): {(7, True, True): 8}
+   k=8: (legal, half-test pass) -> {(True, True): 1}   regular types (order, abelian, cyclic): {(8, True, False): 1}
+== B3: legal denominators' primes [2, 3]
+   k=1: (legal, half-test pass) -> {(True, True): 8}   regular types (order, abelian, cyclic): {(1, True, True): 8}
+   k=2: (legal, half-test pass) -> {(True, True): 28}   regular types (order, abelian, cyclic): {(2, True, True): 28}
+   k=3: (legal, half-test pass) -> {(False, False): 48, (True, False): 8}   regular types (order, abelian, cyclic): {(3, True, True): 8}
+   k=4: (legal, half-test pass) -> {(True, True): 14, (False, False): 56}   regular types (order, abelian, cyclic): {(4, True, False): 14, (4, True, True): 8}
+   k=5: (legal, half-test pass) -> {(False, False): 56}   regular types (order, abelian, cyclic): {}
+   k=6: (legal, half-test pass) -> {(False, False): 24, (True, True): 4}   regular types (order, abelian, cyclic): {(6, True, True): 4, (6, False, False): 4}
+   k=7: (legal, half-test pass) -> {(False, False): 8}   regular types (order, abelian, cyclic): {}
+   k=8: (legal, half-test pass) -> {(True, True): 1}   regular types (order, abelian, cyclic): {(8, True, False): 1}
+R1 PASS
+R2 flats legal under B3: PASS
+R3 7-set legal under AGL, not under B3: PASS

@@ -1,0 +1,38 @@
+============================================================================
+natural_vs_sliced_automorphisms.py -- index layer vs sign layer
+============================================================================
+
+[T1] index layer: unordered lines
+     document       : [(1, 2, 3), (1, 4, 5), (1, 6, 7), (2, 4, 6), (2, 5, 7), (3, 4, 7), (3, 5, 6)]
+     Cayley-Dickson : [(1, 2, 3), (1, 4, 5), (1, 6, 7), (2, 4, 6), (2, 5, 7), (3, 4, 7), (3, 5, 6)]
+     identical -> PASS
+
+[T2] do the two differ by a coboundary (a diagonal sign D)?
+     diagonal alone: no.  with a relabel first: NO
+     transformation needed: none found -> FAIL
+
+[T3] two automorphism counts, per table
+table              pure permutations      signed monomial         
+document           3                      192                     
+Cayley-Dickson     21                     1344                    
+
+     signed groups agree      : False
+     pure-permutation differ  : True
+     natural = signed, sliced = pure -> FAIL
+
+============================================================================
+READING (scope: octonions, 8 directions, signs +-1)
+  the index layer is shared: same 7 lines, no convention in it.
+  the sign layer is where the two tables differ, and the difference
+  is a coboundary -- i.e. the cohomology CLASS is the invariant and
+  the cochain REPRESENTATIVE is the choice.
+  the pure-permutation group stabilises a representative, so its
+  order is not an invariant.
+  CORRECTION: an earlier version of this reading claimed the
+  signed monomial groups agree in order.  T3 above measures
+  192 against 1344 and reports 'signed groups agree: False'.
+  The claim was written before the alternativity audit and is
+  withdrawn: the document table is not an octonion algebra at
+  all, so no invariant of the octonions is expected to match.
+  See doc_cocycle_alternativity_audit.py (192 violations).
+============================================================================

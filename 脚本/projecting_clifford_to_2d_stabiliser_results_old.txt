@@ -1,0 +1,27 @@
+Projecting the Clifford structure down to 2D: what is the stabiliser?
+
+pre-registered: F1 seven quaternion subalgebras. F2 each = origin plus a
+Fano line. F3 the 1344 is transitive on them with stabiliser 192.
+F4 Stab(point) and Stab(line) in GL(3,2) both have order 24 and are NOT
+conjugate. F5 each subalgebra is Cl(0,2).
+
+== F1/F2 ==
+  distinct quaternion index sets = 7 ; distinct triples = 7
+  triples coincide with the seven F_2 lines : True
+
+== F3 ==
+  |G|=1344  orbit=7  stabiliser=192  product=1344
+
+== F4 ==
+  |Stab(point)| = 24   |Stab(line)| = 24
+  conjugate in GL(3,2) : False
+
+== F5 ==
+  generators square to -1 and anticommute : 7/7
+
+== gates ==
+  F1 seven quaternion subalgebras                : PASS
+  F2 each = origin + a Fano line                 : PASS
+  F3 transitive, stabiliser 192 = 1344/7         : PASS
+  F4 both stabilisers order 24, non-conjugate    : PASS
+  F5 each is Cl(0,2)                             : PASS

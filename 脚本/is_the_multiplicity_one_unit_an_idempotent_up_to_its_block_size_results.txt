@@ -1,0 +1,13 @@
+t=0  S(0,1,1)  t-点子集 1 · 块 1 · tr P = 1 · P 在 ℚ 上的秩 = 块数 1（P/(t+1) 为秩 1 的投影）
+     G1 重数恒 1 True · G2 MᵀM=(t+1)I True · G3 P²=1·P True · G4 𝔽₂ 上幂等 True · G5 带号版 True
+t=1  S(1,2,6)  t-点子集 6 · 块 3 · tr P = 6 · P 在 ℚ 上的秩 = 块数 3（P/(t+1) 为秩 3 的投影）
+     G1 重数恒 1 True · G2 MᵀM=(t+1)I True · G3 P²=2·P True · G4 𝔽₂ 上幂零 True · G5 带号版 True
+     G6 P = I + σ True
+t=2  S(2,3,7)  t-点子集 21 · 块 7 · tr P = 21 · P 在 ℚ 上的秩 = 块数 7（P/(t+1) 为秩 7 的投影）
+     G1 重数恒 1 True · G2 MᵀM=(t+1)I True · G3 P²=3·P True · G4 𝔽₂ 上幂等 True · G5 带号版 True
+t=3  S(3,4,8)  t-点子集 56 · 块 14 · tr P = 56 · P 在 ℚ 上的秩 = 块数 14（P/(t+1) 为秩 14 的投影）
+     G1 重数恒 1 True · G2 MᵀM=(t+1)I True · G3 P²=4·P True · G4 𝔽₂ 上幂零 True · G5 带号版 True
+     mod 4 : P² ≡ 0 True ; mod 8 : P² ≡ 0 False
+四级预注册 G1–G6 → PASS
+证伪格（Fano 一线换成非线三元组）: G1 False · G2 False · G3 False → 开火
+几何格（8 点 = 立方体顶点）: 14 张 2-平面中共面（体积 0）12 张 · 非退化四面体 2 张 → PASS

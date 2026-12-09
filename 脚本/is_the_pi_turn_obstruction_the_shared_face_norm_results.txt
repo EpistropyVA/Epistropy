@@ -1,0 +1,9 @@
+involutions in G: 7
+perm(0, 1, 2) signs(1, 1, -1): (a) P complement True · (b) fixes a through-origin face False · (c) Z^g->(Z/P)^g surjective True [6/6] · aligned
+perm(0, 1, 2) signs(1, -1, 1): (a) P complement True · (b) fixes a through-origin face False · (c) Z^g->(Z/P)^g surjective True [6/6] · aligned
+perm(0, 1, 2) signs(1, -1, -1): (a) P complement False · (b) fixes a through-origin face True · (c) Z^g->(Z/P)^g surjective False [7/8] · aligned
+perm(0, 1, 2) signs(-1, 1, 1): (a) P complement True · (b) fixes a through-origin face False · (c) Z^g->(Z/P)^g surjective True [6/6] · aligned
+perm(0, 1, 2) signs(-1, 1, -1): (a) P complement False · (b) fixes a through-origin face True · (c) Z^g->(Z/P)^g surjective False [7/8] · aligned
+perm(0, 1, 2) signs(-1, -1, 1): (a) P complement False · (b) fixes a through-origin face True · (c) Z^g->(Z/P)^g surjective False [7/8] · aligned
+perm(0, 1, 2) signs(-1, -1, -1): (a) P complement True · (b) fixes a through-origin face False · (c) Z^g->(Z/P)^g surjective True [6/6] · aligned
+mechanism alignment over all involutions: PASS

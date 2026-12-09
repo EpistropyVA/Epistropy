@@ -1,0 +1,93 @@
+﻿==============================================================================
+What is ONE unit of capacity for?  Four candidate roles, counted
+==============================================================================
+
+PG(2,2): 7 points, 7 lines, 21 edges (K_7 carrier)
+
+------------------------------------------------------------------------------
+G0 LIVENESS -- the corpus's own Fano numbers
+------------------------------------------------------------------------------
+  |E| = 21   rank d1 = 6   capacity = 15
+  capacity filled by the 7 lines = 7   left open b1 = 8
+[PASS] G0 21 = 6 + 15, and 15 = 7 filled + 8 open (= dim Steinberg, 互洽矩阵:28): expected=21=6+15 and 15=7+8 got=21=6+15 and 15=7+8
+
+------------------------------------------------------------------------------
+G1 接口 -- what fraction of capacity is an interface (filled by 2D)?
+------------------------------------------------------------------------------
+  one Fano       : 7/15 filled = 0.467, open 8/15 = 0.533
+  full PG(3,2)   : capacity 91, filled rank d2 = 35, open b1 = 56 -> filled 0.385
+[PASS] G1 interface fraction is a ratio, not a yes/no: expected=reported got=Fano 7/15, PG(3,2) 35/91
+
+------------------------------------------------------------------------------
+G2 子集存储 -- is it the capacity, or its ORTHOGONAL complement?
+------------------------------------------------------------------------------
+  dim cycle space = 15   dim cut space = 6   sum = 21  (|E| = 21)
+  <cycle, cut> pairings that are nonzero : 0 out of 90
+  dim(cycle ∩ cut) by rank formula : 0
+[PASS] G2 cut space ⊥ cycle space, dims sum to |E|, intersection trivial: expected=0 nonzero pairings, 6+15=21, empty intersection got=0 pairings, 6+15=21, dim intersection 0
+  READING: '对部分元素的性质的总结' = which vertex subset = the CUT space.
+    That is the 6, not the 15.  Capacity is its orthogonal complement.
+
+------------------------------------------------------------------------------
+G3 性质总结 -- does the cut space enumerate vertex bipartitions exactly?
+------------------------------------------------------------------------------
+  |cut space| = 64   2^(|V|-1) = 64
+  distinct cuts from the 64 bipartitions : 64
+[PASS] G3 cut space = vertex bipartitions, bijectively: expected=64 = 64 got=64 = 64
+
+------------------------------------------------------------------------------
+G4 周期化标志 -- SEARCH over the weight census of all cycles
+------------------------------------------------------------------------------
+  weight census of the 32767 nonzero cycles:
+    weight   3 : 35
+    weight   4 : 105
+    weight   5 : 252
+    weight   6 : 805
+    weight   7 : 1935
+    weight   8 : 3255
+    weight   9 : 4515
+    weight  10 : 5481
+    weight  11 : 5481
+    weight  12 : 4515
+    weight  13 : 3255
+    weight  14 : 1935
+    weight  15 : 805
+    weight  16 : 252
+    weight  17 : 105
+    weight  18 : 35
+    weight  21 : 1
+  gcd of all cycle weights : 1
+  minimum weight (girth)   : 3  count 35, lines = 7
+  span of ALL weight-3 cycles has dim 15 (the 7 lines span 7)
+[PASS] G4 weight census (SEARCH; 'no period' is a real outcome): expected=reported either way got=weights [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21], gcd=1, girth=3 with 35 cycles, weight-3 span dim 15 vs lines 7
+
+------------------------------------------------------------------------------
+G5 𝔽₃ ARM -- PG(2,3), and the 域塔 conflict read side by side
+------------------------------------------------------------------------------
+  互洽矩阵:95  域塔级联律 𝔽₂ → 𝔽₃ → 𝔽₄ (射影链)
+  同名登记:442 ⚠ 辖域 q = 2^e  (q=2,4 各 5/5; q=3 得 1/5)
+  q=2 : PG(2,2) 7 points, 7 lines, |E|=21, rank d1=6, capacity=15, filled=7, open=8
+  q=3 : PG(2,3) 13 points, 13 lines, |E|=78, rank d1=12, capacity=66, filled=39, open=27
+        shape check vs Fano: filled == #lines ? False   open == #lines + 1 ? False
+  q=4 : PG(2,4) needs GF(4) arithmetic, not built here -- NOT RUN
+[PASS] G5 |E| = rank d1 + capacity holds at q=2 and q=3 (graph identity): expected=holds at both got=holds
+  ⚠ q=4 NOT RUN -- GF(4) arithmetic not implemented here, so this
+    script does NOT settle the tower; it settles only the 𝔽₂/𝔽₃ pair.
+
+==============================================================================
+SUMMARY
+==============================================================================
+  [PASS] G0 21 = 6 + 15, and 15 = 7 filled + 8 open (= dim Steinberg, 互洽矩阵:28)
+         expected=21=6+15 and 15=7+8  got=21=6+15 and 15=7+8
+  [PASS] G1 interface fraction is a ratio, not a yes/no
+         expected=reported  got=Fano 7/15, PG(3,2) 35/91
+  [PASS] G2 cut space ⊥ cycle space, dims sum to |E|, intersection trivial
+         expected=0 nonzero pairings, 6+15=21, empty intersection  got=0 pairings, 6+15=21, dim intersection 0
+  [PASS] G3 cut space = vertex bipartitions, bijectively
+         expected=64 = 64  got=64 = 64
+  [PASS] G4 weight census (SEARCH; 'no period' is a real outcome)
+         expected=reported either way  got=weights [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21], gcd=1, girth=3 with 35 cycles, weight-3 span dim 15 vs lines 7
+  [PASS] G5 |E| = rank d1 + capacity holds at q=2 and q=3 (graph identity)
+         expected=holds at both  got=holds
+
+  6 pass / 0 fail

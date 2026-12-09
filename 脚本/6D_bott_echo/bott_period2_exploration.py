@@ -15,7 +15,6 @@ Structure:
 import sys
 import io
 # Force UTF-8 output to avoid GBK encoding errors on Windows
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
 import numpy as np
 from itertools import combinations
@@ -508,4 +507,5 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
     main()

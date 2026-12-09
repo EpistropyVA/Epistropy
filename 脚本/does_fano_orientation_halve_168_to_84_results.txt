@@ -1,0 +1,10 @@
+========================================================================
+does_fano_orientation_halve_168_to_84.py
+========================================================================
+  [PASS] G1 |GL(3,2)| = 168
+  [PASS] G2 all 168 act on the 7 points by even permutations
+  [PASS] G3 commutator subgroup = whole group (168) -> no index-2 subgroup, no subgroup of order 84
+  [PASS] G4 involutions 21, one class of size 21, centraliser 8 -> G/<t> has 84 points (a G-set, stabiliser order 2)
+  [PASS] G5 falsification arm: S_7 has 2520 odd permutations (sign test can fire)
+
+  5/5 PASS

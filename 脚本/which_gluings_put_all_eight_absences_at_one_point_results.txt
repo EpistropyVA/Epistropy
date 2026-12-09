@@ -1,0 +1,25 @@
+
+[liveness]
+  [PASS] lab is a bijection onto {0,1}^3 and e7 = 111 exists
+  [PASS] |T| = 14 (7 Fano lines + 7 twin lines, disjoint)
+
+[table] gluing : (a) absences at one point · (b) visible location shared by 8 · (c) location shared by 8 incl. absences · odd faces
+  [MEASURED] A mod 2 -- (a) False · (b) False · (c) True · odd faces 0
+  [MEASURED] A' Z3 平移 -- (a) False · (b) False · (c) True · odd faces 112
+  [MEASURED] B 刚性 -- (a) False · (b) False · (c) False · odd faces 64
+  [MEASURED] C 反射共享角点 -- (a) True · (b) False · (c) True · odd faces 88
+  [MEASURED] D 楔和 -- (a) True · (b) False · (c) True · odd faces 112
+  [MEASURED] E 共享 e7 -- (a) False · (b) True · (c) True · odd faces 88
+  [PASS] P1 (a) holds exactly on C and D -- ['C 反射共享角点', 'D 楔和']
+  [PASS] P2 (b) holds exactly on E -- ['E 共享 e7']
+  [PASS] P3 (c) holds on A, A', C, D, E and fails on B -- ['A mod 2', "A' Z3 平移", 'C 反射共享角点', 'D 楔和', 'E 共享 e7']
+  [PASS] P4 closure only on A -- ['A mod 2']
+  [PASS] P5 every (a)-row is not closed
+  [PASS] P5 reading (c) admits a closed row
+  [PASS] P5 reading (b) selects rows disjoint from the (a)-rows
+
+[falsification arms]
+  [PASS] F1 C with copy 7's 000 exchanged with a visible label: (a) turns False
+  [PASS] F2 eight identical copies: (a), (b), (c) all True -- (True, True, True)
+
+  PASS: 11 | FAIL: 0 | total verdicts: 11 | MEASURED (no prediction): 6

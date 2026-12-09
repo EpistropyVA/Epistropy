@@ -1,0 +1,71 @@
+==============================================================================
+What survives when the empty levels are compressed out?
+==============================================================================
+build paths: 126
+  ... 42/126
+  ... 84/126
+  ... 126/126
+
+------------------------------------------------------------------------------
+P5 CONTROL -- after compression, is any level still empty?
+------------------------------------------------------------------------------
+  complexes with an empty level after compression: {'L-max': 0, 'L-sym': 0, 'L-14': 0}
+[PASS] P5 compression leaves no empty level: expected=0 for every scheme got={'L-max': 0, 'L-sym': 0, 'L-14': 0}
+
+------------------------------------------------------------------------------
+P1 / P2 -- does compression collapse the profiles?
+------------------------------------------------------------------------------
+  scheme    raw profiles   compressed              raw plen values
+  L-max                2            1                    {23: 126}
+  L-sym                3            3     {28: 45, 29: 58, 31: 23}
+  L-14                 2            2            {21: 103, 31: 23}
+[PASS -> the 23/103 split was entirely a gap effect] P1 L-max: compression collapses 126 to ONE profile: expected=1 got=1
+[PASS -> the 58/45 line survives compression, it is not a gap effect] P2 L-sym: compression does NOT merge 58 with 45: expected=>1 profile got=3
+
+------------------------------------------------------------------------------
+P3 -- path length measured in OCCUPIED stages
+------------------------------------------------------------------------------
+  L-max    all={23: 126}  chains={23: 23}  non={23: 103}
+  L-sym    all={28: 45, 29: 58, 31: 23}  chains={31: 23}  non={28: 45, 29: 58}
+  L-14     all={21: 103, 31: 23}  chains={31: 23}  non={21: 103}
+[PASS -> the paths ARE equal length once gaps are squeezed out] P3 occupied-stage path length is invariant across all 126 (L-max): expected=1 value got={23: 126}
+
+------------------------------------------------------------------------------
+P4 SEARCH -- what names the 58 / 45 line?
+------------------------------------------------------------------------------
+  L-sym raw classes, sizes: [58, 45, 23]
+  target class size 58, searching among 103 non-chains
+    |S14\S15|            {1: 103}                   reproduces: False
+    |S15\S14|            {2: 103}                   reproduces: False
+    |S13\(S14|S15)|      {0: 103}                   reproduces: False
+    |S14&S15|            {8: 103}                   reproduces: False
+    e(S14)               {16: 103}                  reproduces: False
+    e(S15)               {19: 103}                  reproduces: False
+    e(S14&S15)           {12: 45, 13: 58}           reproduces: True
+    e(S14|S15)           {23: 103}                  reproduces: False
+    t(S14)               {0: 103}                   reproduces: False
+    t(S15)               {0: 103}                   reproduces: False
+    t(S14&S15)           {0: 103}                   reproduces: False
+    min(S15\S14)         {0: 26, 1: 11, 2: 11, 3: 7, 4: 11, 5: 7, 6: 7, 7: 18, 9: 5} reproduces: False
+    min(S14\S15)         {0: 13, 1: 15, 10: 13, 11: 16, 2: 15, 4: 15, 9: 16} reproduces: False
+    12in S15             {False: 103}               reproduces: False
+    8in S15              {False: 103}               reproduces: False
+    12in S14             {False: 103}               reproduces: False
+    8in S14              {False: 103}               reproduces: False
+[PASS] P4 the 58/45 line has a set-theoretic name: expected=at least one feature got=['e(S14&S15)']
+
+==============================================================================
+SUMMARY
+==============================================================================
+  [PASS] P5 compression leaves no empty level
+        expected=0 for every scheme  got={'L-max': 0, 'L-sym': 0, 'L-14': 0}
+  [PASS -> the 23/103 split was entirely a gap effect] P1 L-max: compression collapses 126 to ONE profile
+        expected=1  got=1
+  [PASS -> the 58/45 line survives compression, it is not a gap effect] P2 L-sym: compression does NOT merge 58 with 45
+        expected=>1 profile  got=3
+  [PASS -> the paths ARE equal length once gaps are squeezed out] P3 occupied-stage path length is invariant across all 126 (L-max)
+        expected=1 value  got={23: 126}
+  [PASS] P4 the 58/45 line has a set-theoretic name
+        expected=at least one feature  got=['e(S14&S15)']
+
+  verdict classes (all counted): {'PASS': 5}

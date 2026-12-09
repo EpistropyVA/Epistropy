@@ -1,0 +1,37 @@
+[closed form] PG(3,q) as a family
+  q    points   lines    planes   meet L     skew L     |GL(4,q)|    |Stab(L)|
+  2    15       35       15       18         16         20160        576
+  3    40       130      40       48         81         24261120     186624
+  4    85       357      85       100        256        2961100800   8294400
+  5    156      806      156      180        625        116064000000 144000000
+  identity checked for each q:  1 + q(q+1)^2 + q^4 = (q^2+1)(q^2+q+1)
+
+[spot check] built 15 points, 35 lines
+[spot check] closed form says 15, 35  -> match: True
+[spot check] fixing one line: 18 meet, 16 skew, +1 itself = 35
+[spot check] closed form: meet = q(q+1)^2 = 18, skew = q^4 = 16 -> match: True
+[spot check] every meeting pair shares exactly one point: True
+[spot check] (meet, skew) counts over ALL 35 lines: {(18, 16)}
+             one value only => GL(4,2) can be transitive on lines,
+             consistent with |Stab(L)| = 20160/35 = 576 (orbit-stabiliser)
+
+[spread] sets of 5 pairwise skew lines: 56
+[spread] each covers all 15 points exactly once: True
+[spread] closed form for PG(3,q): a spread has q^2+1 = 5 lines;
+         the number of spreads of PG(3,2) is 56.  match: True
+
+[note] 56 now appears a FOURTH time in this session:
+   - multiplications on F_2^3 (Singer subgroup + identity) = 8 x 7 = 56
+   - order-3 elements of GL(3,2) = 56
+   - index of an order-3 subgroup of GL(3,2) = 56
+   - spreads of PG(3,2) = 56
+   Registered as a repeated count. NOT an identification: the first three
+   live in GL(3,2) / F_2^3, the fourth in PG(3,2) / F_2^4. Different
+   ambient spaces; no map has been exhibited between any two of them.
+
+[open] The framework reading to test next -- 'relations need codimension
+   2, a seam only has codimension 1'. In PG(3,2) a line HAS codimension 2,
+   and the new binary distinction that appears on going up is meet/skew.
+   That is a two-valued invariant of a line pair, i.e. an S^0 on the
+   Grassmannian. Whether it is THE S^0 the framework means is a reading,
+   not something these counts decide.

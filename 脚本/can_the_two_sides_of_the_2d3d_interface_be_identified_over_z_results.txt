@@ -1,0 +1,6 @@
+B3 (48): cof(g) = det(g)*g for 48/48   [Λ² ≅ Λ¹⊗det]
+B3 (48): cof(g) = g        for 24/48   [= the det=+1 rotations: 24]
+rotations O (24): cof(g) = g for 24/24   [Λ² ≅ Λ¹, untwisted]
+control transvection in SL(3,Z): det = 1  cof(T) == T ? False
+GL(3,2) (168): cof(g) = g for 6/168, of which permutation matrices: 6   [= S3 = frame stabilizer]
+image of B3 mod 2 is S3: 6

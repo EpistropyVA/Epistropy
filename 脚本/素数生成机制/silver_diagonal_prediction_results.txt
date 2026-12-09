@@ -1,0 +1,33 @@
+silver_diagonal_prediction.py — deepest body-diagonal zero vs order of 3+2sqrt2 mod p.
+Scope: exact F_p / F_{p^2}; diagonal points (j,j,j) only.
+
+P1:
+  p=5   ord(3+2sqrt2)=6   (in F_p^2)  observed 3|6   -> MATCH
+  p=7   ord(3+2sqrt2)=3   (in F_p^1)  observed 3     -> MATCH
+  p=11  ord(3+2sqrt2)=12  (in F_p^2)  observed 12    -> MATCH
+  p=13  ord(3+2sqrt2)=14  (in F_p^2)  observed 7|14  -> MATCH
+  p=17  ord(3+2sqrt2)=8   (in F_p^1)  observed 8     -> MATCH
+  p=19  ord(3+2sqrt2)=20  (in F_p^2)  observed 20    -> MATCH
+  p=23  ord(3+2sqrt2)=11  (in F_p^1)  observed 11    -> MATCH
+P2:
+  p=29  m=10  f=2  diagonal lit (j:extra) = [(1, 4), (4, 4), (6, 4), (9, 4)]   max extra 4 -> HELD
+  p=31  m=15  f=1  diagonal lit (j:extra) = [(2, 4), (13, 4)]   max extra 4 -> HELD
+  p=37  m=38  f=2  diagonal lit (j:extra) = [(6, 4), (13, 4), (25, 4), (32, 4)]   max extra 4 -> HELD
+  p=41  m=5   f=1  diagonal lit (j:extra) = [(1, 4), (4, 4)]   max extra 4 -> HELD
+  p=43  m=44  f=2  diagonal lit (j:extra) = [(6, 1), (9, 4), (13, 4), (16, 1), (28, 1), (31, 4), (35, 4), (38, 1)]   max extra 4 -> HELD
+  p=47  m=23  f=1  diagonal lit (j:extra) = [(2, 1), (8, 4), (15, 4), (21, 1)]   max extra 4 -> HELD
+  p=53  m=54  f=2  diagonal lit (j:extra) = [(4, 4), (6, 1), (21, 1), (23, 4), (31, 4), (33, 1), (48, 1), (50, 4)]   max extra 4 -> HELD
+  p=59  m=20  f=2  diagonal lit (j:extra) = [(1, 4), (9, 4), (11, 4), (19, 4)]   max extra 4 -> HELD
+  p=61  m=62  f=2  diagonal lit (j:extra) = [(9, 4), (22, 4), (40, 4), (53, 4)]   max extra 4 -> HELD
+CONTROL (pre-registered: levels L with f<=2, L not divisible by m or 2m -> no extra-4 on the diagonal):
+  p=29  m=10  L=3:max0  L=4:max0  L=5:max4  L=6:max0
+  p=31  m=15  L=3:max0  L=4:max0  L=5:max0  L=6:max0
+  p=37  m=38  L=3:max0  L=4:max0  L=6:max0  L=9:max0
+  p=41  m=5   L=3:max0  L=4:max0  L=6:max0  L=7:max1
+  p=43  m=44  L=3:max0  L=4:max0  L=6:max0  L=7:max0
+  p=47  m=23  L=3:max0  L=4:max0  L=6:max0  L=8:max0
+  p=53  m=54  L=3:max0  L=4:max0  L=6:max0  L=9:max1
+  p=59  m=20  L=3:max0  L=4:max0  L=5:max0  L=6:max0
+  p=61  m=62  L=3:max0  L=4:max0  L=5:max0  L=6:max0
+CONTROL FAIL (extra-4 found off-prediction) [1 offending levels]
+  reading: p=29 L=5 is ord(-z0)=5 (z0^5 = -1); the criterion must include -z0 -> tested in silver_geometry_and_fresh_primes.py P3.

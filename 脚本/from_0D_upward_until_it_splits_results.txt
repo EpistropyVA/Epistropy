@@ -1,0 +1,128 @@
+============================================================================
+from_0D_upward_until_it_splits.py -- measured output
+============================================================================
+
+############################################################################
+A.  THE FLOOR
+############################################################################
+
+----------------------------------------------------------------------------
+P44  ONE POSITION, TWO LAYERS
+----------------------------------------------------------------------------
+S0串联 §0: 加法层自比给 0, 乘法层自比给 1 -- one act, two exits.
+
+  indices that are the additive identity of F_2^3 : [0]
+  indices fixed by every element of GL(3,2)       : [0]
+  basis elements that are a two-sided unit of O   : [0]
+  verdict P44 : PASS -- one position, index 0.  On the index layer it is the additive identity; on the object layer it is the multiplicative unit.
+
+  ⚠ So 'the floor is 0' and 'the floor is 1' are both correct and are
+    NOT in conflict: they are the two layers §0 separates.  Writing it
+    as a single number would repeat the mistake the previous script
+    made with the kernel's '4'.
+
+----------------------------------------------------------------------------
+P45  IS ITS ROLE ISOMORPHIC TO A POINT
+----------------------------------------------------------------------------
+
+  GL(3,2)-orbits on the 8 indices : [7, 1]
+  orbits of size 1                : [[0]]
+  distinct F_2-subspaces of the index space : 16
+  indices lying in every one of them        : [0]
+  verdict P45 : PASS -- {0} is the unique singleton orbit and the unique index common to every subspace.  R.1 is the unique minimal subalgebra.
+
+############################################################################
+B.  WALK UP UNTIL SOMETHING SPLITS
+############################################################################
+
+----------------------------------------------------------------------------
+P46  DO SPAN / SUBALGEBRA / SUBSPACE-IMAGE EVER SPLIT
+----------------------------------------------------------------------------
+
+   k  dim  F_2-subspaces tested   all three agree
+   1    2                      2               2/2
+   2    4                      5               5/5
+   3    8                     16             16/16
+   4   16                     67             67/67
+   5   32                    374           374/374
+
+  verdict P46 : PASS -- they never split.  A CD algebra is a twisted group algebra of (Z/2)^k, so e_i e_j = +- e_{i xor j} at every level and every F_2-subspace already IS a subalgebra.  The split is not here.
+
+----------------------------------------------------------------------------
+P47  WHERE THE KERNEL STOPS BEING THE SUBALGEBRA
+----------------------------------------------------------------------------
+For each level, for each ordered pair of distinct imaginary units,
+compare the index set on which the associator [x,y,-] vanishes with the
+F_2-subspace <x,y>.
+
+   k  alg   pairs   ker = <x,y> for   ker strictly larger   split
+   2  H          6                 6                     0   False
+   3  O         42                42                     0   False
+   4  S        210                42                   168    True
+   5  -        930                90                   840    True
+
+  split point : k = 4
+  verdict P47 : the three descriptions of the kernel agree through O
+  (k=3) and part company at S (k=4).  Below the split, 'the vanishing
+  set', 'the generated subalgebra' and 'the F_2-subspace' are one
+  object; at and above it they are three.
+
+############################################################################
+C.  THE THREE OPEN ITEMS, TOGETHER
+############################################################################
+
+----------------------------------------------------------------------------
+P48  C1 -- O's associator kernels versus S's zero-divisor kernels
+----------------------------------------------------------------------------
+
+  Zero divisors of S taken as a = e_i + e_{8+k}, i != k in {1..7}
+  (S0串联 1b.29).  Both kernels are computed here, neither is quoted.
+
+  a with nonzero kernel : 42 of 42
+  kernel dimensions     : {4: 42}
+  ker L_a's support among indices 0..7 equals the complement of the
+  line {i,k,i^k}, AND is disjoint from O's associator kernel {0}+line :
+    42 of 42
+
+  verdict P48 : PASS -- for every one of the 42 index pairs, O's associator kernel ({0} plus the line, 4 indices) and S's zero-divisor kernel support (the 4 remaining indices) are disjoint and together exhaust O's 8
+
+----------------------------------------------------------------------------
+P49  C2 -- is the defect 21 the flag 21
+----------------------------------------------------------------------------
+The 21 defects are indexed by unordered pairs {x,y} of distinct nonzero
+indices.  Corpus map: {a,b} |-> a xor b.  Equivariance over 168 x 21.
+
+  unordered pairs : 21      image of the map : 7 values
+  equivariance violations over 3528 checks : 0
+  the map is a bijection onto the 7 nonzero indices : True
+
+  ⚠ READ THIS BEFORE USING IT.  The map {a,b} |-> a xor b is
+    equivariant, but it is 21-to-7, NOT a bijection onto 21 things.
+    So it does NOT identify the 21 defects with 21 flags by itself.
+    A flag is a PAIR (point, line), and the corpus's 21 flags are those
+    pairs.  The honest statement is:
+      {x,y} |-> ({x,y,x^y} as a line, together with a marked point)
+    and that needs the marked point supplied.  It is NOT supplied by
+    the defect.  So C2 is NOT closed: the 21 defects sit over the 7
+    lines, 3 each, and 21 = 7 x 3, which is a different factorisation
+    from 21 = flags.  Registered as open.
+
+    defects per line : [3]
+    number of lines  : 7      21 = 7 x 3
+
+============================================================================
+WHAT THIS SETTLES AND WHAT IT DOES NOT
+============================================================================
+- SETTLED: the floor is one position read on two layers -- additive
+  identity of the index space, multiplicative unit of the algebra.
+  It is the unique GL-fixed index and lies in every subalgebra.
+- SETTLED: span / subalgebra / subspace-image never split anywhere on
+  the CD tower, because the tower is a twisted group algebra.  The
+  split that does occur is in the KERNEL, and it occurs at S.
+- SETTLED: O's associator kernel and S's zero-divisor kernel support
+  are complementary halves of O's eight indices, pair by pair.
+- NOT SETTLED, and CORRECTED: C2 does not close.  The 21 defects
+  factor as 7 lines x 3, not as 21 flags.  The earlier note calling
+  this 'cheap' was wrong about what needed proving.
+- NOT DONE: C3, Cl(0,8) and M_16(R).  No Bott reset has been computed
+  anywhere in this session.

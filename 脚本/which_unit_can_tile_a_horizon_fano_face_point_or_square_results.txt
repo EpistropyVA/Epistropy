@@ -1,0 +1,7 @@
+Fano unit (lines as triangles, incidence kept):
+  1 copy : V=7 E=21 F=7 chi=-7 closed(each edge x2)=False links-are-cycles=False orientable=- degrees=[3]
+  2 copies (A ∪ B): V=7 E=21 F=14 chi=0 closed(each edge x2)=True links-are-cycles=True orientable=True degrees=[6]
+  every edge has one triangle from A and one from B: True
+  lines through a point pairwise meet only there: True => deg >= 6 => chi <= 0 (never S^2)
+control octahedron: V=6 E=12 F=8 chi=2 closed(each edge x2)=True links-are-cycles=True orientable=True degrees=[4]
+SC cube surface (6 squares): chi = 2 ; corner angle sum 3*(pi/2) -> defect pi/2, x8 = 4pi

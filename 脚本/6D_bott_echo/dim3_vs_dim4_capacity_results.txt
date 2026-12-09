@@ -1,0 +1,50 @@
+======================================================================
+  3D CAPACITY LOCK HYPOTHESIS — dim3_vs_dim4_capacity
+  F3 coefficients | non-symmetrized BCC cascade | v0-v16
+======================================================================
+
+  3D-capped: beta3 = nullity(d3)          [rank(d4)=0 by design]
+  4D-open  : beta3 = nullity(d3) - rank(d4)  [pentatopes active]
+
+Step                             | Mode       | beta                 |   Tet |  Pent | rank(d4)
+-----------------------------------------------------------------------------------------------
+Step 0 [Cube+center]             | 3D-capped  | (1,0,0,0)           |     0 |     — |        0
+                                 | 4D-open    | (1,0,0,0)           |     0 |     0 |        0   (0.00s)
+
+Step 1 [add v9, cone\v8]         | 3D-capped  | (1,0,5,0)           |     0 |     — |        0
+                                 | 4D-open    | (1,0,5,0)           |     0 |     0 |        0   (0.00s)
+
+Step 2 [add v10, cone\v8]        | 3D-capped  | (1,0,5,0)           |    12 |     — |        0
+                                 | 4D-open    | (1,0,5,0)           |    12 |     0 |        0   (0.00s)
+
+Step 3 [add v11, cone\v8]        | 3D-capped  | (1,0,5,12)           |    44 |     — |        0
+                                 | 4D-open    | (1,0,5,0)           |    44 |    12 |       12   (0.00s)
+  *** BETA3 DIVERGENCE: 3D-cap=12, 4D-open=0, killed=12, rank(d4)=12 ***
+
+Step 4 [P1 K-close, v12]         | 3D-capped  | (1,0,0,44)           |   117 |     — |        0
+                                 | 4D-open    | (1,0,0,0)           |   117 |    56 |       44   (0.01s)
+  *** BETA3 DIVERGENCE: 3D-cap=44, 4D-open=0, killed=44, rank(d4)=44 ***
+
+Step 5 [add v13, cone\v8]        | 3D-capped  | (1,0,0,105)           |   217 |     — |        0
+                                 | 4D-open    | (1,0,0,0)           |   217 |   161 |      105   (0.01s)
+  *** BETA3 DIVERGENCE: 3D-cap=105, 4D-open=0, killed=105, rank(d4)=105 ***
+
+Step 6 [add v14, cone\v8]        | 3D-capped  | (1,0,0,205)           |   367 |     — |        0
+                                 | 4D-open    | (1,0,0,0)           |   367 |   366 |      205   (0.02s)
+  *** BETA3 DIVERGENCE: 3D-cap=205, 4D-open=0, killed=205, rank(d4)=205 ***
+
+Step 7 [add v15, cone\v8]        | 3D-capped  | (1,0,0,355)           |   579 |     — |        0
+                                 | 4D-open    | (1,0,0,0)           |   579 |   721 |      355   (0.05s)
+  *** BETA3 DIVERGENCE: 3D-cap=355, 4D-open=0, killed=355, rank(d4)=355 ***
+
+Step 8 [P2 K-close, v16]         | 3D-capped  | (1,0,0,579)           |   886 |     — |        0
+                                 | 4D-open    | (1,0,0,0)           |   886 |  1300 |      579   (0.16s)
+  *** BETA3 DIVERGENCE: 3D-cap=579, 4D-open=0, killed=579, rank(d4)=579 ***
+
+-----------------------------------------------------------------------------------------------
+
+Total time: 0.25s
+
+KEY QUESTION — Step 8 [P2 K-close]:
+  If 4D-open beta3 < 3D-capped beta3, d4 kills 3-cycles.
+  If equal, the BCC geometry generates no pentatopes that fill 3-cycles.

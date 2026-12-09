@@ -1,0 +1,11 @@
+K1 m=3 frame support, non-affine Boolean f found: 8 -> PASS
+   e.g. [(0, 1, 1), (1, 0, 1), (1, 1, 0), (1, 1, 1)]
+K2 m=4 frame support: 0 -> PASS
+K3 m=5 basis: non-affine Boolean f with that support: 0 -> PASS
+K3 m=5 frame: non-affine Boolean f with that support: 0 -> PASS
+K3 m=5 basis+four-sum: non-affine Boolean f with that support: 0 -> PASS
+K4 omittable 6-sets: 97216 (frames 13888, others 83328); predicted 97216 -> PASS
+   7-set with no <=4-circuit exists: False (predicted False)
+K5 |GL(5,2)| = 9999360; frame stabilizer = 720 (pred 720), other stabilizer = 120 (pred 120); 6! = 720
+   (orbit-stabilizer valid only if each kind is a single GL-orbit; frames: standard; other: the unique 5-circuit plus a free vector, any S_5 on the circuit extends uniquely)
+all held: True

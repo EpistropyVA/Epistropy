@@ -1,0 +1,8 @@
+<a>         : B complement True  · Z^K→(Z/B)^K 4/4 surj True  · [O] fixed True · [O] fixed lift True
+<b>         : B complement True  · Z^K→(Z/B)^K 4/4 surj True  · [O] fixed True · [O] fixed lift True
+<c>         : B complement True  · Z^K→(Z/B)^K 4/4 surj True  · [O] fixed True · [O] fixed lift True
+V4=<a,b>    : B complement False · Z^K→(Z/B)^K 1/3 surj False · [O] fixed True · [O] fixed lift True
+<-I>        : B complement True  · Z^K→(Z/B)^K 4/4 surj True  · [O] fixed True · [O] fixed lift True
+<mirror z>  : B complement True  · Z^K→(Z/B)^K 4/4 surj True  · [O] fixed True · [O] fixed lift True
+<-I,a>      : B complement True  · Z^K→(Z/B)^K 3/3 surj True  · [O] fixed True · [O] fixed lift True
+pre-registered '[O] carries the V4 obstruction': FAIL

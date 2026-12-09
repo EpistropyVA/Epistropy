@@ -1,0 +1,91 @@
+
+free_involution_torsion_criterion.py
+
+Question under test
+-------------------
+Two statements in the same document tree give different criteria for where
+torsion comes from:
+
+  (A) S0-series 1b.8 / interlock-final:96
+      "Z_2 torsion requires Moebius-type non-orientable gluing"
+
+  (B) S0-series 1b.11, later version
+      "torsion = where S^0 lands when it finds no room in the chain layer",
+      with the stated criterion  Lambda = 0  <=>  sigma acts freely
+
+Criterion (B) does not mention orientation. This script tests whether free
+action alone is enough.
+
+PRE-REGISTERED PREDICTION (written before running)
+    Free action is NOT sufficient. A free, orientation-PRESERVING involution
+    produces a torsion-free quotient. Concretely:
+
+      torus, sigma = translation by (1/2, 0)
+        free, no fixed cells, Lambda = 0, halves every dimension,
+        orientation-preserving  ->  quotient H_1 predicted torsion-FREE
+
+      octahedron (S^2), sigma = antipodal
+        free, no fixed cells, Lambda = 0, halves every dimension,
+        orientation-REVERSING   ->  quotient H_1 predicted Z/2
+
+    If both hold, criterion (B) as written is falsified by the first row and
+    the missing hypothesis is exactly (A)'s orientation condition.
+
+    If instead the torus quotient shows torsion, the prediction FAILS and
+    (B) survives; report that plainly.
+
+Method
+------
+For a free cellular action of Z/2, the quotient's cellular chain complex is
+the coinvariants C_*/(c - sigma c). Homology computed by Smith normal form
+over Z. The degree of sigma on top homology is computed from the chain map,
+not asserted.
+
+==========================================================================
+torus, sigma = translation (1/2,0)
+==========================================================================
+  cells per degree            : {0: 2, 1: 4, 2: 2}
+  cells fixed by sigma        : none -> free
+  Lambda (cellular trace)     : 0
+  effect on orientation       : preserving (sigma is a translation)
+  quotient cells per degree   : {0: 1, 1: 2, 2: 1}
+
+  quotient homology:
+    H_0 = Z^1 (no torsion)
+    H_1 = Z^2 (no torsion)
+    H_2 = Z^1 (no torsion)
+
+  torsion in quotient         : NO
+
+==========================================================================
+octahedron (S^2), sigma = antipodal
+==========================================================================
+  cells per degree            : {0: 6, 1: 12, 2: 8}
+  cells fixed by sigma        : none -> free
+  Lambda (cellular trace)     : 0
+  effect on orientation       : reversing (antipodal on S^2, degree -1)
+  quotient cells per degree   : {0: 3, 1: 6, 2: 4}
+
+  quotient homology:
+    H_0 = Z^1 (no torsion)
+    H_1 = Z^0 + Z/2
+    H_2 = Z^0 (no torsion)
+
+  torsion in quotient         : YES
+
+==========================================================================
+LEDGER
+==========================================================================
+object                                     free?   Lambda    torsion   
+torus, sigma = translation (1/2,0)         True    0         NO        
+octahedron (S^2), sigma = antipodal        True    0         YES       
+
+  both actions free                    : True
+  both have Lambda = 0                 : True
+  they differ in torsion               : True
+
+  PREDICTION HOLDS. 'Lambda = 0, sigma free' takes the same
+  value on both objects while torsion differs, so that pair of
+  conditions cannot determine torsion. The property that does
+  separate them is the one the earlier statement names:
+  whether sigma reverses orientation.

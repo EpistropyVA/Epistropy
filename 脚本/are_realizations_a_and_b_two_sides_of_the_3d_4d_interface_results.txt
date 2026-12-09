@@ -1,0 +1,22 @@
+============================================================================
+are_realizations_a_and_b_two_sides_of_the_3d_4d_interface.py
+============================================================================
+  n=2: S^1/+- = RP^1  H_*(Z) = (Z, Z)  antipode preserves orientation: True  min twisted quotient edges: 1/2
+  n=3: S^2/+- = RP^2  H_*(Z) = (Z, Z/2, 0)  antipode preserves orientation: False  min twisted quotient edges: 3/6
+  n=4: S^3/+- = RP^3  H_*(Z) = (Z, Z/2, 0, Z)  antipode preserves orientation: True  min twisted quotient edges: 6/12
+  n=5: S^4/+- = RP^4  H_*(Z) = (Z, Z/2, 0, Z/2, 0)  antipode preserves orientation: False  min twisted quotient edges: 10/20
+  [PASS] P1a quotient homology RP^1..RP^4 = literature values (recomputed, orbit chain complex)
+  [PASS] P1b antipode preserves orientation iff n even
+  [PASS] P1c line twist non-removable for n = 2..5 (all 2^n gauges)
+  [PASS] P1d DISCRIMINATING: H_3(RP^3; Z) = Z  -> space twist gone past the 4D entrance, line twist stays
+  section S: det Gram = 4  min norm 2  kissing 12
+  projection P: det Gram = 1/4  min norm 3/4  kissing 8
+  [PASS] P2a section = A3 (det 4, kissing 12: FCC) · projection = A3* (det 1/4, kissing 8: BCC)
+  P == S* : True;  P/S invariants [1, 1, 4]
+  [PASS] P2b projection is the dual of the section, P/S = Z/4 (cyclic)
+  elements of order 2 in P/S (cosets): 1
+  intermediate M: rank 3  det Gram = 1  min norm 1  kissing 6
+  [PASS] P2c unique intermediate lattice (one order-2 coset), det 1, kissing 6 -> SC = Z^3 (realization A)
+  [PASS] P2d DISCRIMINATING: section is FCC not SC -> A is the self-dual middle, B is the projection side
+
+  8/8 PASS

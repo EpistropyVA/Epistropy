@@ -1,0 +1,9 @@
+F0 sum of vertices = (4, 4, 4) (on 111 axis: True)
+C1 segments by weight of x^y: {1: 9, 2: 9, 3: 3}
+C2 occupancy  (centre type, cell touches 000, #segments through it) : count
+    ('body centre', True, 3) : 1
+    ('edge midpoint', False, 1) : 9
+    ('edge midpoint', True, 0) : 3
+    ('face centre', False, 2) : 3
+    ('face centre', True, 1) : 3
+C3 collision centres 4 · blocked segments 9 · two-step detours per blocked segment by centre type {'body': [2, 2, 2], 'face': [2, 2, 2, 2, 2, 2]} · all have a detour: True

@@ -1,0 +1,15 @@
+﻿  [PASS] K1 inversion about the block centre 0 is the identity mod 2
+  [PASS] K2 inversion about each of the 8 unit-cube centres is x -> x + 111 mod 2 (same map, 8/8)
+  [PASS] K3 the 4 S⁰ of the cube share one R^3 midpoint (1/2,1/2,1/2), not a point of {0,1}^3; pairwise disjoint in F2^3
+  [MEASURED] K4/K5 A: one deck involution / clashes / 8 T closed -- True / 0 / True
+  [MEASURED] K4/K5 A': one deck involution / clashes / 8 T closed -- False / 37 / False
+  [MEASURED] K4/K5 B: one deck involution / clashes / 8 T closed -- False / 48 / False
+  [MEASURED] K4/K5 C: one deck involution / clashes / 8 T closed -- False / 37 / False
+  [MEASURED] K4/K5 D: one deck involution / clashes / 8 T closed -- False / 7 / False
+  [MEASURED] K4/K5 E: one deck involution / clashes / 8 T closed -- False / 37 / False
+  [PASS] K4 the 8 decks assemble into one involution exactly in gluing A
+  [PASS] control: the consistency test fails somewhere
+  [PASS] K5 across the six gluings, 'one deck' and 'closed' co-occur (both only in A)
+  [PASS] ablation: A with Fano faces only -- one deck, NOT closed (shared deck is not sufficient)
+
+  PASS: 7 | FAIL: 0 | total verdicts: 7 | MEASURED (no prediction): 6

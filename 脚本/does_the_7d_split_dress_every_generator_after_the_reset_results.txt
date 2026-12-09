@@ -1,0 +1,7 @@
+blades with b² = +1 (b ≠ 1) per n: {0: 0, 1: 0, 2: 0, 3: 1, 4: 5, 5: 15, 6: 35, 7: 71, 8: 135, 9: 255, 10: 495}
+image of ω₇ under e_i ↦ e_i e_8: {255: 1}
+PASS G1 e_i e_8 is a Clifford map Cl(0,7) → Cl⁰(0,8)
+PASS G2 ω₇ ↦ ±ω₈, ω₈² = +1
+PASS G3 ω₈ anticommutes with every e_j (chirality, not central in Cl(0,8))
+PASS G4 no ½-projection from a blade at n ≤ 2; available from n = 3 on
+TOTAL 4/4

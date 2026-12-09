@@ -1,0 +1,141 @@
+================================================================================================
+saturation_length_across_carrier_dimension.py
+================================================================================================
+
+== G0 calibration (must pass) ==
+  comb rule at d=3 == ref.build_T_matrices elementwise (same face order), 7 displacements : True
+  geo rule at d=3: same 20-face set as ref.REF_FACES and identical blocks after relabelling : True
+  d=3 diagonal-shift blocks all zero (ax == all letters at d=3) : True
+  3D A0 p=1000003   original-Span [1, 7, 37, 67, 73, 73]  engineW [1, 7, 37, 67, 73, 73]  engineR [1, 7, 37, 67, 73, 73]  engineR+compress [1, 7, 37, 67, 73, 73]  -> PASS
+  3D A0 p=998244353 original-Span [1, 7, 37, 67, 73, 73]  engineW [1, 7, 37, 67, 73, 73]  engineR [1, 7, 37, 67, 73, 73]  engineR+compress [1, 7, 37, 67, 73, 73]  -> PASS
+  3D A  p=1000003   original-Span [1, 8, 51, 152, 194, 200, 200]  engineW [1, 8, 51, 152, 194, 200, 200]  engineR [1, 8, 51, 152, 194, 200, 200]  engineR+compress [1, 8, 51, 152, 194, 200, 200]  -> PASS
+  3D A  p=998244353 original-Span [1, 8, 51, 152, 194, 200, 200]  engineW [1, 8, 51, 152, 194, 200, 200]  engineR [1, 8, 51, 152, 194, 200, 200]  engineR+compress [1, 8, 51, 152, 194, 200, 200]  -> PASS
+  G0 : PASS
+
+== per carrier ==
+  T_a^2 = 0 column: over every moving letter with a nonzero block (axis and diagonal separately)
+
+  -- 3D (ref rule): rule=comb, face size k=3, adjacency=share 2; faces/cell n=20; nonzero axis blocks 6/6, nonzero diagonal blocks 0; T0 nnz 120
+     T_a^2=0 : axis True ; diagonal n/a
+     A0ax  letters=6  dim F_L = [1, 7, 37, 67, 73, 73]  L* = 4  dim(algebra) = 73  float-Wedderburn dimA = 73 blocks(n_i,[m_i]) = [[6, [1]], [6, [1]], [1, [8]]]
+            engines/primes agree: True (W/1000003, W/998244353, R/1000003, R/998244353)  compressed K=15 G-inj PASS  sec [0.1, 0.0, 0.0, 0.0]
+     Aax   letters=7  dim F_L = [1, 8, 51, 152, 194, 200, 200]  L* = 5  dim(algebra) = 200  float-Wedderburn dimA = 200 blocks(n_i,[m_i]) = [[10, [1]], [10, [1]]]
+            engines/primes agree: True (W/1000003, W/998244353, R/1000003, R/998244353)  uncompressed  sec [0.7, 0.7, 0.4, 0.4]
+
+  -- 2D comb3: rule=comb, face size k=3, adjacency=share 2; faces/cell n=2; nonzero axis blocks 0/4, nonzero diagonal blocks 0; T0 nnz 0
+     T_a^2=0 : axis n/a (all axis blocks zero) ; diagonal n/a
+     A0ax  letters=4  dim F_L = [1, 1]  L* = 0  dim(algebra) = 1  float-Wedderburn dimA = 1 blocks(n_i,[m_i]) = [[1, [2]]]
+            engines/primes agree: True (W/1000003, W/998244353, R/1000003, R/998244353)  uncompressed  sec [0.0, 0.0, 0.0, 0.0]
+     Aax   letters=5  dim F_L = [1, 1]  L* = 0  dim(algebra) = 1  float-Wedderburn dimA = 1 blocks(n_i,[m_i]) = [[1, [2]]]
+            engines/primes agree: True (W/1000003, W/998244353, R/1000003, R/998244353)  uncompressed  sec [0.0, 0.0, 0.0, 0.0]
+
+  -- 2D geo3: rule=geo, face size k=3, adjacency=share 2; faces/cell n=0; nonzero axis blocks 0/4, nonzero diagonal blocks 0; T0 nnz 0
+     EMPTY carrier (no faces) -- nothing to compute
+
+  -- 2D comb2/ridge: rule=comb, face size k=2, adjacency=share 1; faces/cell n=6; nonzero axis blocks 4/4, nonzero diagonal blocks 4; T0 nnz 20
+     T_a^2=0 : axis False ; diagonal False
+     A0ax  letters=4  dim F_L = [1, 5, 12, 16, 17, 17]  L* = 4  dim(algebra) = 17  float-Wedderburn dimA = 17 blocks(n_i,[m_i]) = [[4, [1]], [1, [2]]]
+            engines/primes agree: True (W/1000003, W/998244353, R/1000003, R/998244353)  uncompressed  sec [0.0, 0.0, 0.0, 0.0]
+     Aax   letters=5  dim F_L = [1, 6, 19, 26, 26]  L* = 3  dim(algebra) = 26  float-Wedderburn dimA = 26 blocks(n_i,[m_i]) = [[5, [1]], [1, [1]]]
+            engines/primes agree: True (W/1000003, W/998244353, R/1000003, R/998244353)  uncompressed  sec [0.0, 0.0, 0.0, 0.0]
+     A0all letters=8  dim F_L = [1, 9, 17, 17]  L* = 2  dim(algebra) = 17  float-Wedderburn dimA = 17 blocks(n_i,[m_i]) = [[4, [1]], [1, [2]]]
+            engines/primes agree: True (W/1000003, W/998244353, R/1000003, R/998244353)  uncompressed  sec [0.0, 0.0, 0.0, 0.0]
+     Aall  letters=9  dim F_L = [1, 10, 26, 26]  L* = 2  dim(algebra) = 26  float-Wedderburn dimA = 26 blocks(n_i,[m_i]) = [[5, [1]], [1, [1]]]
+            engines/primes agree: True (W/1000003, W/998244353, R/1000003, R/998244353)  uncompressed  sec [0.0, 0.0, 0.0, 0.0]
+
+  -- 2D geo2/ridge: rule=geo, face size k=2, adjacency=share 1; faces/cell n=4; nonzero axis blocks 4/4, nonzero diagonal blocks 4; T0 nnz 12
+     T_a^2=0 : axis True ; diagonal True
+     A0ax  letters=4  dim F_L = [1, 5, 11, 15, 16, 16]  L* = 4  dim(algebra) = 16  float-Wedderburn dimA = 16 blocks(n_i,[m_i]) = [[4, [1]]]
+            engines/primes agree: True (W/1000003, W/998244353, R/1000003, R/998244353)  uncompressed  sec [0.0, 0.0, 0.0, 0.0]
+     Aax   letters=5  dim F_L = [1, 6, 13, 16, 16]  L* = 3  dim(algebra) = 16  float-Wedderburn dimA = 16 blocks(n_i,[m_i]) = [[4, [1]]]
+            engines/primes agree: True (W/1000003, W/998244353, R/1000003, R/998244353)  uncompressed  sec [0.0, 0.0, 0.0, 0.0]
+     A0all letters=8  dim F_L = [1, 9, 16, 16]  L* = 2  dim(algebra) = 16  float-Wedderburn dimA = 16 blocks(n_i,[m_i]) = [[4, [1]]]
+            engines/primes agree: True (W/1000003, W/998244353, R/1000003, R/998244353)  uncompressed  sec [0.0, 0.0, 0.0, 0.0]
+     Aall  letters=9  dim F_L = [1, 9, 16, 16]  L* = 2  dim(algebra) = 16  float-Wedderburn dimA = 16 blocks(n_i,[m_i]) = [[4, [1]]]
+            engines/primes agree: True (W/1000003, W/998244353, R/1000003, R/998244353)  uncompressed  sec [0.0, 0.0, 0.0, 0.0]
+
+  -- 4D comb3: rule=comb, face size k=3, adjacency=share 2; faces/cell n=168; nonzero axis blocks 8/8, nonzero diagonal blocks 24; T0 nnz 3024
+     T_a^2=0 : axis True ; diagonal True
+     A0ax  letters=8  dim F_L = [1, 9, 65, 457, 3162, 8893, 12404, 12545, 12545]  L* = 7  dim(algebra) = 12545  float-Wedderburn dimA = 12545 blocks(n_i,[m_i]) = [[112, [1]], [1, [56]]]
+            engines/primes agree: True (R/1000003, R/998244353)  compressed K=115 G-inj PASS  sec [692.4, 339.6]
+     Aax   letters=9  dim F_L = [1, 10, 83, 676, 5411, 15101, 16830, 16898, 16901, 16902, 16902]  L* = 9  dim(algebra) = 16902  float-Wedderburn dimA = 16902 blocks(n_i,[m_i]) = [[130, [1]], [1, [32]], [1, [6]]]
+            engines/primes agree: True (R/1000003, R/998244353)  compressed K=134 G-inj PASS  sec [737.9, 544.1]
+     A0all letters=32  NOT FINISHED (stopped on coordinator time limit). finished runs: none ; partial levels: not started ; float-Wedderburn dimA = 12545 blocks = [(112, [1]), (1, [56])]
+     Aall  letters=33  NOT FINISHED (stopped on coordinator time limit). finished runs: none ; partial levels: not started ; float-Wedderburn dimA = 16902 blocks = [(130, [1]), (1, [32]), (1, [6])]
+
+  -- 4D geo3: rule=geo, face size k=3, adjacency=share 2; faces/cell n=112; nonzero axis blocks 8/8, nonzero diagonal blocks 24; T0 nnz 1440
+     T_a^2=0 : axis True ; diagonal True
+     A0ax  letters=8  dim F_L = [1, 9, 65, 457, 3082, 5818, 6272, 6272]  L* = 6  dim(algebra) = 6272  float-Wedderburn dimA = 6272 blocks(n_i,[m_i]) = [[56, [1]], [56, [1]]]
+            engines/primes agree: True (R/1000003, R/998244353)  uncompressed  sec [73.7, 65.7]
+     Aax   letters=9  dim F_L = [1, 10, 83, 676, 5162, 10176, 12487, 12544, 12544]  L* = 7  dim(algebra) = 12544  float-Wedderburn dimA = 12544 blocks(n_i,[m_i]) = [[112, [1]]]
+            engines/primes agree: True (R/1000003, R/998244353)  uncompressed  sec [182.8, 206.1]
+     A0all letters=32  NOT FINISHED (stopped on coordinator time limit). finished runs: none ; partial levels: not started ; float-Wedderburn dimA = 6272 blocks = [(56, [1]), (56, [1])]
+     Aall  letters=33  NOT FINISHED (stopped on coordinator time limit). finished runs: none ; partial levels: not started ; float-Wedderburn dimA = 12544 blocks = [(112, [1])]
+
+  -- 4D comb4/ridge: rule=comb, face size k=4, adjacency=share 3; faces/cell n=252; nonzero axis blocks 8/8, nonzero diagonal blocks 0; T0 nnz 5040
+     T_a^2=0 : axis True ; diagonal n/a
+     A0ax  letters=8  dim F_L = [1, 9, 65, 409, 1889, 3137, 3201, 3201]  L* = 6  dim(algebra) = 3201  float-Wedderburn dimA = 3201 blocks(n_i,[m_i]) = [[40, [1]], [40, [1]], [1, [172]]]
+            engines/primes agree: True (R/1000003, R/998244353)  compressed K=83 G-inj PASS  sec [32.3, 32.0]
+     Aax   letters=9  dim F_L = [1, 10, 83, 620, 3773, 9661, 15416, 18999, 19964, 20140, 20163, 20166, 20167, 20167]  L* = 12  dim(algebra) = 20167  float-Wedderburn dimA = 20167 blocks(n_i,[m_i]) = [[142, [1]], [1, [68]], [1, [32]], [1, [10]]]
+            engines/primes agree: True (R/1000003, R/998244353)  compressed K=147 G-inj PASS  sec [748.8, 770.8]
+
+  -- 4D geo4/ridge: rule=geo, face size k=4, adjacency=share 3; faces/cell n=96; nonzero axis blocks 8/8, nonzero diagonal blocks 0; T0 nnz 960
+     T_a^2=0 : axis True ; diagonal n/a
+     A0ax  letters=8  dim F_L = [1, 9, 65, 409, 1809, 4313, 6025, 6361, 6393, 6401, 6401]  L* = 9  dim(algebra) = 6401  float-Wedderburn dimA = 6401 blocks(n_i,[m_i]) = [[80, [1]], [1, [16]]]
+            engines/primes agree: True (R/1000003, R/998244353, W/1000003, W/998244353)  compressed K=83 G-inj PASS  sec [57.4, 58.5, 170.2, 138.8]
+     Aax   letters=9  dim F_L = [1, 10, 83, 620, 3522, 7780, 9135, 9216, 9216]  L* = 7  dim(algebra) = 9216  float-Wedderburn dimA = 9216 blocks(n_i,[m_i]) = [[96, [1]]]
+            engines/primes agree: True (R/1000003, R/998244353)  uncompressed  sec [104.0, 95.3]
+
+  -- 4D comb4/edge: rule=comb, face size k=4, adjacency=share 2; faces/cell n=252; nonzero axis blocks 8/8, nonzero diagonal blocks 24; T0 nnz 15120
+     T_a^2=0 : axis False ; diagonal False
+     A0ax  letters=8  NOT FINISHED (stopped on coordinator time limit). finished runs: none ; partial levels: ('run|4D comb4/edge|A0ax|R|1000003', [1, 9, 73, 585, 4489, 11950]) ; float-Wedderburn dimA = 16385 blocks = [[128, [1]], [1, [124]]]
+     Aax   letters=9  NOT FINISHED (stopped on coordinator time limit). finished runs: none ; partial levels: not started ; float-Wedderburn dimA = 21319 blocks = [(146, [1]), (1, [68]), (1, [32]), (1, [6])]
+     A0all letters=32  NOT FINISHED (stopped on coordinator time limit). finished runs: none ; partial levels: not started ; float-Wedderburn dimA = 16385 blocks = [(128, [1]), (1, [124])]
+     Aall  letters=33  NOT FINISHED (stopped on coordinator time limit). finished runs: none ; partial levels: not started ; float-Wedderburn dimA = 21319 blocks = [(146, [1]), (1, [68]), (1, [32]), (1, [6])]
+
+  -- 4D geo4/edge: rule=geo, face size k=4, adjacency=share 2; faces/cell n=96; nonzero axis blocks 8/8, nonzero diagonal blocks 24; T0 nnz 1920
+     T_a^2=0 : axis False ; diagonal True
+     A0ax  letters=8  NOT FINISHED (stopped on coordinator time limit). finished runs: none ; partial levels: not started ; float-Wedderburn dimA = 9216 blocks = [(96, [1])]
+     Aax   letters=9  NOT FINISHED (stopped on coordinator time limit). finished runs: none ; partial levels: not started ; float-Wedderburn dimA = 9216 blocks = [(96, [1])]
+     A0all letters=32  NOT FINISHED (stopped on coordinator time limit). finished runs: none ; partial levels: not started ; float-Wedderburn dimA = 9216 blocks = [(96, [1])]
+     Aall  letters=33  NOT FINISHED (stopped on coordinator time limit). finished runs: none ; partial levels: not started ; float-Wedderburn dimA = 9216 blocks = [(96, [1])]
+
+== summary table ==
+  carrier            letters  L*   dimA axisT^2=0  dim F_L
+  3D (ref rule)      A0ax     4     73       yes  [1, 7, 37, 67, 73, 73]
+  3D (ref rule)      Aax      5    200       yes  [1, 8, 51, 152, 194, 200, 200]
+  2D comb3           A0ax     0      1       yes  [1, 1]
+  2D comb3           Aax      0      1       yes  [1, 1]
+  2D geo3            -      empty      -         -  -
+  2D comb2/ridge     A0ax     4     17        no  [1, 5, 12, 16, 17, 17]
+  2D comb2/ridge     Aax      3     26        no  [1, 6, 19, 26, 26]
+  2D comb2/ridge     A0all    2     17        no  [1, 9, 17, 17]
+  2D comb2/ridge     Aall     2     26        no  [1, 10, 26, 26]
+  2D geo2/ridge      A0ax     4     16       yes  [1, 5, 11, 15, 16, 16]
+  2D geo2/ridge      Aax      3     16       yes  [1, 6, 13, 16, 16]
+  2D geo2/ridge      A0all    2     16       yes  [1, 9, 16, 16]
+  2D geo2/ridge      Aall     2     16       yes  [1, 9, 16, 16]
+  4D comb3           A0ax     7  12545       yes  [1, 9, 65, 457, 3162, 8893, 12404, 12545, 12545]
+  4D comb3           Aax      9  16902       yes  [1, 10, 83, 676, 5411, 15101, 16830, 16898, 16901, 16902, 16902]
+  4D comb3           A0all    ? (12545)       yes  not started
+  4D comb3           Aall     ? (16902)       yes  not started
+  4D geo3            A0ax     6   6272       yes  [1, 9, 65, 457, 3082, 5818, 6272, 6272]
+  4D geo3            Aax      7  12544       yes  [1, 10, 83, 676, 5162, 10176, 12487, 12544, 12544]
+  4D geo3            A0all    ? (6272)       yes  not started
+  4D geo3            Aall     ? (12544)       yes  not started
+  4D comb4/ridge     A0ax     6   3201       yes  [1, 9, 65, 409, 1889, 3137, 3201, 3201]
+  4D comb4/ridge     Aax     12  20167       yes  [1, 10, 83, 620, 3773, 9661, 15416, 18999, 19964, 20140, 20163, 20166, 20167, 20167]
+  4D geo4/ridge      A0ax     9   6401       yes  [1, 9, 65, 409, 1809, 4313, 6025, 6361, 6393, 6401, 6401]
+  4D geo4/ridge      Aax      7   9216       yes  [1, 10, 83, 620, 3522, 7780, 9135, 9216, 9216]
+  4D comb4/edge      A0ax     ? (16385)        no  [1, 9, 73, 585, 4489, 11950]
+  4D comb4/edge      Aax      ? (21319)        no  not started
+  4D comb4/edge      A0all    ? (16385)        no  not started
+  4D comb4/edge      Aall     ? (21319)        no  not started
+  4D geo4/edge       A0ax     ? (9216)        no  not started
+  4D geo4/edge       Aax      ? (9216)        no  not started
+  4D geo4/edge       A0all    ? (9216)        no  not started
+  4D geo4/edge       Aall     ? (9216)        no  not started
+
+  gates: G0 PASS ; all engines x primes agree: True ; G-inj (compressed jobs): True
+
+PARTIAL REPORT (SATLEN_REPORT_ONLY=1): rows with L* '?' are unfinished; dimA in () is the float-Wedderburn value, not a filtration readout

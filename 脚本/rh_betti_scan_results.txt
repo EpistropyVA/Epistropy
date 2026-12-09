@@ -1,0 +1,111 @@
+﻿==========================================================================================
+  beta_1 SCAN across the d-cascade (F2 homology)
+==========================================================================================
+
+─── Part 1: Constructing complexes and computing beta_1 ───
+
+  0D Point: V=1, E=0, F=0 → beta_1 = 0
+  1D C7:    V=7, E=7, F=0 → beta_1 = 1
+  2D Fano:  V=7, E=21, F=7 → rank(d2)=7, beta_1 = 8
+  3D SC:    V=8, E=12, F=6 → rank(d2)=5, beta_1 = 0
+  4D BCC:   V=9, E=20, F=18 → rank(d2)=12, beta_1 = 0
+
+  Building 4-cube... V=16, E=32, F=24 (built in 0.00s)
+    Computing ranks... rank(d1)=15, rank(d2)=17, beta_1 = 0 (0.00s)
+
+  Building 5-cube... V=32, E=80, F=80 (built in 0.00s)
+    Computing ranks... rank(d1)=31, rank(d2)=49, beta_1 = 0 (0.00s)
+
+  Building 6-cube... V=64, E=192, F=240 (built in 0.00s)
+    Computing ranks... rank(d1)=63, rank(d2)=129, beta_1 = 0 (0.00s)
+
+  Building 7-cube... V=128, E=448, F=672 (built in 0.00s)
+    Computing ranks... rank(d1)=127, rank(d2)=321, beta_1 = 0 (0.03s)
+
+─── Part 3: Summary table ───
+
+Dim        Complex              V     E     F  graph_b1  rank(d2)  beta_1  Status
+─────────────────────────────────────────────────────────────────────────────────
+0D         Point                1     0     0         0         0       0  sealed
+1D         C7 (Fano seed)       7     7     0         1         0       1  1 HOLE
+2D         Fano plane           7    21     7        15         7       8  8 HOLES
+3D         SC cube              8    12     6         5         5       0  sealed
+4D         BCC                  9    20    18        12        12       0  sealed
+4D-cube    4-cube              16    32    24        17        17       0  sealed
+5D-cube    5-cube              32    80    80        49        49       0  sealed
+6D-cube    6-cube              64   192   240       129       129       0  sealed
+7D-cube    7-cube             128   448   672       321       321       0  sealed
+
+─── Part 4: Efficiency analysis ───
+
+Dim        Complex              F  rank(d2)  efficiency  repair_ratio
+─────────────────────────────────────────────────────────────────────
+0D         Point                0         0        N/A (no faces)
+1D         C7 (Fano seed)       0         0        N/A (no faces)
+2D         Fano plane           7         7      1.0000        0.4667
+3D         SC cube              6         5      0.8333        1.0000  <-- ALL SEALED
+4D         BCC                 18        12      0.6667        1.0000  <-- ALL SEALED
+4D-cube    4-cube              24        17      0.7083        1.0000  <-- ALL SEALED
+5D-cube    5-cube              80        49      0.6125        1.0000  <-- ALL SEALED
+6D-cube    6-cube             240       129      0.5375        1.0000  <-- ALL SEALED
+7D-cube    7-cube             672       321      0.4777        1.0000  <-- ALL SEALED
+
+─── Part 5: The 5D-8D question (old hand-filled data) ───
+
+  Old cascade data (partially known wrong):
+  Dim   Name                 V     E     F  graph_b1 (if conn.)
+  ────────────────────────────────────────────────────────────
+  5D    Petersen-like       22    22     0                    1
+  6D    G2 zero-mode         7     7     7                    1
+  7D    Cube echo            8    12     0                    5
+  8D    BCC echo?            9    16    24                    8
+
+  Analysis:
+
+  5D (V=22, E=22, F=0, assuming connected):
+    graph_beta_1 = E - V + 1 = 1
+    No faces → beta_1 = 1
+    → 1 OPEN HOLE (no faces to seal it)
+
+  6D (V=7, E=7, F=7 — 'G2 zero-mode' after Bott collapse):
+    graph_beta_1 = E - V + 1 = 1 (if connected)
+    With F=7 faces and 7 triangular faces: rank(d2) could be up to 1
+    NOTE: E=7 for 7 vertices is NOT K7 (which has 21 edges).
+    This is a different structure from the 2D Fano plane.
+
+  7D (V=8, E=12, F=0 — 'Cube echo' without faces):
+    graph_beta_1 = E - V + 1 = 5
+    No faces → beta_1 = 5
+    → 5 OPEN HOLES
+    KEY INSIGHT: 7D echoes 3D's graph (cube), but WITHOUT the 6 faces
+    that sealed it. The 5 cycles that SC's faces killed REAPPEAR at 7D!
+
+  8D (V=9, E=16, F=24 — old data):
+    E=16 is impossible for BCC-like (V=9):
+      Cube edges = 12, center-to-corner = 8, total = 20
+      No valid subgraph of BCC on 9 vertices has exactly 16 edges.
+    → OLD DATA IS WRONG for 8D. Needs reconstruction.
+
+  CONCLUSION:
+  If F=0 entries are correct, then 5D and 7D have OPEN topological defects —
+  holes that are NOT sealed. 7D is especially striking: it replicates the
+  cube graph of 3D but strips away all face-fillings, reopening 5 holes.
+
+==========================================================================================
+  SEALED vs OPEN across the cascade
+==========================================================================================
+
+  0D         Point            beta_1=  0  SEALED               ·
+  1D         C7 (Fano seed)   beta_1=  1  OPEN (1 hole)        █
+  2D         Fano plane       beta_1=  8  OPEN (8 holes)       ████████
+  3D         SC cube          beta_1=  0  SEALED               ·
+  4D         BCC              beta_1=  0  SEALED               ·
+  4D-cube    4-cube           beta_1=  0  SEALED               ·
+  5D-cube    5-cube           beta_1=  0  SEALED               ·
+  6D-cube    6-cube           beta_1=  0  SEALED               ·
+  7D-cube    7-cube           beta_1=  0  SEALED               ·
+
+  Old data (graph-only, unverified):
+  5D         Petersen-like    beta_1=  1  OPEN (1 hole)        █
+  7D         Cube echo        beta_1=  5  OPEN (5 holes)       █████
+

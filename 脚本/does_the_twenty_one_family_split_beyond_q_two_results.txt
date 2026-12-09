@@ -1,0 +1,183 @@
+does_the_twenty_one_family_split_beyond_q_two.py
+
+What it computes
+  On PG(2,q), q in {2,3,4} (F_4 exact, 2-bit polynomial basis, w^2 = w+1),
+  three G-sets:
+      PP = unordered point pairs,  FL = flags (point on line),  LP = unordered line pairs
+  with G = PGL(3,q) (built as a permutation group on points by closure from
+  generators; order asserted against q^3 (q^3-1)(q^2-1)); for q = 4 also
+  PGammaL(3,4) = PGL(3,4) extended by coordinatewise Frobenius.
+  For each set: size, orbit count, stabiliser order of each orbit rep.
+  For each pair of sets: isomorphic as G-sets?  Test = orbit-by-orbit
+  "exists y with Stab(y) == Stab(x_rep)" (exact, not a character test).
+  Also: permutation-character equality (necessary condition only; reported
+  separately so the two tests can disagree).
+  Also: the "determination" matrix -- number of G-maps X -> Y for transitive X,
+  i.e. #{y : Stab(x0) <= Stab(y)} -- over X,Y in {point, line, PP, FL, LP}.
+  Also: the three q = 2 maps of why_one_subgroup_has_many_names.py and their
+  natural q > 2 generalisations, each judged: defined / injective / surjective /
+  equivariance violations over |X| * |G|.
+
+Scope
+  Only PG(2,q), q = 2,3,4, these three sets (plus points, lines as targets).
+  No reading of what the split means for any other object.
+
+Gates
+  G1  q = 2 must reproduce the source script: sizes 21/21/21, the three maps
+      bijective with 0 / 3528 equivariance violations (3528 = 21 * 168 =
+      |domain| * |GL(3,2)|, the number of (x, g) pairs checked).
+  G2  q = 3: |PP| = 78, |FL| = 52 -> PP ~ FL must be False; if the matcher
+      reports True the implementation is wrong (run aborts).
+  G3  matcher is not constant-False: at q = 2 it must report all three
+      isomorphic; with H = {1} at q = 3 (every set = union of singleton
+      orbits, so isomorphism = equal size) it must report PP ~ LP True and
+      PP ~ FL False.
+  G4  falsification arm: H = Stab(point) in PGL(3,3). Orbit counts under H
+      must exceed those under G; if equal, the action is broken (abort).
+
+does_the_twenty_one_family_split_beyond_q_two
+PG(2,q), q in {2,3,4}; G = PGL(3,q) (+ PGammaL(3,4)). Exact enumeration.
+3528 derivation (hand): 21 domain elements * 168 = |GL(3,2)| = |PGL(3,2)|
+  -> source script counts one check per (x, g) pair; 21*168 = 3528. Reconciled below (G1).
+
+====================================================================================================
+q = 2   G = PGL(3,2)   |G| = 168   points 7  lines 7
+  PP  size   21   orbits 1   [ (type, |Stab|, |orbit|) ] = [(0, 8, 21)]
+  FL  size   21   orbits 1   [ (type, |Stab|, |orbit|) ] = [(0, 8, 21)]
+  LP  size   21   orbits 1   [ (type, |Stab|, |orbit|) ] = [(0, 8, 21)]
+  distinct stabiliser conjugacy classes among PP, FL, LP: 1
+  PP ~ FL as G-sets: True    | permutation characters equal: True
+  PP ~ LP as G-sets: True    | permutation characters equal: True
+  FL ~ LP as G-sets: True    | permutation characters equal: True
+  G3a PASS: matcher reports all three isomorphic at q = 2
+  #G-maps X -> Y (row X, col Y); 0 = X does not determine any Y:
+            point   line     PP     FL     LP
+    point       1      0      0      0      0
+    line        0      1      0      0      0
+    PP          1      1      1      1      1
+    FL          1      1      1      1      1
+    LP          1      1      1      1      1
+  maps (PGL(3,2)):
+    map                                                                      | well-defined           | inj   | surj | equiv. violations
+    PP->FL  p = norm(a+b)  [literal port of source addv]                     | yes                    | True  | True | 0 / 3528
+    PP->FL  p = norm(a-b)                                                    | yes                    | True  | True | 0 / 3528
+    PP->FL  p = min index of {a,b}  [source's sorted()]                      | yes (by label)         | False | False | 1764 / 3528
+    PP->2-sets of FL  {a,b} -> {(a,L),(b,L)}                                 | yes                    | True  | n/a (target = 2-subsets of FL) | 0 / 3528
+    FL->2-sets of points  (p,L) -> L\{p}  [literal port]                     | yes                    | True  | target is PP | 0 / 3528
+    FL->PP  two smallest indices of L\{p}                                    | yes (by label)         | True  | True | 0 / 3528
+    FL->2-sets of lines  (p,L) -> lines thru p other than L  [literal port]  | yes                    | True  | target is LP | 0 / 3528
+    FL->LP  two smallest lines thru p other than L                           | yes (by label)         | True  | True | 0 / 3528
+  G1 PASS: the three literal ports: injective, 0 / 3528 violations (source: 0 / 3528, bijective)
+
+====================================================================================================
+q = 3   G = PGL(3,3)   |G| = 5616   points 13  lines 13
+  PP  size   78   orbits 1   [ (type, |Stab|, |orbit|) ] = [(0, 72, 78)]
+  FL  size   52   orbits 1   [ (type, |Stab|, |orbit|) ] = [(1, 108, 52)]
+  LP  size   78   orbits 1   [ (type, |Stab|, |orbit|) ] = [(2, 72, 78)]
+  distinct stabiliser conjugacy classes among PP, FL, LP: 3
+  PP ~ FL as G-sets: False   | permutation characters equal: False
+  PP ~ LP as G-sets: False   | permutation characters equal: True
+  FL ~ LP as G-sets: False   | permutation characters equal: False
+  G2 PASS: PP ~ FL False at q = 3 (78 vs 52)
+  #G-maps X -> Y (row X, col Y); 0 = X does not determine any Y:
+            point   line     PP     FL     LP
+    point       1      0      0      0      0
+    line        0      1      0      0      0
+    PP          0      1      2      0      0
+    FL          1      1      0      1      0
+    LP          1      0      0      0      2
+  maps (PGL(3,3)):
+    map                                                                      | well-defined           | inj   | surj | equiv. violations
+    PP->FL  p = norm(a+b)  [literal port of source addv]                     | yes                    | False | False | 219024 / 438048
+    PP->FL  p = norm(a-b)                                                    | yes                    | False | True | 219024 / 438048
+    PP->FL  p = min index of {a,b}  [source's sorted()]                      | yes (by label)         | False | False | 219024 / 438048
+    PP->2-sets of FL  {a,b} -> {(a,L),(b,L)}                                 | yes                    | True  | n/a (target = 2-subsets of FL) | 0 / 438048
+    FL->3-sets of points  (p,L) -> L\{p}  [literal port]                     | yes                    | True  | n/a (target = 3-subsets, not pairs) | 0 / 292032
+    FL->PP  two smallest indices of L\{p}                                    | yes (by label)         | False | False | 194688 / 292032
+    FL->3-sets of lines  (p,L) -> lines thru p other than L  [literal port]  | yes                    | True  | n/a (target = 3-subsets, not pairs) | 0 / 292032
+    FL->LP  two smallest lines thru p other than L                           | yes (by label)         | False | False | 194688 / 292032
+
+  -- G4 falsification arm: H = Stab_G(point 0) --
+  |H| = 432 (expected |G|/13 = 432)
+  PP  under H: orbits 3   sizes [12, 12, 54]
+  FL  under H: orbits 3   sizes [4, 12, 36]
+  LP  under H: orbits 3   sizes [6, 36, 36]
+  G4 PASS: every set has more orbits under H than under G
+  under H: PP ~ FL: False
+  under H: PP ~ LP: False
+  under H: FL ~ LP: False
+  maps (H = Stab(point 0) in PGL(3,3)):
+    map                                                                      | well-defined           | inj   | surj | equiv. violations
+    PP->FL  p = norm(a+b)  [literal port of source addv]                     | yes                    | False | False | 14256 / 33696
+    PP->FL  p = norm(a-b)                                                    | yes                    | False | True | 14256 / 33696
+    PP->FL  p = min index of {a,b}  [source's sorted()]                      | yes (by label)         | False | False | 14256 / 33696
+    PP->2-sets of FL  {a,b} -> {(a,L),(b,L)}                                 | yes                    | True  | n/a (target = 2-subsets of FL) | 0 / 33696
+    FL->3-sets of points  (p,L) -> L\{p}  [literal port]                     | yes                    | True  | n/a (target = 3-subsets, not pairs) | 0 / 22464
+    FL->PP  two smallest indices of L\{p}                                    | yes (by label)         | False | False | 14112 / 22464
+    FL->3-sets of lines  (p,L) -> lines thru p other than L  [literal port]  | yes                    | True  | n/a (target = 3-subsets, not pairs) | 0 / 22464
+    FL->LP  two smallest lines thru p other than L                           | yes (by label)         | False | False | 14688 / 22464
+
+  -- G3b: trivial group H = {1} (matcher must be able to say True) --
+  G3b PASS: under {1}: PP ~ LP True (78 = 78), PP ~ FL False (78 vs 52)
+
+====================================================================================================
+q = 4   G = PGL(3,4)   |G| = 60480   points 21  lines 21
+  PP  size  210   orbits 1   [ (type, |Stab|, |orbit|) ] = [(0, 288, 210)]
+  FL  size  105   orbits 1   [ (type, |Stab|, |orbit|) ] = [(1, 576, 105)]
+  LP  size  210   orbits 1   [ (type, |Stab|, |orbit|) ] = [(2, 288, 210)]
+  distinct stabiliser conjugacy classes among PP, FL, LP: 3
+  PP ~ FL as G-sets: False   | permutation characters equal: False
+  PP ~ LP as G-sets: False   | permutation characters equal: True
+  FL ~ LP as G-sets: False   | permutation characters equal: False
+  #G-maps X -> Y (row X, col Y); 0 = X does not determine any Y:
+            point   line     PP     FL     LP
+    point       1      0      0      0      0
+    line        0      1      0      0      0
+    PP          0      1      1      0      0
+    FL          1      1      0      1      0
+    LP          1      0      0      0      1
+  maps (PGL(3,4)):
+    map                                                                      | well-defined           | inj   | surj | equiv. violations
+    PP->FL  p = norm(a+b)  [literal port of source addv]                     | yes                    | False | True | 8467200 / 12700800
+    PP->FL  p = norm(a-b)                                                    | yes                    | False | True | 8467200 / 12700800
+    PP->FL  p = min index of {a,b}  [source's sorted()]                      | yes (by label)         | False | False | 6350400 / 12700800
+    PP->2-sets of FL  {a,b} -> {(a,L),(b,L)}                                 | yes                    | True  | n/a (target = 2-subsets of FL) | 0 / 12700800
+    FL->4-sets of points  (p,L) -> L\{p}  [literal port]                     | yes                    | True  | n/a (target = 4-subsets, not pairs) | 0 / 6350400
+    FL->PP  two smallest indices of L\{p}                                    | yes (by label)         | False | False | 5292000 / 6350400
+    FL->4-sets of lines  (p,L) -> lines thru p other than L  [literal port]  | yes                    | True  | n/a (target = 4-subsets, not pairs) | 0 / 6350400
+    FL->LP  two smallest lines thru p other than L                           | yes (by label)         | False | False | 5292000 / 6350400
+
+====================================================================================================
+q = 4   G = PGammaL(3,4)   |G| = 120960   points 21  lines 21
+  PP  size  210   orbits 1   [ (type, |Stab|, |orbit|) ] = [(0, 576, 210)]
+  FL  size  105   orbits 1   [ (type, |Stab|, |orbit|) ] = [(1, 1152, 105)]
+  LP  size  210   orbits 1   [ (type, |Stab|, |orbit|) ] = [(2, 576, 210)]
+  distinct stabiliser conjugacy classes among PP, FL, LP: 3
+  PP ~ FL as G-sets: False   | permutation characters equal: False
+  PP ~ LP as G-sets: False   | permutation characters equal: True
+  FL ~ LP as G-sets: False   | permutation characters equal: False
+  #G-maps X -> Y (row X, col Y); 0 = X does not determine any Y:
+            point   line     PP     FL     LP
+    point       1      0      0      0      0
+    line        0      1      0      0      0
+    PP          0      1      1      0      0
+    FL          1      1      0      1      0
+    LP          1      0      0      0      1
+  maps (PGammaL(3,4)):
+    map                                                                      | well-defined           | inj   | surj | equiv. violations
+    PP->FL  p = norm(a+b)  [literal port of source addv]                     | yes                    | False | True | 16934400 / 25401600
+    PP->FL  p = norm(a-b)                                                    | yes                    | False | True | 16934400 / 25401600
+    PP->FL  p = min index of {a,b}  [source's sorted()]                      | yes (by label)         | False | False | 12700800 / 25401600
+    PP->2-sets of FL  {a,b} -> {(a,L),(b,L)}                                 | yes                    | True  | n/a (target = 2-subsets of FL) | 0 / 25401600
+    FL->4-sets of points  (p,L) -> L\{p}  [literal port]                     | yes                    | True  | n/a (target = 4-subsets, not pairs) | 0 / 12700800
+    FL->PP  two smallest indices of L\{p}                                    | yes (by label)         | False | False | 10584000 / 12700800
+    FL->4-sets of lines  (p,L) -> lines thru p other than L  [literal port]  | yes                    | True  | n/a (target = 4-subsets, not pairs) | 0 / 12700800
+    FL->LP  two smallest lines thru p other than L                           | yes (by label)         | False | False | 10584000 / 12700800
+
+====================================================================================================
+SUMMARY  (the q = 2 'one subgroup, several names' row, read at q = 3, 4)
+  q, G               | #non-conj. Stab among PP/FL/LP | |Stab| PP, FL, LP | PP~FL  PP~LP  FL~LP
+  q=2 PGL(3,2)       | 1                              | 8, 8, 8           | True   True   True 
+  q=3 PGL(3,3)       | 3                              | 72, 108, 72       | False  False  False
+  q=4 PGL(3,4)       | 3                              | 288, 576, 288     | False  False  False
+  q=4 PGammaL(3,4)   | 3                              | 576, 1152, 576    | False  False  False

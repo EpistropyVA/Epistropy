@@ -1,0 +1,11 @@
+N=   1: 1.000000000 <= f(3)/f(2) <= 2.000000000 · width 1.00e+00 · contains log2(3)=1.584962501: True
+N=   2: 1.500000000 <= f(3)/f(2) <= 2.000000000 · width 5.00e-01 · contains log2(3)=1.584962501: True
+N=   5: 1.500000000 <= f(3)/f(2) <= 1.600000000 · width 1.00e-01 · contains log2(3)=1.584962501: True
+N=  12: 1.583333333 <= f(3)/f(2) <= 1.600000000 · width 1.67e-02 · contains log2(3)=1.584962501: True
+N=  53: 1.584905660 <= f(3)/f(2) <= 1.585365854 · width 4.60e-04 · contains log2(3)=1.584962501: True
+N= 306: 1.584905660 <= f(3)/f(2) <= 1.584967320 · width 6.17e-05 · contains log2(3)=1.584962501: True
+control (no order): homomorphisms N->Z are free on primes; (f(2), f(3)) examples:
+  v_2    f(2)=1 f(3)=0 ratio 0
+  v_3    f(2)=0 f(3)=1 ratio undefined
+  Omega  f(2)=1 f(3)=1 ratio 1
+  any    f(2)=7 f(3)=-2 ratio -2/7

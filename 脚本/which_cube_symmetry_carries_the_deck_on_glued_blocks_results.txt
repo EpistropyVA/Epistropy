@@ -1,0 +1,4 @@
+N = 3 embeddings: 156
+no O_h ⋉ Z^3 element realizes the deck: 156 / 156
+embeddings in which a class realizes the deck: {}
+per-embedding class sets (top): [((), 156)]

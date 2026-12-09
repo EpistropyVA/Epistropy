@@ -1,0 +1,13 @@
+========================================================================
+where_does_the_word_length_filtration_saturate.py
+========================================================================
+  A (6 axis + T0): dim F_L for L = 0,1,2,...  p1 [1, 8, 51, 152, 194, 200, 200]   p2 [1, 8, 51, 152, 194, 200, 200]
+  A0 (6 axis): dim F_L for L = 0,1,2,...  p1 [1, 7, 37, 67, 73, 73]   p2 [1, 7, 37, 67, 73, 73]
+  [PASS] two primes agree on both filtrations
+  [PASS] final dims reproduce corpus: dim A = 200, dim A0 = 73
+  control: words L<=3 containing T0: 141 (all, zero included); span dim 116  (corpus: 141 words, 116 dim)
+  [PASS] control reproduces corpus 141 / 116 (span routine checked against an existing reading)
+  SATURATION: L*(A) = 5,  L*(A0) = 4
+  verdict A: (c) neither ; A0: (b) cap 4
+
+  3/3 PASS  (L* reported, not gated)

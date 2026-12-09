@@ -1,0 +1,5 @@
+full chains in paths   : 23
+full chains in classes : 13
+(orbit size, paths)    : [(1, 8), (3, 15)]
+[PASS] paths reproduce the archived 23
+[PASS] classes == 8 + 15/3 (hand path, docstring)

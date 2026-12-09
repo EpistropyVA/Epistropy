@@ -1,0 +1,58 @@
+==========================================================================
+THE NON-STANDARD FACES, READ WHERE THEY ARE STANDARD
+==========================================================================
+[setup] 7 nonzero points, 35 triples = 7 Fano lines + 28 non-Fano
+
+--------------------------------------------------------------------------
+GATE G1 (search): 2-flats of F_2^3, and are they really cosets?
+--------------------------------------------------------------------------
+[G1] 4-subsets with XOR-sum zero: 14
+[G1] of those, verified cosets of a 2-dim subspace: 14   PASS
+[G1] through the origin: 7   away from the origin: 7
+
+--------------------------------------------------------------------------
+Origin-flats: is the nonzero part a Fano line?
+--------------------------------------------------------------------------
+  origin-flats whose nonzero part is a Fano line: 7 of 7
+  => the 7 Fano lines ARE the 7 linear 2-subspaces, minus the origin
+
+--------------------------------------------------------------------------
+GATE G2 (search): do the non-origin flats generate all 28 non-Fano
+triples, and only those?
+--------------------------------------------------------------------------
+  triples obtained by dropping one point from a non-origin flat: 28   (7 flats x 4 = 28)
+  equals the set of non-Fano triples: True
+  any Fano line among them: 0
+
+--------------------------------------------------------------------------
+Each non-origin flat is a coset of exactly one linear 2-subspace
+--------------------------------------------------------------------------
+  affine plane (4 nonzero pts)  its subspace          = Fano line   
+  (1, 2, 4, 7)                  (0, 3, 5, 6)          (3, 5, 6)       Fano
+  (1, 2, 5, 6)                  (0, 3, 4, 7)          (3, 4, 7)       Fano
+  (1, 3, 4, 6)                  (0, 2, 5, 7)          (2, 5, 7)       Fano
+  (1, 3, 5, 7)                  (0, 2, 4, 6)          (2, 4, 6)       Fano
+  (2, 3, 4, 5)                  (0, 1, 6, 7)          (1, 6, 7)       Fano
+  (2, 3, 6, 7)                  (0, 1, 4, 5)          (1, 4, 5)       Fano
+  (4, 5, 6, 7)                  (0, 1, 2, 3)          (1, 2, 3)       Fano
+  distinct subspaces used: 7 of 7   bijection: True
+
+  T_odd = (1, 2, 4, 7)   XOR-sum = 0
+  T_odd is one of the 7 affine planes: True
+  its underlying subspace: (3, 5, 6)   (the all-even Fano line, circle)
+
+--------------------------------------------------------------------------
+GATE G3: homology, and how much non-standard content termination needs
+--------------------------------------------------------------------------
+  standard only (7 Fano lines)       faces   7   rank d2   7   betti [1, 8, 0]
+  all 35 triples                     faces  35   rank d2  15   betti [1, 0, 20]
+  handshake (7 + 7 dual)             faces  14   rank d2  13   betti [1, 2, 1]
+
+  rank of the standard faces alone: 7
+  rank needed to reach b1 = 0:      15
+  shortfall carried by non-standard faces: 8
+  => termination (b1 = b2 = 0) is unreachable without at least 8 non-standard faces   CONFIRMED
+
+  and adding ALL of them overshoots: with 35 faces b2 = 20, not 0.
+  b1 = b2 = 0 needs a face set of size exactly 15 with independent
+  boundaries -- a basis, not a union.

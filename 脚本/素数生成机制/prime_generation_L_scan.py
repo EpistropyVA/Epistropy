@@ -30,8 +30,6 @@ from collections import defaultdict
 from math import gcd
 
 # Force UTF-8 output on Windows
-if hasattr(sys.stdout, 'buffer') and getattr(sys.stdout, 'encoding', '').lower() != 'utf-8':
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
 import numpy as np
 
@@ -41,7 +39,8 @@ try:
 except ImportError:
     MPMATH_OK = False
 
-SYMPY_OK = False
+import sympy
+SYMPY_OK = True
 
 # ===========================================================================
 # Constants
@@ -287,10 +286,19 @@ def prime_factors_bounded(n, bound=10**6):
 
 
 def factorint_robust(n):
-    """Factor |n| with bounded trial division. Never hangs."""
+    """
+    Factor |n| with bounded trial division, then resolve any residual
+    cofactor with a real primality test (+ full factorization if composite).
+    Fixes v433/v434 bug: a cofactor > trial-division bound was previously
+    assumed prime with no check, silently mislabeling composites as primes.
+    """
     facs, cofactor = prime_factors_bounded(abs(int(n)))
     if cofactor > 1:
-        facs[cofactor] = 1
+        if sympy.isprime(cofactor):
+            facs[cofactor] = facs.get(cofactor, 0) + 1
+        else:
+            for p, e in sympy.factorint(cofactor).items():
+                facs[int(p)] = facs.get(int(p), 0) + e
     return facs
 
 
@@ -767,4 +775,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, 'buffer') and getattr(sys.stdout, 'encoding', '').lower() != 'utf-8':
+        sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
     main()

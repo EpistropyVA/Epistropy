@@ -1,0 +1,34 @@
+Pre-registration in the module docstring.
+
+octahedron  : 6 vertices, 8 faces   (expect 6, 8)
+icosahedron : 12 vertices, 20 faces   (expect 12, 20)
+
+==========================================================================
+  T1 / T2 :  the factor, one dimension down
+==========================================================================
+  octahedron   / antipodal :  3 vertices,  1 triangles, chi = 1
+       degenerate simplices : 0   edge multiplicities : {1: 3}
+       simplicial complex   : *** NO ***
+  icosahedron  / antipodal :  6 vertices, 10 triangles, chi = 1
+       degenerate simplices : 0   edge multiplicities : {2: 15}
+       simplicial complex   : YES
+
+==========================================================================
+  T3 / T4 :  the product, quotiented by the diagonal
+==========================================================================
+  octa x octa   / diagonal : 18 vertices, 192 top simplices, chi = 14
+       codim-1 multiplicities : {2: 288, 4: 96}
+       faces with mult != 2   : 96 / 384
+       closed 4-manifold shape: *** NO ***
+  icosa x icosa / diagonal : 72 vertices, 1200 top simplices, chi = 2
+       codim-1 multiplicities : {2: 3000}
+       faces with mult != 2   : 0 / 3000
+       closed 4-manifold shape: YES
+
+==========================================================================
+VERDICT
+==========================================================================
+  T1 decides where the failure lives: if the octahedron quotient
+  already fails at 2D, the product never had a chance and the
+  constraint is the factor's resolution, not the quotient step.
+  T4 decides whether more resolution removes it in kind.

@@ -1,0 +1,13 @@
+========================================================================
+can_one_upstream_datum_mark_e7_in_all_seven_planes.py
+========================================================================
+  [PASS] G1 7 planes through P0, 8 not; pi_inf cuts each W in a line avoiding P0 (Q1: one choice fixes all 7 L_inf)
+  data (B, pi_inf): 8192;  all 7 poles defined: 0;  7 pairwise distinct: 0
+  span of the 7 distinct poles (points): {}
+  [PASS] G3 search covered the claim space (1024 symmetric forms x 8 planes)
+  liveness: (B, pi_inf, W) triples with a defined pole: 25088;  max planes marked at once: 4;  alternating forms max: 0
+  [PASS] G2 liveness: the pole routine does return defined poles (count > 0)
+  [PASS] G4 mechanism: at most 4 of the 7 planes can be marked by one symmetric form, and 4 is attained (x -> B(x,x) is F2-linear, vanishes on >= 3 of the 7 normals)
+  [PASS] G5 falsification arm (now live): alternating forms mark 0 planes (odd-dim restriction degenerate)
+
+  5/5 PASS

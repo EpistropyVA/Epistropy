@@ -1,0 +1,52 @@
+======================================================================
+s13: seam copy-permutation-group type gate
+======================================================================
+
+[INPUT RECAP]
+s2 G3: deck = antipodal map v -> -v on 8 cube vertices; maps even-parity
+  layer bijectively onto odd-parity layer; no fixed points among 8 vertices.
+W3 doc 缝账 line (顶点缝合方程 row): "...原点=2阶分歧点, 8=4x2=每层4胞x2层,
+  epsilon=deck变换=对径映射" -- file: Fano-SC协边流形 W3.md
+  This gives: 2 layers x 4 cells, epsilon(deck)=antipodal. It does NOT give
+  an explicit closed-form formula for the '4-cell rotation' generator anywhere
+  else in the document (grepped for 生成元/C4/C2/C3/层内/层间/轮换/permut/置换:
+  no explicit rotation-generator formula found).
+  => CANNOT-DETERMINE explicit generator from doc text.
+  => Falling back to instructed branch: enumerate ALL layer-preserving,
+     4-cell-transitive elements of the full cube rotation group O (order 24),
+     and test each as a candidate generator, reporting each outcome separately.
+
+[SANITY] deck permutation (antipodal) on cell indices 0..7:
+  (4, 5, 6, 7, 0, 1, 2, 3)
+  deck maps layer0 -> layer1 bijectively, no fixed points: PASS
+
+[BUILD] |O| (proper cube rotation group, closure of 90deg x/y/z gens) = 24 (expected 24)
+
+[FILTER 1] layer-preserving elements of O: 12 (out of 24)
+[FILTER 2] layer-preserving AND transitive-on-layer0 (4-cell rotation candidates): 0
+  NONE FOUND -- cannot construct any copy group under this branch. STOP (FAIL as-is).
+  Diagnostic (order census of the 12-element layer-preserving subgroup): (1, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3)
+  Layer-preserving subgroup has orders {1,2,2,2,3,3,3,3,3,3,3,3} => isomorphic to A4
+  (rotation group of the layer0 tetrahedron). A4 contains no order-4 elements, i.e. no
+  4-cycles (4-cycles are odd permutations, excluded from A4). Hence NO single rotation
+  in the full cube group O can ever act as a 4-cell cyclic generator while preserving
+  the parity layers -- this is a structural obstruction, not a search failure.
+
+======================================================================
+GATES per candidate generator
+======================================================================
+
+======================================================================
+SUMMARY
+======================================================================
+
+At least one candidate gives ALIVE: False
+At least one candidate gives DEAD: False
+
+No candidate 4-cell rotation generator exists inside the cube rotation group O
+(structural obstruction: layer-preserving subgroup = A4, no 4-cycles). The seam's
+stated 'each layer 4 cells x 2 layers, rotation + deck' copy-group construction is
+therefore DEAD as instantiated via O; it would need a generator from outside O to
+survive, which is out of scope for this gate.
+
+Final headline verdict string: DEAD

@@ -1,0 +1,9 @@
+VERDICT: PASS -- universal claim false: 1/8 unrealized (prereg cell); obstructed set 14/14 unrealized; box gaps 14 = obstructed 14 + unobstructed 0
+scope: q = m/n reduced, n <= 16, q in [0,1]: 81 values; pairs u, v in [-6,6]^3 \ 0, first nonzero coord > 0: 1098 vectors, 1205604 ordered pairs; exact Fractions
+necessary condition (Lagrange + Legendre three-square, literature): realizable => m0(n-m) not in 4^a(8b+7), m0 = squarefree part of m
+prereg cell (1) q = 1/8 realized in box: False
+prereg cell (2) obstructed q realized in box: []
+obstructed q (n <= 16), 14: ['1/16', '1/8', '3/16', '5/16', '4/11', '3/8', '7/16', '9/16', '5/8', '7/11', '11/16', '13/16', '7/8', '15/16']
+not realized in box (n <= 16), 14: ['1/16', '1/8', '3/16', '5/16', '4/11', '3/8', '7/16', '9/16', '5/8', '7/11', '11/16', '13/16', '7/8', '15/16']
+not realized but not obstructed (sufficiency gap at B = 6): []
+card values: 1/2: realized True, obstructed False · 1/3: realized True, obstructed False · 8/9: realized True, obstructed False · 3/4: realized True, obstructed False · 9/13: realized True, obstructed False · 6/13: realized True, obstructed False

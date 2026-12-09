@@ -1,0 +1,30 @@
+How many distinct line-product twists are there on F_2^3?
+
+pre-registered: H1 the carry parity chi is a 2-cocycle.
+                H2 chi is NOT a coboundary.
+                H3 dim H^2(F_2^3 ; F_2) = 6, so |H^2| = 64.
+                H4 the octonion epsilon is not a cocycle.
+
+== dimensions over F_2 ==
+  dim Z^2 (cocycles)      = 11
+  dim B^2 (coboundaries)  = 5
+  dim H^2 = 6   =>  |H^2| = 64
+
+== the carry-parity twist chi(x,y) = popcount(x AND y) mod 2 ==
+  chi is a cocycle      : True
+  chi is a coboundary   : False   (so the class is nontrivial)
+  diagonal values chi(x,x) = popcount(x) mod 2 : [0, 1, 1, 0, 1, 0, 0, 1]
+  a coboundary has constant diagonal delta g(x,x) = g(0); this one is not.
+  chi is symmetric      : True   (commutative algebra => not Cl(0,3))
+  Cl(0,3) sign symmetric: False  (Cl(0,3) = H+H is not commutative)
+
+== gates ==
+  H1 chi is a 2-cocycle                  : PASS
+  H2 chi is not a coboundary             : PASS
+  H3 dim H^2 = 6, |H^2| = 64             : PASS
+
+  reading (hangs on H1-H3): the line product e_x e_y = s(x,y) e_{x xor y}
+  is the same for every twisted group algebra on F_2^3. What separates
+  them is the class of s. There are 64 classes; Clifford sits at a
+  nonzero one. The octonion twist is not in this set at all, since its
+  s is not a cocycle.

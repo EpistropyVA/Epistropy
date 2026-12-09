@@ -1,0 +1,9 @@
+VERDICT: F,V,E 对照 True · N 轨道 [7, 7, 21, 21] · 块系 2 套且皆合格 True · 镜像互换 True · 单 C₃ 商每次塌 1 个△ True · 等变商 6/7 得 Fano、面稳定子退化 True
+K1 F,V,E = 56,24,84 · χ = -4
+K2 Sylow-7 个数 8 · |N| = [21] · 单个 N 在 56 面上的轨道 [7, 7, 21, 21]
+K3 块系：8 份 · 每份 7 个互不相交△ True · 每边属 2 份 True · 每顶点属 7 份 True
+K3 块系：8 份 · 每份 7 个互不相交△ True · 每边属 2 份 True · 每顶点属 7 份 True
+K3 |Stab(f₀)| = 3 · 含它的 21 阶子群 2 个 · 两套相等 False
+K4 反射自同构存在 True · 把块系 0 送到块系 1 True · 送到自身 False
+K5 单拷贝面数 7 · 顶点 21 · N 中 C₃ 个数 7 · 单个 C₃ 轨道商 (类数, 塌掉的△数)：[(7, 1), (7, 1), (7, 1), (7, 1), (7, 1), (7, 1), (7, 1)]
+K6 等变商 (结果, K₃ 是否为面稳定子)：[('Fano', False), ('Fano', False), ('Fano', False), ('Fano', False), ('Fano', False), ('Fano', False), ('退化', True)]

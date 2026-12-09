@@ -1,0 +1,74 @@
+labelling p = (0, 1, 2, 3, 4, 5, 6)  (A pair as found)
+  side 0: shared-edge classes = [3, 3, 3, 3, 3, 3, 3]   phi(C_1,C_2,C_3) = 1, 2, 3
+  side 1: shared-edge classes = [2, 2, 2, 2, 2, 2, 2]   phi(C_1,C_2,C_3) = 2, -3, -1
+labelling p = (0, 3, 6, 2, 5, 1, 4)  (A pair as found)
+  side 0: shared-edge classes = [1, 1, 1, 1, 1, 1, 1]   phi(C_1,C_2,C_3) = 3, -1, 2
+  side 1: shared-edge classes = [3, 3, 3, 3, 3, 3, 3]   phi(C_1,C_2,C_3) = -1, -2, -3
+|Aut(T)| by brute force over all permutations = 42
+affine maps x->ax+b mod 7 that are automorphisms of T: 42
+  of which color-preserving (A->A,B->B): 21
+  color-preserving multipliers a: [1, 2, 4]
+  all multipliers a present: [1, 2, 3, 4, 5, 6]
+
+=== D1 (dmccooey Csaszar4) ===
+G1: relabelings vertex-index->Z7 with A u B match: 42 (expect |Aut(T)|=42)
+  one such relabeling p (vidx->Z7): (0, 1, 3, 5, 6, 2, 4)
+G2: exact embedding check on D1 (using A u B, i.e. T0, on Z7-labelled points)
+  ok = True
+
+=== D2 (integer coordinates, polytope.miraheze.org) ===
+searching 5040 vertex-index<->Z7 relabelings for a non-self-intersecting one (fast int test)...
+  candidates passing fast int test: 420 (expect a multiple of |Aut(T)|=42 if unique up to symmetry, 0 if this point order needs no permutation search failure)
+  one such relabeling p (vidx->Z7): (0, 1, 2, 3, 4, 5, 6)
+G2 (D2): exact re-verification with sympy of the fast-search winner
+  ok = True
+  distinct triangulations of D2's 7 points that embed without self-intersection, mod Aut(T): 10
+  (this is an observation about the point set, not a claim about which one Csaszar intended;
+   identity labelling p=(0,1,2,3,4,5,6) is among the 420 candidates and is taken as canonical
+
+=== R1: edge lengths by difference class (exact) ===
+  D1:
+    class 1: [3*sqrt(70)/2, 3*sqrt(70)/2, 2*sqrt(374)/3, 2*sqrt(374)/3, sqrt(1398)/2, sqrt(1398)/2, 24]
+      numeric: [12.5499, 12.5499, 12.89272, 12.89272, 18.694919, 18.694919, 24.0]
+    class 2: [sqrt(1238)/6, sqrt(1238)/6, 3*sqrt(70)/2, 3*sqrt(70)/2, 24, 24, 24]
+      numeric: [5.864204, 5.864204, 12.5499, 12.5499, 24.0, 24.0, 24.0]
+    class 3: [10, 2*sqrt(662)/3, 2*sqrt(662)/3, 3*sqrt(134)/2, 3*sqrt(134)/2, 24, 24]
+      numeric: [10.0, 17.152907, 17.152907, 17.363755, 17.363755, 24.0, 24.0]
+  D2:
+    class 1: [3, 3, 2*sqrt(5), sqrt(37), sqrt(37), 9*sqrt(3), 9*sqrt(3)]
+      numeric: [3.0, 3.0, 4.472136, 6.082763, 6.082763, 15.588457, 15.588457]
+    class 2: [sqrt(38), sqrt(38), 3*sqrt(5), 3*sqrt(5), 6*sqrt(2), sqrt(214), sqrt(214)]
+      numeric: [6.164414, 6.164414, 6.708204, 6.708204, 8.485281, 14.628739, 14.628739]
+    class 3: [sqrt(26), sqrt(26), sqrt(37), sqrt(37), 6*sqrt(2), sqrt(149), sqrt(149)]
+      numeric: [5.09902, 5.09902, 6.082763, 6.082763, 8.485281, 12.206556, 12.206556]
+
+=== R2: geometric symmetry group (isometries realizing an Aut(T) element) ===
+  D1: 2 of 42 realized  ->  [(1, 0, True), (6, 1, False)]
+  D2: 2 of 42 realized  ->  [(1, 0, True), (6, 5, False)]
+
+=== G3: positive control for the R3 method (cocycle from a one-sided 7-tetrahedra family) ===
+  known-bounding loop (boundary of internal shared face (1, 2, 3)) -> cocycle eval = 0 (want 0)
+  known-bounding loop (boundary of a T-face (0, 1, 3)) -> cocycle eval = 0 (want 0)
+  known-nonbounding C1,C2,C3 -> {1: 1, 2: 2, 3: 3} (want to match literature (1,2,3) for this family)
+  G3 pass: True
+
+=== R3/R4: which family (F_d) tetrahedralizes the actual bounded interior, and phi(C1,C2,C3) there ===
+  (three natural families F_1,F_2,F_3 built from a shared A_i,B_j edge of that class;
+   validity = pairwise-disjoint-interior 7-tetrahedra decomposition, exact test)
+  D1:
+    F_1: pairwise-disjoint = False  (n_overlap_pairs=6)   phi(C1,C2,C3) = (3, -1, 2)
+    F_2: pairwise-disjoint = False  (n_overlap_pairs=18)   phi(C1,C2,C3) = (2, -3, -1)
+    F_3: pairwise-disjoint = True  (n_overlap_pairs=0)   phi(C1,C2,C3) = (1, 2, 3)
+    winner(s): [(3, (1, 2, 3))]
+  D2:
+    F_1: pairwise-disjoint = False  (n_overlap_pairs=18)   phi(C1,C2,C3) = (3, -1, 2)
+    F_2: pairwise-disjoint = True  (n_overlap_pairs=0)   phi(C1,C2,C3) = (2, -3, -1)
+    F_3: pairwise-disjoint = False  (n_overlap_pairs=8)   phi(C1,C2,C3) = (1, 2, 3)
+    winner(s): [(2, (2, -3, -1))]
+
+=== gauge check: does relabeling (composing with an Aut(T) element) shift which F_d wins? ===
+    D1 under shifted gauge p1b=(a=2)∘p1: F_1 pairwise-disjoint = True
+    D1 under shifted gauge p1b=(a=2)∘p1: F_2 pairwise-disjoint = False
+    D1 under shifted gauge p1b=(a=2)∘p1: F_3 pairwise-disjoint = False
+  -> confirms the winning numeral (1 vs 2 vs 3) is a gauge artifact of which Z7-relabeling was
+     chosen (42 choices, related by Aut(T)); the invariant fact is 'exactly one F_d wins'.

@@ -1,0 +1,96 @@
+==============================================================================
+pi_digits_are_finitely_generated.py
+==============================================================================
+
+PRE-REGISTERED
+  R1 arms A and B agree on hex digits 1..64
+  R2 arms A and B agree at position 1000
+  R3 arm A's entry point takes n only -- no cache, no prior digits
+  R4 the corpus exchange-rate constants are all computable (literature)
+  FALSIFICATION ARM: any disagreement voids the file. report it whole.
+
+------------------------------------------------------------------------------
+[R1] first 64 hex digits of pi after the point
+
+  arm A (BBP, digit-at-a-time) : 243F6A8885A308D313198A2E03707344A4093822299F31D0082EFA98EC4E6C89
+  arm B (Machin, full expansion): 243F6A8885A308D313198A2E03707344A4093822299F31D0082EFA98EC4E6C89
+  identical : True
+
+  (known value begins 243F6A8885A308D3... -- a third, external check)
+  matches the classical opening 243F6A8885A308D3 : True
+
+------------------------------------------------------------------------------
+[R2] position 1000, computed by each arm independently
+  arm A : bbp_hex_digit(1000) = 3
+  arm B : armB[999]           = 3
+  identical : True
+    spot check pos 100   : A=C  B=C  OK
+    spot check pos 250   : A=1  B=1  OK
+    spot check pos 500   : A=4  B=4  OK
+    spot check pos 750   : A=B  B=B  OK
+    spot check pos 1000  : A=3  B=3  OK
+
+------------------------------------------------------------------------------
+[R3] what arm A actually consumes
+
+  signature      : bbp_hex_digit(n)
+  free variables : none  (no module-level mutable state is read)
+  cache          : none
+  prior digits   : never computed; the loop in _series runs over k, not
+                   over previously emitted digits
+  => digit 1000 was produced without digits 1..999 existing anywhere.
+
+------------------------------------------------------------------------------
+[R4] computability register for the corpus exchange-rate constants
+
+  constant | transcendental | computable | can it 'settle per state' ?
+  --------------------------------------------------------------------
+  ln 2     | yes (Lindemann)                | yes        | no
+  e        | yes (Hermite)                  | yes        | no
+  pi       | yes (Lindemann)                | yes        | no
+  gamma    | OPEN (even irrationality open) | yes        | no
+  1/4      | no (rational)                  | yes        | no
+  1/16     | no (rational)                  | yes        | no
+
+  every entry is computable => every entry is fixed by a finite program.
+  ⚠ this row set is a literature register, NOT measured here.
+
+==============================================================================
+VERDICTS
+==============================================================================
+  R1 : PASS
+  R2 : PASS
+  R3 : PASS
+  R4 : literature register, not a measurement
+
+==============================================================================
+READING
+==============================================================================
+
+  a real number whose digits genuinely require an unbounded external
+  state does exist -- Chaitin's Omega is the standard one: its n-th bit
+  settles the halting problem for programs of length <= n, and no finite
+  program emits it. that is the shape a 'settled per state' constant
+  would have to have.
+
+  pi is the opposite extreme. arm A above is twenty lines, consults
+  nothing, and reaches position 1000 without touching positions 1..999.
+  whatever determines pi's digits, it is already fully contained in that
+  function.
+
+  => none of the corpus exchange-rate constants can carry a per-state
+     settlement, because all of them are computable. a constant that
+     could would have to be non-computable, and the corpus currently
+     names no such constant.
+
+  CAVEAT  computable is not the same as finitely ALGEBRAICALLY generated.
+          the corpus judgment 'cross-layer measure => transcendental'
+          (S0串联:2600) concerns the algebraic notion and is untouched by
+          this file. algorithms may take limits; four operations may not.
+  CAVEAT  base 16 only. there is no known single-digit extraction formula
+          for pi in base 10. the digit sequence is a function of the base,
+          which is a notation, not an object.
+
+==============================================================================
+END
+==============================================================================

@@ -1,0 +1,4 @@
+(Z/B)^V4 dim 3 · W nonzero classes 3 (expect 3 for a 2-dim W)
+C3 sends W-classes 0,1,2 to: [2, 0, 1]
+e0 + e1 + e2 = 0 in W: True
+pre-registered 'A+B+C=0' reading (C3 cycles the three classes): PASS

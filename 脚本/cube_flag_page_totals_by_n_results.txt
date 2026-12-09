@@ -1,0 +1,31 @@
+=== nilpotent-flag spectral sequence: page totals by ambient n ===
+target on convergence: 1  (solid n-cube is contractible, H_0 = 1)
+
+n = 2   cells = 9 = 3^2
+   page totals : [9, 9, 3, 3, 1, 1, 1]
+   as powers   : ['3^2', '3^2', '3^1', '3^1', '3^0', '3^0', '3^0']
+   convergence : PASS
+
+n = 3   cells = 27 = 3^3
+   page totals : [27, 9, 3, 3, 1, 1, 1]
+   as powers   : ['3^3', '3^2', '3^1', '3^1', '3^0', '3^0', '3^0']
+   convergence : PASS
+
+n = 4   cells = 81 = 3^4
+   page totals : [81, 9, 3, 3, 1, 1, 1]
+   as powers   : ['3^4', '3^2', '3^1', '3^1', '3^0', '3^0', '3^0']
+   convergence : PASS
+
+reading
+  page 0 total = 3^n, varies with ambient. this is the cell count, a theorem.
+  page 1 onward = 9, 3, 3, 1, 1 -- IDENTICAL for n = 2, 3, 4.
+  the ambient axes are quotiented out entirely by d_0; what survives is
+  3^(number of axes the rotation acts on) = 3^2 = 9.
+  exponent of 3 = number of axes not yet stripped:
+    E_0 = 3^n   full face lattice, each axis picks 0 / 1 / spanning
+    E_1 = 3^2   only the rotated square remains
+    E_2 = E_3 = 3^1     one axis left; d_2 strips nothing
+    E_4 = 3^0 = 1       the fixed point
+  two axes, two stripping steps (d_1 and d_3), one idle beat (d_2 = 0).
+  n = 3 reproduces the totals in cube_spectral_sequence_results.txt
+  by an independent reimplementation.

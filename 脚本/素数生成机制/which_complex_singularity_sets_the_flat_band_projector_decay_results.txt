@@ -1,0 +1,67 @@
+C1 PASS | C2 PASS (3-term far fit within 2e-3 on (110),(100)) | C3 PASS | kappa(111) fit 3.950731 vs 3 log r3 = 3.950874 (match)
+Scope: E=-3 flat-band Riesz projector of the 20-band face-adjacency Bloch H; float64; amoeba via univariate roots on rays + Nelder-Mead over phases; decay via contour-shifted FFT.
+
+# which_complex_singularity_sets_the_flat_band_projector_decay
+## C3 toy: sawtooth chain, base hop t=1, apex hop sqrt2, apex onsite 0
+   H(z) = [[z+1/z, sqrt2(1+1/z)],[sqrt2(1+z), 0]]; flat E=-2, other band E=2+z+1/z.
+   P = (H-E2)/(E1-E2), denominator -(z^2+4z+1)/z: poles z=-2+-sqrt3; amoeba component of 0 = (log(2-sqrt3), log(2+sqrt3))
+   hand: kappa = h_B(+1) = log(2+sqrt3) = 1.316957897, ratio -> 2-sqrt3 = 0.267949192, simple pole in 1D => no power prefactor
+   numeric N=512: ratios n=1..13: 0.267949192 0.267949192 0.267949192 0.267949192 0.267949192 0.267949192 0.267949192 0.267949192 0.267949192 0.267949192 0.267949192 0.267949192 0.267949192
+   C3 PASS (|last ratio - (2-sqrt3)| = 3.83e-11)
+## C1: real 3D k-grid, eigh, 6 eigenvectors nearest -3; ||P(n,n,n)||_F
+   N=32 norms n=0..4: 1.795424e+00 2.951734e-02 2.684467e-04 3.500957e-06 5.066528e-08
+   N=32 ratios 1->2,2->3,3->4: 0.009095 0.013042 0.014472
+   N=48 norms n=0..4: 1.795424e+00 2.951734e-02 2.684467e-04 3.500957e-06 5.066528e-08
+   N=48 ratios 1->2,2->3,3->4: 0.009095 0.013042 0.014472
+   C1 PASS vs 0.0091/0.0130/0.0145
+## Amoeba of G(-3;z): first hit along rays; z=(t e^{i0}, t^{d2} e^{i al}, t^{d3} e^{i be}), scan (al,be) 41x41 + Nelder-Mead
+   symmetry check |G(z)-G(sigma z)|/|G|: inv z1 5.7e-15 | swap12 8.8e-15 | cycle 2.7e-15 | z1->-z1 9.7e-02 (not a symmetry) | all->-z 0.0e+00
+   ray (1, 1, 1): s_min=1.316957896920 at phases(al,be)=(6.283181,0.000000); nearest roots t=-0.26794919-3.7e-07j, 0.26794919+3.7e-07j
+        identified log r3, r3=2+sqrt3 (z^2-4z+1) = 1.316957896925  (diff -4.7e-12)
+   ray (1, 1, 0): s_min=1.655872153457 at phases(al,be)=(0.000003,3.141591); nearest roots t=-5.23764596+8.6e-06j, -0.19092547+3.2e-07j
+        identified log rho_f, rho_f=(19+2sqrt78)/7 (7z^2-38z+7) = 1.655872153463  (diff -6.1e-12)
+   ray (1, 0, 0): s_min=2.389526434573 at phases(al,be)=(3.141593,3.141593); nearest roots t=-0.09167309+9.4e-15j, -10.90832691+1.3e-12j
+        identified log rho_a, rho_a=(11+3sqrt13)/2 (z^2-11z+1) = 2.389526434574  (diff -8.4e-13)
+   |G| at (r3,r3,r3) = 1.17e-01  (|G| at |z| same moduli, generic phase: 1.19e+07)
+   |G| at (rho_f,rho_f,1) = 3.77e-02  (|G| at |z| same moduli, generic phase: 6.41e+06)
+   |G| at (-rho_f,-rho_f,-1) [hit point] = 3.77e-02  (|G| at |z| same moduli, generic phase: 6.41e+06)
+   |G| at (rho_a,1,1) = 2.50e-02  (|G| at |z| same moduli, generic phase: 2.87e+06)
+   |G| at (-rho_a,-1,-1) [hit point] = 2.50e-02  (|G| at |z| same moduli, generic phase: 2.87e+06)
+## Contour-shifted decay: torus |z_i|=e^{x_i}, x = theta * (boundary point), Riesz projector via SVD null spaces
+   direction (1, 1, 1): predicted kappa = h_B = 3.9508736908, ratio e^-kappa = 0.01923789
+     N=48 theta=0.0 min sigma_7=1.17e+00  log10||P(n d)|| n=0,4,8,..: 0.254 -7.295 -14.459 -16.501 -16.141 -16.152 -16.203
+     N=48 theta=0.8 min sigma_7=1.27e+00  log10||P(n d)|| n=0,4,8,..: 0.254 -7.295 -14.460 -21.500 -28.489 -35.450 -42.393
+     N=64 theta=0.8 min sigma_7=1.27e+00  log10||P(n d)|| n=0,4,8,..: 0.254 -7.295 -14.460 -21.500 -28.489 -35.450 -42.393
+     max|logP(48)-logP(64)| (shifted) = 6.0e-07 ; max|shifted-unshifted| n<=4 = 3.1e-11
+     ratios n->n+1 (n=1..6): 0.009095 0.013042 0.014472 0.015408 0.016031 0.016483 ; ... n=23->24: 0.01843244
+     fit kappa_n = kappa + alpha log(1+1/n) + c2/n^2 (+c3/n^3), n in [8,23]: kappa=3.95077786 alpha=1.0052 | 3-term: kappa=3.95055422 alpha=1.0143
+     one-step fit - kappa_pred = -9.58e-05  [superseded by far-field section: one-step ratios carry the (-1)^n beat on (100) and the transient on (110)]
+   direction (1, 1, 0): predicted kappa = h_B = 3.3117443069, ratio e^-kappa = 0.03645253
+     N=48 theta=0.0 min sigma_7=1.17e+00  log10||P(n d)|| n=0,4,8,..: 0.254 -5.677 -11.838 -15.449 -16.033 -15.723 -16.007 -15.638
+     N=48 theta=0.8 min sigma_7=1.17e+00  log10||P(n d)|| n=0,4,8,..: 0.254 -5.677 -11.838 -17.885 -23.833 -29.714 -35.560 -41.387
+     N=64 theta=0.8 min sigma_7=1.17e+00  log10||P(n d)|| n=0,4,8,..: 0.254 -5.677 -11.838 -17.885 -23.833 -29.714 -35.560 -41.387
+     max|logP(48)-logP(64)| (shifted) = 6.8e-07 ; max|shifted-unshifted| n<=4 = 1.7e-12
+     ratios n->n+1 (n=1..6): 0.023119 0.026085 0.027301 0.028039 0.028604 0.029100 ; ... n=29->30: 0.03515192
+     fit kappa_n = kappa + alpha log(1+1/n) + c2/n^2 (+c3/n^3), n in [10,29]: kappa=3.36899392 alpha=-2.5699 | 3-term: kappa=3.29251270 alpha=1.3794
+     one-step fit - kappa_pred = 5.72e-02  [superseded by far-field section: one-step ratios carry the (-1)^n beat on (100) and the transient on (110)]
+   direction (1, 0, 0): predicted kappa = h_B = 2.3895264346, ratio e^-kappa = 0.09167309
+     N=48 theta=0.0 min sigma_7=1.17e+00  log10||P(n d)|| n=0,4,8,..: 0.254 -4.050 -8.532 -12.873 -15.028 -14.736 -15.052 -14.711 -14.675 -12.874 -8.532
+     N=48 theta=0.8 min sigma_7=1.17e+00  log10||P(n d)|| n=0,4,8,..: 0.254 -4.050 -8.532 -12.874 -17.157 -21.410 -25.643 -29.864 -34.075 -38.279 -42.477
+     N=64 theta=0.8 min sigma_7=1.17e+00  log10||P(n d)|| n=0,4,8,..: 0.254 -4.050 -8.532 -12.874 -17.157 -21.410 -25.643 -29.864 -34.075 -38.279 -42.477
+     max|logP(48)-logP(64)| (shifted) = 9.3e-06 ; max|shifted-unshifted| n<=4 = 7.0e-12
+     ratios n->n+1 (n=1..6): 0.031469 0.083081 0.052128 0.084949 0.063480 0.085746 ; ... n=39->40: 0.08931827
+     fit kappa_n = kappa + alpha log(1+1/n) + c2/n^2 (+c3/n^3), n in [13,39]: kappa=2.33328101 alpha=5.1042 | 3-term: kappa=2.40377738 alpha=0.2784
+     one-step fit - kappa_pred = -5.62e-02  [superseded by far-field section: one-step ratios carry the (-1)^n beat on (100) and the transient on (110)]
+## Far-field refinement: theta=0.9, N=64 and 96, n up to 60; two-step kappa_n := -(1/2) log(P(n+2)/P(n))
+   (two-step removes the (-1)^n beat from the pair of minimal points z and -z on the same torus fibre)
+   (1, 1, 1): kappa_pred=3.95087369 | max_{n<=58}|logP64-logP96|=1.0e-04 | kappa_n at n=10,20,30,40,50,58: 4.042598 3.998781 3.983275 3.975349 3.970546 3.967893
+      (n+1)(kappa_n - kappa_pred) [-> alpha if prefactor n^-alpha] at n=10,20,30,40,50,58: 1.0090 1.0061 1.0045 1.0035 1.0033 1.0041
+      fit kappa_n = kappa + c1/(n+1) + c2/(n+1)^2 (+c3/(n+1)^3), n in [30,56]: kappa=3.950087137 c1=1.0931 | 3-term kappa=3.950730720 c1=1.0116 | diff vs pred -7.9e-04 / -1.4e-04
+   (1, 1, 0): kappa_pred=3.31174431 | max_{n<=58}|logP64-logP96|=2.0e-06 | kappa_n at n=10,20,30,40,50,58: 3.465439 3.368889 3.346069 3.337045 3.331890 3.329079
+      (n+1)(kappa_n - kappa_pred) [-> alpha if prefactor n^-alpha] at n=10,20,30,40,50,58: 1.6906 1.2000 1.0641 1.0373 1.0274 1.0228
+      fit kappa_n = kappa + c1/(n+1) + c2/(n+1)^2 (+c3/(n+1)^3), n in [30,56]: kappa=3.310372264 c1=1.2072 | 3-term kappa=3.313135733 c1=0.8573 | diff vs pred -1.4e-03 / 1.4e-03
+   (1, 0, 0): kappa_pred=2.38952643 | max_{n<=58}|logP64-logP96|=1.7e-07 | kappa_n at n=10,20,30,40,50,58: 2.487351 2.439310 2.422867 2.414538 2.409532 2.406771
+      (n+1)(kappa_n - kappa_pred) [-> alpha if prefactor n^-alpha] at n=10,20,30,40,50,58: 1.0761 1.0454 1.0336 1.0255 1.0203 1.0174
+      fit kappa_n = kappa + c1/(n+1) + c2/(n+1)^2 (+c3/(n+1)^3), n in [30,56]: kappa=2.390010805 c1=0.9366 | 3-term kappa=2.389516157 c1=0.9992 | diff vs pred 4.8e-04 / -1.0e-05
+C1 PASS | C2 PASS (3-term far fit within 2e-3 on (110),(100)) | C3 PASS | kappa(111) fit 3.950731 vs 3 log r3 = 3.950874 (match)
+elapsed 32s

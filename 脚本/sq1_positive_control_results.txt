@@ -1,0 +1,47 @@
+
+sq1_positive_control.py
+
+A detector that never fires and a world with nothing to detect give the same
+reading. The companion script sq1_across_2d_objects.py reported Sq^1 = 0 on
+every object it tried, including 300 random 2-complexes. Before that reading
+is used, the same cup-square code is run on an object whose Sq^1 is known to
+be nonzero.
+
+Positive control: the minimal 6-vertex triangulation of RP^2
+    10 triangles, 15 edges, 6 vertices, chi = 1, H_1 = Z/2
+PRE-REGISTERED: Sq^1 must come out NONZERO here. If it does not, the
+detector is broken and every zero it reported is uninformative.
+
+Negative controls alongside, expected zero:
+  * 7-vertex Moebius torus (orientable closed surface, H^1 = (Z/2)^2, H^2 = Z/2):
+    the informative one -- classes exist and H^2 is nonzero, yet x^2 = w_1 x = 0.
+  * octahedron boundary S^2 (H^1 = 0) and the 7-line Fano complex (H^2 = 0):
+    vacuous -- Sq^1 : H^1 -> H^2 has nothing to act on or nowhere to land.
+    Kept as sanity rows, not counted in the verdict.
+
+Edges are taken from the triangles. Earlier versions used every vertex pair,
+which put 3 antipodal edges into the octahedron (E = 15, chi = -1, not S^2);
+RP^2_6 is 2-neighbourly and the Fano lines cover every pair, so those two
+were unaffected.
+
+==========================================================================
+POSITIVE CONTROL (must fire)
+==========================================================================
+  RP^2, 6 vertices       V=6 E=15 F=10  chi=+1  dimH^1=1 dimH^2=1  Sq^1 nonzero on 1 of 1 classes
+
+==========================================================================
+NEGATIVE CONTROLS (must not fire)
+==========================================================================
+  torus, 7 vertices      V=7 E=21 F=14  chi=+0  dimH^1=2 dimH^2=1  Sq^1 nonzero on 0 of 3 classes
+  -- vacuous rows (no class, or no H^2 to land in):
+  S^2 octahedron         V=6 E=12 F=8  chi=+2  dimH^1=0 dimH^2=1  Sq^1 nonzero on 0 of 0 classes
+  Fano, 7 vertices       V=7 E=21 F=7  chi=-7  dimH^1=8 dimH^2=0  Sq^1 nonzero on 0 of 255 classes
+
+==========================================================================
+VERDICT
+==========================================================================
+  positive control fired : True
+  informative negative control (torus) quiet: True
+  vacuous rows quiet (sanity): True
+  => the detector works. Zeros reported elsewhere are
+     measurements, not silence.

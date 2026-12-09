@@ -1,0 +1,131 @@
+
+sq2_needs_four_dimensions.py
+
+Four questions.
+
+A -- how much room does Sq^i need?
+    Sq^i(u) = 0 whenever i > |u|, and Sq^i raises degree by i. So a nonzero
+    value of Sq^i needs a class of degree at least i and a target of degree
+    at least 2i. The script checks this against the projective spaces and
+    finds the minimal carrier for each generator Sq^{2^j}.
+
+    PRE-REGISTERED: the minimal carrying dimension of Sq^{2^j} is 2^{j+1},
+    giving the sequence 2, 4, 8, 16 for j = 0, 1, 2, 3.
+
+B -- is Sq^2 zero on the cascade's runtime floor (0D..3D)?
+    Checked on the spheres S^0..S^3, on RP^2 and RP^3, and on the cube and
+    its surface. The point of interest is not the answer but the reason:
+    whether it is torsion-freeness or lack of room.
+
+C -- do the properties the CD stack sheds reappear on the operator side?
+    Order, commutativity, associativity, checked for the Steenrod algebra
+    acting on RP^inf. Associativity of operator composition is automatic and
+    is reported as automatic rather than as a finding.
+
+D -- where did octonion non-associativity go?
+    Counted as the truncation of OP^n, i.e. as finiteness of the operation
+    list, rather than as a property of the algebra of operations.
+
+Scope
+-----
+Mod-2 cohomology, closed spaces where top cohomological degree equals the
+manifold dimension. The identification of degree with dimension is used only
+for the projective spaces and spheres, where it holds.
+
+==========================================================================
+A -- minimal carrying dimension of the generators Sq^{2^j}
+==========================================================================
+   j     Sq^i   predicted 2i   measured                      witness
+   0     Sq^1              2          2   RP: Sq^1(x^1) = x^2, |x|=1
+   1     Sq^2              4          4   RP: Sq^2(x^2) = x^4, |x|=1
+   2     Sq^4              8          8   RP: Sq^4(x^4) = x^8, |x|=1
+   3     Sq^8             16         16  RP: Sq^8(x^8) = x^16, |x|=1
+
+  measured minimum equals 2i for every generator : True
+
+  sequence of minimal carriers : 2, 4, 8, 16
+
+  READING: Sq^i cannot be nonzero below dimension 2i, because it
+  needs a class of degree at least i to act on and then adds i
+  more. This is a room constraint, independent of torsion.
+
+==========================================================================
+B -- is Sq^2 zero on the runtime floor 0D..3D?
+==========================================================================
+object             dim cohomology                     Sq^2      
+S^0                  0 H* = F2 in degree 0 only       ZERO      
+S^1                  1 H* = F2 in degrees 0,1         ZERO      
+S^2                  2 H* = F2 in degrees 0,2         ZERO      
+S^3                  3 H* = F2 in degrees 0,3         ZERO      
+RP^2                 2 F2[x]/(x^3), |x|=1             ZERO      
+RP^3                 3 F2[x]/(x^4), |x|=1             ZERO      
+cube (solid)         3 contractible                   ZERO      
+cube surface         2 same as S^2                    ZERO      
+
+  first carriers above the floor:
+     RP^4 (dim 4) : Sq^2(x^2) = x^4   nonzero
+     RP^5 (dim 5) : Sq^2(x^2) = x^4   nonzero
+     RP^6 (dim 6) : Sq^2(x^2) = x^4   nonzero
+     CP^2 (dim 4) : Sq^2(y)   = y^2    nonzero, |y| = 2
+
+  NOTE ON THE REASON: CP^2 is torsion-free in every degree and
+  still carries a nonzero Sq^2. So the vanishing of Sq^2 on the
+  runtime floor is not explained by the cascade being
+  torsion-free. It is explained by dimension: there is no room
+  below 4 for the target of Sq^2 to live in.
+
+==========================================================================
+C -- do the shed properties reappear on the operator side?
+==========================================================================
+  order        : the operations are indexed by N, which is
+                 totally ordered. The index carries an order
+                 even where the object does not.  PRESENT
+
+  commutativity: Sq^1 Sq^2 = Sq^2 Sq^1 ?  False
+                 witness at x^1 : Sq^1Sq^2 gives 0, Sq^2Sq^1 gives 1
+                 ABSENT on the operator side too
+
+  associativity: composition of operators is associative by
+                 definition of composition. This is automatic
+                 and is NOT evidence of a transfer. Reported as
+                 automatic.
+
+  READING: two of the three do not transfer. Order survives
+  because the index set is N; commutativity is absent on both
+  sides; associativity on the operator side is free and so
+  carries no information about the object side.
+
+==========================================================================
+D -- where octonion non-associativity shows up
+==========================================================================
+  RP^n, CP^n, HP^n exist for every n. OP^n exists only for
+  n <= 2, because a projective plane over a non-associative
+  algebra has no higher analogue.
+
+algebra     |x| spaces available   nonzero operations      
+R             1 RP^n, all n        infinitely many         
+C             2 CP^n, all n        infinitely many         
+H             4 HP^n, all n        infinitely many         
+O             8 OP^n, n <= 2 only  1  (Sq^8 : x -> x^2)    
+
+  So the property lost at the fourth doubling does not reappear
+  as a property of the operations. It reappears as finiteness of
+  the object: the space stops, and the operation list stops with
+  it. What was a failure of associativity on one side is a
+  truncation on the other.
+
+  Note also that Sq^8 needs dimension 16 to be nonzero (part A),
+  and OP^2 is a 16-dimensional manifold. The generator and its
+  minimal carrier meet exactly at the last rung of the stack.
+
+==========================================================================
+SUMMARY
+==========================================================================
+  A  minimal carrier of Sq^{2^j} is 2^{j+1}: 2, 4, 8, 16  : True
+  B  Sq^2 is zero on 0D..3D for lack of room, not for lack
+     of torsion; CP^2 is torsion-free and carries it
+  C  Steenrod algebra does not commute either; the transfer story holds
+     for order, fails for commutativity, and is vacuous for
+     associativity (composition is associative by definition)
+  D  non-associativity reappears as truncation of the object,
+     not as a property of the operations

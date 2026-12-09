@@ -1,0 +1,25 @@
+dim ker(d3; F2) on the full 35-triangle / 35-tet skeleton = 15  (rank d3 = 20);  enumeration count 2^15 = 32768
+chain-space enumeration wall time: 0.0s   F1+F2 survivors: 24
+homology + link filtering wall time: 0.1s   homology-sphere survivors: 3
+side/cocycle analysis wall time: 0.1s
+orbit grouping wall time: 0.0s   group order 21 colour-preserving check: True
+
+G1 dC(7,4) present among survivors: True   matches reference readout verbatim: True
+
+total homology-sphere survivors containing T: 3
+orbits under colour-preserving Aff(Z/7) (order 21): 1
+
+orbit 0  size=3  stabiliser order=7
+  member tets=[(0, 1, 3, 4), (0, 1, 3, 5), (0, 1, 4, 5), (0, 2, 3, 5), (0, 2, 3, 6), (0, 2, 4, 5), (0, 2, 4, 6), (0, 3, 4, 6), (1, 2, 4, 5), (1, 2, 4, 6), (1, 2, 5, 6), (1, 3, 4, 6), (1, 3, 5, 6), (2, 3, 5, 6)]  is_dC74=False
+  member tets=[(0, 1, 2, 3), (0, 1, 2, 6), (0, 1, 3, 4), (0, 1, 4, 5), (0, 1, 5, 6), (0, 2, 3, 6), (0, 3, 4, 6), (0, 4, 5, 6), (1, 2, 3, 4), (1, 2, 4, 5), (1, 2, 5, 6), (2, 3, 4, 5), (2, 3, 5, 6), (3, 4, 5, 6)]  is_dC74=True
+  member tets=[(0, 1, 2, 3), (0, 1, 2, 6), (0, 1, 3, 5), (0, 1, 5, 6), (0, 2, 3, 5), (0, 2, 4, 5), (0, 2, 4, 6), (0, 4, 5, 6), (1, 2, 3, 4), (1, 2, 4, 6), (1, 3, 4, 6), (1, 3, 5, 6), (2, 3, 4, 5), (3, 4, 5, 6)]  is_dC74=False
+  R1 nsides=2 sizes=[7, 7] H1(side)=[(1, []), (1, [])]
+  R2 gcd(2x2 minors of Psi on H1(T))=1
+  R3 per-side (A#,B#) per tet, and shared-edge class multiset: [([(1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)], [2, 2, 2, 2, 2, 2, 2]), ([(1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)], [1, 1, 1, 1, 1, 1, 1])]
+  R4 phi_side(C1,C2,C3) by class: {1: [2, 3], 2: [-3, -1], 3: [-1, 2]}
+  R5 leftover class(es): [3]
+
+gate summary:
+  G0 dim printed above: PASS (definitional)
+  G1 dC(7,4) present & matches: PASS
+  total wall time: 0.1s

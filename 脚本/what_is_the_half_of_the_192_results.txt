@@ -1,0 +1,8 @@
+96 (6, 'body', '|E|=9', 'rankE=4', 'centrally_sym=False')
+96 (10, 'body', '|E|=9', 'rankE=4', 'centrally_sym=False')
+exposer weight profile (set size, {weight: count}):
+   96 (6, ((2, 6), (3, 2), (4, 1)))
+   96 (10, ((2, 6), (3, 2), (4, 1)))
+10-sets == complements of 6-sets: True
+example 6-set: ((0, 0, 0, 0), (0, 0, 0, 1), (0, 1, 1, 0), (1, 0, 1, 0), (1, 1, 0, 1), (1, 1, 1, 1))
+   exposers: [(0, 0, 1, 1), (0, 1, 0, 1), (0, 1, 1, 0), (1, 0, 0, 1), (1, 0, 1, 0), (1, 1, 0, 0), (1, 1, 0, 1), (1, 1, 1, 0), (1, 1, 1, 1)]

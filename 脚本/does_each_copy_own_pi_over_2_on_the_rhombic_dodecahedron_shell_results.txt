@@ -1,0 +1,8 @@
+V=14 E=24 F=12 chi=2
+station: kappa = {Fraction(1, 4)}  2*pi*kappa = 1.570796  geometric defect = 0.551286
+double-step: kappa = {Fraction(0, 1)}  geometric defect = 1.359348
+sum defects = 12.566370614  4pi = 12.566370614
+territory curvature per copy: [1.570796327]  pi/2 = 1.570796327
+share of each copy's pi/2 sitting on its own station: 0.351
+rhombic seams join station pairs of Hamming weight: [1] count 12
+28 copy pairs by weight 1/2/3: [12, 12, 4]

@@ -1,0 +1,388 @@
+======================================================================
+  BRIDGE NORM L-SCAN
+  BCC lattice: varies L from 1 to max
+  L values: [1, 2, 3, 4, 5]
+======================================================================
+  For each L: build LxLxL BCC, 20x20 Bloch matrix,
+  classify k-points into O_h orbits, check bridge:
+  orbit_size - 1 = topo prime p  |  p | f(-3)  => bridge fires
+
+
+######################################################################
+#  L = 1  (BCC 1x1x1,  1 body-centers,  k-points = 1)
+######################################################################
+  Construction: faces=2  adj_time=0.00s  total_build=0.00s
+  k-points: 1  |  O_h orbits: 1
+  Orbit sizes: [1]
+
+  --- Orbit rep n=(0, 0, 0)  |  size d=1  |  topo prime p=0  |  flat bands=0 ---
+    [1] deg=1 mult=20  f(x)=x  f(-3)=-3=-3  primes=[3]  bridge=no
+    All gap primes: [3]  |  Bridge fires: None
+    Notes: p=0 (orbit size=1, Gamma point); bridge undefined
+
+  SUMMARY for L=1:
+  Topo primes (orbit_size - 1, p>0): []
+  Gap primes (from f(-3) factorizations): [3]
+  Bridge fires: 0/0 orbits where p>0 and eigenvalues exist
+  Total time: 0.00s
+
+######################################################################
+#  L = 2  (BCC 2x2x2,  8 body-centers,  k-points = 8)
+######################################################################
+  Construction: faces=104  adj_time=0.00s  total_build=0.00s
+  k-points: 8  |  O_h orbits: 4
+  Orbit sizes: [1, 1, 3, 3]
+
+  --- Orbit rep n=(0, 0, 0)  |  size d=1  |  topo prime p=0  |  flat bands=2 ---
+    [1] deg=1 mult=6  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=no
+    [2] deg=1 mult=7  f(x)=x  f(-3)=-3=-3  primes=[3]  bridge=no
+    [3] deg=1 mult=1  f(x)=x + (-3)  f(-3)=-6=-2·3  primes=[2, 3]  bridge=no
+    [4] deg=1 mult=2  f(x)=x + (-5)  f(-3)=-8=-2^3  primes=[2]  bridge=no
+    [5] deg=2 mult=1  f(x)=x^2 - 35x + (-120)  f(-3)=-6=-2·3  primes=[2, 3]  bridge=no
+    All gap primes: [2, 3]  |  Bridge fires: None
+    Notes: p=0 (orbit size=1, Gamma point); bridge undefined
+
+  --- Orbit rep n=(0, 0, 1)  |  size d=3  |  topo prime p=2  |  flat bands=4 ---
+    [1] deg=1 mult=5  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=YES
+    [2] deg=1 mult=7  f(x)=x  f(-3)=-3=-3  primes=[3]  bridge=no
+    [3] deg=1 mult=2  f(x)=x + (-3)  f(-3)=-6=-2·3  primes=[2, 3]  bridge=YES
+    [4] deg=2 mult=1  f(x)=x^2 + x + (-184)  f(-3)=-178=-2·89  primes=[2, 89]  bridge=YES
+    All gap primes: [2, 3, 89]  |  Bridge fires: True
+
+  --- Orbit rep n=(0, 1, 1)  |  size d=3  |  topo prime p=2  |  flat bands=4 ---
+    [1] deg=1 mult=5  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=YES
+    [2] deg=1 mult=7  f(x)=x  f(-3)=-3=-3  primes=[3]  bridge=no
+    [3] deg=1 mult=2  f(x)=x + (-3)  f(-3)=-6=-2·3  primes=[2, 3]  bridge=YES
+    [4] deg=2 mult=1  f(x)=x^2 + x + (-184)  f(-3)=-178=-2·89  primes=[2, 89]  bridge=YES
+    All gap primes: [2, 3, 89]  |  Bridge fires: True
+
+  --- Orbit rep n=(1, 1, 1)  |  size d=1  |  topo prime p=0  |  flat bands=2 ---
+    [1] deg=1 mult=6  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=no
+    [2] deg=1 mult=7  f(x)=x  f(-3)=-3=-3  primes=[3]  bridge=no
+    [3] deg=1 mult=1  f(x)=x + (-3)  f(-3)=-6=-2·3  primes=[2, 3]  bridge=no
+    [4] deg=1 mult=2  f(x)=x + (-5)  f(-3)=-8=-2^3  primes=[2]  bridge=no
+    [5] deg=2 mult=1  f(x)=x^2 - 35x + (-120)  f(-3)=-6=-2·3  primes=[2, 3]  bridge=no
+    All gap primes: [2, 3]  |  Bridge fires: None
+    Notes: p=0 (orbit size=1, Gamma point); bridge undefined
+
+  SUMMARY for L=2:
+  Topo primes (orbit_size - 1, p>0): [2]
+  Gap primes (from f(-3) factorizations): [2, 3, 89]
+  Bridge fires: 2/2 orbits where p>0 and eigenvalues exist
+  Total time: 0.00s
+
+######################################################################
+#  L = 3  (BCC 3x3x3,  27 body-centers,  k-points = 27)
+######################################################################
+  Construction: faces=540  adj_time=0.01s  total_build=0.01s
+  k-points: 27  |  O_h orbits: 4
+  Orbit sizes: [1, 6, 8, 12]
+
+  --- Orbit rep n=(0, 0, 0)  |  size d=1  |  topo prime p=0  |  flat bands=6 ---
+    [1] deg=1 mult=5  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=no
+    [2] deg=1 mult=1  f(x)=x + (-3)  f(-3)=-6=-2·3  primes=[2, 3]  bridge=no
+    [3] deg=2 mult=3  f(x)=x^2 - 2x + (-7)  f(-3)=8=2^3  primes=[2]  bridge=no
+    [4] deg=2 mult=1  f(x)=x^2 - 14x + 21  f(-3)=72=2^3·3^2  primes=[2, 3]  bridge=no
+    All gap primes: [2, 3]  |  Bridge fires: None
+    Notes: p=0 (orbit size=1, Gamma point); bridge undefined
+
+  --- Orbit rep n=(0, 0, 1)  |  size d=6  |  topo prime p=5  |  flat bands=6 ---
+    [1] deg=1 mult=3  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=no
+    [2] deg=2 mult=2  f(x)=x^2 - 2x + (-7)  f(-3)=8=2^3  primes=[2]  bridge=no
+    [3] deg=4 mult=1  f(x)=x^4 - 12x^3 + 18x^2 + 40x + (-63)  f(-3)=384=2^7·3  primes=[2, 3]  bridge=no
+    [4] deg=3 mult=1  f(x)=x^3 - 5x^2 - x + 9  f(-3)=-60=-2^2·3·5  primes=[2, 3, 5]  bridge=YES
+    All gap primes: [2, 3, 5]  |  Bridge fires: True
+
+  --- Orbit rep n=(0, 1, 1)  |  size d=12  |  topo prime p=11  |  flat bands=6 ---
+    [1] deg=1 mult=1  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=no
+    [2] deg=2 mult=1  f(x)=x^2 - 2x + (-7)  f(-3)=8=2^3  primes=[2]  bridge=no
+    [3] deg=2 mult=1  f(x)=x^2 - x + (-5)  f(-3)=7=7  primes=[7]  bridge=no
+    [4] deg=4 mult=1  f(x)=x^4 - 9x^3 + 6x^2 + 31x + (-21)  f(-3)=264=2^3·3·11  primes=[2, 3, 11]  bridge=YES
+    [5] deg=2 mult=1  f(x)=x^2 + x + (-1)  f(-3)=5=5  primes=[5]  bridge=no
+    [6] deg=3 mult=1  f(x)=x^3 - 8x^2 + 2x + 15  f(-3)=-90=-2·3^2·5  primes=[2, 3, 5]  bridge=no
+    All gap primes: [2, 3, 5, 7, 11]  |  Bridge fires: True
+
+  --- Orbit rep n=(1, 1, 1)  |  size d=8  |  topo prime p=7  |  flat bands=6 ---
+    [1] deg=2 mult=2  f(x)=x^2 - x + (-5)  f(-3)=7=7  primes=[7]  bridge=YES
+    [2] deg=2 mult=2  f(x)=x^2 + x + (-1)  f(-3)=5=5  primes=[5]  bridge=no
+    [3] deg=3 mult=1  f(x)=x^3 - 7x^2 + x + 21  f(-3)=-72=-2^3·3^2  primes=[2, 3]  bridge=no
+    [4] deg=3 mult=1  f(x)=x^3 - 11x^2 + 5x + 21  f(-3)=-120=-2^3·3·5  primes=[2, 3, 5]  bridge=no
+    All gap primes: [2, 3, 5, 7]  |  Bridge fires: True
+
+  SUMMARY for L=3:
+  Topo primes (orbit_size - 1, p>0): [5, 7, 11]
+  Gap primes (from f(-3) factorizations): [2, 3, 5, 7, 11]
+  Bridge fires: 3/3 orbits where p>0 and eigenvalues exist
+  Total time: 0.02s
+
+######################################################################
+#  L = 4  (BCC 4x4x4,  64 body-centers,  k-points = 64)
+######################################################################
+  Construction: faces=1280  adj_time=0.03s  total_build=0.03s
+  k-points: 64  |  O_h orbits: 10
+  Orbit sizes: [1, 1, 3, 3, 6, 6, 8, 12, 12, 12]
+
+  --- Orbit rep n=(0, 0, 0)  |  size d=1  |  topo prime p=0  |  flat bands=6 ---
+    [1] deg=1 mult=5  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=no
+    [2] deg=1 mult=1  f(x)=x + (-3)  f(-3)=-6=-2·3  primes=[2, 3]  bridge=no
+    [3] deg=2 mult=3  f(x)=x^2 - 2x + (-7)  f(-3)=8=2^3  primes=[2]  bridge=no
+    [4] deg=2 mult=1  f(x)=x^2 - 14x + 21  f(-3)=72=2^3·3^2  primes=[2, 3]  bridge=no
+    All gap primes: [2, 3]  |  Bridge fires: None
+    Notes: p=0 (orbit size=1, Gamma point); bridge undefined
+
+  --- Orbit rep n=(0, 0, 1)  |  size d=6  |  topo prime p=5  |  flat bands=6 ---
+    [1] deg=1 mult=3  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=no
+    [2] deg=1 mult=1  f(x)=x + (-1)  f(-3)=-4=-2^2  primes=[2]  bridge=no
+    [3] deg=2 mult=2  f(x)=x^2 - 2x + (-7)  f(-3)=8=2^3  primes=[2]  bridge=no
+    [4] deg=3 mult=1  f(x)=x^3 - 11x^2 - x + 35  f(-3)=-88=-2^3·11  primes=[2, 11]  bridge=no
+    [5] deg=3 mult=1  f(x)=x^3 - 5x^2 - x + 13  f(-3)=-56=-2^3·7  primes=[2, 7]  bridge=no
+    All gap primes: [2, 7, 11]  |  Bridge fires: False
+
+  --- Orbit rep n=(0, 0, 2)  |  size d=3  |  topo prime p=2  |  flat bands=6 ---
+    [1] deg=1 mult=4  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=YES
+    [2] deg=1 mult=1  f(x)=x + (-1)  f(-3)=-4=-2^2  primes=[2]  bridge=YES
+    [3] deg=1 mult=1  f(x)=x + (-5)  f(-3)=-8=-2^3  primes=[2]  bridge=YES
+    [4] deg=2 mult=3  f(x)=x^2 - 2x + (-7)  f(-3)=8=2^3  primes=[2]  bridge=YES
+    [5] deg=2 mult=1  f(x)=x^2 - 10x + 13  f(-3)=52=2^2·13  primes=[2, 13]  bridge=YES
+    All gap primes: [2, 13]  |  Bridge fires: True
+
+  --- Orbit rep n=(0, 1, 1)  |  size d=12  |  topo prime p=11  |  flat bands=6 ---
+    [1] deg=1 mult=1  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=no
+    [2] deg=2 mult=1  f(x)=x^2 - 2x + (-7)  f(-3)=8=2^3  primes=[2]  bridge=no
+    [3] deg=2 mult=2  f(x)=x^2 + (-3)  f(-3)=6=2·3  primes=[2, 3]  bridge=no
+    [4] deg=4 mult=1  f(x)=x^4 - 10x^3 + 2x^2 + 30x + (-7)  f(-3)=272=2^4·17  primes=[2, 17]  bridge=no
+    [5] deg=3 mult=1  f(x)=x^3 - 7x^2 + x + 17  f(-3)=-76=-2^2·19  primes=[2, 19]  bridge=no
+    All gap primes: [2, 3, 17, 19]  |  Bridge fires: False
+
+  --- Orbit rep n=(0, 1, 2)  |  size d=12  |  topo prime p=11  |  flat bands=6 ---
+    [1] deg=1 mult=2  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=no
+    [2] deg=2 mult=2  f(x)=x^2 - 2x + (-7)  f(-3)=8=2^3  primes=[2]  bridge=no
+    [3] deg=4 mult=2  f(x)=x^4 - 8x^3 + 2x^2 + 24x + (-11)  f(-3)=232=2^3·29  primes=[2, 29]  bridge=no
+    All gap primes: [2, 29]  |  Bridge fires: False
+
+  --- Orbit rep n=(0, 2, 2)  |  size d=3  |  topo prime p=2  |  flat bands=6 ---
+    [1] deg=1 mult=4  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=YES
+    [2] deg=1 mult=1  f(x)=x + (-1)  f(-3)=-4=-2^2  primes=[2]  bridge=YES
+    [3] deg=1 mult=1  f(x)=x + (-5)  f(-3)=-8=-2^3  primes=[2]  bridge=YES
+    [4] deg=2 mult=3  f(x)=x^2 - 2x + (-7)  f(-3)=8=2^3  primes=[2]  bridge=YES
+    [5] deg=2 mult=1  f(x)=x^2 - 10x + 13  f(-3)=52=2^2·13  primes=[2, 13]  bridge=YES
+    All gap primes: [2, 13]  |  Bridge fires: True
+
+  --- Orbit rep n=(1, 1, 1)  |  size d=8  |  topo prime p=7  |  flat bands=6 ---
+    [1] deg=2 mult=4  f(x)=x^2 + (-3)  f(-3)=6=2·3  primes=[2, 3]  bridge=no
+    [2] deg=3 mult=2  f(x)=x^3 - 9x^2 + 3x + 21  f(-3)=-96=-2^5·3  primes=[2, 3]  bridge=no
+    All gap primes: [2, 3]  |  Bridge fires: False
+
+  --- Orbit rep n=(1, 1, 2)  |  size d=12  |  topo prime p=11  |  flat bands=6 ---
+    [1] deg=1 mult=1  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=no
+    [2] deg=2 mult=1  f(x)=x^2 - 2x + (-7)  f(-3)=8=2^3  primes=[2]  bridge=no
+    [3] deg=2 mult=2  f(x)=x^2 + (-3)  f(-3)=6=2·3  primes=[2, 3]  bridge=no
+    [4] deg=4 mult=1  f(x)=x^4 - 10x^3 + 2x^2 + 30x + (-7)  f(-3)=272=2^4·17  primes=[2, 17]  bridge=no
+    [5] deg=3 mult=1  f(x)=x^3 - 7x^2 + x + 17  f(-3)=-76=-2^2·19  primes=[2, 19]  bridge=no
+    All gap primes: [2, 3, 17, 19]  |  Bridge fires: False
+
+  --- Orbit rep n=(1, 2, 2)  |  size d=6  |  topo prime p=5  |  flat bands=6 ---
+    [1] deg=1 mult=3  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=no
+    [2] deg=1 mult=1  f(x)=x + (-1)  f(-3)=-4=-2^2  primes=[2]  bridge=no
+    [3] deg=2 mult=2  f(x)=x^2 - 2x + (-7)  f(-3)=8=2^3  primes=[2]  bridge=no
+    [4] deg=3 mult=1  f(x)=x^3 - 11x^2 - x + 35  f(-3)=-88=-2^3·11  primes=[2, 11]  bridge=no
+    [5] deg=3 mult=1  f(x)=x^3 - 5x^2 - x + 13  f(-3)=-56=-2^3·7  primes=[2, 7]  bridge=no
+    All gap primes: [2, 7, 11]  |  Bridge fires: False
+
+  --- Orbit rep n=(2, 2, 2)  |  size d=1  |  topo prime p=0  |  flat bands=6 ---
+    [1] deg=1 mult=5  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=no
+    [2] deg=1 mult=1  f(x)=x + (-3)  f(-3)=-6=-2·3  primes=[2, 3]  bridge=no
+    [3] deg=2 mult=3  f(x)=x^2 - 2x + (-7)  f(-3)=8=2^3  primes=[2]  bridge=no
+    [4] deg=2 mult=1  f(x)=x^2 - 14x + 21  f(-3)=72=2^3·3^2  primes=[2, 3]  bridge=no
+    All gap primes: [2, 3]  |  Bridge fires: None
+    Notes: p=0 (orbit size=1, Gamma point); bridge undefined
+
+  SUMMARY for L=4:
+  Topo primes (orbit_size - 1, p>0): [2, 5, 7, 11]
+  Gap primes (from f(-3) factorizations): [2, 3, 7, 11, 13, 17, 19, 29]
+  Bridge fires: 2/8 orbits where p>0 and eigenvalues exist
+  Total time: 0.04s
+
+######################################################################
+#  L = 5  (BCC 5x5x5,  125 body-centers,  k-points = 125)
+######################################################################
+  Construction: faces=2500  adj_time=0.05s  total_build=0.08s
+  k-points: 125  |  O_h orbits: 10
+  Orbit sizes: [1, 6, 6, 8, 8, 12, 12, 24, 24, 24]
+
+  --- Orbit rep n=(0, 0, 0)  |  size d=1  |  topo prime p=0  |  flat bands=6 ---
+    [1] deg=1 mult=5  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=no
+    [2] deg=1 mult=1  f(x)=x + (-3)  f(-3)=-6=-2·3  primes=[2, 3]  bridge=no
+    [3] deg=2 mult=3  f(x)=x^2 - 2x + (-7)  f(-3)=8=2^3  primes=[2]  bridge=no
+    [4] deg=2 mult=1  f(x)=x^2 - 14x + 21  f(-3)=72=2^3·3^2  primes=[2, 3]  bridge=no
+    All gap primes: [2, 3]  |  Bridge fires: None
+    Notes: p=0 (orbit size=1, Gamma point); bridge undefined
+
+  --- Orbit rep n=(0, 0, 1)  |  size d=6  |  topo prime p=5  |  flat bands=6 ---
+    [1] deg=1 mult=3  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=no
+    [2] deg=1 mult=2  UNCLASSIFIED
+    [3] deg=1 mult=1  UNCLASSIFIED
+    [4] deg=1 mult=1  UNCLASSIFIED
+    [5] deg=1 mult=1  UNCLASSIFIED
+    [6] deg=1 mult=1  UNCLASSIFIED
+    [7] deg=1 mult=1  UNCLASSIFIED
+    [8] deg=1 mult=2  UNCLASSIFIED
+    [9] deg=1 mult=1  UNCLASSIFIED
+    [10] deg=1 mult=1  UNCLASSIFIED
+    All gap primes: [2]  |  Bridge fires: False
+
+  --- Orbit rep n=(0, 0, 2)  |  size d=6  |  topo prime p=5  |  flat bands=6 ---
+    [1] deg=1 mult=3  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=no
+    [2] deg=1 mult=2  UNCLASSIFIED
+    [3] deg=1 mult=1  UNCLASSIFIED
+    [4] deg=1 mult=1  UNCLASSIFIED
+    [5] deg=1 mult=1  UNCLASSIFIED
+    [6] deg=1 mult=1  UNCLASSIFIED
+    [7] deg=1 mult=1  UNCLASSIFIED
+    [8] deg=1 mult=2  UNCLASSIFIED
+    [9] deg=1 mult=1  UNCLASSIFIED
+    [10] deg=1 mult=1  UNCLASSIFIED
+    All gap primes: [2]  |  Bridge fires: False
+
+  --- Orbit rep n=(0, 1, 1)  |  size d=12  |  topo prime p=11  |  flat bands=6 ---
+    [1] deg=1 mult=1  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=no
+    [2] deg=1 mult=1  UNCLASSIFIED
+    [3] deg=1 mult=1  UNCLASSIFIED
+    [4] deg=1 mult=1  UNCLASSIFIED
+    [5] deg=1 mult=1  UNCLASSIFIED
+    [6] deg=1 mult=1  UNCLASSIFIED
+    [7] deg=1 mult=1  UNCLASSIFIED
+    [8] deg=1 mult=1  UNCLASSIFIED
+    [9] deg=1 mult=1  UNCLASSIFIED
+    [10] deg=1 mult=1  UNCLASSIFIED
+    [11] deg=1 mult=1  UNCLASSIFIED
+    [12] deg=1 mult=1  UNCLASSIFIED
+    [13] deg=1 mult=1  UNCLASSIFIED
+    [14] deg=1 mult=1  UNCLASSIFIED
+    All gap primes: [2]  |  Bridge fires: False
+
+  --- Orbit rep n=(0, 1, 2)  |  size d=24  |  topo prime p=23  |  flat bands=6 ---
+    [1] deg=1 mult=1  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=no
+    [2] deg=2 mult=1  f(x)=x^2 - 2x + (-7)  f(-3)=8=2^3  primes=[2]  bridge=no
+    [3] deg=6 mult=1  f(x)=x^6 - 10x^5 + 6x^4 + 74x^3 - 34x^2 - 130  f(-3)=1752=2^3·3·73  primes=[2, 3, 73]  bridge=no
+    [4] deg=5 mult=1  f(x)=x^5 - 7x^4 - 3x^3 + 33x^2 + 5x + (-27)  f(-3)=-474=-2·3·79  primes=[2, 3, 79]  bridge=no
+    All gap primes: [2, 3, 73, 79]  |  Bridge fires: False
+
+  --- Orbit rep n=(0, 2, 2)  |  size d=12  |  topo prime p=11  |  flat bands=6 ---
+    [1] deg=1 mult=1  f(x)=x + 1  f(-3)=-2=-2  primes=[2]  bridge=no
+    [2] deg=1 mult=1  UNCLASSIFIED
+    [3] deg=1 mult=1  UNCLASSIFIED
+    [4] deg=1 mult=1  UNCLASSIFIED
+    [5] deg=1 mult=1  UNCLASSIFIED
+    [6] deg=1 mult=1  UNCLASSIFIED
+    [7] deg=1 mult=1  UNCLASSIFIED
+    [8] deg=1 mult=1  UNCLASSIFIED
+    [9] deg=1 mult=1  UNCLASSIFIED
+    [10] deg=1 mult=1  UNCLASSIFIED
+    [11] deg=1 mult=1  UNCLASSIFIED
+    [12] deg=1 mult=1  UNCLASSIFIED
+    [13] deg=1 mult=1  UNCLASSIFIED
+    [14] deg=1 mult=1  UNCLASSIFIED
+    All gap primes: [2]  |  Bridge fires: False
+
+  --- Orbit rep n=(1, 1, 1)  |  size d=8  |  topo prime p=7  |  flat bands=6 ---
+    [1] deg=1 mult=2  UNCLASSIFIED
+    [2] deg=1 mult=2  UNCLASSIFIED
+    [3] deg=1 mult=1  UNCLASSIFIED
+    [4] deg=1 mult=1  UNCLASSIFIED
+    [5] deg=1 mult=2  UNCLASSIFIED
+    [6] deg=1 mult=1  UNCLASSIFIED
+    [7] deg=1 mult=1  UNCLASSIFIED
+    [8] deg=1 mult=2  UNCLASSIFIED
+    [9] deg=1 mult=1  UNCLASSIFIED
+    [10] deg=1 mult=1  UNCLASSIFIED
+    All gap primes: []  |  Bridge fires: False
+
+  --- Orbit rep n=(1, 1, 2)  |  size d=24  |  topo prime p=23  |  flat bands=6 ---
+    [1] deg=1 mult=1  UNCLASSIFIED
+    [2] deg=1 mult=1  UNCLASSIFIED
+    [3] deg=1 mult=1  UNCLASSIFIED
+    [4] deg=1 mult=1  UNCLASSIFIED
+    [5] deg=1 mult=1  UNCLASSIFIED
+    [6] deg=1 mult=1  UNCLASSIFIED
+    [7] deg=1 mult=1  UNCLASSIFIED
+    [8] deg=1 mult=1  UNCLASSIFIED
+    [9] deg=1 mult=1  UNCLASSIFIED
+    [10] deg=1 mult=1  UNCLASSIFIED
+    [11] deg=1 mult=1  UNCLASSIFIED
+    [12] deg=1 mult=1  UNCLASSIFIED
+    [13] deg=1 mult=1  UNCLASSIFIED
+    [14] deg=1 mult=1  UNCLASSIFIED
+    All gap primes: []  |  Bridge fires: False
+
+  --- Orbit rep n=(1, 2, 2)  |  size d=24  |  topo prime p=23  |  flat bands=6 ---
+    [1] deg=1 mult=1  UNCLASSIFIED
+    [2] deg=1 mult=1  UNCLASSIFIED
+    [3] deg=1 mult=1  UNCLASSIFIED
+    [4] deg=1 mult=1  UNCLASSIFIED
+    [5] deg=1 mult=1  UNCLASSIFIED
+    [6] deg=1 mult=1  UNCLASSIFIED
+    [7] deg=1 mult=1  UNCLASSIFIED
+    [8] deg=1 mult=1  UNCLASSIFIED
+    [9] deg=1 mult=1  UNCLASSIFIED
+    [10] deg=1 mult=1  UNCLASSIFIED
+    [11] deg=1 mult=1  UNCLASSIFIED
+    [12] deg=1 mult=1  UNCLASSIFIED
+    [13] deg=1 mult=1  UNCLASSIFIED
+    [14] deg=1 mult=1  UNCLASSIFIED
+    All gap primes: []  |  Bridge fires: False
+
+  --- Orbit rep n=(2, 2, 2)  |  size d=8  |  topo prime p=7  |  flat bands=6 ---
+    [1] deg=1 mult=2  UNCLASSIFIED
+    [2] deg=1 mult=1  UNCLASSIFIED
+    [3] deg=1 mult=2  UNCLASSIFIED
+    [4] deg=1 mult=1  UNCLASSIFIED
+    [5] deg=1 mult=2  UNCLASSIFIED
+    [6] deg=1 mult=1  UNCLASSIFIED
+    [7] deg=1 mult=1  UNCLASSIFIED
+    [8] deg=1 mult=2  UNCLASSIFIED
+    [9] deg=1 mult=1  UNCLASSIFIED
+    [10] deg=1 mult=1  UNCLASSIFIED
+    All gap primes: []  |  Bridge fires: False
+
+  SUMMARY for L=5:
+  Topo primes (orbit_size - 1, p>0): [5, 7, 11, 23]
+  Gap primes (from f(-3) factorizations): [2, 3, 73, 79]
+  Bridge fires: 0/9 orbits where p>0 and eigenvalues exist
+  Total time: 0.63s
+
+  Total scan time: 0.70s
+
+
+==========================================================================================
+  CROSS-L COMPARATIVE SUMMARY
+==========================================================================================
+
+    L   k-pts  #orbits  orbit sizes                topo primes         gap primes            bridge          time
+  -----------------------------------------------------------------------------------------------------------------
+    1       1        1  [1]                        []                  [3]                   N/A            0.00s
+    2       8        4  [1, 1, 3, 3]               [2]                 [2, 3, 89]            2/2            0.00s
+    3      27        4  [1, 6, 8, 12]              [5, 7, 11]          [2, 3, 5, 7, 11]      3/3            0.02s
+    4      64       10  [1, 1, 3, 3, 6, 6, 8, 12   [2, 5, 7, 11]       [2, 3, 7, 11, 13, 1   2/8            0.04s
+    5     125       10  [1, 6, 6, 8, 8, 12, 12,    [5, 7, 11, 23]      [2, 3, 73, 79]        0/9            0.63s
+
+  Cross-L observations:
+  L=3 gap primes=[2, 3, 5, 7, 11]  matches known {2,3,5,7,11}? True
+  Union of all gap primes across all L: [2, 3, 5, 7, 11, 13, 17, 19, 29, 73, 79, 89]
+  Union of all topo primes across all L: [2, 5, 7, 11, 23]
+  Bridge fires for ALL eligible orbits across ALL L? False
+  L=1 vs L=3: shared primes=[3]  new primes=[]
+  L=2 vs L=3: shared primes=[2, 3]  new primes=[89]
+  L=4 vs L=3: shared primes=[2, 3, 7, 11]  new primes=[13, 17, 19, 29]
+  L=5 vs L=3: shared primes=[2, 3]  new primes=[73, 79]
+
+  Column notes:
+    'orbit sizes': sorted list of O_h orbit sizes for this L
+    'topo primes': set of (orbit_size - 1) for all non-trivial orbits
+    'gap primes':  union of prime factors of |f(-3)| over all orbit classes
+    'bridge':      #orbits where topo prime p appears in gap primes / #orbits with p>0
+
+==========================================================================================
+  END OF CROSS-L BRIDGE SCAN
+==========================================================================================
+

@@ -1,0 +1,67 @@
+==========================================================================
+HOW MANY LINES PIN THE FANO PLANE
+==========================================================================
+
+--------------------------------------------------------------------------
+GATE G1 (control, must reproduce the classical count)
+--------------------------------------------------------------------------
+  Steiner triple systems on 7 labelled points enumerated: 30
+  classical value: 30
+  canonical XOR-zero line set is among them: True
+G1: PASS
+
+--------------------------------------------------------------------------
+GATE G2 (search): extensions of every k-subset of the canonical seven
+--------------------------------------------------------------------------
+  k=1  subsets=7    extension-count distribution {6: 7}
+  k=2  subsets=21   extension-count distribution {2: 21}
+  k=3  subsets=35   extension-count distribution {1: 28, 2: 7}
+  k=4  subsets=35   extension-count distribution {1: 35}   <- every subset pins
+  k=5  subsets=21   extension-count distribution {1: 21}   <- every subset pins
+  k=6  subsets=7    extension-count distribution {1: 7}   <- every subset pins
+  k=7  subsets=1    extension-count distribution {1: 1}   <- every subset pins
+
+  smallest k at which EVERY k-subset has a unique extension: 4
+
+--------------------------------------------------------------------------
+GATE G3 (search): what separates the pinning 4-subsets from the rest
+--------------------------------------------------------------------------
+  (extensions, points covered, pairs of lines that meet) -> how many 4-subsets
+    (1, 6, 6)      7
+    (1, 7, 6)      28
+
+--------------------------------------------------------------------------
+GATE G6 (search): which 3-subsets fail to pin, described without naming the answer
+--------------------------------------------------------------------------
+  3-subsets that pin: 28   that do not: 7
+  (size of common intersection, points covered) -> count
+    non-pinning: {(1, 7): 7}
+    pinning    : {(0, 6): 28}
+  3-subsets with a common point: 7
+  do the non-pinning ones coincide with the concurrent ones? True
+  each point of the seven lies on how many canonical lines: [3]
+
+--------------------------------------------------------------------------
+GATE G4 (control, must break: a four-triple set inside no Steiner system)
+--------------------------------------------------------------------------
+  fed [(1, 2, 3), (1, 2, 4), (5, 6, 7), (3, 4, 5)]  ->  extensions = 0
+  (the first two triples share the pair (1,2), so no Steiner system holds both)
+G4: PASS
+
+--------------------------------------------------------------------------
+GATE G5 (search): the f = 4 orbit representative's own four Fano faces
+--------------------------------------------------------------------------
+  orbit size 8    f=7  its Fano faces (all seven)
+                 extensions of that set inside STS(7): 1   <- pinned
+  orbit size 56   f=1  its Fano faces [(2, 5, 7)]
+                 extensions of that set inside STS(7): 6   <- not pinned
+  orbit size 56   f=4  its Fano faces [(1, 6, 7), (2, 4, 6), (3, 4, 7), (3, 5, 6)]
+                 extensions of that set inside STS(7): 1   <- pinned
+
+==========================================================================
+SUMMARY
+==========================================================================
+  G1 control : PASS
+  G4 control : PASS
+  smallest k that always pins: 4
+  k=4 distribution: {1: 35}

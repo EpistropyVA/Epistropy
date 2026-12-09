@@ -1,0 +1,63 @@
+====================================================================================
+ARM 1 / ARM 2 -- orbits tabulated by weight, and the per-level charge
+====================================================================================
+
+[B_n side]  {0,+1,-1}^n mod sign, group = signed permutations
+n    weight   orbit sizes at that weight   charge(bit) 
+3    1        [3]                          0.0000      
+3    2        [6]                          0.0000      
+3    3        [4]                          0.0000      
+
+4    1        [4]                          0.0000      
+4    2        [12]                         0.0000      
+4    3        [16]                         0.0000      
+4    4        [8]                          0.0000      
+
+5    1        [5]                          0.0000      
+5    2        [20]                         0.0000      
+5    3        [40]                         0.0000      
+5    4        [40]                         0.0000      
+5    5        [16]                         0.0000      
+
+[Fano side]  F2^7, group = GL(3,F2) permuting the seven Fano points
+|GL(3,F2)| as point permutations = 168 ; total orbits = 10
+weight   orbit sizes at that weight   charge(bit)  flat?
+0        [1]                          0.0000       yes
+1        [7]                          0.0000       yes
+2        [21]                         0.0000       yes
+3        [7, 28]                      1.0000       NO
+4        [7, 28]                      1.0000       NO
+5        [21]                         0.0000       yes
+6        [7]                          0.0000       yes
+7        [1]                          0.0000       yes
+
+====================================================================================
+ARM 3 -- incremental reading: cost of moving one level up
+====================================================================================
+B_n side  : level k -> k+1 is 'switch on one further coordinate' = exactly one
+            binary distinction. Absolute addressing of a level among n costs
+            ceil(log2 n) bits, not one. Both readings reported, they differ.
+Fano side : same incremental step, but at w=3 and w=4 the level itself is not
+            a single orbit, so arriving at the level does not locate the element.
+
+====================================================================================
+FALSIFICATION ARM
+====================================================================================
+predicted : B_n splits nowhere ; Fano splits exactly at w=3,4 ; 10 orbits total
+measured  : B_n splits at nowhere ; Fano splits at [3, 4] ; 10 orbits total
+VERDICT   : PASS -- all three predictions held
+
+====================================================================================
+READOUT
+====================================================================================
+1. Both sides carry the SAME flag: the Hamming weight filtration. Neither is
+   flatter or deeper 'as a flag' -- depth is n+1 vs 8, i.e. just the dimension.
+2. The two differ in LAYER FLATNESS, not in flag identity:
+   B_n  : every level is one orbit -> charge 0 everywhere -> flat.
+   Fano : levels 3 and 4 carry two orbits each -> charge 1 bit at each ->
+          a probe cannot move freely inside those two layers.
+3. So the answer is neither of the two offered options: same flag, same kind of
+   filtration, differing only in whether individual layers are transitive.
+4. Total invariant surcharge on the Fano side sits entirely in those two layers.
+
+SCOPE: different spaces; only the status of the shared invariant is compared.

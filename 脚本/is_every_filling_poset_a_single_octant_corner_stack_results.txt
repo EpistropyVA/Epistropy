@@ -1,0 +1,529 @@
+Is every filling poset a single-octant corner stack?
+
+== pre-registration (written before any readout) ==
+Hypothesis H2 (D2): for every m >= 2 class at L = 6..12, every connected block
+  B of P is the restriction of <=_s to its representative cubes for some s.
+  FAIL cell: a block for which none of the 8 s works (first counterexample
+  reported with cube coordinates and Hasse edges).
+D1 expectation (hand-computed upstream): the box classes are exactly those with
+  (m, |P|) in {(2,1),(3,2),(4,3),(5,4),(6,4),(10,6),(20,8)}; (20,8) is
+  [2]x[2]x[2]. FAIL cell: a class in these 7 cells that is not a box, or a box
+  class outside them.
+Hand gate: L = 6 staircase hexagon: P = single point, box 1x1x1, D2 holds for
+  all 8 s.
+Empty-gate check (argued before running): a block of size 1 passes for all 8 s;
+  a connected block of size 2 is a 2-chain on two distinct cubes and passes for
+  s_i = sign(c'_i - c_i) -- so D2 is vacuous on blocks of size <= 2. Size-3
+  blocks are NOT automatically passed (e.g. chain a<b<c with a_x<b_x>c_x fails,
+  V/Lambda need the two tops/bottoms s-incomparable). The discriminating
+  readout is therefore the pass rate on blocks of size >= 3 and, separately,
+  >= 4; the permutation control reports how often a random re-labelling of the
+  same cubes would pass.
+Survival gate D3: |J(P)| == prod |J(B)| == m for every class (Birkhoff);
+  any inequality means the pipeline is broken.
+Reuse gates g1, g2 (see docstring) must PASS, else the run is invalid.
+Non-predictions: whether blocks of one loop share s; the permutation-control
+  rates; face-adjacency of Hasse edges.
+
+== readouts ==
+-- gates --
+  hand L=6 staircase: P point, box 1x1x1, D2 all 8 s: PASS
+  g1 L=6 cache == fresh process(): PASS
+  g2 L=6 walk-weighted (m,|JI|) == previous results: PASS
+  g1 L=8 cache == fresh process(): PASS
+  g2 L=8 walk-weighted (m,|JI|) == previous results: PASS
+  g2 L=10 walk-weighted (m,|JI|) == previous results: PASS
+  g2 L=12 walk-weighted (m,|JI|) == previous results: PASS
+
+-- D2 pass rate by block size (blocks, all L, m>=2 classes) --
+  size 1: 259/259
+  size 2: 139/139
+  size 3: 34/36
+  size 4: 15/18
+  size 5: 2/2
+  size 6: 2/2
+  size 8: 1/1
+  size >= 3: 54/59 · size >= 4: 20/23
+  permutation control (fraction of coordinate re-labellings passing D2, blocks without multi-cube elements):
+    size 3: 68/216 = 0.3148
+    size 4: 87/432 = 0.2014
+    size 5: 3/240 = 0.0125
+    size 6: 8/1440 = 0.0056
+    size 8: 48/40320 = 0.0012
+  observation: Hasse edges joining face-adjacent representative cubes 311/311
+
+-- PREREG D2 FAIL cell: TRIGGERED
+   first counterexample: L=12 cls#28 polygon (((0, 0, 0), (0, 0, 1)), ((0, 0, 0), (0, 1, 0)), ((0, 0, 1), (0, 0, 2)), ((0, 0, 2), (0, 0, 3)), ((0, 0, 3), (0, 1, 3)), ((0, 1, 0), (1, 1, 0)), ((0, 1, 3), (1, 1, 3)), ((1, 0, 1), (1, 0, 2)), ((1, 0, 1), (1, 1, 1)), ((1, 0, 2), (1, 1, 2)), ((1, 1, 0), (1, 1, 1)), ((1, 1, 2), (1, 1, 3)))
+   elements (id, flip cubes) [(0, [(0, -1, 1)]), (1, [(0, -1, 0)]), (2, [(0, -1, 2)])]
+   Hasse edges (lower, upper, upper-lower cube step) [(0, 1, (0, 0, -1)), (0, 2, (0, 0, 1))]
+   all failing blocks (5):
+     L=12 cls#28 elements [(0, [(0, -1, 1)]), (1, [(0, -1, 0)]), (2, [(0, -1, 2)])] Hasse (lower, upper, step) [(0, 1, (0, 0, -1)), (0, 2, (0, 0, 1))]
+     L=12 cls#160 elements [(0, [(0, -1, -3)]), (1, [(0, -1, -1)]), (2, [(0, -1, -2)])] Hasse (lower, upper, step) [(0, 2, (0, 0, 1)), (1, 2, (0, 0, -1))]
+     L=12 cls#172 elements [(0, [(1, -1, -1)]), (1, [(0, -1, -1)]), (2, [(0, -1, -2)]), (3, [(1, -1, -2)])] Hasse (lower, upper, step) [(0, 1, (-1, 0, 0)), (1, 2, (0, 0, -1)), (2, 3, (1, 0, 0))]
+     L=12 cls#267 elements [(0, [(0, 0, -2)]), (1, [(0, 0, -1)]), (2, [(0, 1, -1)]), (3, [(0, 1, -2)])] Hasse (lower, upper, step) [(0, 1, (0, 0, 1)), (1, 2, (0, 1, 0)), (2, 3, (0, 0, -1))]
+     L=12 cls#370 elements [(0, [(0, -1, 1)]), (1, [(0, 0, 0)]), (2, [(0, -1, 0)]), (3, [(0, 0, 1)])] Hasse (lower, upper, step) [(1, 2, (0, -1, 0)), (0, 2, (0, 0, -1)), (0, 3, (0, 1, 0)), (1, 3, (0, 0, 1))]
+-- PREREG D1 expectation: matches
+-- D3 survival gate (J(P) == prod J(B) == m): PASS
+-- multi-cube P elements (L, cls, block size, #cubes per multi element, #s any-choice, #s all-choices): [(12, 179, 1, [4], 8, 8)]
+
+== aggregate (L, m, |P|, block sizes, box shape, D2, same-s across blocks) : #classes ==
+  (6, 2, 1, '1', '1x1x1', 'PASS', 'n/a(all singletons)') : 1
+  (8, 2, 1, '1', '1x1x1', 'PASS', 'n/a(all singletons)') : 2
+  (8, 3, 2, '2', '1x1x2', 'PASS', 'n/a(1 block>=2)') : 1
+  (10, 2, 1, '1', '1x1x1', 'PASS', 'n/a(all singletons)') : 18
+  (10, 3, 2, '2', '1x1x2', 'PASS', 'n/a(1 block>=2)') : 7
+  (10, 4, 2, '1+1', '-', 'PASS', 'n/a(all singletons)') : 2
+  (10, 4, 3, '3', '1x1x3', 'PASS', 'n/a(1 block>=2)') : 1
+  (10, 5, 3, '3', '-', 'PASS', 'n/a(1 block>=2)') : 1
+  (10, 6, 4, '4', '1x2x2', 'PASS', 'n/a(1 block>=2)') : 1
+  (12, 2, 1, '1', '1x1x1', 'PASS', 'n/a(all singletons)') : 188
+  (12, 3, 2, '2', '1x1x2', 'PASS', 'n/a(1 block>=2)') : 121
+  (12, 4, 2, '1+1', '-', 'PASS', 'n/a(all singletons)') : 20
+  (12, 4, 3, '3', '1x1x3', 'PASS', 'n/a(1 block>=2)') : 15
+  (12, 5, 3, '3', '-', 'FAIL', 'n/a(1 block>=2)') : 2
+  (12, 5, 3, '3', '-', 'PASS', 'n/a(1 block>=2)') : 17
+  (12, 5, 4, '4', '1x1x4', 'FAIL', 'n/a(1 block>=2)') : 2
+  (12, 5, 4, '4', '1x1x4', 'PASS', 'n/a(1 block>=2)') : 1
+  (12, 6, 3, '2+1', '-', 'PASS', 'n/a(1 block>=2)') : 6
+  (12, 6, 4, '4', '1x2x2', 'PASS', 'n/a(1 block>=2)') : 8
+  (12, 7, 4, '4', '-', 'FAIL', 'n/a(1 block>=2)') : 1
+  (12, 7, 4, '4', '-', 'PASS', 'n/a(1 block>=2)') : 1
+  (12, 8, 4, '4', '-', 'PASS', 'n/a(1 block>=2)') : 3
+  (12, 9, 4, '2+2', '-', 'PASS', 'NO') : 1
+  (12, 9, 4, '2+2', '-', 'PASS', 'yes') : 1
+  (12, 9, 4, '4', '-', 'PASS', 'n/a(1 block>=2)') : 1
+  (12, 9, 5, '5', '-', 'PASS', 'n/a(1 block>=2)') : 1
+  (12, 10, 6, '6', '1x2x3', 'PASS', 'n/a(1 block>=2)') : 1
+  (12, 11, 5, '5', '-', 'PASS', 'n/a(1 block>=2)') : 1
+  (12, 14, 6, '6', '-', 'PASS', 'n/a(1 block>=2)') : 1
+  (12, 20, 8, '8', '2x2x2', 'PASS', 'n/a(1 block>=2)') : 1
+
+== per-class rows (cls# = index among m>=2 classes in sorted canonical-polygon order) ==
+  L= 6 cls#  1 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L= 8 cls#  1 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L= 8 cls#  2 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L= 8 cls#  3 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=10 cls#  1 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=10 cls#  2 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=10 cls#  3 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=10 cls#  4 m= 4 |P|=3 touched=3 blocks=1 sizes=3 D1=box 1x1x3 D2=PASS s=[3:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=4 prodJ(B)=4 m=4
+  L=10 cls#  5 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=10 cls#  6 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=10 cls#  7 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=10 cls#  8 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=10 cls#  9 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=10 cls# 10 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=10 cls# 11 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=10 cls# 12 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=10 cls# 13 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=10 cls# 14 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,-++,-+-]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=10 cls# 15 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=10 cls# 16 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=10 cls# 17 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=10 cls# 18 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=10 cls# 19 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[-++,-+-,--+,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=10 cls# 20 m= 5 |P|=3 touched=3 blocks=1 sizes=3 D1=no D2=PASS s=[3:[+++,-++]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=10 cls# 21 m= 6 |P|=4 touched=4 blocks=1 sizes=4 D1=box 1x2x2 D2=PASS s=[4:[+++,-++]] same-s=n/a(1 block>=2) D3 J(P)=6 prodJ(B)=6 m=6
+  L=10 cls# 22 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=10 cls# 23 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=10 cls# 24 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=10 cls# 25 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=10 cls# 26 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=10 cls# 27 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=10 cls# 28 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=10 cls# 29 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  L=10 cls# 30 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#  1 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#  2 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#  3 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#  4 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#  5 m= 4 |P|=3 touched=3 blocks=1 sizes=3 D1=box 1x1x3 D2=PASS s=[3:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#  6 m= 5 |P|=4 touched=4 blocks=1 sizes=4 D1=box 1x1x4 D2=PASS s=[4:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls#  7 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#  8 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#  9 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 10 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 11 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 12 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 13 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 14 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 15 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 16 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 17 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 18 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 19 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 20 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 21 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 22 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 23 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 24 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 25 m= 4 |P|=3 touched=3 blocks=1 sizes=3 D1=box 1x1x3 D2=PASS s=[3:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls# 26 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 27 m= 4 |P|=3 touched=3 blocks=1 sizes=3 D1=box 1x1x3 D2=PASS s=[3:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls# 28 m= 5 |P|=3 touched=3 blocks=1 sizes=3 D1=no D2=FAIL s=[3:[NONE]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls# 29 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 30 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 31 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,-++,-+-]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 32 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 33 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 34 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 35 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 36 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 37 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[-++,-+-,--+,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 38 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 39 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 40 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,-++,-+-]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 41 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 42 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+-+,+--,--+,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 43 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 44 m= 5 |P|=3 touched=3 blocks=1 sizes=3 D1=no D2=PASS s=[3:[+++,-++]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls# 45 m= 6 |P|=4 touched=4 blocks=1 sizes=4 D1=box 1x2x2 D2=PASS s=[4:[+++,-++]] same-s=n/a(1 block>=2) D3 J(P)=6 prodJ(B)=6 m=6
+  L=12 cls# 46 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 47 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 48 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 49 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 50 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 51 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 52 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 53 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 54 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 55 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 56 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 57 m= 5 |P|=3 touched=3 blocks=1 sizes=3 D1=no D2=PASS s=[3:[-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls# 58 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,+-+,+--]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 59 m= 6 |P|=4 touched=4 blocks=1 sizes=4 D1=box 1x2x2 D2=PASS s=[4:[-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=6 prodJ(B)=6 m=6
+  L=12 cls# 60 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 61 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 62 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 63 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 64 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,-++,-+-]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 65 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 66 m= 5 |P|=3 touched=3 blocks=1 sizes=3 D1=no D2=PASS s=[3:[+++,-++]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls# 67 m= 6 |P|=4 touched=4 blocks=1 sizes=4 D1=box 1x2x2 D2=PASS s=[4:[+++,-++]] same-s=n/a(1 block>=2) D3 J(P)=6 prodJ(B)=6 m=6
+  L=12 cls# 68 m= 4 |P|=3 touched=3 blocks=1 sizes=3 D1=box 1x1x3 D2=PASS s=[3:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls# 69 m= 7 |P|=4 touched=4 blocks=1 sizes=4 D1=no D2=PASS s=[4:[+++,-++]] same-s=n/a(1 block>=2) D3 J(P)=7 prodJ(B)=7 m=7
+  L=12 cls# 70 m= 9 |P|=5 touched=5 blocks=1 sizes=5 D1=no D2=PASS s=[5:[+++,-++]] same-s=n/a(1 block>=2) D3 J(P)=9 prodJ(B)=9 m=9
+  L=12 cls# 71 m=10 |P|=6 touched=6 blocks=1 sizes=6 D1=box 1x2x3 D2=PASS s=[6:[+++,-++]] same-s=n/a(1 block>=2) D3 J(P)=10 prodJ(B)=10 m=10
+  L=12 cls# 72 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 73 m= 4 |P|=3 touched=3 blocks=1 sizes=3 D1=box 1x1x3 D2=PASS s=[3:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls# 74 m= 4 |P|=3 touched=3 blocks=1 sizes=3 D1=box 1x1x3 D2=PASS s=[3:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls# 75 m= 4 |P|=3 touched=3 blocks=1 sizes=3 D1=box 1x1x3 D2=PASS s=[3:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls# 76 m= 4 |P|=3 touched=3 blocks=1 sizes=3 D1=box 1x1x3 D2=PASS s=[3:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls# 77 m= 4 |P|=3 touched=3 blocks=1 sizes=3 D1=box 1x1x3 D2=PASS s=[3:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls# 78 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 79 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 80 m= 4 |P|=3 touched=3 blocks=1 sizes=3 D1=box 1x1x3 D2=PASS s=[3:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls# 81 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 82 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 83 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 84 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 85 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 86 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 87 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 88 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 89 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 90 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 91 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,-++,-+-]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 92 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 93 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 94 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 95 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 96 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 97 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[-++,-+-,--+,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls# 98 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls# 99 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#100 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#101 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#102 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#103 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#104 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#105 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#106 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#107 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#108 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#109 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#110 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#111 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#112 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,+-+,+--]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#113 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#114 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#115 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#116 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#117 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#118 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#119 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,+-+,+--]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#120 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[-++,-+-,--+,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#121 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#122 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#123 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#124 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#125 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#126 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#127 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#128 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#129 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#130 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#131 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#132 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#133 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[-++,-+-,--+,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#134 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#135 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#136 m= 5 |P|=3 touched=3 blocks=1 sizes=3 D1=no D2=PASS s=[3:[+++,-++]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls#137 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#138 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#139 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#140 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,+-+,+--]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#141 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#142 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#143 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#144 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#145 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#146 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#147 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#148 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#149 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#150 m= 5 |P|=3 touched=3 blocks=1 sizes=3 D1=no D2=PASS s=[3:[-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls#151 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,+-+,+--]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#152 m= 6 |P|=4 touched=4 blocks=1 sizes=4 D1=box 1x2x2 D2=PASS s=[4:[-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=6 prodJ(B)=6 m=6
+  L=12 cls#153 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#154 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#155 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#156 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#157 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#158 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#159 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#160 m= 5 |P|=3 touched=3 blocks=1 sizes=3 D1=no D2=FAIL s=[3:[NONE]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls#161 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#162 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#163 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#164 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#165 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#166 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#167 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#168 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#169 m= 4 |P|=3 touched=3 blocks=1 sizes=3 D1=box 1x1x3 D2=PASS s=[3:[-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#170 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#171 m= 4 |P|=3 touched=3 blocks=1 sizes=3 D1=box 1x1x3 D2=PASS s=[3:[-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#172 m= 5 |P|=4 touched=4 blocks=1 sizes=4 D1=box 1x1x4 D2=FAIL s=[4:[NONE]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls#173 m= 4 |P|=3 touched=3 blocks=1 sizes=3 D1=box 1x1x3 D2=PASS s=[3:[+++,+-+]] same-s=n/a(1 block>=2) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#174 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#175 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#176 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#177 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#178 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#179 m= 2 |P|=1 touched=4 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#180 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#181 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#182 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#183 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#184 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,-++,-+-]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#185 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,-++,-+-]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#186 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#187 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#188 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+-+,+--,--+,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#189 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#190 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#191 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#192 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#193 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#194 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#195 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+-+,+--,--+,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#196 m= 5 |P|=3 touched=3 blocks=1 sizes=3 D1=no D2=PASS s=[3:[+++,-++]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls#197 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#198 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,-++,-+-]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#199 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,-++,-+-]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#200 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#201 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,-++,-+-]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#202 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,-++,-+-]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#203 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#204 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,-++,-+-]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#205 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#206 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,-++,-+-]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#207 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#208 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#209 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#210 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,-++,-+-]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#211 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+-+,+--,--+,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#212 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,-++,-+-]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#213 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#214 m= 5 |P|=3 touched=3 blocks=1 sizes=3 D1=no D2=PASS s=[3:[+-+,+--]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls#215 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#216 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[-++,-+-,--+,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#217 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,-++,-+-]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#218 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[-++,-+-,--+,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#219 m= 6 |P|=4 touched=4 blocks=1 sizes=4 D1=box 1x2x2 D2=PASS s=[4:[-++,-+-]] same-s=n/a(1 block>=2) D3 J(P)=6 prodJ(B)=6 m=6
+  L=12 cls#220 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#221 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,-++,-+-]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#222 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[-++,-+-,--+,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#223 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#224 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#225 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#226 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#227 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#228 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#229 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,+-+,+--]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#230 m= 5 |P|=3 touched=3 blocks=1 sizes=3 D1=no D2=PASS s=[3:[++-,+--]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls#231 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#232 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#233 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#234 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#235 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#236 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#237 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#238 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,+-+,+--]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#239 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#240 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#241 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#242 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#243 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#244 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[-++,-+-,--+,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#245 m= 5 |P|=3 touched=3 blocks=1 sizes=3 D1=no D2=PASS s=[3:[-++,-+-]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls#246 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[-++,-+-,--+,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#247 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[-++,-+-,--+,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#248 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,+-+,+--]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#249 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#250 m= 5 |P|=3 touched=3 blocks=1 sizes=3 D1=no D2=PASS s=[3:[+++,-++]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls#251 m= 6 |P|=4 touched=4 blocks=1 sizes=4 D1=box 1x2x2 D2=PASS s=[4:[+++,-++]] same-s=n/a(1 block>=2) D3 J(P)=6 prodJ(B)=6 m=6
+  L=12 cls#252 m= 5 |P|=3 touched=3 blocks=1 sizes=3 D1=no D2=PASS s=[3:[+++,-++]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls#253 m= 8 |P|=4 touched=4 blocks=1 sizes=4 D1=no D2=PASS s=[4:[+--]] same-s=n/a(1 block>=2) D3 J(P)=8 prodJ(B)=8 m=8
+  L=12 cls#254 m= 6 |P|=4 touched=4 blocks=1 sizes=4 D1=box 1x2x2 D2=PASS s=[4:[+++,-++]] same-s=n/a(1 block>=2) D3 J(P)=6 prodJ(B)=6 m=6
+  L=12 cls#255 m= 5 |P|=3 touched=3 blocks=1 sizes=3 D1=no D2=PASS s=[3:[+++,-++]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls#256 m=11 |P|=5 touched=5 blocks=1 sizes=5 D1=no D2=PASS s=[5:[-++]] same-s=n/a(1 block>=2) D3 J(P)=11 prodJ(B)=11 m=11
+  L=12 cls#257 m= 8 |P|=4 touched=4 blocks=1 sizes=4 D1=no D2=PASS s=[4:[+--]] same-s=n/a(1 block>=2) D3 J(P)=8 prodJ(B)=8 m=8
+  L=12 cls#258 m=14 |P|=6 touched=6 blocks=1 sizes=6 D1=no D2=PASS s=[6:[+--]] same-s=n/a(1 block>=2) D3 J(P)=14 prodJ(B)=14 m=14
+  L=12 cls#259 m=20 |P|=8 touched=8 blocks=1 sizes=8 D1=box 2x2x2 D2=PASS s=[8:[-++]] same-s=n/a(1 block>=2) D3 J(P)=20 prodJ(B)=20 m=20
+  L=12 cls#260 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#261 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#262 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#263 m= 4 |P|=3 touched=3 blocks=1 sizes=3 D1=box 1x1x3 D2=PASS s=[3:[+++,-++]] same-s=n/a(1 block>=2) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#264 m= 5 |P|=3 touched=3 blocks=1 sizes=3 D1=no D2=PASS s=[3:[+--,---]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls#265 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#266 m= 4 |P|=3 touched=3 blocks=1 sizes=3 D1=box 1x1x3 D2=PASS s=[3:[+++,-++]] same-s=n/a(1 block>=2) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#267 m= 5 |P|=4 touched=4 blocks=1 sizes=4 D1=box 1x1x4 D2=FAIL s=[4:[NONE]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls#268 m= 5 |P|=3 touched=3 blocks=1 sizes=3 D1=no D2=PASS s=[3:[+--,---]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls#269 m= 6 |P|=4 touched=4 blocks=1 sizes=4 D1=box 1x2x2 D2=PASS s=[4:[+--,---]] same-s=n/a(1 block>=2) D3 J(P)=6 prodJ(B)=6 m=6
+  L=12 cls#270 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#271 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#272 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#273 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#274 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#275 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#276 m= 6 |P|=3 touched=3 blocks=2 sizes=2+1 D1=no D2=PASS s=[2:[+++,+-+,-++,--+] | 1:[*]] same-s=n/a(1 block>=2) D3 J(P)=6 prodJ(B)=6 m=6
+  L=12 cls#277 m= 5 |P|=3 touched=3 blocks=1 sizes=3 D1=no D2=PASS s=[3:[++-,+--]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls#278 m= 8 |P|=4 touched=4 blocks=1 sizes=4 D1=no D2=PASS s=[4:[-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=8 prodJ(B)=8 m=8
+  L=12 cls#279 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#280 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#281 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#282 m= 6 |P|=3 touched=3 blocks=2 sizes=2+1 D1=no D2=PASS s=[2:[+++,+-+,-++,--+] | 1:[*]] same-s=n/a(1 block>=2) D3 J(P)=6 prodJ(B)=6 m=6
+  L=12 cls#283 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#284 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#285 m= 6 |P|=3 touched=3 blocks=2 sizes=2+1 D1=no D2=PASS s=[2:[+++,+-+,-++,--+] | 1:[*]] same-s=n/a(1 block>=2) D3 J(P)=6 prodJ(B)=6 m=6
+  L=12 cls#286 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#287 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#288 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#289 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#290 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#291 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#292 m= 6 |P|=3 touched=3 blocks=2 sizes=2+1 D1=no D2=PASS s=[2:[+++,+-+,-++,--+] | 1:[*]] same-s=n/a(1 block>=2) D3 J(P)=6 prodJ(B)=6 m=6
+  L=12 cls#293 m= 9 |P|=4 touched=4 blocks=2 sizes=2+2 D1=no D2=PASS s=[2:[+++,+-+,-++,--+] | 2:[+++,+-+,-++,--+]] same-s=yes +++,+-+,-++,--+ D3 J(P)=9 prodJ(B)=9 m=9
+  L=12 cls#294 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#295 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#296 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#297 m= 6 |P|=3 touched=3 blocks=2 sizes=2+1 D1=no D2=PASS s=[2:[++-,+--,-+-,---] | 1:[*]] same-s=n/a(1 block>=2) D3 J(P)=6 prodJ(B)=6 m=6
+  L=12 cls#298 m= 9 |P|=4 touched=4 blocks=2 sizes=2+2 D1=no D2=PASS s=[2:[++-,+--,-+-,---] | 2:[+++,+-+,-++,--+]] same-s=NO D3 J(P)=9 prodJ(B)=9 m=9
+  L=12 cls#299 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#300 m= 6 |P|=3 touched=3 blocks=2 sizes=2+1 D1=no D2=PASS s=[2:[+++,+-+,-++,--+] | 1:[*]] same-s=n/a(1 block>=2) D3 J(P)=6 prodJ(B)=6 m=6
+  L=12 cls#301 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#302 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#303 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#304 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#305 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#306 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#307 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#308 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#309 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#310 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#311 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,++-,+-+,+--]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#312 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#313 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#314 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#315 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#316 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#317 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#318 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#319 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#320 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#321 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#322 m= 5 |P|=3 touched=3 blocks=1 sizes=3 D1=no D2=PASS s=[3:[+++,+-+]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls#323 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#324 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#325 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#326 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[++-,+--,-+-,---]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#327 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#328 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#329 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#330 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#331 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#332 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#333 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#334 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#335 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#336 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#337 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#338 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#339 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#340 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#341 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#342 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#343 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#344 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#345 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#346 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#347 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#348 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#349 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#350 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#351 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#352 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#353 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#354 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#355 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#356 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#357 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#358 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#359 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#360 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#361 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#362 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#363 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#364 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#365 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#366 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#367 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#368 m= 3 |P|=2 touched=2 blocks=1 sizes=2 D1=box 1x1x2 D2=PASS s=[2:[+++,+-+,-++,--+]] same-s=n/a(1 block>=2) D3 J(P)=3 prodJ(B)=3 m=3
+  L=12 cls#369 m= 5 |P|=3 touched=3 blocks=1 sizes=3 D1=no D2=PASS s=[3:[+--,---]] same-s=n/a(1 block>=2) D3 J(P)=5 prodJ(B)=5 m=5
+  L=12 cls#370 m= 7 |P|=4 touched=4 blocks=1 sizes=4 D1=no D2=FAIL s=[4:[NONE]] same-s=n/a(1 block>=2) D3 J(P)=7 prodJ(B)=7 m=7
+  L=12 cls#371 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#372 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#373 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#374 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#375 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#376 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#377 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#378 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#379 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#380 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#381 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#382 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#383 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#384 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#385 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#386 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#387 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#388 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  L=12 cls#389 m= 9 |P|=4 touched=4 blocks=1 sizes=4 D1=no D2=PASS s=[4:[+--]] same-s=n/a(1 block>=2) D3 J(P)=9 prodJ(B)=9 m=9
+  L=12 cls#390 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#391 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#392 m= 2 |P|=1 touched=1 blocks=1 sizes=1 D1=box 1x1x1 D2=PASS s=[1:[*]] same-s=n/a(all singletons) D3 J(P)=2 prodJ(B)=2 m=2
+  L=12 cls#393 m= 4 |P|=2 touched=2 blocks=2 sizes=1+1 D1=no D2=PASS s=[1:[*] | 1:[*]] same-s=n/a(all singletons) D3 J(P)=4 prodJ(B)=4 m=4
+  total wall time 1.3s

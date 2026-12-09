@@ -1,0 +1,13 @@
+========================================================================
+does_moving_force_nilpotency.py
+========================================================================
+  [PASS] controls: T_x nilpotent, T0 not nilpotent
+  words 1..4: 2800, zero words 852, nonzero 1948
+                      nilpotent   not-nilpotent
+  displacement 0    :         0         142
+  displacement != 0 :       228        1578
+  witnesses (moving, not nilpotent): [('xy', (1, 1, 0)), ('xY', (1, -1, 0)), ('xz', (1, 0, 1)), ('xZ', (1, 0, -1)), ('x0', (1, 0, 0))]
+  [PASS] liveness: both displacement classes are populated by nonzero words
+  DISCRIMINATING cell (moving AND not nilpotent) = 1578  -> criteria independent
+
+  2/2 PASS  (the discriminating cell is reported, not gated)

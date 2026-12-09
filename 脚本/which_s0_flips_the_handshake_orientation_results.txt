@@ -1,0 +1,11 @@
+W1 T: 14 faces · rank ker d2 over Q = 1 · (torus needs 1)
+   m (x->1/x): sign on [T] = 1
+   phi (x->x^2): sign on [T] = 1
+   s (x->beta x): sign on [T] = 1
+   a (x->x+1): sign on [T] = None
+W2 |<m, phi, s>| = 42 · orientation signs over the group: {1: 42}
+same partner G: False · lines shared by G and G': 1
+   补出处 MATCH
+orientation on F from the two moduli: ratio set {1, -1}  (mixed -> different octonion tables on F)
+   补出处 MATCH
+   (F ∪ G' rank ker d2 over Q = 1)

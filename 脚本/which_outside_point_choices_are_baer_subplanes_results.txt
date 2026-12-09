@@ -1,0 +1,3 @@
+﻿choices forming a Baer subplane: 16
+octonionic orientations: 16
+set equality: True

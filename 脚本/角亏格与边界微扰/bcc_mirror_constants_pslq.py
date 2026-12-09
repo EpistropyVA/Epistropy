@@ -40,8 +40,8 @@ cross-checked by (a) two independent extrapolation windows agreeing to
 the claimed digit count, and (b) the extrapolated value's residual
 against the largest raw ladder point.
 
-SCOPE DISCLOSURE (synchronous-run constraint): the whole pipeline must
-complete inside a single 600 s foreground call, so the raw ladder is
+SCOPE DISCLOSURE (single-run time limit): the whole pipeline must
+complete inside a single 600 s run, so the raw ladder is
 capped at N_k = 32 (k -> -k conjugation symmetry halves the kx-slice
 count; see compute_kx_chunk docstring). The ACHIEVED certified precision
 is measured at runtime from (i) the last raw successive difference and
@@ -350,8 +350,8 @@ def main():
     mp.mp.dps = WORK_DPS
 
     t_start = time.time()
-    # Synchronous-run constraint: the whole script (ladder + PSLQ) must fit
-    # inside one 600 s foreground call. Ladder budget below; the largest
+    # Single-run time limit: the whole script (ladder + PSLQ) must fit
+    # inside one 600 s run. Ladder budget below; the largest
     # planned grid N_k=32 costs ~190 s with the k->-k slice halving.
     TIME_BUDGET_LADDER = 330.0  # seconds: start a new grid only below this
 

@@ -1,0 +1,118 @@
+============================================================================
+orientation_repair_consequence_table.py
+============================================================================
+
+[O1] alternator antisymmetry over all 128 orientations
+     alternative (octonion) orientations : 16
+     non-alternative                     : 112
+     document's orientation (flips=0) violations : 192
+
+[PC] positive control -- Cayley-Dickson table
+     violations : 0   perm-aut order : 21   orbits : [(1, 2, 3, 4, 5, 6, 7)]
+     CD is literally one of the 128 orientations : YES flips=(0, 0, 0, 0, 1, 0, 1)
+     control PASS : True
+
+[P1] every octonion orientation has perm-aut order 21 and is
+     transitive on the 7 units?
+     perm-aut orders among the 16 octonion orientations : [21]
+       order 21   orbit sizes (7,)             count 16
+     P1 : PASS
+
+[P2] does a unique 1+3 line occur among octonion orientations?
+     octonion orientations with a unique 1+3 line     : 0 / 16
+     non-octonion orientations with a unique 1+3 line : 112 / 112
+     P2 : FAIL
+     discriminating power of 'unique 1+3' for octonion-ness:
+       P(octonion | unique 1+3) = 0/112 = 0.000  (prior 16/128 = 0.125)
+
+[O3] the document's own table -- section 12 chi table, reproduced
+     flips = 0 (document, NOT octonion)
+       L_inf        affine pts       chi            type
+       (1, 2, 3)    (4, 5, 6, 7)     (0, 1, 2, 3)   all-different
+       (1, 4, 5)    (2, 3, 6, 7)     (2, 3, 0, 1)   all-different
+       (2, 4, 6)    (1, 3, 5, 7)     (3, 1, 1, 1)   1+3 <<<
+       (2, 5, 7)    (1, 3, 4, 6)     (1, 1, 2, 2)   2+2
+       (1, 6, 7)    (2, 3, 4, 5)     (0, 1, 2, 3)   all-different
+       (3, 4, 7)    (1, 2, 5, 6)     (1, 2, 1, 2)   2+2
+       (3, 5, 6)    (1, 2, 4, 7)     (1, 2, 2, 1)   2+2
+     perm-aut order 3 orbits [(1,), (2, 4, 6), (3, 5, 7)]
+     unique 1+3 line : (2, 4, 6)
+
+[O4] consequence table for the four minimal repairs
+
+  --- reverse (2,4,6)   (flips=(0, 0, 1, 0, 0, 0, 0))
+      alternator violations : 0  (octonion)
+      perm-aut order 21  orbits [(1, 2, 3, 4, 5, 6, 7)]
+     chi table
+       L_inf        affine pts       chi            type
+       (1, 2, 3)    (4, 5, 6, 7)     (1, 1, 1, 3)   1+3 <<<
+       (1, 4, 5)    (2, 3, 6, 7)     (1, 3, 1, 1)   1+3 <<<
+       (2, 4, 6)    (1, 3, 5, 7)     (3, 1, 1, 1)   1+3 <<<
+       (2, 5, 7)    (1, 3, 4, 6)     (1, 1, 3, 1)   1+3 <<<
+       (1, 6, 7)    (2, 3, 4, 5)     (1, 1, 1, 3)   1+3 <<<
+       (3, 4, 7)    (1, 2, 5, 6)     (1, 1, 1, 3)   1+3 <<<
+       (3, 5, 6)    (1, 2, 4, 7)     (1, 3, 1, 1)   1+3 <<<
+      unique 1+3 line : None
+      chi table identical to the document's : False
+
+  --- reverse (1,2,3)+(2,5,7)   (flips=(1, 0, 0, 1, 0, 0, 0))
+      alternator violations : 0  (octonion)
+      perm-aut order 21  orbits [(1, 2, 3, 4, 5, 6, 7)]
+     chi table
+       L_inf        affine pts       chi            type
+       (1, 2, 3)    (4, 5, 6, 7)     (0, 2, 2, 2)   1+3 <<<
+       (1, 4, 5)    (2, 3, 6, 7)     (2, 2, 0, 2)   1+3 <<<
+       (2, 4, 6)    (1, 3, 5, 7)     (2, 2, 2, 0)   1+3 <<<
+       (2, 5, 7)    (1, 3, 4, 6)     (0, 2, 2, 2)   1+3 <<<
+       (1, 6, 7)    (2, 3, 4, 5)     (2, 0, 2, 2)   1+3 <<<
+       (3, 4, 7)    (1, 2, 5, 6)     (2, 2, 0, 2)   1+3 <<<
+       (3, 5, 6)    (1, 2, 4, 7)     (2, 0, 2, 2)   1+3 <<<
+      unique 1+3 line : None
+      chi table identical to the document's : False
+
+  --- reverse (1,4,5)+(3,4,7)   (flips=(0, 1, 0, 0, 0, 1, 0))
+      alternator violations : 0  (octonion)
+      perm-aut order 21  orbits [(1, 2, 3, 4, 5, 6, 7)]
+     chi table
+       L_inf        affine pts       chi            type
+       (1, 2, 3)    (4, 5, 6, 7)     (2, 0, 2, 2)   1+3 <<<
+       (1, 4, 5)    (2, 3, 6, 7)     (2, 2, 0, 2)   1+3 <<<
+       (2, 4, 6)    (1, 3, 5, 7)     (2, 0, 2, 2)   1+3 <<<
+       (2, 5, 7)    (1, 3, 4, 6)     (2, 2, 0, 2)   1+3 <<<
+       (1, 6, 7)    (2, 3, 4, 5)     (0, 2, 2, 2)   1+3 <<<
+       (3, 4, 7)    (1, 2, 5, 6)     (0, 2, 2, 2)   1+3 <<<
+       (3, 5, 6)    (1, 2, 4, 7)     (2, 2, 2, 0)   1+3 <<<
+      unique 1+3 line : None
+      chi table identical to the document's : False
+
+  --- reverse (1,6,7)+(3,5,6)   (flips=(0, 0, 0, 0, 1, 0, 1))
+      alternator violations : 0  (octonion)
+      perm-aut order 21  orbits [(1, 2, 3, 4, 5, 6, 7)]
+     chi table
+       L_inf        affine pts       chi            type
+       (1, 2, 3)    (4, 5, 6, 7)     (0, 2, 2, 2)   1+3 <<<
+       (1, 4, 5)    (2, 3, 6, 7)     (2, 2, 2, 0)   1+3 <<<
+       (2, 4, 6)    (1, 3, 5, 7)     (2, 2, 0, 2)   1+3 <<<
+       (2, 5, 7)    (1, 3, 4, 6)     (2, 0, 2, 2)   1+3 <<<
+       (1, 6, 7)    (2, 3, 4, 5)     (0, 2, 2, 2)   1+3 <<<
+       (3, 4, 7)    (1, 2, 5, 6)     (2, 2, 2, 0)   1+3 <<<
+       (3, 5, 6)    (1, 2, 4, 7)     (0, 2, 2, 2)   1+3 <<<
+      unique 1+3 line : None
+      chi table identical to the document's : False
+
+[P3] reversing (2,4,6) changes the chi table?
+     changed : True
+     P3 : PASS
+
+[O5] section-13 sign-dependent items, per repair
+     triplet overflow e3e5, e5e7, e3e7 and the su(2) bracket sign
+     on (2,4,6).  Index-level content is orientation-free; only
+     these signs move.
+     table                      e3e5       e5e7       e3e7       e2e4        
+     document (flips=0)         +e6        +e2        -e4        +e6         
+     reverse (2,4,6)            +e6        +e2        -e4        -e6         
+     reverse (1,2,3)+(2,5,7)    +e6        -e2        -e4        +e6         
+     reverse (1,4,5)+(3,4,7)    +e6        +e2        +e4        +e6         
+     reverse (1,6,7)+(3,5,6)    -e6        +e2        -e4        +e6         
+
+============================================================================

@@ -1,0 +1,62 @@
+============================================================================
+w2_trichotomy_and_circle_claim.py
+============================================================================
+
+[W1] W2 trichotomy versus the SC trichotomy
+     line         SC labels        W2 type    SC type
+     (1, 2, 3)    {x+, y+, z-    } Base       2 pos + 1 neg
+     (1, 4, 5)    {x+, z+, y-    } Base       2 pos + 1 neg
+     (2, 4, 6)    {y+, z+, x-    } Base       2 pos + 1 neg
+     (2, 5, 7)    {y+, y-, v0    } Trans      hub (SC axis)
+     (1, 6, 7)    {x+, x-, v0    } Trans      hub (SC axis)
+     (3, 4, 7)    {z-, z+, v0    } Trans      hub (SC axis)
+     (3, 5, 6)    {z-, y-, x-    } Mid        all negative
+     (W2 type, SC type) pairings observed :
+       ('Base', '2 pos + 1 neg')      count 3
+       ('Mid', 'all negative')        count 1
+       ('Trans', 'hub (SC axis)')     count 3
+     W1 (the two trichotomies coincide line for line) : PASS
+
+[W2c] the section-3.3 uniqueness claim
+     lines NOT containing e_7 : 4
+       (1, 2, 3)    {x+, y+, z-}
+       (1, 4, 5)    {x+, z+, y-}
+       (2, 4, 6)    {y+, z+, x-}
+       (3, 5, 6)    {z-, y-, x-}
+     claim as written ('the unique line not containing e_7')
+     is therefore : FALSE
+     lines disjoint from star vertices {e1,e2,e4,e7} : 1
+       (3, 5, 6)    {z-, y-, x-}
+     -> the true unique property of the circle is disjointness
+        from the star vertex set, not absence of e_7 alone.
+     does the CONCLUSION survive?  the stated reason was
+     'not containing e_7 => cannot reach C_3 via star(e_7)'.
+       (1, 2, 3)    meets star vertices at [1, 2]       -> can reach C_3 : True
+       (1, 4, 5)    meets star vertices at [1, 4]       -> can reach C_3 : True
+       (2, 4, 6)    meets star vertices at [2, 4]       -> can reach C_3 : True
+       (3, 5, 6)    meets star vertices at []           -> can reach C_3 : False
+     W2c : PASS
+
+[W3] intersection with the circle, per L_inf candidate
+     candidate    cap circle     size       Hopf mechanism
+     (1, 2, 3)    (3,)           1          single crossing point e3
+     (1, 4, 5)    (5,)           1          single crossing point e5
+     (2, 4, 6)    (6,)           1          single crossing point e6
+     (3, 5, 6)    (3, 5, 6)      3          no single point (L_inf IS the circle)
+     W3 : PASS
+     reading: the three Base candidates each give exactly one
+     double-constraint point (e3 / e5 / e6), which is where
+     W2 section 4.6 generates the Hopf link.  The Mid
+     candidate coincides with the circle, so S^1 closure and
+     H closure would conflict along the whole line instead of
+     at one point, and no single crossing exists.
+
+[W4] which circle point is the bridge, per Base candidate
+     L_inf = (1, 2, 3)    -> bridge point e3 = z-
+     L_inf = (1, 4, 5)    -> bridge point e5 = y-
+     L_inf = (2, 4, 6)    -> bridge point e6 = x-
+     the three are exchanged by S_3 permuting the basis
+     {e1,e2,e4} = {x+,y+,z+}, so they are equivalent unless
+     something outside W2 distinguishes the three axes.
+
+============================================================================

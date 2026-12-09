@@ -1,0 +1,256 @@
+how_the_W2_168_split_by_parity_and_rank — 结果
+==============================================================================
+辖域：纯组合、精确整数，不涉几何。只算只报，解读交给主线程。
+
+--- 预注册 ---
+Q1 (单例复现闸 {1,2,4,7}/{3,5,6}, 按 rank_lin 判): PASS
+Q2 (并非全部168个都是奇偶二分, 0<n<168): PASS (n_parity_split=1/168)
+证伪臂 (随机置换标号后奇偶二分计数应变化): PASS (原=1, 置换后=0, RELABEL={1: 4, 2: 6, 3: 1, 4: 5, 5: 7, 6: 2, 7: 3})
+R1 (168 内「恰单向」==168/168, 复现上一轮): PASS (合计 168/168)
+R2 (主线程预测，不设 PASS/FAIL): min<=2 的尺寸组 966 内「恰单向」比例应接近 168 组的比例（由尺寸逼出）；(3,4) 组有无分辨力，不预测方向——见下方基准率表
+
+--- rank 定义更正（第二轮）---
+第一轮 rank_f2_3 的高斯消元没有为每个基向量固定 pivot 位，遇到线性相关的向量组不保证消到 0，会把秩误判偏高（甚至能报出 >3，在 F2^3 里这本身就是不可能值，例如 {1,2,4,6} 曾被误判秩为 4）。已改为标准 pivot 消元（rank_f2_3，即下表 rank_lin，0..3，与顺序无关）。
+第二轮另加 rank_aff：仿射张成维数（affine hull 维数），取任一参照点 v0 属于该集合，rank_aff := rank_lin({v xor v0})，与参照点选取、元素顺序无关，值域 -1(空集)/0(单点)/1/2/3。⚠ 这不是字面保留第一轮那个 buggy 数值——那个数值本身就不是任何参照点/顺序不变的量（同一集合换个枚举顺序会给出不同结果，且能超出3 维环境的合法秩上界），无法作为一个可信字段原样保留；rank_aff 是能对应上「仿射」这个名字的、唯一有明确定义的量。
+
+--- 复现闸 ---
+7 顶点不相交非空无序对总数 = 966 (期望 966)
+重算 sig168 数目 = 168 (期望 168) : PASS
+重算全量 966 键数目 = 966 (期望 966) : PASS
+|Aut(K1)| = 42
+轨道个数 = 6 大小 = [42, 42, 42, 21, 14, 7] (期望 6 条 {42,42,42,21,14,7}) : PASS
+重算 Fano 线数 = 7 (期望 7) : PASS
+总闸: PASS，继续正文
+
+--- 基准率：168 内 vs 966 内（同 (min,max) 尺寸组并排）---
+列: 尺寸组(min,max) | n(168) | n(966) | 恰单向168/n168 | 恰单向966/n966 | 较大覆盖较小: 168 / 966（尺寸相等组无此列，改列 A->B/B->A 各自比例）
+  (1, 1): n168=0 n966=21 恰单向168=n/a(0) 恰单向966=0/21 | 尺寸相等,单列: 966 A->B=0/21 B->A=0/21 ; 168 A->B=0/0 B->A=0/0
+  (1, 2): n168=0 n966=105 恰单向168=n/a(0) 恰单向966=21/105 | 较大覆盖较小168=n/a(0) 较大覆盖较小966=21/105
+  (1, 3): n168=0 n966=140 恰单向168=n/a(0) 恰单向966=84/140 | 较大覆盖较小168=n/a(0) 较大覆盖较小966=84/140
+  (1, 4): n168=42 n966=105 恰单向168=42/42 恰单向966=105/105 | 较大覆盖较小168=42/42 较大覆盖较小966=105/105
+  (1, 5): n168=42 n966=42 恰单向168=42/42 恰单向966=42/42 | 较大覆盖较小168=42/42 较大覆盖较小966=42/42
+  (1, 6): n168=7 n966=7 恰单向168=7/7 恰单向966=7/7 | 较大覆盖较小168=7/7 较大覆盖较小966=7/7
+  (2, 2): n168=0 n966=105 恰单向168=n/a(0) 恰单向966=0/105 | 尺寸相等,单列: 966 A->B=0/105 B->A=0/105 ; 168 A->B=0/0 B->A=0/0
+  (2, 3): n168=0 n966=210 恰单向168=n/a(0) 恰单向966=84/210 | 较大覆盖较小168=n/a(0) 较大覆盖较小966=84/210
+  (2, 4): n168=42 n966=105 恰单向168=42/42 恰单向966=105/105 | 较大覆盖较小168=42/42 较大覆盖较小966=105/105
+  (2, 5): n168=21 n966=21 恰单向168=21/21 恰单向966=21/21 | 较大覆盖较小168=21/21 较大覆盖较小966=21/21
+  (3, 3): n168=0 n966=70 恰单向168=n/a(0) 恰单向966=28/70 | 尺寸相等,单列: 966 A->B=14/70 B->A=14/70 ; 168 A->B=0/0 B->A=0/0
+  (3, 4): n168=14 n966=35 恰单向168=14/14 恰单向966=35/35 | 较大覆盖较小168=14/14 较大覆盖较小966=35/35
+
+--- 按 Aut(K1) 轨道分组：每条轨道取一个代表逐项打印 ---
+轨道1 (大小=42, 稳定子阶=1):
+  代表 A=[1, 2] B=[3, 5, 6, 7] |A|=2 |B|=4 union7=F | wA(odd/even)=2/0 wB(odd/even)=1/3 | xsA=(1, 1, 0) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+轨道2 (大小=42, 稳定子阶=1):
+  代表 A=[1] B=[2, 3, 4, 5] |A|=1 |B|=4 union7=F | wA(odd/even)=1/0 wB(odd/even)=2/2 | xsA=(1, 0, 0) xsB=(0, 0, 0) apA=F apB=T apA+0=F apB+0=F | rank_lin(A,B,AB)=1,3,3 rank_aff(A,B)=0,2 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+轨道3 (大小=42, 稳定子阶=1):
+  代表 A=[1] B=[2, 3, 4, 5, 6] |A|=1 |B|=5 union7=F | wA(odd/even)=1/0 wB(odd/even)=2/3 | xsA=(1, 0, 0) xsB=(0, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=1,3,3 rank_aff(A,B)=0,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+轨道4 (大小=21, 稳定子阶=2):
+  代表 A=[1, 2] B=[3, 4, 5, 6, 7] |A|=2 |B|=5 union7=T | wA(odd/even)=2/0 wB(odd/even)=2/3 | xsA=(1, 1, 0) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+轨道5 (大小=14, 稳定子阶=3):
+  代表 A=[1, 2, 3] B=[4, 5, 6, 7] |A|=3 |B|=4 union7=T | wA(odd/even)=2/1 wB(odd/even)=2/2 | xsA=(0, 0, 0) xsB=(0, 0, 0) apA=F apB=T apA+0=T apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=2,2 | A->B=F B->A=T | flineA=T flineB=F cflineA=T cflineB=F | parity_split=F
+轨道6 (大小=7, 稳定子阶=6):
+  代表 A=[1] B=[2, 3, 4, 5, 6, 7] |A|=1 |B|=6 union7=T | wA(odd/even)=1/0 wB(odd/even)=3/3 | xsA=(1, 0, 0) xsB=(1, 0, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=1,3,3 rank_aff(A,B)=0,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+
+--- 分布表：全量 168 ---
+|A|,|B| (min,max) 分布: {(1, 4): 42, (1, 5): 42, (1, 6): 7, (2, 4): 42, (2, 5): 21, (3, 4): 14}
+A⊔B==全部7点 的成员数: 42/168
+apA (A为仿射平面) 计数: 34/168 ; apB: 15/168
+apA∪{0} 为仿射平面 计数: 3/168 ; apB∪{0}: 4/168
+flineA (A恰为Fano线) 计数: 3/168 ; flineB: 4/168
+cflineA (A含Fano线) 计数: 94/168 ; cflineB: 32/168
+(rank_lin A,B) 无序分布: {(1, 3): 91, (2, 3): 70, (3, 3): 7}
+(rank_aff A,B) 无序分布: {(0, 2): 21, (0, 3): 70, (1, 2): 21, (1, 3): 42, (2, 2): 7, (2, 3): 7}
+(A->B, B->A) 四组合分布: { (False, True): 43, (True, False): 125 }
+奇偶二分 ({1,2,4,7}/{3,5,6} 或反序) 成员数: 1/168
+
+--- 分布表：按轨道 ---
+轨道1 (大小=42): size={(2, 4): 42} rank(A,B)={(2, 3): 42} reach(A->B,B->A)={(False, True): 14, (True, False): 28} parity_split=0
+轨道2 (大小=42): size={(1, 4): 42} rank(A,B)={(1, 3): 42} reach(A->B,B->A)={(False, True): 9, (True, False): 33} parity_split=0
+轨道3 (大小=42): size={(1, 5): 42} rank(A,B)={(1, 3): 42} reach(A->B,B->A)={(False, True): 7, (True, False): 35} parity_split=0
+轨道4 (大小=21): size={(2, 5): 21} rank(A,B)={(2, 3): 21} reach(A->B,B->A)={(False, True): 6, (True, False): 15} parity_split=0
+轨道5 (大小=14): size={(3, 4): 14} rank(A,B)={(2, 3): 7, (3, 3): 7} reach(A->B,B->A)={(False, True): 6, (True, False): 8} parity_split=1
+轨道6 (大小=7): size={(1, 6): 7} rank(A,B)={(1, 3): 7} reach(A->B,B->A)={(False, True): 1, (True, False): 6} parity_split=0
+
+--- 全部 168 个成员逐条读数 ---
+[轨道2] A=[1] B=[2, 3, 4, 5] |A|=1 |B|=4 union7=F | wA(odd/even)=1/0 wB(odd/even)=2/2 | xsA=(1, 0, 0) xsB=(0, 0, 0) apA=F apB=T apA+0=F apB+0=F | rank_lin(A,B,AB)=1,3,3 rank_aff(A,B)=0,2 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道3] A=[1] B=[2, 3, 4, 5, 6] |A|=1 |B|=5 union7=F | wA(odd/even)=1/0 wB(odd/even)=2/3 | xsA=(1, 0, 0) xsB=(0, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=1,3,3 rank_aff(A,B)=0,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道6] A=[1] B=[2, 3, 4, 5, 6, 7] |A|=1 |B|=6 union7=T | wA(odd/even)=1/0 wB(odd/even)=3/3 | xsA=(1, 0, 0) xsB=(1, 0, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=1,3,3 rank_aff(A,B)=0,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道3] A=[1] B=[2, 3, 4, 5, 7] |A|=1 |B|=5 union7=F | wA(odd/even)=1/0 wB(odd/even)=3/2 | xsA=(1, 0, 0) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=1,3,3 rank_aff(A,B)=0,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道2] A=[1] B=[2, 3, 4, 6] |A|=1 |B|=4 union7=F | wA(odd/even)=1/0 wB(odd/even)=2/2 | xsA=(1, 0, 0) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=1,3,3 rank_aff(A,B)=0,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道3] A=[1] B=[2, 3, 4, 6, 7] |A|=1 |B|=5 union7=F | wA(odd/even)=1/0 wB(odd/even)=3/2 | xsA=(1, 0, 0) xsB=(0, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=1,3,3 rank_aff(A,B)=0,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道3] A=[1] B=[2, 3, 5, 6, 7] |A|=1 |B|=5 union7=F | wA(odd/even)=1/0 wB(odd/even)=2/3 | xsA=(1, 0, 0) xsB=(1, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=1,3,3 rank_aff(A,B)=0,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道2] A=[1] B=[2, 3, 6, 7] |A|=1 |B|=4 union7=F | wA(odd/even)=1/0 wB(odd/even)=2/2 | xsA=(1, 0, 0) xsB=(0, 0, 0) apA=F apB=T apA+0=F apB+0=F | rank_lin(A,B,AB)=1,3,3 rank_aff(A,B)=0,2 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道3] A=[1] B=[2, 4, 5, 6, 7] |A|=1 |B|=5 union7=F | wA(odd/even)=1/0 wB(odd/even)=3/2 | xsA=(1, 0, 0) xsB=(0, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=1,3,3 rank_aff(A,B)=0,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道2] A=[1] B=[2, 4, 5, 7] |A|=1 |B|=4 union7=F | wA(odd/even)=1/0 wB(odd/even)=3/1 | xsA=(1, 0, 0) xsB=(0, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=1,3,3 rank_aff(A,B)=0,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道3] A=[1] B=[3, 4, 5, 6, 7] |A|=1 |B|=5 union7=F | wA(odd/even)=1/0 wB(odd/even)=2/3 | xsA=(1, 0, 0) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=1,3,3 rank_aff(A,B)=0,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道2] A=[1] B=[3, 5, 6, 7] |A|=1 |B|=4 union7=F | wA(odd/even)=1/0 wB(odd/even)=1/3 | xsA=(1, 0, 0) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=1,3,3 rank_aff(A,B)=0,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道2] A=[1] B=[4, 5, 6, 7] |A|=1 |B|=4 union7=F | wA(odd/even)=1/0 wB(odd/even)=2/2 | xsA=(1, 0, 0) xsB=(0, 0, 0) apA=F apB=T apA+0=F apB+0=F | rank_lin(A,B,AB)=1,3,3 rank_aff(A,B)=0,2 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道4] A=[1, 2] B=[3, 4, 5, 6, 7] |A|=2 |B|=5 union7=T | wA(odd/even)=2/0 wB(odd/even)=2/3 | xsA=(1, 1, 0) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道1] A=[1, 2] B=[3, 5, 6, 7] |A|=2 |B|=4 union7=F | wA(odd/even)=2/0 wB(odd/even)=1/3 | xsA=(1, 1, 0) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道1] A=[1, 2] B=[4, 5, 6, 7] |A|=2 |B|=4 union7=F | wA(odd/even)=2/0 wB(odd/even)=2/2 | xsA=(1, 1, 0) xsB=(0, 0, 0) apA=F apB=T apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,2 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道5] A=[1, 2, 3] B=[4, 5, 6, 7] |A|=3 |B|=4 union7=T | wA(odd/even)=2/1 wB(odd/even)=2/2 | xsA=(0, 0, 0) xsB=(0, 0, 0) apA=F apB=T apA+0=T apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=2,2 | A->B=F B->A=T | flineA=T flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 2, 3, 4, 5] B=[6] |A|=5 |B|=1 union7=F | wA(odd/even)=3/2 wB(odd/even)=0/1 | xsA=(1, 0, 0) xsB=(0, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道4] A=[1, 2, 3, 4, 5] B=[6, 7] |A|=5 |B|=2 union7=T | wA(odd/even)=3/2 wB(odd/even)=1/1 | xsA=(1, 0, 0) xsB=(1, 0, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 2, 3, 4, 5] B=[7] |A|=5 |B|=1 union7=F | wA(odd/even)=3/2 wB(odd/even)=1/0 | xsA=(1, 0, 0) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道6] A=[1, 2, 3, 4, 5, 6] B=[7] |A|=6 |B|=1 union7=T | wA(odd/even)=3/3 wB(odd/even)=1/0 | xsA=(1, 1, 1) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道6] A=[1, 2, 3, 4, 5, 7] B=[6] |A|=6 |B|=1 union7=T | wA(odd/even)=4/2 wB(odd/even)=0/1 | xsA=(0, 1, 1) xsB=(0, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 2, 3, 4, 6] B=[5] |A|=5 |B|=1 union7=F | wA(odd/even)=3/2 wB(odd/even)=0/1 | xsA=(0, 1, 0) xsB=(1, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道4] A=[1, 2, 3, 4, 6] B=[5, 7] |A|=5 |B|=2 union7=T | wA(odd/even)=3/2 wB(odd/even)=1/1 | xsA=(0, 1, 0) xsB=(0, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 2, 3, 4, 6] B=[7] |A|=5 |B|=1 union7=F | wA(odd/even)=3/2 wB(odd/even)=1/0 | xsA=(0, 1, 0) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道6] A=[1, 2, 3, 4, 6, 7] B=[5] |A|=6 |B|=1 union7=T | wA(odd/even)=4/2 wB(odd/even)=0/1 | xsA=(1, 0, 1) xsB=(1, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 2, 3, 4, 7] B=[5] |A|=5 |B|=1 union7=F | wA(odd/even)=4/1 wB(odd/even)=0/1 | xsA=(1, 1, 0) xsB=(1, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道4] A=[1, 2, 3, 4, 7] B=[5, 6] |A|=5 |B|=2 union7=T | wA(odd/even)=4/1 wB(odd/even)=0/2 | xsA=(1, 1, 0) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 2, 3, 4, 7] B=[6] |A|=5 |B|=1 union7=F | wA(odd/even)=4/1 wB(odd/even)=0/1 | xsA=(1, 1, 0) xsB=(0, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道2] A=[1, 2, 3, 5] B=[4] |A|=4 |B|=1 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/0 | xsA=(1, 0, 1) xsB=(0, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道1] A=[1, 2, 3, 5] B=[4, 6] |A|=4 |B|=2 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/1 | xsA=(1, 0, 1) xsB=(0, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道5] A=[1, 2, 3, 5] B=[4, 6, 7] |A|=4 |B|=3 union7=T | wA(odd/even)=2/2 wB(odd/even)=2/1 | xsA=(1, 0, 1) xsB=(1, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,3,3 rank_aff(A,B)=3,2 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道1] A=[1, 2, 3, 5] B=[4, 7] |A|=4 |B|=2 union7=F | wA(odd/even)=2/2 wB(odd/even)=2/0 | xsA=(1, 0, 1) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道2] A=[1, 2, 3, 5] B=[6] |A|=4 |B|=1 union7=F | wA(odd/even)=2/2 wB(odd/even)=0/1 | xsA=(1, 0, 1) xsB=(0, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道1] A=[1, 2, 3, 5] B=[6, 7] |A|=4 |B|=2 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/1 | xsA=(1, 0, 1) xsB=(1, 0, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道2] A=[1, 2, 3, 5] B=[7] |A|=4 |B|=1 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/0 | xsA=(1, 0, 1) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 2, 3, 5, 6] B=[4] |A|=5 |B|=1 union7=F | wA(odd/even)=2/3 wB(odd/even)=1/0 | xsA=(1, 1, 0) xsB=(0, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道4] A=[1, 2, 3, 5, 6] B=[4, 7] |A|=5 |B|=2 union7=T | wA(odd/even)=2/3 wB(odd/even)=2/0 | xsA=(1, 1, 0) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 2, 3, 5, 6] B=[7] |A|=5 |B|=1 union7=F | wA(odd/even)=2/3 wB(odd/even)=1/0 | xsA=(1, 1, 0) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道6] A=[1, 2, 3, 5, 6, 7] B=[4] |A|=6 |B|=1 union7=T | wA(odd/even)=3/3 wB(odd/even)=1/0 | xsA=(0, 0, 1) xsB=(0, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 2, 3, 5, 7] B=[4] |A|=5 |B|=1 union7=F | wA(odd/even)=3/2 wB(odd/even)=1/0 | xsA=(0, 1, 0) xsB=(0, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道4] A=[1, 2, 3, 5, 7] B=[4, 6] |A|=5 |B|=2 union7=T | wA(odd/even)=3/2 wB(odd/even)=1/1 | xsA=(0, 1, 0) xsB=(0, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 2, 3, 5, 7] B=[6] |A|=5 |B|=1 union7=F | wA(odd/even)=3/2 wB(odd/even)=0/1 | xsA=(0, 1, 0) xsB=(0, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 2, 3, 6, 7] B=[4] |A|=5 |B|=1 union7=F | wA(odd/even)=3/2 wB(odd/even)=1/0 | xsA=(1, 0, 0) xsB=(0, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道4] A=[1, 2, 3, 6, 7] B=[4, 5] |A|=5 |B|=2 union7=T | wA(odd/even)=3/2 wB(odd/even)=1/1 | xsA=(1, 0, 0) xsB=(1, 0, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 2, 3, 6, 7] B=[5] |A|=5 |B|=1 union7=F | wA(odd/even)=3/2 wB(odd/even)=0/1 | xsA=(1, 0, 0) xsB=(1, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道5] A=[1, 2, 4] B=[3, 5, 6, 7] |A|=3 |B|=4 union7=T | wA(odd/even)=3/0 wB(odd/even)=1/3 | xsA=(1, 1, 1) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,3,3 rank_aff(A,B)=2,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道3] A=[1, 2, 4, 5, 6] B=[3] |A|=5 |B|=1 union7=F | wA(odd/even)=3/2 wB(odd/even)=0/1 | xsA=(0, 0, 1) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道4] A=[1, 2, 4, 5, 6] B=[3, 7] |A|=5 |B|=2 union7=T | wA(odd/even)=3/2 wB(odd/even)=1/1 | xsA=(0, 0, 1) xsB=(0, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 2, 4, 5, 6] B=[7] |A|=5 |B|=1 union7=F | wA(odd/even)=3/2 wB(odd/even)=1/0 | xsA=(0, 0, 1) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道6] A=[1, 2, 4, 5, 6, 7] B=[3] |A|=6 |B|=1 union7=T | wA(odd/even)=4/2 wB(odd/even)=0/1 | xsA=(1, 1, 0) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 2, 4, 5, 7] B=[3] |A|=5 |B|=1 union7=F | wA(odd/even)=4/1 wB(odd/even)=0/1 | xsA=(1, 0, 1) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道4] A=[1, 2, 4, 5, 7] B=[3, 6] |A|=5 |B|=2 union7=T | wA(odd/even)=4/1 wB(odd/even)=0/2 | xsA=(1, 0, 1) xsB=(1, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 2, 4, 5, 7] B=[6] |A|=5 |B|=1 union7=F | wA(odd/even)=4/1 wB(odd/even)=0/1 | xsA=(1, 0, 1) xsB=(0, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 2, 4, 6, 7] B=[3] |A|=5 |B|=1 union7=F | wA(odd/even)=4/1 wB(odd/even)=0/1 | xsA=(0, 1, 1) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道4] A=[1, 2, 4, 6, 7] B=[3, 5] |A|=5 |B|=2 union7=T | wA(odd/even)=4/1 wB(odd/even)=0/2 | xsA=(0, 1, 1) xsB=(0, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 2, 4, 6, 7] B=[5] |A|=5 |B|=1 union7=F | wA(odd/even)=4/1 wB(odd/even)=0/1 | xsA=(0, 1, 1) xsB=(1, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道2] A=[1, 2, 4, 7] B=[3] |A|=4 |B|=1 union7=F | wA(odd/even)=4/0 wB(odd/even)=0/1 | xsA=(0, 0, 0) xsB=(1, 1, 0) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=2,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道1] A=[1, 2, 4, 7] B=[3, 5] |A|=4 |B|=2 union7=F | wA(odd/even)=4/0 wB(odd/even)=0/2 | xsA=(0, 0, 0) xsB=(0, 1, 1) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=2,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道5] A=[1, 2, 4, 7] B=[3, 5, 6] |A|=4 |B|=3 union7=T | wA(odd/even)=4/0 wB(odd/even)=0/3 | xsA=(0, 0, 0) xsB=(0, 0, 0) apA=T apB=F apA+0=F apB+0=T | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=2,2 | A->B=T B->A=F | flineA=F flineB=T cflineA=F cflineB=T | parity_split=T
+[轨道1] A=[1, 2, 4, 7] B=[3, 6] |A|=4 |B|=2 union7=F | wA(odd/even)=4/0 wB(odd/even)=0/2 | xsA=(0, 0, 0) xsB=(1, 0, 1) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=2,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道2] A=[1, 2, 4, 7] B=[5] |A|=4 |B|=1 union7=F | wA(odd/even)=4/0 wB(odd/even)=0/1 | xsA=(0, 0, 0) xsB=(1, 0, 1) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=2,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道1] A=[1, 2, 4, 7] B=[5, 6] |A|=4 |B|=2 union7=F | wA(odd/even)=4/0 wB(odd/even)=0/2 | xsA=(0, 0, 0) xsB=(1, 1, 0) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=2,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道2] A=[1, 2, 4, 7] B=[6] |A|=4 |B|=1 union7=F | wA(odd/even)=4/0 wB(odd/even)=0/1 | xsA=(0, 0, 0) xsB=(0, 1, 1) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=2,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道2] A=[1, 2, 5, 6] B=[3] |A|=4 |B|=1 union7=F | wA(odd/even)=2/2 wB(odd/even)=0/1 | xsA=(0, 0, 0) xsB=(1, 1, 0) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=2,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道1] A=[1, 2, 5, 6] B=[3, 4] |A|=4 |B|=2 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/1 | xsA=(0, 0, 0) xsB=(1, 1, 1) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=2,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道5] A=[1, 2, 5, 6] B=[3, 4, 7] |A|=4 |B|=3 union7=T | wA(odd/even)=2/2 wB(odd/even)=2/1 | xsA=(0, 0, 0) xsB=(0, 0, 0) apA=T apB=F apA+0=F apB+0=T | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=2,2 | A->B=T B->A=F | flineA=F flineB=T cflineA=F cflineB=T | parity_split=F
+[轨道1] A=[1, 2, 5, 6] B=[3, 7] |A|=4 |B|=2 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/1 | xsA=(0, 0, 0) xsB=(0, 0, 1) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=2,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道2] A=[1, 2, 5, 6] B=[4] |A|=4 |B|=1 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/0 | xsA=(0, 0, 0) xsB=(0, 0, 1) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=2,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道1] A=[1, 2, 5, 6] B=[4, 7] |A|=4 |B|=2 union7=F | wA(odd/even)=2/2 wB(odd/even)=2/0 | xsA=(0, 0, 0) xsB=(1, 1, 0) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=2,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道2] A=[1, 2, 5, 6] B=[7] |A|=4 |B|=1 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/0 | xsA=(0, 0, 0) xsB=(1, 1, 1) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=2,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道3] A=[1, 2, 5, 6, 7] B=[3] |A|=5 |B|=1 union7=F | wA(odd/even)=3/2 wB(odd/even)=0/1 | xsA=(1, 1, 1) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道4] A=[1, 2, 5, 6, 7] B=[3, 4] |A|=5 |B|=2 union7=T | wA(odd/even)=3/2 wB(odd/even)=1/1 | xsA=(1, 1, 1) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 2, 5, 6, 7] B=[4] |A|=5 |B|=1 union7=F | wA(odd/even)=3/2 wB(odd/even)=1/0 | xsA=(1, 1, 1) xsB=(0, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道2] A=[1, 2, 6, 7] B=[3] |A|=4 |B|=1 union7=F | wA(odd/even)=3/1 wB(odd/even)=0/1 | xsA=(0, 1, 0) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道1] A=[1, 2, 6, 7] B=[3, 4] |A|=4 |B|=2 union7=F | wA(odd/even)=3/1 wB(odd/even)=1/1 | xsA=(0, 1, 0) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道5] A=[1, 2, 6, 7] B=[3, 4, 5] |A|=4 |B|=3 union7=T | wA(odd/even)=3/1 wB(odd/even)=1/2 | xsA=(0, 1, 0) xsB=(0, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,3,3 rank_aff(A,B)=3,2 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道1] A=[1, 2, 6, 7] B=[3, 5] |A|=4 |B|=2 union7=F | wA(odd/even)=3/1 wB(odd/even)=0/2 | xsA=(0, 1, 0) xsB=(0, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道2] A=[1, 2, 6, 7] B=[4] |A|=4 |B|=1 union7=F | wA(odd/even)=3/1 wB(odd/even)=1/0 | xsA=(0, 1, 0) xsB=(0, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道1] A=[1, 2, 6, 7] B=[4, 5] |A|=4 |B|=2 union7=F | wA(odd/even)=3/1 wB(odd/even)=1/1 | xsA=(0, 1, 0) xsB=(1, 0, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道2] A=[1, 2, 6, 7] B=[5] |A|=4 |B|=1 union7=F | wA(odd/even)=3/1 wB(odd/even)=0/1 | xsA=(0, 1, 0) xsB=(1, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道4] A=[1, 3] B=[2, 4, 5, 6, 7] |A|=2 |B|=5 union7=T | wA(odd/even)=1/1 wB(odd/even)=3/2 | xsA=(0, 1, 0) xsB=(0, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道1] A=[1, 3] B=[2, 4, 5, 7] |A|=2 |B|=4 union7=F | wA(odd/even)=1/1 wB(odd/even)=3/1 | xsA=(0, 1, 0) xsB=(0, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道1] A=[1, 3] B=[4, 5, 6, 7] |A|=2 |B|=4 union7=F | wA(odd/even)=1/1 wB(odd/even)=2/2 | xsA=(0, 1, 0) xsB=(0, 0, 0) apA=F apB=T apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,2 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道3] A=[1, 3, 4, 5, 6] B=[2] |A|=5 |B|=1 union7=F | wA(odd/even)=2/3 wB(odd/even)=1/0 | xsA=(1, 0, 1) xsB=(0, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道4] A=[1, 3, 4, 5, 6] B=[2, 7] |A|=5 |B|=2 union7=T | wA(odd/even)=2/3 wB(odd/even)=2/0 | xsA=(1, 0, 1) xsB=(1, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 3, 4, 5, 6] B=[7] |A|=5 |B|=1 union7=F | wA(odd/even)=2/3 wB(odd/even)=1/0 | xsA=(1, 0, 1) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道6] A=[1, 3, 4, 5, 6, 7] B=[2] |A|=6 |B|=1 union7=T | wA(odd/even)=3/3 wB(odd/even)=1/0 | xsA=(0, 1, 0) xsB=(0, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 3, 4, 5, 7] B=[2] |A|=5 |B|=1 union7=F | wA(odd/even)=3/2 wB(odd/even)=1/0 | xsA=(0, 0, 1) xsB=(0, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道4] A=[1, 3, 4, 5, 7] B=[2, 6] |A|=5 |B|=2 union7=T | wA(odd/even)=3/2 wB(odd/even)=1/1 | xsA=(0, 0, 1) xsB=(0, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 3, 4, 5, 7] B=[6] |A|=5 |B|=1 union7=F | wA(odd/even)=3/2 wB(odd/even)=0/1 | xsA=(0, 0, 1) xsB=(0, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道2] A=[1, 3, 4, 6] B=[2] |A|=4 |B|=1 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/0 | xsA=(0, 0, 0) xsB=(0, 1, 0) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=2,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道1] A=[1, 3, 4, 6] B=[2, 5] |A|=4 |B|=2 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/1 | xsA=(0, 0, 0) xsB=(1, 1, 1) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=2,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道5] A=[1, 3, 4, 6] B=[2, 5, 7] |A|=4 |B|=3 union7=T | wA(odd/even)=2/2 wB(odd/even)=2/1 | xsA=(0, 0, 0) xsB=(0, 0, 0) apA=T apB=F apA+0=F apB+0=T | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=2,2 | A->B=T B->A=F | flineA=F flineB=T cflineA=F cflineB=T | parity_split=F
+[轨道1] A=[1, 3, 4, 6] B=[2, 7] |A|=4 |B|=2 union7=F | wA(odd/even)=2/2 wB(odd/even)=2/0 | xsA=(0, 0, 0) xsB=(1, 0, 1) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=2,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道2] A=[1, 3, 4, 6] B=[5] |A|=4 |B|=1 union7=F | wA(odd/even)=2/2 wB(odd/even)=0/1 | xsA=(0, 0, 0) xsB=(1, 0, 1) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=2,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道1] A=[1, 3, 4, 6] B=[5, 7] |A|=4 |B|=2 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/1 | xsA=(0, 0, 0) xsB=(0, 1, 0) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=2,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道2] A=[1, 3, 4, 6] B=[7] |A|=4 |B|=1 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/0 | xsA=(0, 0, 0) xsB=(1, 1, 1) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=2,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道3] A=[1, 3, 4, 6, 7] B=[2] |A|=5 |B|=1 union7=F | wA(odd/even)=3/2 wB(odd/even)=1/0 | xsA=(1, 1, 1) xsB=(0, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道4] A=[1, 3, 4, 6, 7] B=[2, 5] |A|=5 |B|=2 union7=T | wA(odd/even)=3/2 wB(odd/even)=1/1 | xsA=(1, 1, 1) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 3, 4, 6, 7] B=[5] |A|=5 |B|=1 union7=F | wA(odd/even)=3/2 wB(odd/even)=0/1 | xsA=(1, 1, 1) xsB=(1, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道2] A=[1, 3, 4, 7] B=[2] |A|=4 |B|=1 union7=F | wA(odd/even)=3/1 wB(odd/even)=1/0 | xsA=(1, 0, 0) xsB=(0, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道1] A=[1, 3, 4, 7] B=[2, 5] |A|=4 |B|=2 union7=F | wA(odd/even)=3/1 wB(odd/even)=1/1 | xsA=(1, 0, 0) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道5] A=[1, 3, 4, 7] B=[2, 5, 6] |A|=4 |B|=3 union7=T | wA(odd/even)=3/1 wB(odd/even)=1/2 | xsA=(1, 0, 0) xsB=(1, 0, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,3,3 rank_aff(A,B)=3,2 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道1] A=[1, 3, 4, 7] B=[2, 6] |A|=4 |B|=2 union7=F | wA(odd/even)=3/1 wB(odd/even)=1/1 | xsA=(1, 0, 0) xsB=(0, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道2] A=[1, 3, 4, 7] B=[5] |A|=4 |B|=1 union7=F | wA(odd/even)=3/1 wB(odd/even)=0/1 | xsA=(1, 0, 0) xsB=(1, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道1] A=[1, 3, 4, 7] B=[5, 6] |A|=4 |B|=2 union7=F | wA(odd/even)=3/1 wB(odd/even)=0/2 | xsA=(1, 0, 0) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道2] A=[1, 3, 4, 7] B=[6] |A|=4 |B|=1 union7=F | wA(odd/even)=3/1 wB(odd/even)=0/1 | xsA=(1, 0, 0) xsB=(0, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 3, 5, 6, 7] B=[2] |A|=5 |B|=1 union7=F | wA(odd/even)=2/3 wB(odd/even)=1/0 | xsA=(0, 1, 1) xsB=(0, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道4] A=[1, 3, 5, 6, 7] B=[2, 4] |A|=5 |B|=2 union7=T | wA(odd/even)=2/3 wB(odd/even)=2/0 | xsA=(0, 1, 1) xsB=(0, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 3, 5, 6, 7] B=[4] |A|=5 |B|=1 union7=F | wA(odd/even)=2/3 wB(odd/even)=1/0 | xsA=(0, 1, 1) xsB=(0, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道2] A=[1, 3, 5, 7] B=[2] |A|=4 |B|=1 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/0 | xsA=(0, 0, 0) xsB=(0, 1, 0) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=2,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道1] A=[1, 3, 5, 7] B=[2, 4] |A|=4 |B|=2 union7=F | wA(odd/even)=2/2 wB(odd/even)=2/0 | xsA=(0, 0, 0) xsB=(0, 1, 1) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=2,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道5] A=[1, 3, 5, 7] B=[2, 4, 6] |A|=4 |B|=3 union7=T | wA(odd/even)=2/2 wB(odd/even)=2/1 | xsA=(0, 0, 0) xsB=(0, 0, 0) apA=T apB=F apA+0=F apB+0=T | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=2,2 | A->B=T B->A=F | flineA=F flineB=T cflineA=F cflineB=T | parity_split=F
+[轨道1] A=[1, 3, 5, 7] B=[2, 6] |A|=4 |B|=2 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/1 | xsA=(0, 0, 0) xsB=(0, 0, 1) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=2,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道2] A=[1, 3, 5, 7] B=[4] |A|=4 |B|=1 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/0 | xsA=(0, 0, 0) xsB=(0, 0, 1) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=2,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道1] A=[1, 3, 5, 7] B=[4, 6] |A|=4 |B|=2 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/1 | xsA=(0, 0, 0) xsB=(0, 1, 0) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=2,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道2] A=[1, 3, 5, 7] B=[6] |A|=4 |B|=1 union7=F | wA(odd/even)=2/2 wB(odd/even)=0/1 | xsA=(0, 0, 0) xsB=(0, 1, 1) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=2,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道5] A=[1, 3, 6] B=[2, 4, 5, 7] |A|=3 |B|=4 union7=T | wA(odd/even)=1/2 wB(odd/even)=3/1 | xsA=(0, 0, 1) xsB=(0, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,3,3 rank_aff(A,B)=2,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道4] A=[1, 4] B=[2, 3, 5, 6, 7] |A|=2 |B|=5 union7=T | wA(odd/even)=2/0 wB(odd/even)=2/3 | xsA=(1, 0, 1) xsB=(1, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道1] A=[1, 4] B=[2, 3, 6, 7] |A|=2 |B|=4 union7=F | wA(odd/even)=2/0 wB(odd/even)=2/2 | xsA=(1, 0, 1) xsB=(0, 0, 0) apA=F apB=T apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,2 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道1] A=[1, 4] B=[3, 5, 6, 7] |A|=2 |B|=4 union7=F | wA(odd/even)=2/0 wB(odd/even)=1/3 | xsA=(1, 0, 1) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道5] A=[1, 4, 5] B=[2, 3, 6, 7] |A|=3 |B|=4 union7=T | wA(odd/even)=2/1 wB(odd/even)=2/2 | xsA=(0, 0, 0) xsB=(0, 0, 0) apA=F apB=T apA+0=T apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=2,2 | A->B=F B->A=T | flineA=T flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道2] A=[1, 4, 5, 6] B=[2] |A|=4 |B|=1 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/0 | xsA=(0, 1, 1) xsB=(0, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道1] A=[1, 4, 5, 6] B=[2, 3] |A|=4 |B|=2 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/1 | xsA=(0, 1, 1) xsB=(1, 0, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道5] A=[1, 4, 5, 6] B=[2, 3, 7] |A|=4 |B|=3 union7=T | wA(odd/even)=2/2 wB(odd/even)=2/1 | xsA=(0, 1, 1) xsB=(0, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,3,3 rank_aff(A,B)=3,2 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道1] A=[1, 4, 5, 6] B=[2, 7] |A|=4 |B|=2 union7=F | wA(odd/even)=2/2 wB(odd/even)=2/0 | xsA=(0, 1, 1) xsB=(1, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道2] A=[1, 4, 5, 6] B=[3] |A|=4 |B|=1 union7=F | wA(odd/even)=2/2 wB(odd/even)=0/1 | xsA=(0, 1, 1) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道1] A=[1, 4, 5, 6] B=[3, 7] |A|=4 |B|=2 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/1 | xsA=(0, 1, 1) xsB=(0, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道2] A=[1, 4, 5, 6] B=[7] |A|=4 |B|=1 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/0 | xsA=(0, 1, 1) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 4, 5, 6, 7] B=[2] |A|=5 |B|=1 union7=F | wA(odd/even)=3/2 wB(odd/even)=1/0 | xsA=(1, 0, 0) xsB=(0, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道4] A=[1, 4, 5, 6, 7] B=[2, 3] |A|=5 |B|=2 union7=T | wA(odd/even)=3/2 wB(odd/even)=1/1 | xsA=(1, 0, 0) xsB=(1, 0, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[1, 4, 5, 6, 7] B=[3] |A|=5 |B|=1 union7=F | wA(odd/even)=3/2 wB(odd/even)=0/1 | xsA=(1, 0, 0) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道1] A=[1, 5] B=[2, 3, 4, 6] |A|=2 |B|=4 union7=F | wA(odd/even)=1/1 wB(odd/even)=2/2 | xsA=(0, 0, 1) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道4] A=[1, 5] B=[2, 3, 4, 6, 7] |A|=2 |B|=5 union7=T | wA(odd/even)=1/1 wB(odd/even)=3/2 | xsA=(0, 0, 1) xsB=(0, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道1] A=[1, 5] B=[2, 3, 6, 7] |A|=2 |B|=4 union7=F | wA(odd/even)=1/1 wB(odd/even)=2/2 | xsA=(0, 0, 1) xsB=(0, 0, 0) apA=F apB=T apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,2 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道5] A=[1, 5, 7] B=[2, 3, 4, 6] |A|=3 |B|=4 union7=T | wA(odd/even)=2/1 wB(odd/even)=2/2 | xsA=(1, 1, 0) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,3,3 rank_aff(A,B)=2,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道1] A=[1, 6] B=[2, 3, 4, 5] |A|=2 |B|=4 union7=F | wA(odd/even)=1/1 wB(odd/even)=2/2 | xsA=(1, 1, 1) xsB=(0, 0, 0) apA=F apB=T apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,2 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道4] A=[1, 6] B=[2, 3, 4, 5, 7] |A|=2 |B|=5 union7=T | wA(odd/even)=1/1 wB(odd/even)=3/2 | xsA=(1, 1, 1) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道1] A=[1, 6] B=[2, 4, 5, 7] |A|=2 |B|=4 union7=F | wA(odd/even)=1/1 wB(odd/even)=3/1 | xsA=(1, 1, 1) xsB=(0, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道5] A=[1, 6, 7] B=[2, 3, 4, 5] |A|=3 |B|=4 union7=T | wA(odd/even)=2/1 wB(odd/even)=2/2 | xsA=(0, 0, 0) xsB=(0, 0, 0) apA=F apB=T apA+0=T apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=2,2 | A->B=F B->A=T | flineA=T flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道1] A=[1, 7] B=[2, 3, 4, 5] |A|=2 |B|=4 union7=F | wA(odd/even)=2/0 wB(odd/even)=2/2 | xsA=(0, 1, 1) xsB=(0, 0, 0) apA=F apB=T apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,2 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道4] A=[1, 7] B=[2, 3, 4, 5, 6] |A|=2 |B|=5 union7=T | wA(odd/even)=2/0 wB(odd/even)=2/3 | xsA=(0, 1, 1) xsB=(0, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道1] A=[1, 7] B=[2, 3, 4, 6] |A|=2 |B|=4 union7=F | wA(odd/even)=2/0 wB(odd/even)=2/2 | xsA=(0, 1, 1) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道3] A=[2] B=[3, 4, 5, 6, 7] |A|=1 |B|=5 union7=F | wA(odd/even)=1/0 wB(odd/even)=2/3 | xsA=(0, 1, 0) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=1,3,3 rank_aff(A,B)=0,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道2] A=[2] B=[3, 5, 6, 7] |A|=1 |B|=4 union7=F | wA(odd/even)=1/0 wB(odd/even)=1/3 | xsA=(0, 1, 0) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=1,3,3 rank_aff(A,B)=0,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道2] A=[2] B=[4, 5, 6, 7] |A|=1 |B|=4 union7=F | wA(odd/even)=1/0 wB(odd/even)=2/2 | xsA=(0, 1, 0) xsB=(0, 0, 0) apA=F apB=T apA+0=F apB+0=F | rank_lin(A,B,AB)=1,3,3 rank_aff(A,B)=0,2 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道1] A=[2, 3] B=[4, 5, 6, 7] |A|=2 |B|=4 union7=F | wA(odd/even)=1/1 wB(odd/even)=2/2 | xsA=(1, 0, 0) xsB=(0, 0, 0) apA=F apB=T apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,2 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道2] A=[2, 3, 4, 5] B=[6] |A|=4 |B|=1 union7=F | wA(odd/even)=2/2 wB(odd/even)=0/1 | xsA=(0, 0, 0) xsB=(0, 1, 1) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=2,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道1] A=[2, 3, 4, 5] B=[6, 7] |A|=4 |B|=2 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/1 | xsA=(0, 0, 0) xsB=(1, 0, 0) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=2,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道2] A=[2, 3, 4, 5] B=[7] |A|=4 |B|=1 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/0 | xsA=(0, 0, 0) xsB=(1, 1, 1) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=2,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道3] A=[2, 3, 4, 5, 6] B=[7] |A|=5 |B|=1 union7=F | wA(odd/even)=2/3 wB(odd/even)=1/0 | xsA=(0, 1, 1) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[2, 3, 4, 5, 7] B=[6] |A|=5 |B|=1 union7=F | wA(odd/even)=3/2 wB(odd/even)=0/1 | xsA=(1, 1, 1) xsB=(0, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道2] A=[2, 3, 4, 6] B=[5] |A|=4 |B|=1 union7=F | wA(odd/even)=2/2 wB(odd/even)=0/1 | xsA=(1, 1, 0) xsB=(1, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道1] A=[2, 3, 4, 6] B=[5, 7] |A|=4 |B|=2 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/1 | xsA=(1, 1, 0) xsB=(0, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道2] A=[2, 3, 4, 6] B=[7] |A|=4 |B|=1 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/0 | xsA=(1, 1, 0) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[2, 3, 4, 6, 7] B=[5] |A|=5 |B|=1 union7=F | wA(odd/even)=3/2 wB(odd/even)=0/1 | xsA=(0, 0, 1) xsB=(1, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道3] A=[2, 3, 5, 6, 7] B=[4] |A|=5 |B|=1 union7=F | wA(odd/even)=2/3 wB(odd/even)=1/0 | xsA=(1, 0, 1) xsB=(0, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道2] A=[2, 3, 6, 7] B=[4] |A|=4 |B|=1 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/0 | xsA=(0, 0, 0) xsB=(0, 0, 1) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=2,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道1] A=[2, 3, 6, 7] B=[4, 5] |A|=4 |B|=2 union7=F | wA(odd/even)=2/2 wB(odd/even)=1/1 | xsA=(0, 0, 0) xsB=(1, 0, 0) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=2,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道2] A=[2, 3, 6, 7] B=[5] |A|=4 |B|=1 union7=F | wA(odd/even)=2/2 wB(odd/even)=0/1 | xsA=(0, 0, 0) xsB=(1, 0, 1) apA=T apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=2,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道1] A=[2, 4] B=[3, 5, 6, 7] |A|=2 |B|=4 union7=F | wA(odd/even)=2/0 wB(odd/even)=1/3 | xsA=(0, 1, 1) xsB=(1, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=2,3,3 rank_aff(A,B)=1,3 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=T | parity_split=F
+[轨道3] A=[2, 4, 5, 6, 7] B=[3] |A|=5 |B|=1 union7=F | wA(odd/even)=3/2 wB(odd/even)=0/1 | xsA=(0, 1, 0) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道2] A=[2, 4, 5, 7] B=[3] |A|=4 |B|=1 union7=F | wA(odd/even)=3/1 wB(odd/even)=0/1 | xsA=(0, 0, 1) xsB=(1, 1, 0) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道1] A=[2, 4, 5, 7] B=[3, 6] |A|=4 |B|=2 union7=F | wA(odd/even)=3/1 wB(odd/even)=0/2 | xsA=(0, 0, 1) xsB=(1, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,2,3 rank_aff(A,B)=3,1 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道2] A=[2, 4, 5, 7] B=[6] |A|=4 |B|=1 union7=F | wA(odd/even)=3/1 wB(odd/even)=0/1 | xsA=(0, 0, 1) xsB=(0, 1, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+[轨道2] A=[3] B=[4, 5, 6, 7] |A|=1 |B|=4 union7=F | wA(odd/even)=0/1 wB(odd/even)=2/2 | xsA=(1, 1, 0) xsB=(0, 0, 0) apA=F apB=T apA+0=F apB+0=F | rank_lin(A,B,AB)=1,3,3 rank_aff(A,B)=0,2 | A->B=F B->A=T | flineA=F flineB=F cflineA=F cflineB=F | parity_split=F
+[轨道2] A=[3, 5, 6, 7] B=[4] |A|=4 |B|=1 union7=F | wA(odd/even)=1/3 wB(odd/even)=1/0 | xsA=(1, 1, 1) xsB=(0, 0, 1) apA=F apB=F apA+0=F apB+0=F | rank_lin(A,B,AB)=3,1,3 rank_aff(A,B)=3,0 | A->B=T B->A=F | flineA=F flineB=F cflineA=T cflineB=F | parity_split=F
+
+--- 日志 ---
+复用 W^2_1：V=7 E=21 F=14 betti_K1={0: 1, 1: 2, 2: 1, 3: 0, 4: 0}
+E7 = {1: (1, 0, 0), 2: (0, 1, 0), 3: (1, 1, 0), 4: (0, 0, 1), 5: (1, 0, 1), 6: (0, 1, 1), 7: (1, 1, 1)}
+7 个标号不相交非空(无序)对总数 = 966 (期望 966)
+重算用时 = 7.8s ; 签名对数 = 168 (期望 168)
+复现闸 168 == 168 : PASS
+Aut(K1) 穷举 5040 个置换，用时 = 0.0s ; |Aut(K1)| = 42
+Aut(K1) 在 168 个签名对上的轨道个数 = 6 ; 大小 = [42, 42, 42, 21, 14, 7]
+复现闸 6 条轨道 {42,42,42,21,14,7} : PASS
+复现闸 Fano 线数 == 7 : PASS (重算=7)
+复现闸 966 == 966 : PASS
+证伪臂：标号置换 RELABEL = {1: 4, 2: 6, 3: 1, 4: 5, 5: 7, 6: 2, 7: 3}
+证伪臂：原标号奇偶二分计数=1 ; 置换后=0 ; 应不同 : PASS(确实依赖F2结构)

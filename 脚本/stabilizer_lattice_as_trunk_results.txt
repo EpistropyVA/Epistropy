@@ -1,0 +1,88 @@
+[setup] |GL(3,2)| = 168
+[setup] element orders present: [1, 2, 3, 4, 7]
+[A] subgroups of GL(3,2): 179  (closure-complete under adding one element)
+[A] conjugacy classes of subgroups: 15
+
+[A] trunk = the subgroup-class poset. index = size of the transitive
+    G-set with that stabilizer.
+
+    order  index   #in class element-order profile       
+    1      168     1         {1: 1}                       ordered bases
+    2      84      21        {1: 1, 2: 1}                 
+    3      56      28        {1: 1, 3: 2}                 multiplications (8 x 7)
+    4      42      21        {1: 1, 2: 1, 4: 2}           
+    4      42      7         {1: 1, 2: 3}                 
+    4      42      7         {1: 1, 2: 3}                 
+    6      28      28        {1: 1, 2: 3, 3: 2}           frames = antiflags = nondeg forms
+    7      24      8         {1: 1, 7: 6}                 cosets of a Singer cycle
+    8      21      21        {1: 1, 2: 5, 4: 2}           flags
+    12     14      7         {1: 1, 2: 3, 3: 8}           
+    12     14      7         {1: 1, 2: 3, 3: 8}           
+    21     8       8         {1: 1, 3: 14, 7: 6}          field structures (Sylow 7 count)
+    24     7       7         {1: 1, 2: 9, 3: 8, 4: 6}     points / lines
+    24     7       7         {1: 1, 2: 9, 3: 8, 4: 6}     points / lines
+    168    1       1         {1: 1, 2: 21, 3: 56, 4: 42, 7: 48} GL(3,2) itself
+
+[A] indices realized by SOME subgroup class: [1, 7, 8, 14, 21, 24, 28, 42, 56, 84, 168]
+[A] VERDICT on the trunk proposal: every transitive GL(3,2)-set is a node
+    of this poset, by the orbit-stabilizer classification. So the proposal
+    is not a modelling choice -- it is the complete list. Nothing the
+    framework can build out of a transitive GL(3,2) action is off it.
+
+[B1] scaling freedom inside a frame = |(F_q^*)^n|.
+     q = 2, n = 3:  |torus| = (q-1)^3 = 1,  monomial group = torus x S_3 = 6
+     q = 3, n = 3:  |torus| = (q-1)^3 = 8,  monomial group = torus x S_3 = 48
+     q = 4, n = 3:  |torus| = (q-1)^3 = 27,  monomial group = torus x S_3 = 162
+     q = 8, n = 3:  |torus| = (q-1)^3 = 343,  monomial group = torus x S_3 = 2058
+[B1] At q = 2 the torus is TRIVIAL. The multiplicative freedom inside a
+     frame is not something the framework removed -- it has size 1 before
+     anyone removes anything. 'ordered bases -> frames' quotients by S_3
+     alone because S_3 is all there is: the full monomial normalizer
+     T x| S_n degenerates to S_n exactly at q = 2.
+[B1] => the ordering law and the scaling law are not two removable
+     factors here; at q = 2 the second one is already gone.
+
+[B2] Singer cycles (order-7 subgroups): 8
+[B2] |N(C_7)| = 21, index = 8
+[B2] N(C_7) element-order profile = {1: 1, 3: 14, 7: 6}  (C_7 x| C_3, Frobenius)
+[B2] field structures on F_2^3 (Singer cycle + choice of 1): 56 = 8 x 7
+[B2] cross-check: F_2-linear isos F_8 -> F_2^3 modulo Aut(F_8) = C_3: 168 / 3 = 56
+
+[B2] the multiplicative tower, each step naming what it removes:
+       168  ordered bases
+        |   remove C_7 = F_8^*  -- THE multiplication on the space
+        v
+        24  cosets of a Singer cycle
+        |   remove C_3 = Gal(F_8/F_2) = Frobenius -- which root is 'first'
+        v
+         8  Singer subgroups = field structures up to identity
+
+[B2] beside it, the ordering tower:
+       168  ordered bases
+        |   remove S_3 = 3! -- all discrete orderings of the three axes
+        v
+        28  frames
+
+[B*] are the two removed subgroups related? |S_3| = 6, |C_7| = 7, coprime;
+     S_3 cap C_7 = 1 element(s); S_3 . C_7 spans 42 of 168
+[B*] 6 x 7 = 42 =/= 168, so the two quotients do not compose to a
+     factorization of G. They are two independent readings of the same
+     168, not two stages of one decomposition.
+
+[CAUTION] two 24s, and they are not the same object:
+   24 as a GROUP ORDER: Stab(point) = S_4, 2 such subgroup class(es),
+       index 7. This is the framework's Stab(e_7).
+   24 as a SET SIZE:   cosets of C_7, stabilizer order 7, index 24.
+   One is a dimension (order of a group), the other a quantity (size of a
+   set). They are not comparable as evidence and must not be put in the
+   same column. Same warning applies to the 8s: Borel order 8 (index 21)
+   vs Singer-subgroup count 8 (index of N(C_7)).
+   order-8 subgroup classes (Borel / Sylow 2): 1, index 21
+   56 likewise: #field structures = 56, and #order-3 elements = 56.
+       order-3 elements counted directly: 56
+   Registered as coincidence of count, NOT as an identification.
+
+[open] Not tested here: whether the 24-set G/C_7 and the 8-set G/N(C_7)
+   carry framework readings, or only sizes. Existence of a transitive
+   G-set of a given size is automatic from the poset; a READING has to be
+   supplied per site and is not produced by this script.

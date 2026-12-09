@@ -1,0 +1,130 @@
+======================================================================
+EXPERIMENT 2: K-CLOSURE CASCADE FROM 8D TO 16D (ℤ vs 𝔽₂ HOMOLOGY)
+======================================================================
+
+Initial 8D Base Complex:
+  Simplices: V=13, E=41, T=32, Tet=0
+  ℤ-Betti numbers: beta₀=1, beta₁=0, beta₂=3, beta₃=0
+  𝔽₂-Betti numbers: beta₀=1, beta₁=0, beta₂=3, beta₃=0
+  Betti check: ℤ == 𝔽₂ in all dimensions
+  Torsion subgroups:
+    Torsion H₀: 0 (trivial)
+    Torsion H₁: 0 (trivial)
+    Torsion H₂: 0 (trivial)
+    Torsion H₃: 0 (trivial)
+
+------------------------------------------------------------
+STEP: 9D K-close (Adding vertex v13 coned to all existing)
+------------------------------------------------------------
+  Simplices: V=14, E=54, T=73, Tet=32
+  ℤ-Betti numbers: beta₀=1, beta₁=0, beta₂=0, beta₃=0
+  𝔽₂-Betti numbers: beta₀=1, beta₁=0, beta₂=0, beta₃=0
+  Betti check: ℤ == 𝔽₂ in all dimensions
+  Torsion subgroups:
+    Torsion H₀: 0 (trivial)
+    Torsion H₁: 0 (trivial)
+    Torsion H₂: 0 (trivial)
+    Torsion H₃: 0 (trivial)
+  (Calculation took 0.030 seconds)
+
+------------------------------------------------------------
+STEP: 10D K-close (Adding vertex v14 coned to all existing)
+------------------------------------------------------------
+  Simplices: V=15, E=68, T=127, Tet=105
+  ℤ-Betti numbers: beta₀=1, beta₁=0, beta₂=0, beta₃=32
+  𝔽₂-Betti numbers: beta₀=1, beta₁=0, beta₂=0, beta₃=32
+  Betti check: ℤ == 𝔽₂ in all dimensions
+  Torsion subgroups:
+    Torsion H₀: 0 (trivial)
+    Torsion H₁: 0 (trivial)
+    Torsion H₂: 0 (trivial)
+    Torsion H₃: 0 (trivial)
+  (Calculation took 0.102 seconds)
+
+------------------------------------------------------------
+STEP: 11D K-close (Adding vertex v15 coned to all existing)
+------------------------------------------------------------
+  Simplices: V=16, E=83, T=195, Tet=232
+  ℤ-Betti numbers: beta₀=1, beta₁=0, beta₂=0, beta₃=105
+  𝔽₂-Betti numbers: beta₀=1, beta₁=0, beta₂=0, beta₃=105
+  Betti check: ℤ == 𝔽₂ in all dimensions
+  Torsion subgroups:
+    Torsion H₀: 0 (trivial)
+    Torsion H₁: 0 (trivial)
+    Torsion H₂: 0 (trivial)
+    Torsion H₃: 0 (trivial)
+  (Calculation took 0.303 seconds)
+
+------------------------------------------------------------
+STEP: 12D K-close (Adding vertex v16 coned to all existing)
+------------------------------------------------------------
+  Simplices: V=17, E=99, T=278, Tet=427
+  ℤ-Betti numbers: beta₀=1, beta₁=0, beta₂=0, beta₃=232
+  𝔽₂-Betti numbers: beta₀=1, beta₁=0, beta₂=0, beta₃=232
+  Betti check: ℤ == 𝔽₂ in all dimensions
+  Torsion subgroups:
+    Torsion H₀: 0 (trivial)
+    Torsion H₁: 0 (trivial)
+    Torsion H₂: 0 (trivial)
+    Torsion H₃: 0 (trivial)
+  (Calculation took 0.808 seconds)
+
+------------------------------------------------------------
+STEP: 13D K-close (Adding vertex v17 coned to all existing)
+------------------------------------------------------------
+  Simplices: V=18, E=116, T=377, Tet=705
+  ℤ-Betti numbers: beta₀=1, beta₁=0, beta₂=0, beta₃=427
+  𝔽₂-Betti numbers: beta₀=1, beta₁=0, beta₂=0, beta₃=427
+  Betti check: ℤ == 𝔽₂ in all dimensions
+  Torsion subgroups:
+    Torsion H₀: 0 (trivial)
+    Torsion H₁: 0 (trivial)
+    Torsion H₂: 0 (trivial)
+    Torsion H₃: 0 (trivial)
+  (Calculation took 1.922 seconds)
+
+------------------------------------------------------------
+STEP: 14D K-close (Adding vertex v18 coned to all existing)
+------------------------------------------------------------
+  Simplices: V=19, E=134, T=493, Tet=1082
+  ℤ-Betti numbers: beta₀=1, beta₁=0, beta₂=0, beta₃=705
+  𝔽₂-Betti numbers: beta₀=1, beta₁=0, beta₂=0, beta₃=705
+  Betti check: ℤ == 𝔽₂ in all dimensions
+  Torsion subgroups:
+    Torsion H₀: 0 (trivial)
+    Torsion H₁: 0 (trivial)
+    Torsion H₂: 0 (trivial)
+    Torsion H₃: 0 (trivial)
+  (Calculation took 4.344 seconds)
+
+------------------------------------------------------------
+STEP: 15D K-close (Adding vertex v19 coned to all existing)
+------------------------------------------------------------
+  Simplices: V=20, E=153, T=627, Tet=1575
+  ℤ-Betti numbers: beta₀=1, beta₁=0, beta₂=0, beta₃=1082
+  𝔽₂-Betti numbers: beta₀=1, beta₁=0, beta₂=0, beta₃=1082
+  Betti check: ℤ == 𝔽₂ in all dimensions
+  Torsion subgroups:
+    Torsion H₀: 0 (trivial)
+    Torsion H₁: 0 (trivial)
+    Torsion H₂: 0 (trivial)
+    Torsion H₃: 0 (trivial)
+  (Calculation took 8.854 seconds)
+
+------------------------------------------------------------
+STEP: 16D K-close (Adding vertex v20 coned to all existing)
+------------------------------------------------------------
+  Simplices: V=21, E=173, T=780, Tet=2202
+  ℤ-Betti numbers: beta₀=1, beta₁=0, beta₂=0, beta₃=1575
+  𝔽₂-Betti numbers: beta₀=1, beta₁=0, beta₂=0, beta₃=1575
+  Betti check: ℤ == 𝔽₂ in all dimensions
+  Torsion subgroups:
+    Torsion H₀: 0 (trivial)
+    Torsion H₁: 0 (trivial)
+    Torsion H₂: 0 (trivial)
+    Torsion H₃: 0 (trivial)
+  (Calculation took 18.221 seconds)
+
+======================================================================
+Total cascade runtime: 34.59 seconds
+======================================================================

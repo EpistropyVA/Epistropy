@@ -1,0 +1,47 @@
+=== (a) coordinate-parallel lines {(a,b,t)} inside S+ / S- (S3-symmetric, so z3-free suffices) ===
+S+: groebner of (c0,c1,c2) in (a,b), lex: [a**2 - a*b**3 + 12*a*b**2 - 37*a*b + 1, (b**2 - 6*b + 1)**2]
+   solutions (a,b), a,b != 0: 4
+     a=3 - 2*sqrt(2) , b=3 - 2*sqrt(2)
+     a=3 - 2*sqrt(2) , b=2*sqrt(2) + 3
+     a=2*sqrt(2) + 3 , b=3 - 2*sqrt(2)
+     a=2*sqrt(2) + 3 , b=2*sqrt(2) + 3
+S-: groebner of (c0,c1,c2) in (a,b), lex: [a**2 - a*b**3 - 12*a*b**2 - 37*a*b + 1, (b**2 + 6*b + 1)**2]
+   solutions (a,b), a,b != 0: 4
+     a=-3 - 2*sqrt(2) , b=-3 - 2*sqrt(2)
+     a=-3 - 2*sqrt(2) , b=-3 + 2*sqrt(2)
+     a=-3 + 2*sqrt(2) , b=-3 - 2*sqrt(2)
+     a=-3 + 2*sqrt(2) , b=-3 + 2*sqrt(2)
+
+=== (b) intersection S+ n S-: resultant in z3 ===
+Res_z3(S+,S-) content 2304 ; factors over Q: [((4, 4, 0), 2)]
+   factor (mult 2): z1**4*z2**4 + 6*z1**4*z2**2 + z1**4 - 50*z1**3*z2**3 - 50*z1**3*z2 + 6*z1**2*z2**4 + 236*z1**2*z2**2 + 6*z1**2 - 50*z1*z2**3 - 50*z1*z2 + z2**4 + 6*z2**2 + 1
+
+=== (c) opposite-sign pairs (r2^e1, -r2^e2, t): zeros in t ===
+S+(r2^+1, -r2^+1, t) = (1440*sqrt(2) + 2040)*(z3 - 3 - 2*sqrt(2))*(z3 - 3 + 2*sqrt(2))
+S-(r2^+1, -r2^+1, t) = (1440*sqrt(2) + 2040)*(z3 - 2*sqrt(2) + 3)*(z3 + 2*sqrt(2) + 3)
+S+(r2^+1, -r2^-1, t) = (1440*sqrt(2) + 2040)*(z3 - 3 - 2*sqrt(2))*(z3 - 3 + 2*sqrt(2))/(12*sqrt(2) + 17)
+S-(r2^+1, -r2^-1, t) = (1440*sqrt(2) + 2040)*(z3 - 2*sqrt(2) + 3)*(z3 + 2*sqrt(2) + 3)/(12*sqrt(2) + 17)
+
+=== (d) singular locus of S+ (over Q) : groebner of (S, dS/dz1, dS/dz2, dS/dz3, u*z1*z2*z3-1) ===
+S+ singular locus (torus): groebner basis size 7 ; elements (first 12): [u**2 + 36*u*z3 - 216*u + 36*z1*z3 - 210*z1 + 36*z2*z3 - 210*z2 - 426*z3 + 2485, u*z1 - z2*z3 + 6*z2 + 6*z3 - 36, z1**2 - 6*z1 + 1, u*z2 - z1*z3 + 6*z1 + 6*z3 - 36, -u*z3 + z1*z2 - 6*z1 - 6*z2 + 36, z2**2 - 6*z2 + 1, z3**2 - 6*z3 + 1] ; [1.4s]
+   is_zero_dimensional: True ; ideal = <1>: False
+
+=== (e) mod-p: is the zero point a singular point of the vanishing component? ===
+(vanishing components, components singular at the point, class) : count
+  ('S+', 'sing:S+', 'conforming') : 125
+  ('S+', 'sing:S+', 'viol extra=3') : 360
+  ('S+', 'sing:S+', 'viol extra=5') : 24
+  ('S+', 'sing:none', 'conforming') : 8416
+  ('S+', 'sing:none', 'viol extra=2') : 492
+  ('S+', 'sing:none', 'viol extra=3') : 96
+  ('S+S-', 'sing:S+', 'viol extra=4') : 72
+  ('S+S-', 'sing:S-', 'viol extra=4') : 72
+  ('S+S-', 'sing:none', 'viol extra=2') : 1104
+  ('S+S-', 'sing:none', 'viol extra=3') : 144
+  ('S+S-', 'sing:none', 'viol extra=4') : 264
+  ('S-', 'sing:S-', 'conforming') : 125
+  ('S-', 'sing:S-', 'viol extra=3') : 372
+  ('S-', 'sing:S-', 'viol extra=5') : 32
+  ('S-', 'sing:none', 'conforming') : 8572
+  ('S-', 'sing:none', 'viol extra=2') : 492
+  ('S-', 'sing:none', 'viol extra=3') : 96

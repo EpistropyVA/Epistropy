@@ -1,0 +1,14 @@
+﻿  [PASS] T1 Phi_7 mod 2 = two irreducible cubics -- [t**3 + t + 1, t**3 + t**2 + 1]
+  [PASS] T2 Phi_7 has 0 real roots, 6 non-real (3 complex places)
+  (for the record) Phi_7 mod 7 = [(t - 1, 6)]
+  [PASS] T3 Gauss sum fixed by zeta->zeta^2
+  [PASS] T3 Gauss sum moved by zeta->zeta^-1
+  [PASS] T3 Gauss sum satisfies t^2+t+2 (disc -7) -- eta = -0.500000+1.322876j
+  [PASS] T3 2cos(2pi/7) moved by zeta->zeta^2 and a root of t^3+t^2-2t-1
+  [PASS] T4 liveness: group of order 168
+  [PASS] T4 D ~ D^k exactly for k in {1,2,4} (D_2 is inner; D_inf is not) -- k = [1, 2, 4]
+  [PASS] T4 control: the 3-cycle P ~ P^k for k in {1,2} (must differ from the D pattern) -- k = [1, 2]
+  [PASS] T5 conj(D) = D^-1 (complex conjugation realises the non-inner half)
+  [PASS] T5 complex conjugation maps curve points to curve points (60 points)
+
+  PASS: 11 | FAIL: 0 | total verdicts: 11

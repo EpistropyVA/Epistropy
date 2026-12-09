@@ -1,0 +1,40 @@
+Three eight-dimensional spaces; the 16-dim module holds two
+
+== reading 1: the Clifford structure ==
+  eight generators, Gamma^2 = -I : 8/8      pairwise anticommuting : True
+  rank of the 256 basis words in M_16(R) = 256
+
+== reading 2: how many spinor spaces ==
+  omega = Gamma_1...Gamma_8 :  omega^2 = +I ? True   trace = 0.000000
+  eigenvalue multiplicities  :  +1 -> 8    -1 -> 8
+
+== reading 3: the even subalgebra ==
+  dim of even part = 128   rank on each chirality half = [np.int64(64), np.int64(64)]
+
+== reading 4: Fano structures on seven labelled points ==
+  total Fano plane structures            = 30
+  of which equal to the F_2-linear one   = 1  (that structure has 7 lines)
+  octonion tables on a fixed basis = 7! * 2^7 / |Aut| = 5040 * 128 / 1344 = 480
+  sign classes per Fano structure  = 480 / 30 = 16.0
+
+== reading 5: the vector space V, third of the three ==
+  dim span(Gamma_1..Gamma_8) = 8
+  rank of span(V) together with the even part = 136 ; sum of the two = 136
+  so V meets the even subalgebra only in zero: V is a third 8-dim space,
+  living in the odd part of the algebra, not a half of the module.
+
+== pre-registered predictions ==
+  P1  256 words independent, image = M_16(R)   : PASS  (rank 256)
+  P2  exactly two spinor spaces, 8 + 8         : PASS  (8 / 8)
+  P3  even part 128 = M_8(R) + M_8(R)          : PASS  (dim 128, halves [np.int64(64), np.int64(64)])
+  P4  30 Fano structures on 7 points           : PASS  (30)
+  P5  480 octonion tables, 16 per Fano         : PASS  (480, 16.0)
+  P6  V is disjoint from the even part         : PASS  (8 + 128 = 136)
+
+== reading 6: the count that answers the question ==
+  eight-dimensional spaces carried by one Cl(0,8): V, S+, S-  -> 3
+  of these, contained in the 16-dim module R^16 = S+ + S-      -> 2
+  Fano structures available on seven labelled points           -> 30
+  a Clifford module does not need exactly two Fanos to exist;
+  it seats two because it is a sum of two of the three triality
+  related eight-dimensional spaces.

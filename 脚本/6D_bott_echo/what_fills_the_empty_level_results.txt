@@ -1,0 +1,25 @@
+paths: 126
+
+Q1 level empty <=> set contained in the union of earlier sets
+  L-max  checked  378   mismatches 0
+  L-sym  checked  504   mismatches 0
+  L-14   checked  378   mismatches 0
+[PASS] Q1 identity
+
+Q2 (S14 <= S15, S13 <= S14|S15) over the 126
+  (False, True): 103
+  (True, False): 23
+[PASS] Q2 exactly one containment on each path: 126/126
+
+Q3 (|S13|,|S14|,|S15|,|S14|S15|,|S13|S14|S15|, pool) : paths
+  (11, 9, 10, 10, 11, 13): 23
+  (11, 9, 10, 11, 11, 13): 103
+
+Q4 occupied levels with E_inf = 0, L-max (tuple of such levels : paths)
+  (1,): 103
+  (2,): 23
+  (level, total dim E_inf) : paths
+  (0, 1): 126
+  (1, 0): 103
+  (2, 0): 23
+  (3, 34): 126

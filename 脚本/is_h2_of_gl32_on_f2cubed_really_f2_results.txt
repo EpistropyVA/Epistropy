@@ -1,0 +1,15 @@
+[PASS] A2 |G|=168 · |P|=8 · 两元生成 gens=[0, 6]
+  nat  : H¹ 稳定元 1 · H¹ 直接 1 · H²(P) 3 · H²(G) 稳定元 1
+[PASS] A1 nat H¹ 两路一致 
+[PASS] nat H¹ = 1 
+[PASS] nat H² = 1 
+  dual : H¹ 稳定元 1 · H¹ 直接 1 · H²(P) 3 · H²(G) 稳定元 1
+[PASS] A1 dual H¹ 两路一致 
+[PASS] dual H¹ = 1 
+[PASS] dual H² = 1 
+  triv : H¹ 稳定元 0 · H¹ 直接 0 · H²(P) 3 · H²(G) 稳定元 1
+[PASS] A1 triv H¹ 两路一致 
+[PASS] triv H¹ = 0 
+[PASS] triv H² = 1 
+
+10/10 PASS

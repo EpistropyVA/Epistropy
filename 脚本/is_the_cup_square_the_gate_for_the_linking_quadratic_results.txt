@@ -1,0 +1,19 @@
+========================================================================
+is_the_cup_square_the_gate_for_the_linking_quadratic.py
+========================================================================
+  D4: det=4 |L*/L|=4 cup-square-on-basis=[0, 0, 0, 0] even=True descends=True q(nonzero)=['1', '1', '1']
+  [PASS] G1 D4 cup square mod 2 identically 0 on L
+  [PASS] G2 D4 phi descends to L*/L
+  [PASS] G3 D4 q on nonzero classes = (1,1,1)
+  diag(1,4): det=4 |L*/L|=4 cup-square-on-basis=[1, 0] even=False descends=False q(nonzero)=['1/4', '1/4', '1']
+  [PASS] G4 falsification arm diag(1,4): odd AND descent fails
+  D3: det=4 |L*/L|=4 cup-square-on-basis=[0, 0, 0] even=True descends=True q(nonzero)=['3/4', '3/4', '1']
+  D4: det=4 |L*/L|=4 cup-square-on-basis=[0, 0, 0, 0] even=True descends=True q(nonzero)=['1', '1', '1']
+  D5: det=4 |L*/L|=4 cup-square-on-basis=[0, 0, 0, 0, 0] even=True descends=True q(nonzero)=['1', '5/4', '5/4']
+  D6: det=4 |L*/L|=4 cup-square-on-basis=[0, 0, 0, 0, 0, 0] even=True descends=True q(nonzero)=['1', '3/2', '3/2']
+  D7: det=4 |L*/L|=4 cup-square-on-basis=[0, 0, 0, 0, 0, 0, 0] even=True descends=True q(nonzero)=['1', '7/4', '7/4']
+  D8: det=4 |L*/L|=4 cup-square-on-basis=[0, 0, 0, 0, 0, 0, 0, 0] even=True descends=True q(nonzero)=['0', '0', '1']
+  A1+A1: det=4 |L*/L|=4 cup-square-on-basis=[0, 0] even=True descends=True q(nonzero)=['1/2', '1/2', '1']
+  [PASS] G5 D3..D8, A1+A1 even, descend, and sec 1b.25 q-tuples reproduced
+
+  5/5 PASS

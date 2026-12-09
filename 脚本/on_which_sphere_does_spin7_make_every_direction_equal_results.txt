@@ -1,0 +1,7 @@
+PASS S1 dim spin(7) = 21
+PASS S2 spinor side: orbit tangent rank 7 = dim S^7 at 5 random u (open orbit -> transitive on S^7)
+PASS S3 stabilizer of e_0 has dim 14 and all its elements are derivations of O (g2)
+PASS S4 vector side: orbit dim 6 = dim S^6, stabilizer dim 15
+PASS S5 Spin(7) preserves the norm (equal weight lives on spheres, not across radii)
+PASS F  a random element of spin(7) is not a derivation (S3 is not vacuous)
+TOTAL 6/6

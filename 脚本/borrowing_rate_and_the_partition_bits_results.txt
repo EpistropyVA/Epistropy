@@ -1,0 +1,79 @@
+==========================================================================
+BORROWING RATE FOR CAPACITY, AND THE PARTITION-BIT ACCOUNT
+==========================================================================
+
+--------------------------------------------------------------------------
+GATE G1 (control, must reproduce 谱序列 §8.1 on K7)
+--------------------------------------------------------------------------
+  K7:  #S0 = 21   connectivity bought = 6   capacity = 15
+  recorded 21 = 6 + 15 -> True
+G1: PASS
+
+--------------------------------------------------------------------------
+GATE G2 (search): K7 -> K8, adding the eighth point's seven edges
+--------------------------------------------------------------------------
+  seed 0 : step types -> {(0, 1): 6, (1, 0): 1}   (then conn=7, cap=21)
+  seed 1 : step types -> {(0, 1): 6, (1, 0): 1}   (then conn=7, cap=21)
+  seed 2 : step types -> {(0, 1): 6, (1, 0): 1}   (then conn=7, cap=21)
+  seed 3 : step types -> {(0, 1): 6, (1, 0): 1}   (then conn=7, cap=21)
+  seed 4 : step types -> {(0, 1): 6, (1, 0): 1}   (then conn=7, cap=21)
+  predicted {(1,0):1, (0,1):6} on every order -> True
+  K8:  #S0 = 28   connectivity = 7   capacity = 21
+  capacity gain from taking in the eighth point = 6
+G2: PASS
+
+--------------------------------------------------------------------------
+GATE G3 (search, NEW QUANTITY): bits destroyed by buying connectivity
+--------------------------------------------------------------------------
+  K7 seed 0 : bits destroyed = 2.807355   slots produced = 15   log2(7) = 2.807355
+  K7 seed 1 : bits destroyed = 2.807355   slots produced = 15   log2(7) = 2.807355
+  K7 seed 2 : bits destroyed = 2.807355   slots produced = 15   log2(7) = 2.807355
+
+  K8 seed 0 : bits destroyed = 3.000000   slots produced = 21   log2(8) = 3.000000
+  K8 seed 1 : bits destroyed = 3.000000   slots produced = 21   log2(8) = 3.000000
+  K8 seed 2 : bits destroyed = 3.000000   slots produced = 21   log2(8) = 3.000000
+
+  reading: the destroyed total is the starting 'which block' uncertainty;
+  the produced total is capacity.  They are different signs of one ledger.
+
+--------------------------------------------------------------------------
+GATE G4 (search): three borrowing moves, priced side by side
+--------------------------------------------------------------------------
+  move                                           d capacity     d conn
+  add an isolated point (7 -> 8 verts, no edge)           0          0
+  re-register one existing edge                           1          0
+  take in the eighth point with its 7 edges               6          1
+
+  CLAIM A check: 7 new S0 = 1 connectivity + 6 capacity -> True
+G4: PASS
+
+--------------------------------------------------------------------------
+GATE G5 (control, MUST BREAK the conversational claim)
+--------------------------------------------------------------------------
+  claim under test: 'the gain depends only on how many edges are
+  brought in, not on which level they are borrowed from'
+
+  arm A: 3 new edges among existing points   capacity 0 -> 3  (gain 3)
+  arm B: 3 new points, one edge each         capacity 0 -> 0  (gain 0)
+
+  same edge count, same gain? -> False
+  VERDICT on the claim: FALSIFIED
+  (expected: FALSIFIED -- edges that connect new points buy connectivity,
+   which produces no capacity.  The correct statement is: the gain equals
+   the number of brought-in edges MINUS the number of new components merged.)
+G5 (arm did its job): PASS
+
+--------------------------------------------------------------------------
+GATE G6 (control, must break): repeated edge
+--------------------------------------------------------------------------
+  K7 + one repeated edge:  capacity 15 -> 16   connectivity 6 -> 6
+G6: PASS
+
+--------------------------------------------------------------------------
+SUMMARY
+--------------------------------------------------------------------------
+  G1: PASS
+  G2: PASS
+  G4: PASS
+  G5: PASS
+  G6: PASS

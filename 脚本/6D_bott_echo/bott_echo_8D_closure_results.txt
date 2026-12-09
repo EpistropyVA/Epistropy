@@ -1,0 +1,434 @@
+============================================================
+PART 1: Verify base complexes
+============================================================
+
+[A] v11 -> {0,3,5,6}
+  Base complex v11->{0,3,5,6}: V=12, E=31, F=12
+  b0=1, b1=8, b2=0
+
+[B] v11 -> {1,2,4,7}
+  Base complex v11->{1,2,4,7}: V=12, E=31, F=12
+  b0=1, b1=8, b2=0
+
+============================================================
+PART 2 & 3: Exhaustive search for vertex 12
+============================================================
+Searching 4095 subsets for each base complex...
+(This may take ~30-60s)
+Search A done in 1.1s
+Search B done in 1.1s
+
+============================================================
+SEARCH RESULTS: Base A: v11->{0,3,5,6}
+Total configurations: 4095
+
+b1 distribution:
+  b1=0: 4 configs
+  b1=1: 16 configs
+  b1=2: 33 configs
+  b1=3: 101 configs
+  b1=4: 190 configs
+  b1=5: 387 configs
+  b1=6: 671 configs
+  b1=7: 941 configs
+  b1=8: 1186 configs
+  b1=9: 445 configs
+  b1=10: 93 configs
+  b1=11: 20 configs
+  b1=12: 7 configs
+  b1=13: 1 configs
+
+Minimum b1 achieved: 0
+
+Configs with b1=0: 4
+  S=[0, 1, 2, 3, 4, 5, 6, 9, 10, 11], b0=1, b1=0, b2=3, new_edges=10, new_tris=20
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=0, b2=5, new_edges=11, new_tris=23
+  S=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=0, b2=9, new_edges=11, new_tris=27
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=0, b2=12, new_edges=12, new_tris=31
+
+Configs with b1<4: 154
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=0, b2=12, new_edges=12, new_tris=31
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=0, b2=5, new_edges=11, new_tris=23
+  S=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=0, b2=9, new_edges=11, new_tris=27
+  S=[0, 1, 2, 3, 4, 5, 6, 9, 10, 11], b0=1, b1=0, b2=3, new_edges=10, new_tris=20
+  S=[0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=1, b2=9, new_edges=11, new_tris=26
+  S=[0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=1, b2=9, new_edges=11, new_tris=26
+  S=[0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=1, b2=9, new_edges=11, new_tris=26
+  S=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=1, b2=9, new_edges=11, new_tris=26
+  S=[0, 1, 2, 3, 5, 6, 7, 9, 10, 11], b0=1, b1=1, b2=3, new_edges=10, new_tris=19
+  S=[0, 1, 3, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=1, b2=3, new_edges=10, new_tris=19
+  S=[0, 2, 3, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=1, b2=3, new_edges=10, new_tris=19
+  S=[1, 2, 3, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=1, b2=3, new_edges=10, new_tris=19
+  S=[0, 1, 2, 3, 5, 6, 8, 9, 10, 11], b0=1, b1=1, b2=6, new_edges=10, new_tris=22
+  S=[0, 1, 3, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=1, b2=6, new_edges=10, new_tris=22
+  S=[0, 2, 3, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=1, b2=6, new_edges=10, new_tris=22
+  S=[1, 2, 3, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=1, b2=6, new_edges=10, new_tris=22
+  S=[0, 1, 2, 3, 5, 6, 9, 10, 11], b0=1, b1=1, b2=1, new_edges=9, new_tris=16
+  S=[0, 1, 3, 4, 5, 6, 9, 10, 11], b0=1, b1=1, b2=1, new_edges=9, new_tris=16
+  S=[0, 2, 3, 4, 5, 6, 9, 10, 11], b0=1, b1=1, b2=1, new_edges=9, new_tris=16
+  S=[1, 2, 3, 4, 5, 6, 9, 10, 11], b0=1, b1=1, b2=1, new_edges=9, new_tris=16
+  S=[0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11], b0=1, b1=2, b2=9, new_edges=11, new_tris=25
+  S=[0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11], b0=1, b1=2, b2=9, new_edges=11, new_tris=25
+  S=[0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=2, b2=9, new_edges=11, new_tris=25
+  S=[0, 1, 2, 3, 4, 5, 7, 9, 10, 11], b0=1, b1=2, b2=3, new_edges=10, new_tris=18
+  S=[0, 1, 2, 3, 4, 6, 7, 9, 10, 11], b0=1, b1=2, b2=3, new_edges=10, new_tris=18
+  S=[0, 1, 2, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=2, b2=3, new_edges=10, new_tris=18
+  S=[0, 1, 2, 3, 4, 5, 8, 9, 10, 11], b0=1, b1=2, b2=7, new_edges=10, new_tris=22
+  S=[0, 1, 2, 3, 4, 6, 8, 9, 10, 11], b0=1, b1=2, b2=7, new_edges=10, new_tris=22
+  S=[0, 1, 2, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=2, b2=7, new_edges=10, new_tris=22
+  S=[0, 1, 3, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=2, b2=6, new_edges=10, new_tris=21
+  S=[0, 2, 3, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=2, b2=6, new_edges=10, new_tris=21
+  S=[1, 2, 3, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=2, b2=7, new_edges=10, new_tris=22
+  S=[0, 3, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=2, b2=6, new_edges=10, new_tris=21
+  S=[1, 3, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=2, b2=7, new_edges=10, new_tris=22
+  S=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=2, b2=7, new_edges=10, new_tris=22
+  S=[0, 1, 2, 3, 4, 5, 9, 10, 11], b0=1, b1=2, b2=2, new_edges=9, new_tris=16
+  S=[0, 1, 2, 3, 4, 6, 9, 10, 11], b0=1, b1=2, b2=2, new_edges=9, new_tris=16
+  S=[0, 1, 2, 4, 5, 6, 9, 10, 11], b0=1, b1=2, b2=2, new_edges=9, new_tris=16
+  S=[0, 1, 3, 5, 6, 7, 9, 10, 11], b0=1, b1=2, b2=1, new_edges=9, new_tris=15
+  S=[0, 2, 3, 5, 6, 7, 9, 10, 11], b0=1, b1=2, b2=1, new_edges=9, new_tris=15
+  S=[1, 2, 3, 5, 6, 7, 9, 10, 11], b0=1, b1=2, b2=2, new_edges=9, new_tris=16
+  S=[0, 3, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=2, b2=1, new_edges=9, new_tris=15
+  S=[1, 3, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=2, b2=2, new_edges=9, new_tris=16
+  S=[2, 3, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=2, b2=2, new_edges=9, new_tris=16
+  S=[0, 1, 3, 5, 6, 8, 9, 10, 11], b0=1, b1=2, b2=3, new_edges=9, new_tris=17
+  S=[0, 2, 3, 5, 6, 8, 9, 10, 11], b0=1, b1=2, b2=3, new_edges=9, new_tris=17
+  S=[1, 2, 3, 5, 6, 8, 9, 10, 11], b0=1, b1=2, b2=4, new_edges=9, new_tris=18
+  S=[0, 3, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=2, b2=3, new_edges=9, new_tris=17
+  S=[1, 3, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=2, b2=4, new_edges=9, new_tris=18
+  S=[2, 3, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=2, b2=4, new_edges=9, new_tris=18
+  S=[1, 2, 3, 5, 6, 9, 10, 11], b0=1, b1=2, b2=0, new_edges=8, new_tris=13
+  S=[1, 3, 4, 5, 6, 9, 10, 11], b0=1, b1=2, b2=0, new_edges=8, new_tris=13
+  S=[2, 3, 4, 5, 6, 9, 10, 11], b0=1, b1=2, b2=0, new_edges=8, new_tris=13
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], b0=1, b1=3, b2=12, new_edges=11, new_tris=27
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11], b0=1, b1=3, b2=12, new_edges=11, new_tris=27
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11], b0=1, b1=3, b2=12, new_edges=11, new_tris=27
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 9, 10], b0=1, b1=3, b2=5, new_edges=10, new_tris=19
+  S=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10], b0=1, b1=3, b2=9, new_edges=10, new_tris=23
+  S=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], b0=1, b1=3, b2=9, new_edges=10, new_tris=23
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 9, 11], b0=1, b1=3, b2=5, new_edges=10, new_tris=19
+  S=[0, 1, 2, 3, 4, 5, 6, 8, 9, 11], b0=1, b1=3, b2=9, new_edges=10, new_tris=23
+  S=[0, 1, 2, 3, 5, 6, 7, 8, 9, 11], b0=1, b1=3, b2=9, new_edges=10, new_tris=23
+  S=[0, 1, 3, 4, 5, 6, 7, 8, 9, 11], b0=1, b1=3, b2=9, new_edges=10, new_tris=23
+  S=[0, 2, 3, 4, 5, 6, 7, 8, 9, 11], b0=1, b1=3, b2=9, new_edges=10, new_tris=23
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 10, 11], b0=1, b1=3, b2=5, new_edges=10, new_tris=19
+  S=[0, 1, 2, 3, 4, 5, 6, 8, 10, 11], b0=1, b1=3, b2=9, new_edges=10, new_tris=23
+  S=[0, 1, 2, 3, 5, 7, 8, 9, 10, 11], b0=1, b1=3, b2=7, new_edges=10, new_tris=21
+  S=[0, 1, 3, 4, 5, 7, 8, 9, 10, 11], b0=1, b1=3, b2=7, new_edges=10, new_tris=21
+  S=[0, 2, 3, 4, 5, 7, 8, 9, 10, 11], b0=1, b1=3, b2=6, new_edges=10, new_tris=20
+  S=[1, 2, 3, 4, 5, 7, 8, 9, 10, 11], b0=1, b1=3, b2=6, new_edges=10, new_tris=20
+  S=[0, 1, 2, 3, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=7, new_edges=10, new_tris=21
+  S=[0, 1, 3, 4, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=6, new_edges=10, new_tris=20
+  S=[0, 2, 3, 4, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=7, new_edges=10, new_tris=21
+  S=[1, 2, 3, 4, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=6, new_edges=10, new_tris=20
+  S=[0, 1, 2, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=6, new_edges=10, new_tris=20
+  S=[0, 1, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=7, new_edges=10, new_tris=21
+  S=[0, 2, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=7, new_edges=10, new_tris=21
+  S=[1, 2, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=6, new_edges=10, new_tris=20
+  S=[0, 1, 2, 3, 4, 5, 6, 9, 10], b0=1, b1=3, b2=3, new_edges=9, new_tris=16
+  S=[1, 2, 3, 4, 5, 6, 7, 9, 10], b0=1, b1=3, b2=3, new_edges=9, new_tris=16
+  S=[1, 2, 3, 4, 5, 6, 8, 9, 10], b0=1, b1=3, b2=6, new_edges=9, new_tris=19
+  S=[0, 1, 2, 3, 4, 5, 6, 9, 11], b0=1, b1=3, b2=3, new_edges=9, new_tris=16
+  S=[0, 1, 2, 3, 5, 6, 7, 9, 11], b0=1, b1=3, b2=3, new_edges=9, new_tris=16
+  S=[0, 1, 3, 4, 5, 6, 7, 9, 11], b0=1, b1=3, b2=3, new_edges=9, new_tris=16
+  S=[0, 2, 3, 4, 5, 6, 7, 9, 11], b0=1, b1=3, b2=3, new_edges=9, new_tris=16
+  S=[0, 1, 2, 3, 5, 6, 8, 9, 11], b0=1, b1=3, b2=6, new_edges=9, new_tris=19
+  S=[0, 1, 3, 4, 5, 6, 8, 9, 11], b0=1, b1=3, b2=6, new_edges=9, new_tris=19
+  S=[0, 2, 3, 4, 5, 6, 8, 9, 11], b0=1, b1=3, b2=6, new_edges=9, new_tris=19
+  S=[0, 1, 3, 5, 6, 7, 8, 9, 11], b0=1, b1=3, b2=6, new_edges=9, new_tris=19
+  S=[0, 2, 3, 5, 6, 7, 8, 9, 11], b0=1, b1=3, b2=6, new_edges=9, new_tris=19
+  S=[0, 3, 4, 5, 6, 7, 8, 9, 11], b0=1, b1=3, b2=6, new_edges=9, new_tris=19
+  S=[0, 1, 2, 3, 4, 5, 6, 10, 11], b0=1, b1=3, b2=3, new_edges=9, new_tris=16
+  S=[0, 1, 2, 3, 5, 7, 9, 10, 11], b0=1, b1=3, b2=2, new_edges=9, new_tris=15
+  S=[0, 1, 3, 4, 5, 7, 9, 10, 11], b0=1, b1=3, b2=2, new_edges=9, new_tris=15
+  S=[0, 2, 3, 4, 5, 7, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=9, new_tris=14
+  S=[1, 2, 3, 4, 5, 7, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=9, new_tris=14
+  S=[0, 1, 2, 3, 6, 7, 9, 10, 11], b0=1, b1=3, b2=2, new_edges=9, new_tris=15
+  S=[0, 1, 3, 4, 6, 7, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=9, new_tris=14
+  S=[0, 2, 3, 4, 6, 7, 9, 10, 11], b0=1, b1=3, b2=2, new_edges=9, new_tris=15
+  S=[1, 2, 3, 4, 6, 7, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=9, new_tris=14
+  S=[0, 1, 2, 5, 6, 7, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=9, new_tris=14
+  S=[0, 1, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=3, b2=2, new_edges=9, new_tris=15
+  S=[0, 2, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=3, b2=2, new_edges=9, new_tris=15
+  S=[1, 2, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=9, new_tris=14
+  S=[0, 1, 2, 3, 5, 8, 9, 10, 11], b0=1, b1=3, b2=5, new_edges=9, new_tris=18
+  S=[0, 1, 3, 4, 5, 8, 9, 10, 11], b0=1, b1=3, b2=5, new_edges=9, new_tris=18
+  S=[0, 2, 3, 4, 5, 8, 9, 10, 11], b0=1, b1=3, b2=4, new_edges=9, new_tris=17
+  S=[1, 2, 3, 4, 5, 8, 9, 10, 11], b0=1, b1=3, b2=4, new_edges=9, new_tris=17
+  S=[0, 1, 2, 3, 6, 8, 9, 10, 11], b0=1, b1=3, b2=5, new_edges=9, new_tris=18
+  S=[0, 1, 3, 4, 6, 8, 9, 10, 11], b0=1, b1=3, b2=4, new_edges=9, new_tris=17
+  S=[0, 2, 3, 4, 6, 8, 9, 10, 11], b0=1, b1=3, b2=5, new_edges=9, new_tris=18
+  S=[1, 2, 3, 4, 6, 8, 9, 10, 11], b0=1, b1=3, b2=4, new_edges=9, new_tris=17
+  S=[0, 1, 2, 5, 6, 8, 9, 10, 11], b0=1, b1=3, b2=4, new_edges=9, new_tris=17
+  S=[0, 1, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=3, b2=5, new_edges=9, new_tris=18
+  S=[0, 2, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=3, b2=5, new_edges=9, new_tris=18
+  S=[1, 2, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=3, b2=4, new_edges=9, new_tris=17
+  S=[0, 3, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=3, new_edges=9, new_tris=16
+  S=[1, 3, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=5, new_edges=9, new_tris=18
+  S=[2, 3, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=5, new_edges=9, new_tris=18
+  S=[3, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=5, new_edges=9, new_tris=18
+  S=[1, 2, 3, 4, 5, 6, 9, 10], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[0, 1, 2, 3, 5, 6, 9, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[0, 1, 3, 4, 5, 6, 9, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[0, 2, 3, 4, 5, 6, 9, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[0, 1, 3, 5, 6, 7, 9, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[0, 2, 3, 5, 6, 7, 9, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[0, 3, 4, 5, 6, 7, 9, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[0, 1, 3, 5, 6, 8, 9, 11], b0=1, b1=3, b2=3, new_edges=8, new_tris=15
+  S=[0, 2, 3, 5, 6, 8, 9, 11], b0=1, b1=3, b2=3, new_edges=8, new_tris=15
+  S=[0, 3, 4, 5, 6, 8, 9, 11], b0=1, b1=3, b2=3, new_edges=8, new_tris=15
+  S=[0, 3, 5, 6, 7, 8, 9, 11], b0=1, b1=3, b2=3, new_edges=8, new_tris=15
+  S=[0, 1, 2, 3, 5, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[0, 1, 3, 4, 5, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[0, 2, 3, 4, 5, 9, 10, 11], b0=1, b1=3, b2=0, new_edges=8, new_tris=12
+  S=[1, 2, 3, 4, 5, 9, 10, 11], b0=1, b1=3, b2=0, new_edges=8, new_tris=12
+  S=[0, 1, 2, 3, 6, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[0, 1, 3, 4, 6, 9, 10, 11], b0=1, b1=3, b2=0, new_edges=8, new_tris=12
+  S=[0, 2, 3, 4, 6, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[1, 2, 3, 4, 6, 9, 10, 11], b0=1, b1=3, b2=0, new_edges=8, new_tris=12
+  S=[0, 1, 2, 5, 6, 9, 10, 11], b0=1, b1=3, b2=0, new_edges=8, new_tris=12
+  S=[0, 1, 3, 5, 6, 9, 10, 11], b0=1, b1=3, b2=0, new_edges=8, new_tris=12
+  S=[0, 2, 3, 5, 6, 9, 10, 11], b0=1, b1=3, b2=0, new_edges=8, new_tris=12
+  S=[0, 1, 4, 5, 6, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[0, 2, 4, 5, 6, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[1, 2, 4, 5, 6, 9, 10, 11], b0=1, b1=3, b2=0, new_edges=8, new_tris=12
+  S=[0, 3, 4, 5, 6, 9, 10, 11], b0=1, b1=3, b2=0, new_edges=8, new_tris=12
+  S=[1, 3, 5, 6, 7, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[2, 3, 5, 6, 7, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[3, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[0, 3, 5, 6, 8, 9, 10, 11], b0=1, b1=3, b2=0, new_edges=8, new_tris=12
+  S=[1, 3, 5, 6, 8, 9, 10, 11], b0=1, b1=3, b2=2, new_edges=8, new_tris=14
+  S=[2, 3, 5, 6, 8, 9, 10, 11], b0=1, b1=3, b2=2, new_edges=8, new_tris=14
+  S=[3, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=3, b2=2, new_edges=8, new_tris=14
+  S=[0, 3, 5, 6, 8, 9, 11], b0=1, b1=3, b2=0, new_edges=7, new_tris=11
+
+All configs with b1=0 (total 4, showing up to 20):
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=0, b2=12, new_edges=12, new_tris=31
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=0, b2=5, new_edges=11, new_tris=23
+  S=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=0, b2=9, new_edges=11, new_tris=27
+  S=[0, 1, 2, 3, 4, 5, 6, 9, 10, 11], b0=1, b1=0, b2=3, new_edges=10, new_tris=20
+
+============================================================
+SEARCH RESULTS: Base B: v11->{1,2,4,7}
+Total configurations: 4095
+
+b1 distribution:
+  b1=0: 4 configs
+  b1=1: 16 configs
+  b1=2: 33 configs
+  b1=3: 101 configs
+  b1=4: 190 configs
+  b1=5: 387 configs
+  b1=6: 671 configs
+  b1=7: 941 configs
+  b1=8: 1186 configs
+  b1=9: 445 configs
+  b1=10: 93 configs
+  b1=11: 20 configs
+  b1=12: 7 configs
+  b1=13: 1 configs
+
+Minimum b1 achieved: 0
+
+Configs with b1=0: 4
+  S=[1, 2, 3, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=0, b2=3, new_edges=10, new_tris=20
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=0, b2=5, new_edges=11, new_tris=23
+  S=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=0, b2=9, new_edges=11, new_tris=27
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=0, b2=12, new_edges=12, new_tris=31
+
+Configs with b1<4: 154
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=0, b2=12, new_edges=12, new_tris=31
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=0, b2=5, new_edges=11, new_tris=23
+  S=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=0, b2=9, new_edges=11, new_tris=27
+  S=[1, 2, 3, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=0, b2=3, new_edges=10, new_tris=20
+  S=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=1, b2=9, new_edges=11, new_tris=26
+  S=[0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11], b0=1, b1=1, b2=9, new_edges=11, new_tris=26
+  S=[0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11], b0=1, b1=1, b2=9, new_edges=11, new_tris=26
+  S=[0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=1, b2=9, new_edges=11, new_tris=26
+  S=[0, 1, 2, 3, 4, 5, 6, 9, 10, 11], b0=1, b1=1, b2=3, new_edges=10, new_tris=19
+  S=[0, 1, 2, 3, 4, 5, 7, 9, 10, 11], b0=1, b1=1, b2=3, new_edges=10, new_tris=19
+  S=[0, 1, 2, 3, 4, 6, 7, 9, 10, 11], b0=1, b1=1, b2=3, new_edges=10, new_tris=19
+  S=[0, 1, 2, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=1, b2=3, new_edges=10, new_tris=19
+  S=[1, 2, 3, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=1, b2=6, new_edges=10, new_tris=22
+  S=[1, 2, 3, 4, 5, 7, 8, 9, 10, 11], b0=1, b1=1, b2=6, new_edges=10, new_tris=22
+  S=[1, 2, 3, 4, 6, 7, 8, 9, 10, 11], b0=1, b1=1, b2=6, new_edges=10, new_tris=22
+  S=[1, 2, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=1, b2=6, new_edges=10, new_tris=22
+  S=[1, 2, 3, 4, 5, 6, 9, 10, 11], b0=1, b1=1, b2=1, new_edges=9, new_tris=16
+  S=[1, 2, 3, 4, 5, 7, 9, 10, 11], b0=1, b1=1, b2=1, new_edges=9, new_tris=16
+  S=[1, 2, 3, 4, 6, 7, 9, 10, 11], b0=1, b1=1, b2=1, new_edges=9, new_tris=16
+  S=[1, 2, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=1, b2=1, new_edges=9, new_tris=16
+  S=[0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=2, b2=9, new_edges=11, new_tris=25
+  S=[0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=2, b2=9, new_edges=11, new_tris=25
+  S=[0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=2, b2=9, new_edges=11, new_tris=25
+  S=[0, 1, 2, 3, 5, 6, 7, 9, 10, 11], b0=1, b1=2, b2=3, new_edges=10, new_tris=18
+  S=[0, 1, 3, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=2, b2=3, new_edges=10, new_tris=18
+  S=[0, 2, 3, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=2, b2=3, new_edges=10, new_tris=18
+  S=[0, 1, 2, 3, 4, 5, 8, 9, 10, 11], b0=1, b1=2, b2=7, new_edges=10, new_tris=22
+  S=[0, 1, 2, 3, 4, 6, 8, 9, 10, 11], b0=1, b1=2, b2=7, new_edges=10, new_tris=22
+  S=[0, 1, 2, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=2, b2=7, new_edges=10, new_tris=22
+  S=[0, 1, 2, 3, 4, 7, 8, 9, 10, 11], b0=1, b1=2, b2=6, new_edges=10, new_tris=21
+  S=[0, 1, 2, 4, 5, 7, 8, 9, 10, 11], b0=1, b1=2, b2=6, new_edges=10, new_tris=21
+  S=[0, 1, 2, 4, 6, 7, 8, 9, 10, 11], b0=1, b1=2, b2=6, new_edges=10, new_tris=21
+  S=[1, 2, 3, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=2, b2=7, new_edges=10, new_tris=22
+  S=[1, 3, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=2, b2=7, new_edges=10, new_tris=22
+  S=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=2, b2=7, new_edges=10, new_tris=22
+  S=[0, 1, 2, 3, 4, 5, 9, 10, 11], b0=1, b1=2, b2=2, new_edges=9, new_tris=16
+  S=[0, 1, 2, 3, 4, 6, 9, 10, 11], b0=1, b1=2, b2=2, new_edges=9, new_tris=16
+  S=[0, 1, 2, 4, 5, 6, 9, 10, 11], b0=1, b1=2, b2=2, new_edges=9, new_tris=16
+  S=[0, 1, 2, 3, 4, 7, 9, 10, 11], b0=1, b1=2, b2=1, new_edges=9, new_tris=15
+  S=[0, 1, 2, 4, 5, 7, 9, 10, 11], b0=1, b1=2, b2=1, new_edges=9, new_tris=15
+  S=[0, 1, 2, 4, 6, 7, 9, 10, 11], b0=1, b1=2, b2=1, new_edges=9, new_tris=15
+  S=[1, 2, 3, 5, 6, 7, 9, 10, 11], b0=1, b1=2, b2=2, new_edges=9, new_tris=16
+  S=[1, 3, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=2, b2=2, new_edges=9, new_tris=16
+  S=[2, 3, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=2, b2=2, new_edges=9, new_tris=16
+  S=[1, 2, 3, 4, 5, 8, 9, 10, 11], b0=1, b1=2, b2=4, new_edges=9, new_tris=18
+  S=[1, 2, 3, 4, 6, 8, 9, 10, 11], b0=1, b1=2, b2=4, new_edges=9, new_tris=18
+  S=[1, 2, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=2, b2=4, new_edges=9, new_tris=18
+  S=[1, 2, 3, 4, 7, 8, 9, 10, 11], b0=1, b1=2, b2=3, new_edges=9, new_tris=17
+  S=[1, 2, 4, 5, 7, 8, 9, 10, 11], b0=1, b1=2, b2=3, new_edges=9, new_tris=17
+  S=[1, 2, 4, 6, 7, 8, 9, 10, 11], b0=1, b1=2, b2=3, new_edges=9, new_tris=17
+  S=[1, 2, 3, 4, 5, 9, 10, 11], b0=1, b1=2, b2=0, new_edges=8, new_tris=13
+  S=[1, 2, 3, 4, 6, 9, 10, 11], b0=1, b1=2, b2=0, new_edges=8, new_tris=13
+  S=[1, 2, 4, 5, 6, 9, 10, 11], b0=1, b1=2, b2=0, new_edges=8, new_tris=13
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], b0=1, b1=3, b2=12, new_edges=11, new_tris=27
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11], b0=1, b1=3, b2=12, new_edges=11, new_tris=27
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11], b0=1, b1=3, b2=12, new_edges=11, new_tris=27
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 9, 10], b0=1, b1=3, b2=5, new_edges=10, new_tris=19
+  S=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10], b0=1, b1=3, b2=9, new_edges=10, new_tris=23
+  S=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], b0=1, b1=3, b2=9, new_edges=10, new_tris=23
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 9, 11], b0=1, b1=3, b2=5, new_edges=10, new_tris=19
+  S=[1, 2, 3, 4, 5, 6, 7, 8, 9, 11], b0=1, b1=3, b2=9, new_edges=10, new_tris=23
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 10, 11], b0=1, b1=3, b2=5, new_edges=10, new_tris=19
+  S=[0, 1, 2, 3, 4, 5, 7, 8, 10, 11], b0=1, b1=3, b2=9, new_edges=10, new_tris=23
+  S=[0, 1, 2, 3, 4, 6, 7, 8, 10, 11], b0=1, b1=3, b2=9, new_edges=10, new_tris=23
+  S=[0, 1, 2, 4, 5, 6, 7, 8, 10, 11], b0=1, b1=3, b2=9, new_edges=10, new_tris=23
+  S=[1, 2, 3, 4, 5, 6, 7, 8, 10, 11], b0=1, b1=3, b2=9, new_edges=10, new_tris=23
+  S=[0, 1, 2, 3, 5, 6, 8, 9, 10, 11], b0=1, b1=3, b2=6, new_edges=10, new_tris=20
+  S=[0, 1, 3, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=3, b2=6, new_edges=10, new_tris=20
+  S=[0, 2, 3, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=3, b2=6, new_edges=10, new_tris=20
+  S=[0, 1, 2, 3, 5, 7, 8, 9, 10, 11], b0=1, b1=3, b2=7, new_edges=10, new_tris=21
+  S=[0, 1, 3, 4, 5, 7, 8, 9, 10, 11], b0=1, b1=3, b2=7, new_edges=10, new_tris=21
+  S=[0, 2, 3, 4, 5, 7, 8, 9, 10, 11], b0=1, b1=3, b2=6, new_edges=10, new_tris=20
+  S=[0, 1, 2, 3, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=7, new_edges=10, new_tris=21
+  S=[0, 1, 3, 4, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=6, new_edges=10, new_tris=20
+  S=[0, 2, 3, 4, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=7, new_edges=10, new_tris=21
+  S=[0, 1, 2, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=6, new_edges=10, new_tris=20
+  S=[0, 1, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=7, new_edges=10, new_tris=21
+  S=[0, 2, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=7, new_edges=10, new_tris=21
+  S=[0, 1, 2, 3, 4, 5, 6, 9, 10], b0=1, b1=3, b2=3, new_edges=9, new_tris=16
+  S=[1, 2, 3, 4, 5, 6, 7, 9, 10], b0=1, b1=3, b2=3, new_edges=9, new_tris=16
+  S=[1, 2, 3, 4, 5, 6, 8, 9, 10], b0=1, b1=3, b2=6, new_edges=9, new_tris=19
+  S=[1, 2, 3, 4, 5, 6, 7, 9, 11], b0=1, b1=3, b2=3, new_edges=9, new_tris=16
+  S=[0, 1, 2, 3, 4, 5, 7, 10, 11], b0=1, b1=3, b2=3, new_edges=9, new_tris=16
+  S=[0, 1, 2, 3, 4, 6, 7, 10, 11], b0=1, b1=3, b2=3, new_edges=9, new_tris=16
+  S=[0, 1, 2, 4, 5, 6, 7, 10, 11], b0=1, b1=3, b2=3, new_edges=9, new_tris=16
+  S=[1, 2, 3, 4, 5, 6, 7, 10, 11], b0=1, b1=3, b2=3, new_edges=9, new_tris=16
+  S=[0, 1, 2, 3, 4, 7, 8, 10, 11], b0=1, b1=3, b2=6, new_edges=9, new_tris=19
+  S=[0, 1, 2, 4, 5, 7, 8, 10, 11], b0=1, b1=3, b2=6, new_edges=9, new_tris=19
+  S=[1, 2, 3, 4, 5, 7, 8, 10, 11], b0=1, b1=3, b2=6, new_edges=9, new_tris=19
+  S=[0, 1, 2, 4, 6, 7, 8, 10, 11], b0=1, b1=3, b2=6, new_edges=9, new_tris=19
+  S=[1, 2, 3, 4, 6, 7, 8, 10, 11], b0=1, b1=3, b2=6, new_edges=9, new_tris=19
+  S=[1, 2, 4, 5, 6, 7, 8, 10, 11], b0=1, b1=3, b2=6, new_edges=9, new_tris=19
+  S=[0, 1, 2, 3, 5, 6, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=9, new_tris=14
+  S=[0, 1, 3, 4, 5, 6, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=9, new_tris=14
+  S=[0, 2, 3, 4, 5, 6, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=9, new_tris=14
+  S=[0, 1, 2, 3, 5, 7, 9, 10, 11], b0=1, b1=3, b2=2, new_edges=9, new_tris=15
+  S=[0, 1, 3, 4, 5, 7, 9, 10, 11], b0=1, b1=3, b2=2, new_edges=9, new_tris=15
+  S=[0, 2, 3, 4, 5, 7, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=9, new_tris=14
+  S=[0, 1, 2, 3, 6, 7, 9, 10, 11], b0=1, b1=3, b2=2, new_edges=9, new_tris=15
+  S=[0, 1, 3, 4, 6, 7, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=9, new_tris=14
+  S=[0, 2, 3, 4, 6, 7, 9, 10, 11], b0=1, b1=3, b2=2, new_edges=9, new_tris=15
+  S=[0, 1, 2, 5, 6, 7, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=9, new_tris=14
+  S=[0, 1, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=3, b2=2, new_edges=9, new_tris=15
+  S=[0, 2, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=3, b2=2, new_edges=9, new_tris=15
+  S=[0, 1, 2, 3, 4, 8, 9, 10, 11], b0=1, b1=3, b2=5, new_edges=9, new_tris=18
+  S=[0, 1, 2, 4, 5, 8, 9, 10, 11], b0=1, b1=3, b2=5, new_edges=9, new_tris=18
+  S=[0, 1, 2, 4, 6, 8, 9, 10, 11], b0=1, b1=3, b2=5, new_edges=9, new_tris=18
+  S=[1, 2, 3, 5, 6, 8, 9, 10, 11], b0=1, b1=3, b2=4, new_edges=9, new_tris=17
+  S=[1, 3, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=3, b2=4, new_edges=9, new_tris=17
+  S=[2, 3, 4, 5, 6, 8, 9, 10, 11], b0=1, b1=3, b2=4, new_edges=9, new_tris=17
+  S=[0, 1, 2, 4, 7, 8, 9, 10, 11], b0=1, b1=3, b2=3, new_edges=9, new_tris=16
+  S=[1, 2, 3, 5, 7, 8, 9, 10, 11], b0=1, b1=3, b2=5, new_edges=9, new_tris=18
+  S=[1, 3, 4, 5, 7, 8, 9, 10, 11], b0=1, b1=3, b2=5, new_edges=9, new_tris=18
+  S=[2, 3, 4, 5, 7, 8, 9, 10, 11], b0=1, b1=3, b2=4, new_edges=9, new_tris=17
+  S=[1, 2, 3, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=5, new_edges=9, new_tris=18
+  S=[1, 3, 4, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=4, new_edges=9, new_tris=17
+  S=[2, 3, 4, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=5, new_edges=9, new_tris=18
+  S=[1, 2, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=4, new_edges=9, new_tris=17
+  S=[1, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=5, new_edges=9, new_tris=18
+  S=[2, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=3, b2=5, new_edges=9, new_tris=18
+  S=[1, 2, 3, 4, 5, 6, 9, 10], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[0, 1, 2, 3, 4, 7, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[0, 1, 2, 4, 5, 7, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[1, 2, 3, 4, 5, 7, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[0, 1, 2, 4, 6, 7, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[1, 2, 3, 4, 6, 7, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[1, 2, 4, 5, 6, 7, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[0, 1, 2, 4, 7, 8, 10, 11], b0=1, b1=3, b2=3, new_edges=8, new_tris=15
+  S=[1, 2, 3, 4, 7, 8, 10, 11], b0=1, b1=3, b2=3, new_edges=8, new_tris=15
+  S=[1, 2, 4, 5, 7, 8, 10, 11], b0=1, b1=3, b2=3, new_edges=8, new_tris=15
+  S=[1, 2, 4, 6, 7, 8, 10, 11], b0=1, b1=3, b2=3, new_edges=8, new_tris=15
+  S=[0, 1, 2, 3, 4, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[0, 1, 2, 4, 5, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[0, 1, 2, 4, 6, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[1, 2, 3, 5, 6, 9, 10, 11], b0=1, b1=3, b2=0, new_edges=8, new_tris=12
+  S=[1, 3, 4, 5, 6, 9, 10, 11], b0=1, b1=3, b2=0, new_edges=8, new_tris=12
+  S=[2, 3, 4, 5, 6, 9, 10, 11], b0=1, b1=3, b2=0, new_edges=8, new_tris=12
+  S=[1, 2, 3, 4, 7, 9, 10, 11], b0=1, b1=3, b2=0, new_edges=8, new_tris=12
+  S=[1, 2, 3, 5, 7, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[1, 2, 4, 5, 7, 9, 10, 11], b0=1, b1=3, b2=0, new_edges=8, new_tris=12
+  S=[1, 3, 4, 5, 7, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[2, 3, 4, 5, 7, 9, 10, 11], b0=1, b1=3, b2=0, new_edges=8, new_tris=12
+  S=[1, 2, 3, 6, 7, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[1, 2, 4, 6, 7, 9, 10, 11], b0=1, b1=3, b2=0, new_edges=8, new_tris=12
+  S=[1, 3, 4, 6, 7, 9, 10, 11], b0=1, b1=3, b2=0, new_edges=8, new_tris=12
+  S=[2, 3, 4, 6, 7, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[1, 2, 5, 6, 7, 9, 10, 11], b0=1, b1=3, b2=0, new_edges=8, new_tris=12
+  S=[1, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[2, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=3, b2=1, new_edges=8, new_tris=13
+  S=[1, 2, 3, 4, 8, 9, 10, 11], b0=1, b1=3, b2=2, new_edges=8, new_tris=14
+  S=[1, 2, 4, 5, 8, 9, 10, 11], b0=1, b1=3, b2=2, new_edges=8, new_tris=14
+  S=[1, 2, 4, 6, 8, 9, 10, 11], b0=1, b1=3, b2=2, new_edges=8, new_tris=14
+  S=[1, 2, 4, 7, 8, 9, 10, 11], b0=1, b1=3, b2=0, new_edges=8, new_tris=12
+  S=[1, 2, 4, 7, 8, 10, 11], b0=1, b1=3, b2=0, new_edges=7, new_tris=11
+
+All configs with b1=0 (total 4, showing up to 20):
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=0, b2=12, new_edges=12, new_tris=31
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=0, b2=5, new_edges=11, new_tris=23
+  S=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=0, b2=9, new_edges=11, new_tris=27
+  S=[1, 2, 3, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=0, b2=3, new_edges=10, new_tris=20
+
+============================================================
+PART 4: Cross-base comparison
+============================================================
+
+Base A has 4 b1=0 configs.
+Of those S values, 2 also achieve b1=0 in Base B:
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11], b0=1, b1=0, b2=5
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], b0=1, b1=0, b2=12
+
+============================================================
+TOPOLOGICAL PROTECTION ANALYSIS
+============================================================
+
+Best config (Base A): S=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  V=13, E=43, F=43, chi=13
+  b0=1, b1=0, b2=12
+  Check: chi = b0-b1+b2 = 1-0+12 = 13
+
+Max triangles a single v12 insertion can add (Base A): 31
+  (from 31 existing edges among neighbors)
+
+Top 10 by triangles added (Base A):
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], ne=12, nt=31, b1=0
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], ne=11, nt=27, b1=3
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11], ne=11, nt=27, b1=3
+  S=[0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11], ne=11, nt=27, b1=3
+  S=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11], ne=11, nt=27, b1=0
+  S=[0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11], ne=11, nt=26, b1=1
+  S=[0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11], ne=11, nt=26, b1=1
+  S=[0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], ne=11, nt=26, b1=1
+  S=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], ne=11, nt=26, b1=1
+  S=[0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11], ne=11, nt=25, b1=2
+
+Done.

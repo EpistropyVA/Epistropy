@@ -1,0 +1,7 @@
+image corner_pred = 0.013861472526
+delta_inf         = 0.013861472502
+W= 5 dim=  2500: proj=3.013861469165 dev_corner=0.013861469165 diff_vs_pred=-3.361e-09 maxflatdev=1.1e-14 (0.6s)
+W= 6 dim=  4320: proj=3.013861472502 dev_corner=0.013861472502 diff_vs_pred=-2.372e-11 maxflatdev=1.1e-14 (3.0s)
+W= 7 dim=  6860: proj=3.013861472526 dev_corner=0.013861472526 diff_vs_pred=-3.957e-13 maxflatdev=1.3e-14 (13.5s)
+W= 8 dim= 10240: proj=3.013861472526 dev_corner=0.013861472526 diff_vs_pred=-2.283e-13 maxflatdev=1.7e-14 (51.3s)
+W=10 dim= 20000: proj=3.013861472526 dev_corner=0.013861472526 diff_vs_pred=-2.287e-13 maxflatdev=2.2e-14 (370.6s)

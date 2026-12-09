@@ -1,0 +1,110 @@
+==========================================================================
+IRREGULARITY AS A GAUGE, NOT A GATE
+==========================================================================
+
+--------------------------------------------------------------------------
+GATE G1 (control): icosahedron / antipodal must give RP2_6
+--------------------------------------------------------------------------
+  icosahedron: V=12 E=30 F=20
+  icosahedron mod antipodal
+    f-vector          [12, 30, 20]
+    quotient f-vector [6, 15, 10]
+    chi  2 -> 1
+    conditions: no-fixed-vertex True | simplex-misses-image True | no-sigma-pair True | halves-exactly True
+    DEFECT VECTOR     [0, 0, 0]
+    quotient Betti  Q [1, 0, 0]   F2 [1, 1, 1]
+    F2 minus Q (torsion signature) [0, 1, 1]
+    GATE = True   (expected True)
+  recorded: RP2_6 f-vector (6,15,10), Q-Betti (1,0,0), F2-Betti (1,1,1)
+G1: PASS
+
+--------------------------------------------------------------------------
+GATE G2 (search): octahedron / antipodal -- free on vertices, yet
+--------------------------------------------------------------------------
+  octahedron: V=6 E=12 F=8
+  octahedron mod antipodal
+    f-vector          [6, 12, 8]
+    quotient f-vector [3, 3, 1]
+    chi  2 -> 1
+    conditions: no-fixed-vertex True | simplex-misses-image True | no-sigma-pair True | halves-exactly False
+    DEFECT VECTOR     [0, -6, -6]
+    quotient Betti  Q [1, 0, 0]   F2 [1, 0, 0]
+    F2 minus Q (torsion signature) [0, 0, 0]
+    GATE = False   (expected False)
+  reading: distinct edges {e_i, e_j} and {e_i, -e_j} are NOT sigma-images
+  of each other, yet both land on the quotient edge {i, j}.
+G2 (gauge saw what the gate saw): PASS
+
+--------------------------------------------------------------------------
+GATE G3 (search): sigma-fixed cells -- cube 1-skeleton plus long diagonals
+--------------------------------------------------------------------------
+  cube 1-skeleton: 8 verts, 12 edges; long diagonals: 4
+  cube 1-skeleton + 4 long diagonals
+    f-vector          [8, 16]
+    quotient f-vector [4, 6]
+    chi  -8 -> -2
+    conditions: no-fixed-vertex True | simplex-misses-image False | no-sigma-pair False | halves-exactly False
+    DEFECT VECTOR     [0, -4]
+    quotient Betti  Q [1, 3]   F2 [1, 3]
+    F2 minus Q (torsion signature) [0, 0]
+    GATE = False   (expected False)
+  PREDICTION MADE BEFORE THE RUN: defect > 0 (sigma-fixed cells survive,
+  quotient too big).  MEASURED: [0, -4]
+  -> prediction FALSIFIED.  A sigma-fixed SIMPLEX with no fixed vertex must
+  contain a sigma-PAIR of vertices, so it is degenerate in the quotient and
+  is dropped.  It cannot make the quotient bigger; it makes it smaller.
+G3 (arm broke the prediction, as an arm should): PASS
+
+--------------------------------------------------------------------------
+GATE G3c (search): the only way to get a POSITIVE defect -- a fixed vertex
+--------------------------------------------------------------------------
+  cone on the cube 1-skeleton, apex sigma-fixed
+    f-vector          [9, 20, 12]
+    quotient f-vector [5, 10, 6]
+    chi  1 -> 1
+    conditions: no-fixed-vertex False | simplex-misses-image False | no-sigma-pair False | halves-exactly False
+    DEFECT VECTOR     [1, 0, 0]
+    quotient Betti  Q [1, 0, 0]   F2 [1, 0, 0]
+    F2 minus Q (torsion signature) [0, 0, 0]
+    GATE = False   (expected False)
+  reading: the apex is its own image and is NOT degenerate, so it survives
+  as one quotient vertex while costing one source vertex -> defect_0 = +1.
+  defect is positive in degree 0: True
+G3c: PASS
+
+  CONCLUSION on the sign structure of the gauge:
+    defect_n > 0  <=>  sigma-FIXED cells survive  <=>  fixed vertices exist
+    defect_n < 0  <=>  over-identification or degenerate cells dropped
+    defect_n = 0  <=>  exact halving in that degree
+
+--------------------------------------------------------------------------
+GATE G3b (control): cube 1-skeleton alone
+--------------------------------------------------------------------------
+  cube 1-skeleton mod antipodal
+    f-vector          [8, 12]
+    quotient f-vector [4, 6]
+    chi  -4 -> -2
+    conditions: no-fixed-vertex True | simplex-misses-image True | no-sigma-pair True | halves-exactly True
+    DEFECT VECTOR     [0, 0]
+    quotient Betti  Q [1, 3]   F2 [1, 3]
+    F2 minus Q (torsion signature) [0, 0]
+    GATE = True   (expected True)
+G3b: PASS
+
+--------------------------------------------------------------------------
+GATE G4 (control, must break): does the gauge ever read zero on a failing arm?
+--------------------------------------------------------------------------
+  failing arms whose defect vector is nevertheless zero: none
+  the gauge is a refinement of the gate (zero defect on every passing arm,
+  nonzero on every failing arm): True
+G4: PASS
+
+--------------------------------------------------------------------------
+SUMMARY
+--------------------------------------------------------------------------
+  G1: PASS
+  G2: PASS
+  G3: PASS
+  G3b: PASS
+  G3c: PASS
+  G4: PASS

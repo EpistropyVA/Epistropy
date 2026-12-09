@@ -1,0 +1,21 @@
+  [MEASURED] Z2^3 -- phi=[0, 1, 2, 3, 4, 5, 6, 7] · 中心对合 [1, 2, 3, 4, 5, 6, 7] · 交错 112 · 保闭合 0 · full 类 28（保 0） · diag 类 112（保 0）
+  [MEASURED] Z4xZ2 -- phi=[0, 1, 2, 3, 4, 6, 7, 5] · 中心对合 [1, 4, 5] · 交错 48 · 保闭合 4 · full 类 12（保 4） · diag 类 48（保 4）
+  [MEASURED] Z8 -- phi=[0, 1, 2, 3, 4, 6, 5, 7] · 中心对合 [4] · 交错 16 · 保闭合 4 · full 类 4（保 4） · diag 类 16（保 4）
+  [MEASURED] 二面体群(阶8) -- phi=[0, 1, 2, 3, 4, 6, 5, 7] · 中心对合 [4] · 交错 80 · 保闭合 4 · full 类 4（保 4） · diag 类 16（保 4）
+  [MEASURED] Q8 -- phi=[0, 1, 2, 3, 4, 5, 7, 6] · 中心对合 [1] · 交错 16 · 保闭合 0 · full 类 4（保 0） · diag 类 16（保 0）
+
+[Q1] reproduction
+  [PASS] Q1 272 intercalates in total -- 272
+  [PASS] Q1 12 keep closure: Z4xZ2 4 · Z8 4 · dihedral 4 · Z2^3 0 · Q8 0 -- {'Z2^3': 0, 'Z4xZ2': 4, 'Z8': 4, '二面体群(阶8)': 4, 'Q8': 0}
+  [PASS] Q1 all 12 keepers lie in the full class -- outside 0
+
+[Q2/Q3] converse: does a deck-pair swap keep closure?
+  [PASS] Q2 Q8: full class non-empty, keepers 0 -- (4, 0)
+  [PASS] Q2 Z2^3: full class non-empty, keepers 0 -- (28, 0)
+  [PASS] Q3 some full-class swap breaks closure -- 40 of 52
+  [MEASURED] Q4 Z4xZ2 full class by central involution (iota, keeps) -> count -- {(1, False): 4, (4, True): 4, (5, False): 4}
+
+[falsification arm]
+  [PASS] F1 keeper counter returns 4 on Z8 and on the dihedral group (full class) -- Z8 (4, 4) · 二面体 (4, 4)
+
+  PASS: 7 | FAIL: 0 | total verdicts: 7 | MEASURED (no prediction): 6

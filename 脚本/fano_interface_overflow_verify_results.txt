@@ -1,0 +1,133 @@
+==========================================================================
+0. group construction
+==========================================================================
+  |GL(3,2)| enumerated = 168   (expected 168: True)
+  cycle-count distribution on the 7 points: {1: 48, 3: 98, 5: 21, 7: 1}
+  log2|G| = 7.392317
+
+==========================================================================
+A. reproduce 1b.21 from the group itself (P1)
+==========================================================================
+  orbits of GL(3,2) on F_2^7 = 10
+  P1 (== 10): HELD
+
+  interface grid (7 points + origin)      = 8   = 3 bit
+  effective capacity  log2(orbits)        = 3.321928 bit
+  probe bits                              = 7
+  bit-overflow  7 - log2(orbits)          = 3.678072 bit
+  count-overflow  orbits - grid           = 2
+  Fano's own contribution log2(orbits/8)  = 0.321928 bit
+
+==========================================================================
+B. changing the probe alphabet (P2) -- 1b.21 says this changes everything
+==========================================================================
+    m = alphabet size per point (m=2 is the document's binary model)
+
+     m | orbits        | 7*log2(m) | log2(orbits) | bit-overflow | vs log2|G|
+  -----+---------------+-----------+--------------+--------------+-----------
+       2 |            10 |    7.0000 |       3.3219 |     3.678072 | -3.714246
+       3 |            60 |   11.0947 |       5.9069 |     5.187847 | -2.204471
+       4 |           264 |   14.0000 |       8.0444 |     5.955606 | -1.436712
+       5 |           930 |   16.2535 |       9.8611 |     6.392410 | -0.999908
+       6 |          2766 |   18.0947 |      11.4336 |     6.661152 | -0.731165
+       8 |         16880 |   21.0000 |      14.0430 |     6.956973 | -0.435345
+      10 |         72610 |   23.2535 |      16.1479 |     7.105616 | -0.286701
+      16 |       1731296 |   28.0000 |      20.7234 |     7.276579 | -0.115738
+      32 |     208735680 |   35.0000 |      27.6371 |     7.362898 | -0.029419
+      64 |   26313218944 |   42.0000 |      34.6151 |     7.384931 | -0.007386
+     128 |    3.3552e+12 |   49.0000 |      41.6095 |     7.390469 | -0.001848
+    1024 |    7.0275e+18 |   70.0000 |      62.6077 |     7.392289 | -0.000029
+   10000 |    5.9524e+25 |   93.0140 |      85.6217 |     7.392317 | -0.000000
+  1000000 |    5.9524e+39 |  139.5210 |     132.1287 |     7.392317 | -0.000000
+
+  P2: bit-overflow -> log2(168) = 7.392317 ?
+      at m=10^6 : 7.392317   |gap| = 3.03e-11  ->  HELD
+
+  reading: with a binary probe the overflow is 3.678 bit; refining the probe
+           RAISES the overflow, converging to log2|G| = 7.392 bit.  the limit
+           is the group's own size -- the labelling washed out by PGL(3,2).
+           the binary model UNDER-reports the overflow by 3.71 bit because at
+           m=2 many group elements still fix a configuration.
+
+==========================================================================
+C. two Fano copies: glued (W2 4.5) vs disjoint (1b.21)  (P4)
+==========================================================================
+  Stab_G(e7) order = 24   (expected 168/7 = 24: True)
+
+   m | glued 13pt orbits | disjoint 14pt orbits | disj+swap orbits
+  ---+-------------------+----------------------+------------------
+   2 |               242 |                  100 |               55
+   3 |             13068 |                 3600 |             1830
+   4 |            304704 |                69696 |            34980
+
+  at m = 2:
+    glued    : 13 probe bits, 242 orbits, bit-overflow = 5.081137
+    disjoint : 14 probe bits, 100 orbits, bit-overflow = 7.356144
+    disj+swap: 14 probe bits, 55 orbits, bit-overflow = 8.218640
+
+  P4 (glued and disjoint differ): HELD
+  P5 (multiset shortcut C(11,2)=55 == swap-model orbits 55): HELD
+
+==========================================================================
+D. the two 'overflow' quantities (P6)
+==========================================================================
+   k | model            | probes | orbits | grid 8^k | count-ovf | bit-ovf
+  ---+------------------+--------+--------+----------+-----------+---------
+   1 | single Fano      |      7 |     10 |        8 |        +2 |  3.6781
+   2 | disjoint         |     14 |    100 |       64 |       +36 |  7.3561
+   2 | disjoint+swap    |     14 |     55 |       64 |        -9 |  8.2186
+   2 | glued (13 pt)    |     13 |    242 |       32 |      +210 |  5.0811
+
+  P6 (count-overflow flips sign while bit-overflow grows): HELD
+  => 'overflow' names two quantities that move in opposite directions.
+
+==========================================================================
+E. is 48 = 7^2 - 1 structural or a low-dimension coincidence?  (P3)
+==========================================================================
+  |point group of Z^n| = 2^n * n!   (signed permutation matrices)
+  |PG(n-1,F_2)| points = 2^n - 1
+
+   n | 2^n * n! | 2^n - 1 | (2^n-1)^2 - 1 | equal?
+  ---+----------+---------+---------------+-------
+   1 |        2 |       1 |             0 | no
+   2 |        8 |       3 |             8 | YES
+   3 |       48 |       7 |            48 | YES
+   4 |      384 |      15 |           224 | no
+   5 |     3840 |      31 |           960 | no
+   6 |    46080 |      63 |          3968 | no
+   7 |   645120 |     127 |         16128 | no
+   8 | 10321920 |     255 |         65024 | no
+   9 | 185794560 |     511 |        261120 | no
+  10 | 3715891200 |    1023 |       1046528 | no
+  11 | 81749606400 |    2047 |       4190208 | no
+  12 | 1961990553600 |    4095 |      16769024 | no
+
+  equalities at n = [2, 3]
+  P3 (holds at n=3 and nowhere else in 1..12): FAILED -- also at [2]
+
+  algebra: (2^n-1)^2 - 1 = 2^(n+1) * (2^(n-1) - 1)
+           2^n * n!      = 2^n * n!
+           equal  <=>  n! = 2*(2^(n-1) - 1)
+   n | n!     | 2*(2^(n-1)-1)
+  ---+--------+--------------
+   1 |      1 |            0
+   2 |      2 |            2
+   3 |      6 |            6
+   4 |     24 |           14
+   5 |    120 |           30
+   6 |    720 |           62
+   7 |   5040 |          126
+   8 |  40320 |          254
+
+==========================================================================
+PRE-REGISTERED VERDICTS
+==========================================================================
+  P1 Burnside m=2 gives 10                    : HELD
+  P2 bit-overflow -> log2|G| = 7.3923         : HELD
+  P3 2^n n! == (2^n-1)^2-1 only at n=3        : FAILED (hits=[2, 3])
+  P4 glued != disjoint                        : HELD
+  P5 multiset shortcut == true Burnside       : HELD
+  P6 the two overflows move oppositely        : HELD
+
+  scope: exact enumeration over the stated finite ranges; no asymptotic
+  claim beyond the swept values.

@@ -1,0 +1,19 @@
+ARM all 1/2: 0/512 (must 0) · stage 1: 0/512 (slow run: 0)
+stage 2: embedding 12 / 24576 · LP calls 28604
+symmetry (phi, x4 flip) closes the embedders: True
+    body,face,face,face = ('+-', '+-', '+-', '+-') : 6
+    body,face,face,face = ('+-', '+-', '+-', '+') : 1
+    body,face,face,face = ('+-', '+', '+-', '+-') : 1
+    body,face,face,face = ('+-', '+-', '-', '+-') : 1
+    body,face,face,face = ('+-', '+-', '+', '+-') : 1
+    body,face,face,face = ('+-', '-', '+-', '+-') : 1
+    body,face,face,face = ('+-', '+-', '+-', '-') : 1
+robustness (same harness; magnitudes and EPS swapped in code, 补出处 v643):
+    body (0.2,0.5,0.9) face (0.3,0.8) EPS 1e-4 -> 12 · body sign pattern {'+-': 12}
+        MATCH
+    body (0.1,0.4,0.95) face (0.15,0.7) EPS 1e-4 -> 108 · {'+': 6, '+-': 96, '-': 6}
+        MATCH
+    body (1/4,1/2,3/4) face (1/3,2/3) EPS 1e-3 -> 12 · {'+-': 12}
+        MATCH
+⟹ count depends on the height values, not only on their order: not a combinatorial invariant. Robust: private interfaces embed (>0 in all).
+    MATCH

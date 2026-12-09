@@ -1,0 +1,5 @@
+planes: 14  coplanar in R^3: 12  regular tetrahedra: 2
+PASS Q1 exactly 12 coplanar
+PASS Q1 non-coplanar <=> regular tetrahedron
+PASS Q2 coplanar <=> sign lift exists (14/14)
+TOTAL 3/3

@@ -1,0 +1,22 @@
+build: 1200 top simplices, 0 degenerate, 0.0 s
+
+==========================================================================
+  ARM 4   (S^2 x S^2) / diagonal antipodal, icosahedral   << v_2 not pre-registered >>
+==========================================================================
+  simplices          : {0: 72, 1: 810, 2: 2540, 3: 3000, 4: 1200}
+  chi                : 2
+  codim-1 multiplicities : [2]   (closed manifold needs [2])
+  dim H^k            : [1, 1, 2, 1, 1]
+  Poincare duality   : HOLDS
+  orientation holonomy : closes
+  cup pairing H^2xH^2 nondegenerate : True
+  x -> x u x on H^2 is LINEAR       : True   (measured)
+  v_2                : NONZERO   (Sq^2 census fired on 2/3)
+  v_1 (from Bockstein on H^3) : zero
+  cross-check (i)  v_1 != 0  <=>  holonomy flips : True
+  cross-check (ii) v_2 != 0  <=>  census fired   : True
+
+analyse() wall time : 279.2 s
+result: v_1 = 0   v_2 = 1
+checks: PD=True closed=True (i)=True (ii)=True lin=True nondeg=True
+=> corner (0,1) FILLED: orientable and non-spin.

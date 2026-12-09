@@ -1,0 +1,8 @@
+PASS M3 got True want True
+PASS M3·1 got True want True
+PASS HEY got True want True
+PASS XM got True want True
+PASS SO2 got True want True
+PASS SO3 got True want True
+PASS 对照 got False want False
+ALL PASS

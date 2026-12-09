@@ -1,0 +1,3 @@
+L = 1: options per vertex [1, 1, 1, 1, 1, 1, 1] · configs 1 · embeddings 0
+L = 2: options per vertex [1, 2, 2, 2, 2, 2, 2] · configs 64 · embeddings 0
+L = 3: options per vertex [2, 3, 3, 3, 3, 3, 3] · configs 1458 · embeddings 0

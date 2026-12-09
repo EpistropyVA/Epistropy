@@ -1,0 +1,47 @@
+[28_F] ordered bases = 168  (= |GL(3,2)| = 168 ?  True)
+[28_F] unordered frames = 28   = 168 / 3! = 28
+[28_F] GL(3,2) simply transitive on ordered bases: True
+[28_F] |Stab(frame)| = 6   and it permutes the 3 members: [6]
+
+[F->A] every frame's indicator is a quadratic form: True
+[F->A] injective: True   image size 28
+[F->A] equivariance violations / 4704 checks: 0
+[F->A] all images have |zero set| = 4: True
+
+[F->B] lands in antiflags: True   bijective onto all 28: True
+[F->B] equivariance violations / 4704 checks: 0
+
+[28_S] order-6 subgroups of GL(3,2): 28
+[F->S] every frame stabilizer has order 6: True
+[F->S] bijective onto ALL order-6 subgroups: True
+[F->S] equivariance (conjugation) violations / 4704 checks: 0
+
+[why forced] For a transitive G-set, |X| = 28 and |stab| = 6 are the same
+[why forced]   statement (orbit-stabilizer), not two conditions. The work
+[why forced]   is done by what order 6 can BE inside GL(3,2):
+[why forced]     - no element of order 6 (orders are 1,2,3,4,7) => not C_6
+[why forced]     - so every order-6 subgroup is S_3
+[why forced]     - and [F->S] above: S_3 subgroups <-> frames, bijectively
+[why forced]   => |stab| = 6 forces 'X is the frame space'. There is no
+[why forced]   second 28 to be isomorphic to.
+[why forced] element orders present in GL(3,2): [1, 2, 3, 4, 7]
+
+[answer] It did not go anywhere -- it is the middle term, and it is the
+[answer]   only term. 'Basis-free' in the previous script meant the FORMULA
+[answer]   needs no coordinate choice; it did not mean frames are absent.
+[answer]   The value space IS the frame space. H.10 already wrote the 28 as
+[answer]   '= frame数'; that parenthetical is the identification, not a note
+[answer]   about a numerical coincidence.
+[answer] One object, four presentations:
+[answer]   frames  =  nondeg quadratic forms  =  antiflags  =  S_3 subgroups
+[answer] The single conjugacy class is not information stored on some larger
+[answer]   space built out of two 28s. It is the fourth presentation: the
+[answer]   conjugation G-set on the 28 subgroups is this same 28.
+
+[open] G-set isomorphism fixes the symmetry, not the reading. Each
+[open]   presentation carries structure the bijection does not transport:
+[open]   a quadratic form has a zero set, an antiflag has a point and a
+[open]   line, a subgroup has elements. Which of those the framework is
+[open]   counting at each site remains a separate question per site.
+[open] 21 is the same situation (168/8, Sylow 2, single class) but the
+[open]   parallel presentation list for 21 has not been drawn up here.

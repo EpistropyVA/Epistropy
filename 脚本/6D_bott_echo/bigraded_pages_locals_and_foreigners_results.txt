@@ -1,0 +1,118 @@
+==============================================================================
+Bigraded pages of Z^3/2Z^3, weights (1, 2, 3)
+==============================================================================
+rows q = 0..3  (点 point, 线 line, 面 face, 体 body)
+columns s = 0..6
+
+------------------------------------------------------------------------------
+page E_0
+------------------------------------------------------------------------------
+  q \ s |    0 |    1 |    2 |    3 |    4 |    5 |    6 |  row
+  3 体   |    0 |    0 |    0 |    0 |    0 |    0 |    8 |    8
+  2 面   |    0 |    0 |    0 |    8 |    8 |    8 |    0 |   24
+  1 线   |    0 |    8 |    8 |    8 |    0 |    0 |    0 |   24
+  0 点   |    8 |    0 |    0 |    0 |    0 |    0 |    0 |    8
+  total dim E_0 = 64
+
+------------------------------------------------------------------------------
+page E_1
+------------------------------------------------------------------------------
+  q \ s |    0 |    1 |    2 |    3 |    4 |    5 |    6 |  row
+  3 体   |    0 |    0 |    0 |    0 |    0 |    0 |    8 |    8
+  2 面   |    0 |    0 |    0 |    8 |    8 |    8 |    0 |   24
+  1 线   |    0 |    8 |    8 |    8 |    0 |    0 |    0 |   24
+  0 点   |    8 |    0 |    0 |    0 |    0 |    0 |    0 |    8
+  total dim E_1 = 64
+
+------------------------------------------------------------------------------
+page E_2
+------------------------------------------------------------------------------
+  q \ s |    0 |    1 |    2 |    3 |    4 |    5 |    6 |  row
+  3 体   |    0 |    0 |    0 |    0 |    0 |    0 |    4 |    4
+  2 面   |    0 |    0 |    0 |    4 |    4 |    4 |    0 |   12
+  1 线   |    0 |    4 |    4 |    4 |    0 |    0 |    0 |   12
+  0 点   |    4 |    0 |    0 |    0 |    0 |    0 |    0 |    4
+  total dim E_2 = 32
+
+------------------------------------------------------------------------------
+page E_3
+------------------------------------------------------------------------------
+  q \ s |    0 |    1 |    2 |    3 |    4 |    5 |    6 |  row
+  3 体   |    0 |    0 |    0 |    0 |    0 |    0 |    2 |    2
+  2 面   |    0 |    0 |    0 |    2 |    2 |    2 |    0 |    6
+  1 线   |    0 |    2 |    2 |    2 |    0 |    0 |    0 |    6
+  0 点   |    2 |    0 |    0 |    0 |    0 |    0 |    0 |    2
+  total dim E_3 = 16
+
+------------------------------------------------------------------------------
+page E_4
+------------------------------------------------------------------------------
+  q \ s |    0 |    1 |    2 |    3 |    4 |    5 |    6 |  row
+  3 体   |    0 |    0 |    0 |    0 |    0 |    0 |    1 |    1
+  2 面   |    0 |    0 |    0 |    1 |    1 |    1 |    0 |    3
+  1 线   |    0 |    1 |    1 |    1 |    0 |    0 |    0 |    3
+  0 点   |    1 |    0 |    0 |    0 |    0 |    0 |    0 |    1
+  total dim E_4 = 8
+[PASS] S-2a: dim E_0 == 64 (cell count): expected=64 got=64
+[PASS] S-2b: dim E_4 == 8 (Σ betti; sequence has converged): expected=8 got=8
+[PASS] S-2c: rank d_k from the grid == the closed form (16, 8, 4): expected=[0, 16, 8, 4] got=[0, 16, 8, 4]
+
+------------------------------------------------------------------------------
+denominator B_r = local + foreign, per position (page E_1 and E_2)
+  local   = Z_{r-1}^{s-1,q}      same dimension, one level down
+  foreign = ∂Z_{r-1}^{s+r-1,q+1}  one dimension UP, pushed by ∂
+------------------------------------------------------------------------------
+
+  page E_1
+    q  s | local | foreign | sum-of-dims | dim(local+foreign) | overlap
+    2  4 |     8 |       0 |           8 |                  8 |       0
+    2  5 |    16 |       0 |          16 |                 16 |       0
+    2  6 |    24 |       7 |          31 |                 24 |       7
+    1  2 |     8 |       0 |           8 |                  8 |       0
+    1  3 |    16 |       6 |          22 |                 16 |       6
+    1  4 |    24 |      11 |          35 |                 24 |      11
+    1  5 |    24 |      14 |          38 |                 24 |      14
+    1  6 |    24 |      14 |          38 |                 24 |      14
+    0  1 |     8 |       4 |          12 |                  8 |       4
+    0  2 |     8 |       6 |          14 |                  8 |       6
+    0  3 |     8 |       7 |          15 |                  8 |       7
+    0  4 |     8 |       7 |          15 |                  8 |       7
+    0  5 |     8 |       7 |          15 |                  8 |       7
+    0  6 |     8 |       7 |          15 |                  8 |       7
+
+  page E_2
+    q  s | local | foreign | sum-of-dims | dim(local+foreign) | overlap
+    2  4 |     8 |       0 |           8 |                  8 |       0
+    2  5 |    16 |       7 |          23 |                 20 |       3
+    2  6 |    24 |       7 |          31 |                 24 |       7
+    1  2 |     8 |       6 |          14 |                 12 |       2
+    1  3 |    16 |      11 |          27 |                 20 |       7
+    1  4 |    24 |      14 |          38 |                 24 |      14
+    1  5 |    24 |      14 |          38 |                 24 |      14
+    1  6 |    24 |      14 |          38 |                 24 |      14
+    0  0 |     0 |       4 |           4 |                  4 |       0
+    0  1 |     8 |       6 |          14 |                  8 |       6
+    0  2 |     8 |       7 |          15 |                  8 |       7
+    0  3 |     8 |       7 |          15 |                  8 |       7
+    0  4 |     8 |       7 |          15 |                  8 |       7
+    0  5 |     8 |       7 |          15 |                  8 |       7
+    0  6 |     8 |       7 |          15 |                  8 |       7
+[PASS -> later dimensions do project down] S-3: the foreign half is nonempty somewhere: expected=nonempty got=True
+[ANOMALY -> S-4: they overlap at 24 position(s); the two halves are not disjoint and must not be read as a partition] S-4: local and foreign are disjoint (denominator is a direct sum): expected=0 got=24
+      overlap 7 at page 1, s=6, q=2 (面 face)
+      overlap 6 at page 1, s=3, q=1 (线 line)
+      overlap 11 at page 1, s=4, q=1 (线 line)
+      overlap 14 at page 1, s=5, q=1 (线 line)
+      overlap 14 at page 1, s=6, q=1 (线 line)
+      overlap 4 at page 1, s=1, q=0 (点 point)
+      overlap 6 at page 1, s=2, q=0 (点 point)
+      overlap 7 at page 1, s=3, q=0 (点 point)
+
+==============================================================================
+PASS: 4 | FAIL: 0 | ANOMALY: 1 | TOTAL: 5
+==============================================================================
+  PASS | S-2a: dim E_0 == 64 (cell count) | expected=64 got=64
+  PASS | S-2b: dim E_4 == 8 (Σ betti; sequence has converged) | expected=8 got=8
+  PASS | S-2c: rank d_k from the grid == the closed form (16, 8, 4) | expected=[0, 16, 8, 4] got=[0, 16, 8, 4]
+  PASS -> later dimensions do project down | S-3: the foreign half is nonempty somewhere | expected=nonempty got=True
+  ANOMALY -> S-4: they overlap at 24 position(s); the two halves are not disjoint and must not be read as a partition | S-4: local and foreign are disjoint (denominator is a direct sum) | expected=0 got=24

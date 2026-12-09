@@ -1,0 +1,64 @@
+==========================================================================
+EVERY TRANSITIVE SET OF THE KLEIN GROUP
+==========================================================================
+  G = GL(3,2) = PSL(2,7) = Aut(Klein quartic), order 168
+
+--------------------------------------------------------------------------
+GATE G1 (measure): enumerate all subgroups
+--------------------------------------------------------------------------
+  total subgroups found : 179
+  conjugacy classes of subgroups : 15
+
+--------------------------------------------------------------------------
+GATE G3 (control, must break): known facts about PSL(2,7)
+--------------------------------------------------------------------------
+  total subgroups : 179  (literature: 179)
+  conjugacy classes : 15  (literature: 15)
+  classes of order 24 : 2  (literature: 2, the two classes of S_4)
+  => rejected : the enumerator reproduces all three known facts
+
+--------------------------------------------------------------------------
+GATE G2 + G4 (measure): the verdict table
+--------------------------------------------------------------------------
+  index n   subgroup order   classes   transitive n-set unique?
+       7               24         2   2 NON-ISOMORPHIC
+       8               21         1   UNIQUE
+      14               12         2   2 NON-ISOMORPHIC
+      21                8         1   UNIQUE
+      24                7         1   UNIQUE
+      28                6         1   UNIQUE
+      42                4         3   3 NON-ISOMORPHIC
+      56                3         1   UNIQUE
+      84                2         1   UNIQUE
+     168                1         1   UNIQUE
+
+  all orders present, for completeness:
+    order   1 : 1 class(es)   -> index 168
+    order   2 : 1 class(es)   -> index 84
+    order   3 : 1 class(es)   -> index 56
+    order   4 : 3 class(es)   -> index 42
+    order   6 : 1 class(es)   -> index 28
+    order   7 : 1 class(es)   -> index 24
+    order   8 : 1 class(es)   -> index 21
+    order  12 : 2 class(es)   -> index 14
+    order  21 : 1 class(es)   -> index 8
+    order  24 : 2 class(es)   -> index 7
+    order 168 : 1 class(es)   -> index 1
+
+--------------------------------------------------------------------------
+GATE G5 (measure): does the outer automorphism exchange the two 24s
+--------------------------------------------------------------------------
+  class A contains 7 subgroups, class B contains 7
+  sigma of a member of A lands in : B
+  => the outer automorphism EXCHANGES the two classes: that is exactly the point/line duality, appearing here as a fact about subgroups
+
+==========================================================================
+READING
+==========================================================================
+  A size n admits ONE transitive action up to isomorphism exactly when the
+  subgroups of order 168/n form a single conjugacy class.  The table above
+  is therefore a verdict machine for every coincidence in the tree whose
+  two sides are transitive PSL(2,7)-sets of the same size: same size plus
+  rigid index means the same object, no map needs constructing.
+  Where the index is NOT rigid, equality of size proves nothing and the
+  registration must stay unwelded.

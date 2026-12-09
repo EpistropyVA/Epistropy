@@ -1,0 +1,13 @@
+111 -> 1
+canonical odd2 48 odd3 64
+Stab_Oh FANO 32 48
+Stab_Oh T 88 24
+perm (0, 1, 2) preserves twin True
+perm (0, 2, 1) preserves twin False
+perm (1, 0, 2) preserves twin False
+perm (1, 2, 0) preserves twin True
+perm (2, 0, 1) preserves twin True
+perm (2, 1, 0) preserves twin False
+closed2 1344 closed3 0 min odd3 32 252
+A1 count 720 odd2 dist [(12, 216), (36, 288), (48, 144), (60, 72)] odd3 dist [(40, 24), (56, 72), (64, 96), (72, 144), (80, 144), (88, 132), (96, 72), (104, 36)]
+A4 count 36 odd2 Counter({48: 36}) odd3 Counter({56: 18, 64: 12, 40: 6})

@@ -1,0 +1,33 @@
+coarse triangulation, four countable conditions
+  fixed_vertices         = []
+  simplex_meets_image    = 0
+  inner_sigma_pair       = 0
+  halving_by_dim         = {0: (8, 4, True), 1: (18, 6, False), 2: (12, 3, False)}
+  all_halved             = False
+  -> regular? False
+
+after one barycentric subdivision
+  fixed_vertices         = []
+  simplex_meets_image    = 0
+  inner_sigma_pair       = 0
+  halving_by_dim         = {0: (38, 19, True), 1: (108, 54, True), 2: (72, 36, True)}
+  all_halved             = True
+  -> regular? True
+
+--- cube surface (subdivided) ---  f-vector [38, 108, 72]   chi = 2
+ n | A rank H_n(Z) |  torsion | B t_n |  C dim H_n(F2) | A==C
+ 0 |             1 |        - |     0 |              1 | yes
+ 1 |             0 |        - |     0 |              0 | yes
+ 2 |             1 |        - |     0 |              1 | yes
+three columns collapse to one: True
+
+--- cube surface / sigma ---  f-vector [19, 54, 36]   chi = 1
+ n | A rank H_n(Z) |  torsion | B t_n |  C dim H_n(F2) | A==C
+ 0 |             1 |        - |     0 |              1 | yes
+ 1 |             0 |      Z/2 |     1 |              1 | NO
+ 2 |             0 |        - |     0 |              1 | NO
+three columns collapse to one: False
+
+collapsed before quotient : True
+collapsed after  quotient : False
+torsion is produced by the quotient step, not carried by the object: True

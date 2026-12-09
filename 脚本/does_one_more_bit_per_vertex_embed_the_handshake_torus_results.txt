@@ -1,0 +1,4 @@
+gate: b = 0 (K map, flat) does not embed — ok
+embedding bit vectors 0 / 128
+positive control (code, 补出处 v643): same LP judge on trig moment coordinates, frequencies (1,2), (1,3), (2,3): all embed.
+    MATCH

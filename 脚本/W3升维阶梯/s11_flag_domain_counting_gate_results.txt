@@ -1,0 +1,345 @@
+======================================================================
+SECTION 0: geometry + circuit census reproduction (copied from s7/s8/s9)
+======================================================================
+Distinct circuits found: 72 (expected 72)
+
+======================================================================
+SECTION 1: per-circuit holonomy (Rodrigues composition, mpmath dps=50)
+======================================================================
+Circuits with antipodal-edge (geodesic non-unique, excluded from this test): 24
+Well-defined (antipodal-free) circuits under test: 48
+
+======================================================================
+SECTION 2: orbit identification of the 11 points (dot-product evidence)
+======================================================================
+Step A: pairwise dot products among {e7,E1,E2,E4} (candidate VERTEX orbit)
+  e7.E1 = -1/3  (expect -1/3): True
+  e7.E2 = -1/3  (expect -1/3): True
+  e7.E4 = -1/3  (expect -1/3): True
+  E1.E2 = -1/3  (expect -1/3): True
+  E1.E4 = -1/3  (expect -1/3): True
+  E2.E4 = -1/3  (expect -1/3): True
+=> ['e7', 'E1', 'E2', 'E4'] pairwise dot -1/3 uniformly: True  => REGULAR TETRAHEDRON, all four are VERTEX-type points.
+
+Step B: antipodal check f1,f2,f4,f7 vs E1,E2,E4,e7
+  f1.E1 = -1  (expect -1): True
+  f2.E2 = -1  (expect -1): True
+  f4.E4 = -1  (expect -1): True
+  f7.e7 = -1  (expect -1): True
+=> f1,f2,f4,f7 = -E1,-E2,-E4,-e7 exactly (antipodal map): True
+=> {f1,f2,f4,f7} is the DUAL/antipodal regular tetrahedron. Since the sum of
+   the four vertex vectors of a regular tetrahedron is the zero vector, each
+   face-centroid direction of {e7,E1,E2,E4} equals -1*(the opposite vertex),
+   i.e. exactly the antipodal point. Hence {f1,f2,f4,f7} simultaneously ARE
+   (a) vertices of the dual tetrahedron and (b) the FACE-CENTER set of the
+   original tetrahedron (f_k = center of the face NOT containing the vertex
+   whose index is k). This matches s7's CELL_CENTERS = [f1,f2,f4,f7] and the
+   'cell = Voronoi region of a face center' definition verbatim.
+
+Step C: identify E3,E5,E6 (remaining 3 points) as edge-midpoints
+  normalized midpoint(E1,E2) = [sqrt(2)/2, sqrt(6)/6, -sqrt(3)/3]  == named point: E3
+  normalized midpoint(E1,E4) = [-sqrt(2)/2, sqrt(6)/6, -sqrt(3)/3]  == named point: E5
+  normalized midpoint(E2,E4) = [0, -sqrt(6)/3, -sqrt(3)/3]  == named point: E6
+=> all 3 edge-midpoints of face(E1,E2,E4) [[the cell(f7) boundary triangle]]
+   identified exactly among {E3,E5,E6}: True
+=> ORBIT SUMMARY:
+   VERTEX orbit (4 pts, order-12 tetrahedral vertex stabilizer C3):  e7, E1, E2, E4
+   FACE-CENTER orbit (4 pts, = antipodal of VERTEX orbit):           f7, f1, f2, f4
+   EDGE-MIDPOINT orbit -- only the 3 midpoints of the BASE face      E3, E5, E6
+     (E1E2, E1E4, E2E4); the 3 midpoints of the lateral edges e7-E1,
+     e7-E2, e7-E4 are NOT named points (must be constructed on the fly
+     as unnamed skeleton points -- flagged explicitly, not invented as
+     new geometry, only as the arithmetic average+normalization of two
+     already-existing named points, exactly the same operation used for
+     E3/E5/E6 themselves).
+
+======================================================================
+SECTION 3: construct 24 flag domains (barycentric subdivision)
+======================================================================
+Orientation check (scalar triple product of each face's 3 vertices should
+be POSITIVE = outward/CCW, matching the sphere's outward normal convention):
+  face(center=f7) verts=('E1', 'E2', 'E4')  triple=0.7698003589  positive=True
+  face(center=f1) verts=('e7', 'E4', 'E2')  triple=0.7698003589  positive=True
+  face(center=f2) verts=('e7', 'E1', 'E4')  triple=0.7698003589  positive=True
+  face(center=f4) verts=('e7', 'E2', 'E1')  triple=0.7698003589  positive=True
+
+Face-center interior check (center must be strictly inside its own face):
+  f7 interior to face('E1', 'E2', 'E4'): True  (side signs: ['0.7698', '0.7698', '0.7698'])
+  f1 interior to face('e7', 'E4', 'E2'): True  (side signs: ['0.7698', '0.7698', '0.7698'])
+  f2 interior to face('e7', 'E1', 'E4'): True  (side signs: ['0.7698', '0.7698', '0.7698'])
+  f4 interior to face('e7', 'E2', 'E1'): True  (side signs: ['0.7698', '0.7698', '0.7698'])
+=> all 4 face-centers strictly interior to their own face: True
+
+Constructed 24 flags (expect 24).
+Lateral (unnamed) edge-midpoints constructed on the fly: [('E4', 'e7'), ('E2', 'e7'), ('E1', 'e7')]
+Total skeleton points: 14 (expect 14 = 4 vertex + 4 face-center + 6 edge-mid)
+
+----------------------------------------------------------------------
+GATE-1: 24 flags tile S^2, each area exactly pi/6
+----------------------------------------------------------------------
+  flag# 1 face=f7 verts=('E1', 'E3', 'f7')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag# 2 face=f7 verts=('E3', 'E2', 'f7')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag# 3 face=f7 verts=('E2', 'E6', 'f7')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag# 4 face=f7 verts=('E6', 'E4', 'f7')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag# 5 face=f7 verts=('E4', 'E5', 'f7')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag# 6 face=f7 verts=('E5', 'E1', 'f7')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag# 7 face=f1 verts=('e7', 'M[E4-e7]', 'f1')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag# 8 face=f1 verts=('M[E4-e7]', 'E4', 'f1')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag# 9 face=f1 verts=('E4', 'E6', 'f1')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag#10 face=f1 verts=('E6', 'E2', 'f1')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag#11 face=f1 verts=('E2', 'M[E2-e7]', 'f1')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag#12 face=f1 verts=('M[E2-e7]', 'e7', 'f1')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag#13 face=f2 verts=('e7', 'M[E1-e7]', 'f2')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag#14 face=f2 verts=('M[E1-e7]', 'E1', 'f2')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag#15 face=f2 verts=('E1', 'E5', 'f2')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag#16 face=f2 verts=('E5', 'E4', 'f2')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag#17 face=f2 verts=('E4', 'M[E4-e7]', 'f2')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag#18 face=f2 verts=('M[E4-e7]', 'e7', 'f2')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag#19 face=f4 verts=('e7', 'M[E2-e7]', 'f4')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag#20 face=f4 verts=('M[E2-e7]', 'E2', 'f4')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag#21 face=f4 verts=('E2', 'E3', 'f4')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag#22 face=f4 verts=('E3', 'E1', 'f4')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag#23 face=f4 verts=('E1', 'M[E1-e7]', 'f4')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+  flag#24 face=f4 verts=('M[E1-e7]', 'e7', 'f4')  area=0.52359877559829887308  == pi/6 (diff=6.6819e-51): True
+Sum of 24 flag areas = 12.56637061435917295385057  vs 4*pi = 12.56637061435917295385057  diff=6.4146e-50
+
+Disjoint-interior / coverage sample check (flag centroid vs all 24 flags):
+All 24 flag centroids uniquely self-owned (no overlap, no gap at these 24 sample points): True
+
+GATE-1 VERDICT: PASS  (areas_ok=True, disjoint_sample_ok=True, centers_interior_ok=True)
+
+======================================================================
+SECTION 4: 1-skeleton construction + GATE-2 (circuit-arc containment)
+======================================================================
+Skeleton arcs constructed: 36 (expect 36 = 12 half-edges + 24 medians)
+
+Per-circuit GATE-2 containment test:
+Well-defined circuits to test: 48 (expect 48)
+
+  # 1 ('e7', 'E1', 'E2', 'E3')  GATE-2: PASS
+  # 2 ('e7', 'E1', 'E2', 'E6')  GATE-2: PASS
+  # 3 ('e7', 'E1', 'E3', 'E4')  GATE-2: PASS
+  # 5 ('e7', 'E1', 'E4', 'E5')  GATE-2: PASS
+  # 6 ('e7', 'E1', 'E4', 'E6')  GATE-2: PASS
+  # 7 ('e7', 'E1', 'E5', 'E2')  GATE-2: PASS
+  # 9 ('e7', 'E1', 'E6', 'E2')  GATE-2: PASS
+  #10 ('e7', 'E1', 'E6', 'E4')  GATE-2: PASS
+  #11 ('e7', 'E2', 'E1', 'E3')  GATE-2: PASS
+  #12 ('e7', 'E2', 'E1', 'E5')  GATE-2: PASS
+  #13 ('e7', 'E2', 'E3', 'E4')  GATE-2: PASS
+  #15 ('e7', 'E2', 'E4', 'E5')  GATE-2: PASS
+  #16 ('e7', 'E2', 'E4', 'E6')  GATE-2: PASS
+  #17 ('e7', 'E2', 'E5', 'E4')  GATE-2: PASS
+  #19 ('e7', 'E3', 'E1', 'E4')  GATE-2: PASS
+  #20 ('e7', 'E3', 'E2', 'E4')  GATE-2: PASS
+  #21 ('e7', 'E4', 'E1', 'E5')  GATE-2: PASS
+  #22 ('e7', 'E4', 'E2', 'E6')  GATE-2: PASS
+  #25 ('E1', 'E2', 'E3', 'E4')  GATE-2: PASS
+  #26 ('E1', 'E2', 'E4', 'E3')  GATE-2: PASS
+  #27 ('E1', 'E2', 'E4', 'E6')  GATE-2: PASS
+  #28 ('E1', 'E2', 'E5', 'E4')  GATE-2: PASS
+  #34 ('E1', 'E4', 'E2', 'E5')  GATE-2: PASS
+  #35 ('E1', 'E4', 'E2', 'E6')  GATE-2: PASS
+  #45 ('E3', 'f1', 'f2', 'f4')  GATE-2: PASS
+  #46 ('E3', 'f1', 'f2', 'f7')  GATE-2: PASS
+  #47 ('E3', 'f1', 'f4', 'f7')  GATE-2: PASS
+  #48 ('E3', 'f1', 'f7', 'f4')  GATE-2: PASS
+  #49 ('E3', 'f2', 'f1', 'f4')  GATE-2: PASS
+  #50 ('E3', 'f2', 'f1', 'f7')  GATE-2: PASS
+  #51 ('E3', 'f2', 'f4', 'f7')  GATE-2: PASS
+  #52 ('E3', 'f2', 'f7', 'f4')  GATE-2: PASS
+  #57 ('E5', 'f1', 'f2', 'f7')  GATE-2: PASS
+  #58 ('E5', 'f1', 'f4', 'f2')  GATE-2: PASS
+  #59 ('E5', 'f1', 'f4', 'f7')  GATE-2: PASS
+  #60 ('E5', 'f1', 'f7', 'f2')  GATE-2: PASS
+  #61 ('E5', 'f2', 'f1', 'f4')  GATE-2: PASS
+  #62 ('E5', 'f2', 'f7', 'f4')  GATE-2: PASS
+  #63 ('E5', 'f4', 'f1', 'f7')  GATE-2: PASS
+  #64 ('E5', 'f4', 'f2', 'f7')  GATE-2: PASS
+  #65 ('E6', 'f1', 'f2', 'f4')  GATE-2: PASS
+  #66 ('E6', 'f1', 'f4', 'f2')  GATE-2: PASS
+  #67 ('E6', 'f1', 'f7', 'f2')  GATE-2: PASS
+  #68 ('E6', 'f1', 'f7', 'f4')  GATE-2: PASS
+  #69 ('E6', 'f2', 'f1', 'f7')  GATE-2: PASS
+  #70 ('E6', 'f2', 'f4', 'f7')  GATE-2: PASS
+  #71 ('E6', 'f4', 'f1', 'f7')  GATE-2: PASS
+  #72 ('E6', 'f4', 'f2', 'f7')  GATE-2: PASS
+
+GATE-2 SUMMARY: pass=48/48  fail=0/48
+GATE-2 VERDICT: PASS
+
+======================================================================
+SECTION 5: GATE-3 (flag-counting law) + GATE-4 (parity law {3,9})
+======================================================================
+NOTE (correction after first run): the original GATE-3 implementation used
+spherical point-in-polygon ray-casting against flag centroids. That method
+is numerically FRAGILE here on purpose-built ground: many flag centroids
+sit extremely close to a circuit's boundary arcs (the flags were built to
+tile exactly along the same skeleton the circuits run on), so ray-crossing
+parity flips into 'ambiguous' for the majority of circuits (42/48 in the
+first run). That is a classifier defect, not evidence against (H). Since
+GATE-2 already proved (exactly, combinatorially) which skeleton arcs each
+circuit traverses, the enclosed-side split is recomputed here via the
+COMBINATORIAL DUAL GRAPH instead of any floating-point point-in-polygon
+test: no ray casting, no near-boundary ambiguity possible.
+
+Dual-graph sanity: every one of the 36 skeleton arcs borders exactly 2 flags: True (expect 36 arcs, matches Section 4 skeleton_arcs count)
+Base dual graph: 24 nodes, 36 edges (expect 24 nodes, 36 edges, 3-regular)
+
+Per-circuit combinatorial split (delete dual edges crossing the circuit's
+own traversed skeleton arcs; remaining graph should split into exactly 2
+connected components):
+Per-circuit GATE-3 (combinatorial) result:
+  # 1 ('e7', 'E1', 'E2', 'E3')  MATCH (side=LARGER component, n=21, n*pi/6=4.71238898)  [cut_edges=6, traversed_arcs=6, components=2]
+  # 2 ('e7', 'E1', 'E2', 'E6')  MATCH (side=LARGER component, n=15, n*pi/6=1.570796327)  [cut_edges=7, traversed_arcs=7, components=2]
+  # 3 ('e7', 'E1', 'E3', 'E4')  MATCH (side=SMALLER component, n=9, n*pi/6=4.71238898)  [cut_edges=7, traversed_arcs=7, components=2]
+  # 5 ('e7', 'E1', 'E4', 'E5')  MATCH (side=SMALLER component, n=3, n*pi/6=1.570796327)  [cut_edges=6, traversed_arcs=6, components=2]
+  # 6 ('e7', 'E1', 'E4', 'E6')  MATCH (side=SMALLER component, n=9, n*pi/6=4.71238898)  [cut_edges=7, traversed_arcs=7, components=2]
+  # 7 ('e7', 'E1', 'E5', 'E2')  MATCH (side=LARGER component, n=15, n*pi/6=1.570796327)  [cut_edges=7, traversed_arcs=7, components=2]
+  # 9 ('e7', 'E1', 'E6', 'E2')  MATCH (side=LARGER component, n=15, n*pi/6=1.570796327)  [cut_edges=7, traversed_arcs=7, components=2]
+  #10 ('e7', 'E1', 'E6', 'E4')  MATCH (side=SMALLER component, n=9, n*pi/6=4.71238898)  [cut_edges=7, traversed_arcs=7, components=2]
+  #11 ('e7', 'E2', 'E1', 'E3')  MATCH (side=SMALLER component, n=3, n*pi/6=1.570796327)  [cut_edges=6, traversed_arcs=6, components=2]
+  #12 ('e7', 'E2', 'E1', 'E5')  MATCH (side=SMALLER component, n=9, n*pi/6=4.71238898)  [cut_edges=7, traversed_arcs=7, components=2]
+  #13 ('e7', 'E2', 'E3', 'E4')  MATCH (side=LARGER component, n=15, n*pi/6=1.570796327)  [cut_edges=7, traversed_arcs=7, components=2]
+  #15 ('e7', 'E2', 'E4', 'E5')  MATCH (side=LARGER component, n=15, n*pi/6=1.570796327)  [cut_edges=7, traversed_arcs=7, components=2]
+  #16 ('e7', 'E2', 'E4', 'E6')  MATCH (side=LARGER component, n=21, n*pi/6=4.71238898)  [cut_edges=6, traversed_arcs=6, components=2]
+  #17 ('e7', 'E2', 'E5', 'E4')  MATCH (side=LARGER component, n=15, n*pi/6=1.570796327)  [cut_edges=7, traversed_arcs=7, components=2]
+  #19 ('e7', 'E3', 'E1', 'E4')  MATCH (side=SMALLER component, n=9, n*pi/6=4.71238898)  [cut_edges=7, traversed_arcs=7, components=2]
+  #20 ('e7', 'E3', 'E2', 'E4')  MATCH (side=LARGER component, n=15, n*pi/6=1.570796327)  [cut_edges=7, traversed_arcs=7, components=2]
+  #21 ('e7', 'E4', 'E1', 'E5')  MATCH (side=LARGER component, n=21, n*pi/6=4.71238898)  [cut_edges=6, traversed_arcs=6, components=2]
+  #22 ('e7', 'E4', 'E2', 'E6')  MATCH (side=SMALLER component, n=3, n*pi/6=1.570796327)  [cut_edges=6, traversed_arcs=6, components=2]
+  #25 ('E1', 'E2', 'E3', 'E4')  MATCH (side=SMALLER component, n=3, n*pi/6=1.570796327)  [cut_edges=6, traversed_arcs=6, components=2]
+  #26 ('E1', 'E2', 'E4', 'E3')  MATCH (side=SMALLER component, n=3, n*pi/6=1.570796327)  [cut_edges=6, traversed_arcs=6, components=2]
+  #27 ('E1', 'E2', 'E4', 'E6')  MATCH (side=SMALLER component, n=3, n*pi/6=1.570796327)  [cut_edges=6, traversed_arcs=6, components=2]
+  #28 ('E1', 'E2', 'E5', 'E4')  MATCH (side=SMALLER component, n=3, n*pi/6=1.570796327)  [cut_edges=6, traversed_arcs=6, components=2]
+  #34 ('E1', 'E4', 'E2', 'E5')  MATCH (side=LARGER component, n=21, n*pi/6=4.71238898)  [cut_edges=6, traversed_arcs=6, components=2]
+  #35 ('E1', 'E4', 'E2', 'E6')  MATCH (side=LARGER component, n=21, n*pi/6=4.71238898)  [cut_edges=6, traversed_arcs=6, components=2]
+  #45 ('E3', 'f1', 'f2', 'f4')  MATCH (side=LARGER component, n=15, n*pi/6=1.570796327)  [cut_edges=7, traversed_arcs=7, components=2]
+  #46 ('E3', 'f1', 'f2', 'f7')  MATCH (side=SMALLER component, n=9, n*pi/6=4.71238898)  [cut_edges=7, traversed_arcs=7, components=2]
+  #47 ('E3', 'f1', 'f4', 'f7')  MATCH (side=LARGER component, n=21, n*pi/6=4.71238898)  [cut_edges=6, traversed_arcs=6, components=2]
+  #48 ('E3', 'f1', 'f7', 'f4')  MATCH (side=SMALLER component, n=3, n*pi/6=1.570796327)  [cut_edges=6, traversed_arcs=6, components=2]
+  #49 ('E3', 'f2', 'f1', 'f4')  MATCH (side=SMALLER component, n=9, n*pi/6=4.71238898)  [cut_edges=7, traversed_arcs=7, components=2]
+  #50 ('E3', 'f2', 'f1', 'f7')  MATCH (side=LARGER component, n=15, n*pi/6=1.570796327)  [cut_edges=7, traversed_arcs=7, components=2]
+  #51 ('E3', 'f2', 'f4', 'f7')  MATCH (side=SMALLER component, n=3, n*pi/6=1.570796327)  [cut_edges=6, traversed_arcs=6, components=2]
+  #52 ('E3', 'f2', 'f7', 'f4')  MATCH (side=LARGER component, n=21, n*pi/6=4.71238898)  [cut_edges=6, traversed_arcs=6, components=2]
+  #57 ('E5', 'f1', 'f2', 'f7')  MATCH (side=SMALLER component, n=3, n*pi/6=1.570796327)  [cut_edges=6, traversed_arcs=6, components=2]
+  #58 ('E5', 'f1', 'f4', 'f2')  MATCH (side=SMALLER component, n=9, n*pi/6=4.71238898)  [cut_edges=7, traversed_arcs=7, components=2]
+  #59 ('E5', 'f1', 'f4', 'f7')  MATCH (side=LARGER component, n=15, n*pi/6=1.570796327)  [cut_edges=7, traversed_arcs=7, components=2]
+  #60 ('E5', 'f1', 'f7', 'f2')  MATCH (side=LARGER component, n=21, n*pi/6=4.71238898)  [cut_edges=6, traversed_arcs=6, components=2]
+  #61 ('E5', 'f2', 'f1', 'f4')  MATCH (side=SMALLER component, n=9, n*pi/6=4.71238898)  [cut_edges=7, traversed_arcs=7, components=2]
+  #62 ('E5', 'f2', 'f7', 'f4')  MATCH (side=LARGER component, n=21, n*pi/6=4.71238898)  [cut_edges=6, traversed_arcs=6, components=2]
+  #63 ('E5', 'f4', 'f1', 'f7')  MATCH (side=SMALLER component, n=9, n*pi/6=4.71238898)  [cut_edges=7, traversed_arcs=7, components=2]
+  #64 ('E5', 'f4', 'f2', 'f7')  MATCH (side=LARGER component, n=21, n*pi/6=4.71238898)  [cut_edges=6, traversed_arcs=6, components=2]
+  #65 ('E6', 'f1', 'f2', 'f4')  MATCH (side=LARGER component, n=15, n*pi/6=1.570796327)  [cut_edges=7, traversed_arcs=7, components=2]
+  #66 ('E6', 'f1', 'f4', 'f2')  MATCH (side=SMALLER component, n=9, n*pi/6=4.71238898)  [cut_edges=7, traversed_arcs=7, components=2]
+  #67 ('E6', 'f1', 'f7', 'f2')  MATCH (side=LARGER component, n=21, n*pi/6=4.71238898)  [cut_edges=6, traversed_arcs=6, components=2]
+  #68 ('E6', 'f1', 'f7', 'f4')  MATCH (side=SMALLER component, n=3, n*pi/6=1.570796327)  [cut_edges=6, traversed_arcs=6, components=2]
+  #69 ('E6', 'f2', 'f1', 'f7')  MATCH (side=LARGER component, n=21, n*pi/6=4.71238898)  [cut_edges=6, traversed_arcs=6, components=2]
+  #70 ('E6', 'f2', 'f4', 'f7')  MATCH (side=SMALLER component, n=9, n*pi/6=4.71238898)  [cut_edges=7, traversed_arcs=7, components=2]
+  #71 ('E6', 'f4', 'f1', 'f7')  MATCH (side=SMALLER component, n=3, n*pi/6=1.570796327)  [cut_edges=6, traversed_arcs=6, components=2]
+  #72 ('E6', 'f4', 'f2', 'f7')  MATCH (side=LARGER component, n=15, n*pi/6=1.570796327)  [cut_edges=7, traversed_arcs=7, components=2]
+
+Side-match consistency across the 48 circuits: {'larger': 24, 'smaller': 24}  (if not unanimous, the 'smaller side always encloses' convention does not hold globally)
+
+GATE-3 SUMMARY: tested=48 match=48 mismatch=0 cannot-determine(gate2-fail or non-2-component-split)=0  (non-2-component circuits among these: 0)
+GATE-3 VERDICT: PASS
+
+----------------------------------------------------------------------
+GATE-4: parity law, mod-12 form -- n mod 12 in {3,9}  (equivalently n in {3,9,15,21})
+----------------------------------------------------------------------
+Enclosed-flag-count spectrum across 48 circuits (raw n, smaller-or-larger side as matched to holonomy, NOT forced to the smaller side): {3: 12, 9: 12, 15: 12, 21: 12}
+Spectrum reduced mod 12: {3: 24, 9: 24}
+Exceptions (n mod 12 not in {3,9}): []
+GATE-4 VERDICT: PASS
+
+======================================================================
+SECTION 6: 8-cell (half-cell, area pi/2) arbitration
+======================================================================
+Test: does a natural 8-region refinement (each pi-area cell split by ONE
+bisecting great-circle arc into two pi/2 halves) exist whose skeleton
+contains every well-defined circuit's arcs -- as an alternative, coarser,
+adapted refinement to the 24-flag level?
+
+Each face is an equilateral spherical triangle (vertex tetrahedron is
+regular, Section 2 Step A), so each of its 3 vertex-medians (vertex -> Ctr
+-> opposite edge-midpoint) is symmetric; check collinearity (vertex, Ctr,
+opposite-edge-midpoint on one great circle) to confirm each median is a
+SINGLE bisecting arc (not a bent path):
+  cell(f7): vertex E1 -- center f7 -- opposite-mid E6  collinear(single bisecting arc)=True
+  cell(f7): vertex E2 -- center f7 -- opposite-mid E5  collinear(single bisecting arc)=True
+  cell(f7): vertex E4 -- center f7 -- opposite-mid E3  collinear(single bisecting arc)=True
+  cell(f1): vertex e7 -- center f1 -- opposite-mid E6  collinear(single bisecting arc)=True
+  cell(f1): vertex E4 -- center f1 -- opposite-mid M[E2-e7]  collinear(single bisecting arc)=True
+  cell(f1): vertex E2 -- center f1 -- opposite-mid M[E4-e7]  collinear(single bisecting arc)=True
+  cell(f2): vertex e7 -- center f2 -- opposite-mid E5  collinear(single bisecting arc)=True
+  cell(f2): vertex E1 -- center f2 -- opposite-mid M[E4-e7]  collinear(single bisecting arc)=True
+  cell(f2): vertex E4 -- center f2 -- opposite-mid M[E1-e7]  collinear(single bisecting arc)=True
+  cell(f4): vertex e7 -- center f4 -- opposite-mid E3  collinear(single bisecting arc)=True
+  cell(f4): vertex E2 -- center f4 -- opposite-mid M[E1-e7]  collinear(single bisecting arc)=True
+  cell(f4): vertex E1 -- center f4 -- opposite-mid M[E2-e7]  collinear(single bisecting arc)=True
+
+Usage census: which skeleton arcs are actually touched by any of the 48
+well-defined circuits' arc-containment chains (from GATE-2 Section 4)?
+Distinct skeleton arcs touched by >=1 circuit: 36 / 36 total
+  half-edge-type arcs used: 12
+  median-type (face-center incident) arcs used: 24
+    median arc {'f4', 'E3'} used by 16 circuit-edge instances
+    median arc {'f1', 'E6'} used by 16 circuit-edge instances
+    median arc {'f7', 'E3'} used by 16 circuit-edge instances
+    median arc {'f2', 'E5'} used by 16 circuit-edge instances
+    median arc {'f7', 'E5'} used by 16 circuit-edge instances
+    median arc {'E6', 'f7'} used by 16 circuit-edge instances
+    median arc {'M[E4-e7]', 'f1'} used by 8 circuit-edge instances
+    median arc {'M[E4-e7]', 'f2'} used by 8 circuit-edge instances
+    median arc {'f2', 'M[E1-e7]'} used by 8 circuit-edge instances
+    median arc {'f4', 'M[E1-e7]'} used by 8 circuit-edge instances
+    median arc {'f1', 'M[E2-e7]'} used by 8 circuit-edge instances
+    median arc {'f4', 'M[E2-e7]'} used by 8 circuit-edge instances
+    median arc {'e7', 'f4'} used by 4 circuit-edge instances
+    median arc {'f1', 'e7'} used by 4 circuit-edge instances
+    median arc {'E4', 'f7'} used by 4 circuit-edge instances
+    median arc {'f2', 'e7'} used by 4 circuit-edge instances
+    median arc {'E2', 'f7'} used by 4 circuit-edge instances
+    median arc {'E1', 'f7'} used by 4 circuit-edge instances
+    median arc {'E2', 'f1'} used by 4 circuit-edge instances
+    median arc {'E1', 'f2'} used by 4 circuit-edge instances
+    median arc {'E4', 'f1'} used by 4 circuit-edge instances
+    median arc {'E1', 'f4'} used by 4 circuit-edge instances
+    median arc {'E2', 'f4'} used by 4 circuit-edge instances
+    median arc {'E4', 'f2'} used by 4 circuit-edge instances
+
+Per-cell bisection-sufficiency check:
+  cell(f1): median-endpoints touched by circuits = {'E6', 'E4', 'M[E2-e7]', 'e7', 'E2', 'M[E4-e7]'}  (count=6; full candidate set for a single bisecting median = {vertex,opposite_mid} pairs, 3 choices)
+    -> touched medians span MULTIPLE distinct candidate bisectors: NO single bisecting arc covers all circuit arcs through this cell -- 8-cell split IMPOSSIBLE for this cell without cutting through circuit arcs
+  cell(f2): median-endpoints touched by circuits = {'E4', 'E5', 'e7', 'M[E4-e7]', 'E1', 'M[E1-e7]'}  (count=6; full candidate set for a single bisecting median = {vertex,opposite_mid} pairs, 3 choices)
+    -> touched medians span MULTIPLE distinct candidate bisectors: NO single bisecting arc covers all circuit arcs through this cell -- 8-cell split IMPOSSIBLE for this cell without cutting through circuit arcs
+  cell(f4): median-endpoints touched by circuits = {'E3', 'M[E2-e7]', 'e7', 'E2', 'E1', 'M[E1-e7]'}  (count=6; full candidate set for a single bisecting median = {vertex,opposite_mid} pairs, 3 choices)
+    -> touched medians span MULTIPLE distinct candidate bisectors: NO single bisecting arc covers all circuit arcs through this cell -- 8-cell split IMPOSSIBLE for this cell without cutting through circuit arcs
+  cell(f7): median-endpoints touched by circuits = {'E6', 'E5', 'E2', 'E4', 'E1', 'E3'}  (count=6; full candidate set for a single bisecting median = {vertex,opposite_mid} pairs, 3 choices)
+    -> touched medians span MULTIPLE distinct candidate bisectors: NO single bisecting arc covers all circuit arcs through this cell -- 8-cell split IMPOSSIBLE for this cell without cutting through circuit arcs
+
+8-CELL ARBITRATION VERDICT: FAIL (no natural 8-cell skeleton hosts all circuit arcs -- true minimal level is 24-flag)
+
+======================================================================
+SUMMARY
+======================================================================
+ORBIT IDENTIFICATION:
+  VERTEX orbit (regular tetrahedron, pairwise dot -1/3): e7, E1, E2, E4
+  FACE-CENTER orbit (antipodal of VERTEX orbit, dual tetrahedron,
+    simultaneously = face-centers, = s7 CELL_CENTERS): f7, f1, f2, f4
+  EDGE-MIDPOINT orbit (midpoints of the base-face E1E2E4 edges only,
+    3 of the 6 tetrahedron edges; the other 3 lateral-edge midpoints are
+    unnamed, constructed on the fly, never used as circuit endpoints):
+    E3, E5, E6
+
+GATE-1 (24 flags tile S^2, each = pi/6, total = 4pi): PASS
+GATE-2 (all 48 well-defined circuit arcs in 24-flag 1-skeleton): PASS  (48/48 pass)
+GATE-3 (enclosed flag count * pi/6 == holonomy, all 48): PASS  (tested=48 match=48 mismatch=0)
+GATE-4 (parity, mod-12 form: n mod 12 in {3,9}, i.e. n in {3,9,15,21}): PASS
+8-CELL ARBITRATION: FAIL (no natural 8-cell skeleton hosts all circuit arcs -- true minimal level is 24-flag)
+
+Enclosed-flag-count spectrum (raw n, both sides represented as matched to
+holonomy -- not forced to the smaller side; n=48 target if GATE-2/3 both
+fully pass):
+  {3: 12, 9: 12, 15: 12, 21: 12}
+  reduced mod 12: {3: 24, 9: 24}

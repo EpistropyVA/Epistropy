@@ -1,0 +1,13 @@
+B1 逐位无进位 True · 权重位 1+1：𝔽₂ 0 · ℤ/4 2（= 10₂）· ℤ[½] 归一化后坐标 {(Fraction(1, 2), Fraction(1, 2), Fraction(1, 2))}
+   B1: HIT
+B2 N² = 0 True · rank N 1 · dim ker 3 · dim H(N) 2 · H 的类数 4 · 类 ＝ 互补对 True
+   B2: HIT
+B3 rank P 1 · rank Q 3 · P+Q=1 True · PQ=0 True · |P 像| 1 · |Q 像| 8
+   B3: HIT
+B4 Σ_g g(x,1) ＝ (4,4,4,8) 全部 x True · w ＝ 8 ＝ 1000₂ · ÷8 ＝ (½,½,½,1) · 𝔽₂ 上和为 0 True
+   B4: HIT
+B5 log₂ 8 ＝ 3.0 ＝ 1.0 ＋ 2.0 · dim H(N) ＝ 2 · 全群系数 1/8 ＝ 2^-3
+   B5: HIT
+B6 𝔽₂ 上 im N ＝ [(0, 0, 0, 0), (1, 1, 1, 0)] · 逐位 x⊕¬x=1 且 x∧¬x=0 True
+   B6: HIT
+—— 汇总：B1 HIT · B2 HIT · B3 HIT · B4 HIT · B5 HIT · B6 HIT

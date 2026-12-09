@@ -1,0 +1,28 @@
+==========================================================================
+pg2q_overflow_scan.py
+==========================================================================
+
+CROSS-CHECK . q = 2 by direct orbit enumeration
+   |PGL(3,2)| = 168, orbits = 10
+
+SCAN . q in [2, 3, 4, 5]
+
+     q    n  cells  weights   orbits   DELTA    OVER   |G| used    bits
+     2    7      8        8       10       2       2        168   3.322
+     3   13     14       14       30      16      16      11232   4.907
+     4   21     22       22      158     136     136     362880   7.304
+     5   31     32       32     7152    7120    7120    1488000  12.804
+
+   q=2 Burnside vs direct : PASS (10 vs 10)
+
+ARM . shape of the DELTA sequence
+   DELTA = [2, 16, 136, 7120]
+   first differences  = [14, 120, 6984]
+   OVER  = [2, 16, 136, 7120]
+   (reported as a sequence only; no fit to primes is attempted here)
+
+   q = 7 : NOT RUN
+   q = 8 : NOT RUN
+   q = 9 : NOT RUN
+
+==========================================================================

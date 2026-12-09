@@ -1,0 +1,26 @@
+  Building O_h action table (48 x 540)...
+  Unmapped: 0
+A symmetric: True
+== F_norm (frob/sqrt(sizes)): sym_maxdiff=0.0e+00 rank(tol 1e-9)=22 pos=13 neg=9 zero=0 min|eig|=0.00387344 range=[-0.540410,1.792191] cond=463
+   sorted |eig| smallest 3: [0.00387344 0.05953603 0.08455099]
+   max eig gap-degenerate pairs (diff<1e-9): 0
+   corr(|top evec|, orbit size)=-0.136
+== E_norm (edges/sqrt(sizes)): sym_maxdiff=0.0e+00 rank(tol 1e-9)=22 pos=12 neg=10 zero=0 min|eig|=0.213806 range=[-3.000000,10.858503] cond=50.8
+   sorted |eig| smallest 3: [0.2138055  0.40520203 1.        ]
+   max eig gap-degenerate pairs (diff<1e-9): 4
+   corr(|top evec|, orbit size)=0.259
+== F_raw (frob): sym_maxdiff=0.0e+00 rank(tol 1e-9)=22 pos=13 neg=9 zero=0 min|eig|=0.0622988 range=[-12.435940,48.299367] cond=775
+   sorted |eig| smallest 3: [0.06229876 1.6203283  2.02922374]
+   max eig gap-degenerate pairs (diff<1e-9): 0
+   corr(|top evec|, orbit size)=0.772
+== E_raw (edge count): sym_maxdiff=0.0e+00 rank(tol 1e-9)=22 pos=12 neg=10 zero=0 min|eig|=3.0825 range=[-95.884072,333.576494] cond=108
+   sorted |eig| smallest 3: [ 3.08249883 10.82890352 14.64437812]
+   max eig gap-degenerate pairs (diff<1e-9): 0
+   corr(|top evec|, orbit size)=0.783
+== density E/(|Oi||Oj|): sym_maxdiff=0.0e+00 rank(tol 1e-9)=22 pos=12 neg=10 zero=0 min|eig|=0.0107612 range=[-0.214512,0.790502] cond=73.5
+   sorted |eig| smallest 3: [0.01076124 0.01250405 0.04166667]
+   max eig gap-degenerate pairs (diff<1e-9): 0
+   corr(|top evec|, orbit size)=-0.381
+lam_F near0: 0.0038734360228740074 lam_E: -0.21380550360637615 |<vF,vE>|: 0.9583941216326385
+full-overlap row for vF: [0.054 0.066 0.085 0.014 0.122 0.03  0.071 0.066 0.018 0.958 0.106 0.001
+ 0.    0.039 0.017 0.155 0.026 0.049 0.008 0.002 0.001 0.025]

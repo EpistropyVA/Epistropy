@@ -1,0 +1,39 @@
+==========================================================================
+WHERE THE BASIS-DEPENDENCE LIVES, POSITION BY POSITION
+==========================================================================
+[question] a Fano line has a standard definition pinned from below (0D's
+           1 plus 1D's line).  The triangle slot may already be a
+           different space, organised by need rather than pinned.
+[prediction under test] the reduction-order variation sits in the n=1
+           slot and NOT in the n=2 slot.
+[gate, search] for each orbit and each (s,n), the SET of decoded cell-sets
+           is collected over 12 reduction orders.  Each position can
+           report stable or moving; both are reachable.
+
+--------------------------------------------------------------------------
+orbit size 8 (f=7)
+--------------------------------------------------------------------------
+  (s=0,n=2) dim=7  | distinct rep-SETS over 12 orders: 1   | distinct TYPE profiles: 1   STABLE
+  (s=2,n=1) dim=8  | distinct rep-SETS over 12 orders: 8   | distinct TYPE profiles: 5   MOVES
+  (s=3,n=0) dim=1  | distinct rep-SETS over 12 orders: 1   | distinct TYPE profiles: 1   STABLE
+
+--------------------------------------------------------------------------
+orbit size 56 (f=1)
+--------------------------------------------------------------------------
+  (s=0,n=2) dim=1  | distinct rep-SETS over 12 orders: 1   | distinct TYPE profiles: 1   STABLE
+  (s=2,n=1) dim=2  | distinct rep-SETS over 12 orders: 2   | distinct TYPE profiles: 2   MOVES
+  (s=3,n=0) dim=1  | distinct rep-SETS over 12 orders: 1   | distinct TYPE profiles: 1   STABLE
+
+--------------------------------------------------------------------------
+orbit size 56 (f=4)
+--------------------------------------------------------------------------
+  (s=0,n=2) dim=4  | distinct rep-SETS over 12 orders: 1   | distinct TYPE profiles: 1   STABLE
+  (s=2,n=1) dim=5  | distinct rep-SETS over 12 orders: 6   | distinct TYPE profiles: 3   MOVES
+  (s=3,n=0) dim=1  | distinct rep-SETS over 12 orders: 1   | distinct TYPE profiles: 1   STABLE
+
+==========================================================================
+READING
+==========================================================================
+  stable TYPE profile => the configuration name survives the reduction
+  order.  moving profile => the entries there must not be quoted as
+  configurations.

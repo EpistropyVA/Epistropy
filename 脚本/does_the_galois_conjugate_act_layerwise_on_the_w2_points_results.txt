@@ -1,0 +1,10 @@
+== σ2 (√2↦−√2)
+  T_odd: M=diag(-1, -1, 1) 对角=True 线性=True 正交=True det=1 像={'e7': 'e7', 'e1': '外', 'e2': '外', 'e4': '外'}
+  T_even: M=diag(-1, -1, 1) 对角=True 线性=True 正交=True det=1 像={'e3': '外', 'e5': '外', 'e6': '外'}
+== σ3 (√3↦−√3)
+  T_odd: M=diag(-1, 1, 1) 对角=True 线性=True 正交=True det=-1 像={'e7': 'e7', 'e1': 'e1', 'e2': 'e4', 'e4': 'e2'}
+  T_even: M=diag(1, -1, -1) 对角=True 线性=True 正交=True det=1 像={'e3': '−e5', 'e5': '−e3', 'e6': '−e6'}
+== σ23 (both)
+  T_odd: M=diag(1, -1, 1) 对角=True 线性=True 正交=True det=-1 像={'e7': 'e7', 'e1': '外', 'e2': '外', 'e4': '外'}
+  T_even: M=diag(-1, 1, -1) 对角=True 线性=True 正交=True det=1 像={'e3': '外', 'e5': '外', 'e6': '外'}
+det(e1,e2,e4) = 4*sqrt(3)/9 · det(e3,e5,e6) = -1

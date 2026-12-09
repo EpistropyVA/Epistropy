@@ -1,0 +1,11 @@
+π #0：r(Z)^− 生成元 25（mod 2 秩 8）· r(Z^−) 16
+  K1 定义缺口的 φ 等价类数 1 · 固定面全 1 在其中 True · 该类最小支集 4 —— PASS
+  K2 k 的 gcd：L_big 1 · L_small 2 —— 预注册 1／2 PASS
+π #1：r(Z)^− 生成元 25（mod 2 秩 8）· r(Z^−) 16
+  K1 定义缺口的 φ 等价类数 1 · 固定面全 1 在其中 True · 该类最小支集 4 —— PASS
+  K2 k 的 gcd：L_big 1 · L_small 2 —— 预注册 1／2 PASS
+π #2：r(Z)^− 生成元 25（mod 2 秩 8）· r(Z^−) 16
+  K1 定义缺口的 φ 等价类数 1 · 固定面全 1 在其中 True · 该类最小支集 4 —— PASS
+  K2 k 的 gcd：L_big 1 · L_small 2 —— 预注册 1／2 PASS
+
+总判 : PASS

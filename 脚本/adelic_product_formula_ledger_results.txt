@@ -1,0 +1,62 @@
+====================================================================================
+ARM 1 / ARM 2 / ARM 3 -- per sample
+====================================================================================
+x                      ARM1 prod    ARM2 sum log   ARM3 #p    ARM3 #inf
+6/35                   1 EXACT      -3.331e-16     4          1
+128/81                 1 EXACT      5.551e-16      2          1
+1000000/7              1 EXACT      -1.110e-15     3          1
+-49/60                 1 EXACT      -3.608e-16     4          1
+2                      1 EXACT      0.000e+00      1          1
+1                      1 EXACT      0.000e+00      0          1
+958547/982036          1 EXACT      1.978e-16      4          1
+174737/201781          1 EXACT      5.274e-16      2          1
+718991/261200          1 EXACT      4.441e-16      6          1
+737683/450929          1 EXACT      3.886e-16      2          1
+240777/160382          1 EXACT      6.661e-16      5          1
+693280/451567          1 EXACT      -7.216e-16     6          1
+
+ARM 1 exact-product PASS : 12/12
+ARM 2 log-sum      PASS : 12/12
+
+====================================================================================
+COMPLEMENT STRUCTURE -- is the archimedean place one-among-many?
+====================================================================================
+x=6/35             |x|_inf = 6/35             prod_p |x|_p = 35/6             product = 1
+x=128/81           |x|_inf = 128/81           prod_p |x|_p = 81/128           product = 1
+x=1000000/7        |x|_inf = 1000000/7        prod_p |x|_p = 7/1000000        product = 1
+x=-49/60           |x|_inf = 49/60            prod_p |x|_p = 60/49            product = 1
+x=2                |x|_inf = 2                prod_p |x|_p = 1/2              product = 1
+
+=> |x|_inf is not an extra summand: it equals ( prod_p |x|_p )^{-1} exactly.
+   The single continuous place is the exact complement of the whole discrete family.
+
+====================================================================================
+FALSIFICATION ARM -- archimedean place dropped (expected: FAIL)
+====================================================================================
+mutilated ledger != 1 on 11/12 samples
+(x=1 and x=+-1 are the only rationals with an empty non-archimedean ledger,
+ so a small number of trivial PASSes here is expected, not a defect.)
+
+====================================================================================
+READOUT -- active-place census
+====================================================================================
+x                      #Qp active #R active 
+6/35                   4          1         
+128/81                 2          1         
+1000000/7              3          1         
+-49/60                 4          1         
+2                      1          1         
+1                      0          0         
+958547/982036          4          1         
+174737/201781          2          1         
+718991/261200          6          1         
+737683/450929          2          1         
+240777/160382          5          1         
+693280/451567          6          1         
+
+Finitely many non-archimedean places carry weight (exactly the primes dividing
+numerator or denominator); the archimedean place is always exactly one.
+Ledger shape: finitely-many-discrete + exactly-one-continuous, summing to identity.
+
+SCOPE: Q only. No mapping of 'topology'/'geometry' onto place-kind is asserted here;
+that identification, if made, is an interpretive step outside this computation.

@@ -1,0 +1,157 @@
+nilpotent_flag_periods.py -- measured output
+
+========================================================================
+PART 1 -- GL(3,F2): flag depth per element order
+========================================================================
+|GL(3,F2)| = 168   (expected 168)
+
+element order -> count
+  order 1  :   1
+  order 2  :  21
+  order 3  :  56
+  order 4  :  42
+  order 7  :  48
+
+N := g - id  (= g + id over F2).  N nilpotent iff order is a power of 2.
+
+order  count  nilp k  Jordan type  flag: dim im N^j (j=0..k)  flag: dim ker N^(k-j)  residue per stage
+----------------------------------------------------------------------------------------------------------------------
+1      1      1       (1, 1, 1)    (3, 0)                     (3, 0)                 (0, 0)
+2      21     2       (2, 1)       (3, 1, 0)                  (3, 2, 0)              (0, 1, 0)
+3      56     -       -            N not nilpotent            -                      -
+4      42     3       (3,)         (3, 2, 1, 0)               (3, 2, 1, 0)           (0, 0, 0, 0)
+7      48     -       -            N not nilpotent            -                      -
+
+Reading key:
+  residue[j] = dim ker N^(k-j) - dim im N^j.
+  residue[j] = 0  <=>  im N^j = ker N^(k-j) exactly, i.e. flag exact at stage j.
+  residue[j] > 0  <=>  a subspace of the kernel with no source in that image.
+
+========================================================================
+PART 2 -- char-0 control: does the same phenomenon survive when 1/2 exists?
+========================================================================
+Reproduces the transposition (e1 e2) acting on Z^3 / Q^3.
+
+over Q:  dim im(sigma-id) = 1   dim ker(sigma-id) = 2   rank((sigma-id)^2) = 1
+  (sigma-id)^2 = -2(sigma-id)  =>  nonzero whenever 2 is invertible
+  => N is NOT nilpotent over Q; there is no flag, only a direct-sum splitting.
+  dim im + dim ker = 1 + 2 = 3  => ker (+) im = V, residue 0, H = 0  [cancelling type]
+
+over Z (2 not invertible): ker(sigma-id) = {(a,a,c)}, im(sigma-id) = {(t,-t,0)}
+  ker/im is not free; the obstruction is exactly the missing 1/2.
+
+over F2: (sigma-id)^2 = 2(id-sigma) = 0  => N IS nilpotent, index 2, flag appears.
+
+=> the multi-stage flag is a char-2 phenomenon. Switch of coefficient ring,
+   not switch of operator.
+
+========================================================================
+PART 3 -- how deep can the flag go as the carrier dimension grows?
+========================================================================
+Single Jordan block J_n over F2, g = I + J_n.
+
+n    ord(g)     nilp k   dim im N^j (j=0..k)          dim ker N^(k-j)          residue
+--------------------------------------------------------------------------------------------------------
+2    2          2        (2, 1, 0)                    (2, 1, 0)                (0, 0, 0)
+3    4          3        (3, 2, 1, 0)                 (3, 2, 1, 0)             (0, 0, 0, 0)
+4    4          4        (4, 3, 2, 1, 0)              (4, 3, 2, 1, 0)          (0, 0, 0, 0, 0)
+5    8          5        (5, 4, 3, 2, 1, 0)           (5, 4, 3, 2, 1, 0)       (0, 0, 0, 0, 0, 0)
+6    8          6        (6, 5, 4, 3, 2, 1, 0)        (6, 5, 4, 3, 2, 1, 0)    (0, 0, 0, 0, 0, 0, 0)
+7    8          7        (7, 6, 5, 4, 3, 2, 1, 0)     (7, 6, 5, 4, 3, 2, 1, 0) (0, 0, 0, 0, 0, 0, 0, 0)
+8    8          8        (8, 7, 6, 5, 4, 3, 2, 1, 0)  (8, 7, 6, 5, 4, 3, 2, 1, 0) (0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+Reading: for a SINGLE Jordan block the residue vector is identically zero
+  => im N^j = ker N^(k-j) at every stage: the flag is exact throughout.
+  Flag depth k = n: capped by the carrier dimension, not by the operator.
+  Element order = 2^ceil(log2(n)): order grows only at powers of 2.
+
+========================================================================
+PART 4 -- where the residue comes from: block count
+========================================================================
+For nilpotent N of index k on F2^n with Jordan type (b1 >= b2 >= ...):
+  dim ker N = number of blocks.
+  CLAIM (scoped): for k >= 2, residue vanishes at every stage <=> exactly one block.
+
+  SCOPE IS LOAD-BEARING. N = 0 (index k = 1) has as many blocks as n and still
+  reports zero residue, because a k = 1 flag has no intermediate stage at which
+  it could fail. The unscoped claim is false and the counterexample is in the
+  table below, not outside it.
+
+Checked exhaustively on all nilpotent N arising in GL(3,F2):
+  order 1   type (1, 1, 1)   k=1  blocks=3  count=1     residue=(0, 0)         exact=True   out of scope (k=1, degenerate)
+  order 2   type (2, 1)      k=2  blocks=2  count=21    residue=(0, 1, 0)      exact=False  in scope, agrees
+  order 4   type (3,)        k=3  blocks=1  count=42    residue=(0, 0, 0, 0)   exact=True   in scope, agrees
+
+  in-scope cases checked: 2   out-of-scope: 1
+  Within GL(3,F2) the in-scope cases are only k=2 and k=3, i.e. n=3 admits
+  exactly two nondegenerate flag depths. This is a small sample, not a proof.
+
+========================================================================
+PART 5 -- at which carrier size do kernel and image stop being the same set?
+========================================================================
+Single Jordan block J_n over F2, N = J_n. Compares ker N against im N directly
+(stage 1 only, not the k-j pairing used above).
+
+n    dim ker N  dim im N   ker == im ?    gap        im subset ker ?
+----------------------------------------------------------------------------
+2    1          1          True           0          True
+3    1          2          False          1          False
+4    1          3          False          2          False
+5    1          4          False          3          False
+6    1          5          False          4          False
+7    1          6          False          5          False
+8    1          7          False          6          False
+
+Reading: for a single block, dim ker N = 1 always (one block = one kernel line),
+  while dim im N = n-1. They coincide only at n = 2, and the gap is n-2.
+  im N subset ker N requires N^2 = 0, which for a single block holds only at n <= 2.
+  So at n = 2 the kernel and the image are literally the same one-dimensional
+  subspace; from n = 3 on they are distinct subspaces, and neither contains the
+  other (im has dim n-1 > 1 = dim ker).
+
+  NOT concluded here: whether this n = 2 -> n = 3 transition is the same event as
+  any framework statement about A0. This section reports dimensions only.
+
+========================================================================
+PART 6 -- scoped claim retested exhaustively on GL(4,F2)
+========================================================================
+HISTORY OF THIS TEST -- the first claim was falsified here, by this table.
+  claim v1: for k >= 2, residue vanishes everywhere <=> exactly ONE Jordan block.
+  FALSIFIED on n=4 by Jordan type (2,2): two blocks, residue (0,0,0), exact.
+  210 elements of GL(4,F2) violate v1. n=3 could not see this: (2,2) needs n>=4.
+
+  claim v2 (tested below): residue vanishes at every stage
+                           <=> all Jordan blocks have EQUAL size.
+  v2 needs no k>=2 scope guard: the k=1 case (1,1,...,1) has equal sizes too.
+
+|GL(4,F2)| = 20160   (expected 20160)
+
+nilp k  Jordan type    ord(g)  blocks   residue per stage        exact    verdict
+----------------------------------------------------------------------------------------------------
+1       (1, 1, 1, 1)   1       4        (0, 0)                   True     v2 agrees  (x1)
+2       (2, 1, 1)      2       3        (0, 2, 0)                False    v2 agrees  (x105)
+2       (2, 2)         2       2        (0, 0, 0)                True     v2 agrees  (x210)
+3       (3, 1)         4       2        (0, 1, 1, 0)             False    v2 agrees  (x1260)
+4       (4,)           4       1        (0, 0, 0, 0, 0)          True     v2 agrees  (x2520)
+
+nilpotent elements: 4096   non-nilpotent (order not a power of 2): 16064
+v2 agreeing: 4096   v2 DISAGREEING: 0   (elements that falsified v1: 211)
+
+Also recorded: ord(g) vs k. Prediction ord(g) = 2^ceil(log2 k).
+  k=1 -> observed ord(g) in [1]   predicted 1   match
+  k=2 -> observed ord(g) in [2]   predicted 2   match
+  k=3 -> observed ord(g) in [4]   predicted 4   match
+  k=4 -> observed ord(g) in [4]   predicted 4   match
+
+  => the element order is NOT the flag depth. It is the smallest power of 2
+     that covers the depth, because g^(2^s) = I + N^(2^s) in characteristic 2.
+     k = 3 and k = 4 both give order 4; the order cannot tell them apart.
+
+========================================================================
+NOT COMPUTED HERE (registered, not answered)
+========================================================================
+* whether any of these flag stages corresponds to an interface in the
+  framework sense; this script measures dimensions only.
+* any statement about transcendental numbers. Nothing in this file
+  touches transcendence.
+* the char-0 side beyond the single transposition control above.
