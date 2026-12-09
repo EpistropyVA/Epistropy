@@ -1,0 +1,44 @@
+Holonomy and Sq^i measured on the same objects by the same code.
+Pre-registration is in the module docstring.
+
+==========================================================================
+  RP^2 x RP^2
+==========================================================================
+  simplices by dim   : {0: 36, 1: 405, 2: 1270, 3: 1500, 4: 600}
+  chi                : 1
+  codim-1 face multiplicities : {2: 1500}   (pseudomanifold needs {2: all})
+  orientation holonomy : FLIPS  w_1 != 0   (pre-registered FLIPS)
+  dim H^1 = 2   Sq^1 fires on 3/3 nonzero classes
+  dim H^2 = 3   Sq^2 fires on 4/7 nonzero classes   (pre-registered FIRES)
+
+==========================================================================
+  S^2 x S^2
+==========================================================================
+  simplices by dim   : {0: 36, 1: 288, 2: 832, 3: 960, 4: 384}
+  chi                : 4
+  codim-1 face multiplicities : {2: 960}   (pseudomanifold needs {2: all})
+  orientation holonomy : CLOSES  w_1 = 0   (pre-registered CLOSES)
+  dim H^1 = 0   Sq^1 fires on 0/0 nonzero classes
+  dim H^2 = 2   Sq^2 fires on 0/3 nonzero classes   (pre-registered QUIET)
+
+==========================================================================
+  RP^2 x S^2   << separator arm >>
+==========================================================================
+  simplices by dim   : {0: 36, 1: 342, 2: 1028, 3: 1200, 4: 480}
+  chi                : 2
+  codim-1 face multiplicities : {2: 1200}   (pseudomanifold needs {2: all})
+  orientation holonomy : FLIPS  w_1 != 0   (pre-registered FLIPS)
+  dim H^1 = 1   Sq^1 fires on 1/1 nonzero classes
+  dim H^2 = 2   Sq^2 fires on 0/3 nonzero classes   (pre-registered QUIET)
+
+==========================================================================
+JOINT TABLE
+==========================================================================
+  object         orientation holonomy   Sq^2
+  RP^2 x RP^2    FLIPS                  FIRES
+  S^2 x S^2      CLOSES                 quiet
+  RP^2 x S^2     FLIPS                  quiet
+
+  => SEPARATED. Orientation holonomy and Sq^2 are two independent
+     readings, not one reading measured twice. The arm that
+     separates them is the one carrying information.

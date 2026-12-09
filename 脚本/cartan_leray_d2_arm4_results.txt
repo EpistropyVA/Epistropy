@@ -1,0 +1,68 @@
+
+======================================================================
+1. Which differentials can be nonzero at all
+======================================================================
+  nonzero rows of E_2 : q = [0, 2, 4]
+
+  d_2: q -> q-1   possible row pairs []   <-- structurally ZERO
+  d_3: q -> q-2   possible row pairs [(2, 0), (4, 2)]
+  d_4: q -> q-3   possible row pairs []   <-- structurally ZERO
+  d_5: q -> q-4   possible row pairs [(4, 0)]
+  d_6: q -> q-5   possible row pairs []   <-- structurally ZERO
+  d_7: q -> q-6   possible row pairs []   <-- structurally ZERO
+
+  READING: the nonzero rows are q = 0, 2, 4 (all even).  d_2 shifts q
+  by -1, so its target row is always an odd row, which is zero.
+  => EVERY d_2 vanishes.  This is forced by the shape of E_2 alone,
+     before any counting.  The registered question 'how much must d_2
+     supply' has the answer ZERO, and was mis-posed: the first
+     possibly-nonzero differential is d_3.
+
+======================================================================
+2. Solving for the d_3 and d_5 ranks
+======================================================================
+  solutions found : 4
+    r_p (d_3 : (p,2)->(p+3,0)) = [1, 1, 1, 1, 1, 1, 1, 1]
+    s_p (d_3 : (p,4)->(p+3,2)) = [1, 1, 1, 1, 1, 1, 0, 0]
+    t_p (d_5 : (p,4)->(p+5,0)) = [0, 0, 0, 0, 0, 0, 0, 0]
+
+    r_p (d_3 : (p,2)->(p+3,0)) = [1, 1, 1, 1, 1, 1, 1, 1]
+    s_p (d_3 : (p,4)->(p+3,2)) = [1, 1, 1, 1, 1, 1, 0, 1]
+    t_p (d_5 : (p,4)->(p+5,0)) = [0, 0, 0, 0, 0, 0, 0, 0]
+
+    r_p (d_3 : (p,2)->(p+3,0)) = [1, 1, 1, 1, 1, 1, 1, 1]
+    s_p (d_3 : (p,4)->(p+3,2)) = [1, 1, 1, 1, 1, 1, 1, 0]
+    t_p (d_5 : (p,4)->(p+5,0)) = [0, 0, 0, 0, 0, 0, 0, 0]
+
+    r_p (d_3 : (p,2)->(p+3,0)) = [1, 1, 1, 1, 1, 1, 1, 1]
+    s_p (d_3 : (p,4)->(p+3,2)) = [1, 1, 1, 1, 1, 1, 1, 1]
+    t_p (d_5 : (p,4)->(p+5,0)) = [0, 0, 0, 0, 0, 0, 0, 0]
+
+  distinct r-vectors : 1
+  distinct s-vectors : 4
+  distinct t-vectors : 1
+
+======================================================================
+3. CONTROL -- same solver, deliberately wrong target
+======================================================================
+  target [1,0,2,0,1] (total space, not the quotient)
+  solutions found : 0
+  identical to the real answer : False   (must be False)
+  a solver returning the same thing for any target would be useless
+
+======================================================================
+4. Result
+======================================================================
+  d_2  : zero on every entry, forced by the shape of E_2
+  d_3  : the differential that actually carries the collapse
+  d_4  : zero (target row is odd)
+  d_5  : rank read off above
+
+  The framework entry 'd_2 must supply how much' is answered: nothing.
+  The entry should be re-registered against d_3.
+
+  SCOPE: this computation fixes the RANKS the differentials must have
+  for the spectral sequence to converge to the measured cohomology.
+  It does NOT construct the differentials, and it does NOT verify
+  convergence independently -- the measured H^*(X) is an input here,
+  taken from run_arm4_with_validated_code_results.txt.

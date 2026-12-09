@@ -1,0 +1,54 @@
+==========================================================================
+WHAT THE VIRTUAL-POINT HANDSHAKE BUYS
+==========================================================================
+
+--------------------------------------------------------------------------
+GATE G1 (control, must reproduce the classical cube group order)
+--------------------------------------------------------------------------
+  distance-preserving permutations of the eight vertices: 48
+  classical order of Oh: 48
+G1: PASS
+
+--------------------------------------------------------------------------
+GATE G2 (search): the subgroup fixing one vertex
+--------------------------------------------------------------------------
+  permutations fixing the vertex 000: 6
+  recorded reading: C3v, order 6
+
+--------------------------------------------------------------------------
+GATE G3 (search): the group of the seven non-zero points inside the cube group
+--------------------------------------------------------------------------
+  cube symmetries preserving the seven-point set: 6
+  equals the vertex stabiliser: True
+  mechanism if equal: preserving the seven forces fixing the eighth
+
+--------------------------------------------------------------------------
+GATE G4 (search): index of the stabiliser, read as an orbit count
+--------------------------------------------------------------------------
+  |G| / |stab| = 48 / 6 = 8
+  orbit of the vertex 000 under G: 8 vertices
+  index equals the orbit size: True
+  so the handshake -- filling the missing vertex -- multiplies the group by 8
+
+--------------------------------------------------------------------------
+GATE G5 (control, must break: a six-point subset must not give 6 as well)
+--------------------------------------------------------------------------
+  cube symmetries preserving a six-point subset (cube minus an edge): 4
+G5: PASS -- the routine responds to the input
+
+--------------------------------------------------------------------------
+GATE G6 (search): the geometric group against the algebraic one
+--------------------------------------------------------------------------
+  cube symmetries that are also F2-linear on the coordinates: 6
+  |GL(3,2)| = 168
+  the geometric cube group has order 48, the algebraic Fano group 168
+  neither contains the other by order alone: 48 < 168, and the linear
+  overlap measured here is 6
+
+==========================================================================
+SUMMARY
+==========================================================================
+  G1 PASS | G5 PASS
+  one copy (cube minus a vertex): group order 6
+  after the handshake (full cube) : group order 48
+  the factor bought is 8, equal to the number of vertices

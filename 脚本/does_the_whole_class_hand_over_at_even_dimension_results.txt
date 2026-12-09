@@ -1,0 +1,21 @@
+A: discriminant groups
+   m=2: invariant factors [2, 2]  order(1/2*1)=2  split=True
+   m=3: invariant factors [4]  order(1/2*1)=4  split=False
+   m=4: invariant factors [2, 2]  order(1/2*1)=2  split=True
+   m=5: invariant factors [4]  order(1/2*1)=4  split=False
+   m=6: invariant factors [2, 2]  order(1/2*1)=2  split=True
+   m=7: invariant factors [4]  order(1/2*1)=4  split=False
+   m=8: invariant factors [2, 2]  order(1/2*1)=2  split=True
+   m=9: invariant factors [4]  order(1/2*1)=4  split=False
+B: does RP^n bound?
+   RP^1: bounds=True  nonzero SW numbers []
+   RP^2: bounds=False  nonzero SW numbers [[2], [1, 1]]
+   RP^3: bounds=True  nonzero SW numbers []
+   RP^4: bounds=False  nonzero SW numbers [[4], [1, 1, 1, 1]]
+   RP^5: bounds=True  nonzero SW numbers []
+   RP^6: bounds=False  nonzero SW numbers [[6], [5, 1], [4, 2]]
+   RP^7: bounds=True  nonzero SW numbers []
+   RP^8: bounds=False  nonzero SW numbers [[8], [1, 1, 1, 1, 1, 1, 1, 1]]
+   RP^9: bounds=True  nonzero SW numbers []
+   RP^10: bounds=False  nonzero SW numbers [[10], [9, 1], [8, 2]]
+all pre-registered cells passed

@@ -1,0 +1,6 @@
+f(1/√2) == r2: True
+f(i/√2) == 1/A3: True
+f(i√2) == -A3: True
+sec+tan(θ_A) == r2: True
+cos θ_A · cosh(log r2) == 1: True
+[(3, 2), (2, 3)]

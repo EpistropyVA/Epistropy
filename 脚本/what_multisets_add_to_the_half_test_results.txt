@@ -1,0 +1,18 @@
+== m=2 (exhaustive, weights 0..7): nonzero multisets 4095
+   M1 0/1 weights: violations 0, new wholes 0 -> PASS
+   violations by max weight: {2: 30, 3: 72, 4: 126, 5: 192, 6: 270, 7: 360}
+   V (|E|, rank E, E is a circuit) (1, 1, False): 126   e.g. n=(1, 1, 2, 2)
+   V (|E|, rank E, E is a circuit) (2, 2, False): 924   e.g. n=(0, 0, 1, 2)
+   new wholes total 0; shapes (|supp|, weight profile, supp is flat):
+== m=3 (exhaustive, weights 0..3): nonzero multisets 65535
+   M1 0/1 weights: violations 0, new wholes 0 -> PASS
+   violations by max weight: {2: 182, 3: 672}
+   V (|E|, rank E, E is a circuit) (1, 1, False): 42   e.g. n=(1, 1, 1, 1, 2, 2, 2, 2)
+   V (|E|, rank E, E is a circuit) (2, 2, False): 588   e.g. n=(0, 0, 0, 0, 1, 1, 2, 2)
+   V (|E|, rank E, E is a circuit) (3, 3, False): 224   e.g. n=(0, 1, 1, 2, 1, 2, 2, 3)
+   new wholes total 0; shapes (|supp|, weight profile, supp is flat):
+== m=4 (sample 100000, weights 0..3): nonzero multisets 100000
+   M1 0/1 weights: violations 0, new wholes 0 -> PASS
+   violations by max weight: {}
+   new wholes total 0; shapes (|supp|, weight profile, supp is flat):
+M1 all: True | M2 violations exist (m=2,3,4): True True False

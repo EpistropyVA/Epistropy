@@ -1,0 +1,7 @@
+orbit 6  6*vol=0 dist2=(1, 1, 1, 1, 2, 2) F2-plane=True regular=False
+orbit 6  6*vol=0 dist2=(1, 1, 2, 2, 3, 3) F2-plane=True regular=False
+orbit 2  6*vol=2 dist2=(2, 2, 2, 2, 2, 2) F2-plane=True regular=True
+orbit 8  6*vol=1 dist2=(1, 1, 1, 2, 2, 2) F2-plane=False regular=False
+orbit 24 6*vol=1 dist2=(1, 1, 1, 2, 2, 3) F2-plane=False regular=False
+orbit 24 6*vol=1 dist2=(1, 1, 2, 2, 2, 3) F2-plane=False regular=False
+total 70 {'coplanar': 12, 'solid': 58}

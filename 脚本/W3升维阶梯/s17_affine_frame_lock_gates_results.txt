@@ -1,0 +1,123 @@
+======================================================================
+s17: affine frame lock -- infinity-line choice = origin lock = 
+     45-degree rotation Z8 = double lock at p=7
+======================================================================
+
+======================================================================
+[GATE-1] infinity line = external, pole = affine center
+======================================================================
+
+  line-at-infinity ell_inf = (0, 0, 1)
+  conic points on ell_inf: 0 (expect 0), class=EXTERNAL -> PASS
+  pole(ell_inf) = (0, 0, 1), affine center = (0, 0, 1) -> PASS
+
+  GATE-1 VERDICT: PASS
+  ORIGIN-LOCK = INFINITY-LINE-CHOICE
+
+======================================================================
+[GATE-2] octant configuration -- 8 conic points in affine chart z=1
+======================================================================
+
+  8 conic points, affine (x,y) with z=1 (mod 7):
+    (0, 1)  [axis]
+    (0, 6)  [axis]
+    (1, 0)  [axis]
+    (2, 2)  [diagonal]
+    (2, 5)  [diagonal]
+    (5, 2)  [diagonal]
+    (5, 5)  [diagonal]
+    (6, 0)  [axis]
+
+  expected axis points {(±1,0),(0,±1)} = [(0, 1), (0, 6), (1, 0), (6, 0)]
+  expected diagonal points {(±2,±2)}    = [(2, 2), (2, 5), (5, 2), (5, 5)]
+
+  GATE-2 VERDICT: PASS
+
+======================================================================
+[GATE-3] 45-degree rotation = the origin's Z8
+======================================================================
+
+  candidates c with 2c^2=1 (mod 7): [2, 5]
+  using c = 2  (2*2^2 = 1 mod 7)
+  R (projective, affine linear part) = ((2, 5, 0), (2, 2, 0), (0, 0, 1))
+
+  (a) R^T A R propto A: normalize(R^T A R)=((1, 0, 0), (0, 1, 0), (0, 0, 6)) vs normalize(A)=((1, 0, 0), (0, 1, 0), (0, 0, 6)) -> PASS
+  (b) order(R) as projective collineation = 8 -> PASS
+  (c) R^4 = ((1, 0, 0), (0, 1, 0), (0, 0, 6)), antipodal diag(-1,-1,1) normalized = ((1, 0, 0), (0, 1, 0), (0, 0, 6)) -> PASS
+  (d) 8-cycle: [(0, 1, 1), (1, 6, 3), (1, 0, 6), (1, 1, 3), (0, 1, 6), (1, 6, 4), (1, 0, 1), (1, 1, 4)]
+      tags:     ['axis', 'diagonal', 'axis', 'diagonal', 'axis', 'diagonal', 'axis', 'diagonal']
+      distinct=8: True, closes: True, alternates: True -> PASS
+
+  (e) z8_status(Stab_ell_inf)=OK
+      R stabilizes ell_inf: True
+      |<R> as set of normalized 3x3 mats| = 8, |Phi(Z8_s16)| = 8, equal-as-sets: True -> PASS
+
+  (f) R^4 involution on conic points: True, fixed-point-free: True, matches (x,y)<->(-x,-y): True -> PASS
+
+  GATE-3 item summary:
+    (a) R preserves conic: R^T A R propto A: PASS
+    (b) R has order 8: PASS
+    (c) R^4 = diag(-1,-1,1) antipodal: PASS
+    (d) single 8-cycle alternating axis-diagonal: PASS
+    (e) <R> = unique Z8 in Stab(ell_inf) (s15/s16 located): PASS
+    (f) R^4 pairing = 4 diameters = affine antipodal pairs: PASS
+
+  GATE-3 VERDICT: PASS
+
+======================================================================
+[GATE-4] why 7 -- double lock
+======================================================================
+
+  (i) conic order p+1, computed directly on x^2+y^2=z^2:
+    p=3   conic points = 4    (expect p+1=4  ) -> PASS
+    p=5   conic points = 6    (expect p+1=6  ) -> PASS
+    p=7   conic points = 8    (expect p+1=8  ) -> PASS   <- SHELL=8
+    p=11  conic points = 12   (expect p+1=12 ) -> PASS
+
+  lock (i): conic order formula verified for p in [3, 5, 7, 11]: PASS
+  shell=8 occurs only at p=[7] -> SHELL-8-FORCES-P7: PASS
+
+  (ii) 45-degree step exists iff 2 is a QR mod p iff p == +/-1 mod 8:
+    p=3   2 is QR: False sqrt(2)=None  p mod 8=3  p==+/-1 mod 8: False Euler<->direct-search consistent: True
+    p=5   2 is QR: False sqrt(2)=None  p mod 8=5  p==+/-1 mod 8: False Euler<->direct-search consistent: True
+    p=7   2 is QR: True  sqrt(2)=3     p mod 8=7  p==+/-1 mod 8: True  Euler<->direct-search consistent: True
+    p=11  2 is QR: False sqrt(2)=None  p mod 8=3  p==+/-1 mod 8: False Euler<->direct-search consistent: True
+
+  lock (ii) computational check (Euler criterion matches direct sqrt search for p in [3, 5, 7, 11]): PASS
+  2 is QR at p in [7]
+
+  SHELL-8-FORCES-P7: shell=8 uniquely at p=7 (from lock i)
+  SQRT2-EXISTS-AT-P7: 2 is QR mod 7 (7 == -1 mod 8) (from lock ii)
+  coincidence at p=7: both hold simultaneously -> True
+
+  NOTE (honest framing, not inflated): lock (i) ALONE already determines p=7
+  uniquely (shell size 8 = p+1 forces p=7). Lock (ii) is a CONSISTENCY
+  REQUIREMENT that p=7 happens to also satisfy (2 is QR mod 7, since 7=-1 mod 8);
+  it is not an independent second derivation of p=7 from a disjoint premise.
+
+  GATE-4 VERDICT: PASS
+
+======================================================================
+[GATE-5] projective layer does not lock the origin (control)
+======================================================================
+
+  |PGL(2,7)| = 336 (expect 336)
+
+  orbit of base point (0, 0, 1) under Phi(PGL(2,7)): size 21 (expect 21)
+  orbit == set of 21 INTERNAL points: True
+  all orbit members classified INTERNAL: True
+
+  GATE-5 VERDICT: PASS
+  PROJECTIVE-LAYER-DOES-NOT-LOCK-ORIGIN -- 21 legal frames;
+  lock enters only with infinity-line designation.
+
+======================================================================
+SUMMARY
+======================================================================
+  GATE-1 (infinity line = external, pole = center): PASS
+  GATE-2 (octant configuration): PASS
+  GATE-3 (45-degree rotation = origin's Z8): PASS
+  GATE-4 (why 7 -- double lock): PASS
+  GATE-5 (projective layer control): PASS
+
+  ALL GATES: PASS

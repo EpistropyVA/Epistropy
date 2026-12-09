@@ -1,0 +1,14 @@
+gamma = +L: ortho True · composition True · unit True · alternative True · non-associative triples 200/200
+omega on the two irreps: -1.0 1.0
+gamma = -L: ortho True · composition True · unit True · alternative True · non-associative triples 200/200
+PASS M1 basis {u, gamma_i u} orthonormal (random u)
+PASS M2 composition |x o y| = |x||y|
+PASS M3 u is a two-sided unit
+PASS M4 alternative and not associative
+PASS M5 gamma = L_{e_i}, u = e_0 reproduces the octonion table 64/64
+PASS M6 the other irrep (opposite omega) also satisfies M1-M4
+FAIL M7 algebras at two units are isometric-isomorphic via the basis map (u -> u')
+PASS M7b a Spin(7) element g (exp of gamma_i gamma_j) is an isomorphism m_u -> m_{gu}
+PASS M7c the product on M changes with the unit (m_u != m_{gu} as maps on M)
+PASS F  non-Clifford set (gamma_7 = gamma_1) breaks orthonormality or composition (falsification arm)
+TOTAL 9/10

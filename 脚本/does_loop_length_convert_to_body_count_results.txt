@@ -1,0 +1,100 @@
+Can loop length be converted to a body count? Minimal filling area.
+
+== rebuild note ==
+The original .py was lost. This file reconstructs it from the method
+recorded in the results-file header (self-avoiding closed walk of length
+L on Z^3, rooted+directed at the origin; A_min by L1 LP on the unit
+squares of the bounding box, exact iff integral). L=4 and L=6 gates below
+reproduce the pre-existing exact values {1.0: 24} and {2.0: 216, 3.0: 48}
+verbatim -- that is the reconstruction check.
+
+== 原始读数（抽样 400 · 脚本已丢失）==
+
+Can loop length be converted to a body count? Minimal filling area.
+
+A blocking loop of length L is a 1-cycle in the cubic lattice. Its minimal
+filling is min |c|_1 over 2-chains c with boundary c = the loop. Computed
+by L1 linear programming on the unit squares of the bounding box; the LP
+value is a lower bound and is reported as exact only when it is integral.
+
+pre-registered: K1 A_min = 1 for every loop at L=4.
+                K2 A_min >= L/2 - 1 always (the planar rectilinear bound).
+                K3 at L=6 two values occur: 2 (planar) and 3 (staircase).
+                K4 the set of A_min values widens as L grows.
+
+  L=4   sampled   24 self-avoiding loops   A_min distribution {1.0: 24}
+  L=6   sampled  264 self-avoiding loops   A_min distribution {2.0: 216, 3.0: 48}
+  L=8   sampled  400 self-avoiding loops   A_min distribution {3.0: 256, 4.0: 121, 5.0: 23}
+  L=10  sampled  400 self-avoiding loops   A_min distribution {4.0: 184, 5.0: 131, 6.0: 65, 7.0: 18, 8.0: 2}
+
+== gates ==
+  K1  A_min = 1 for every L=4 loop          : PASS  ({1.0: 24})
+  K2  A_min >= L/2 - 1 always               : PASS
+  K3  L=6 gives exactly the values {2,3}    : PASS  ([2, 3])
+  K4  the value set widens with L           : PASS  (sizes [1, 2, 3, 5])
+
+  planar rectilinear bound: a simple rectilinear polygon of perimeter L
+  has area >= L/2 - 1, so L=4,6,8,10 give 1,2,3,4.
+
+== 新读数（穷举 L=4,6,8,10 + 重数分支）==
+
+pre-registration (written before this run):
+  A_min gates K1-K4 carried over unchanged, evaluated on the FULL
+  population at every L (not a sample) -- reconstruction check is that
+  L=4/L=6 reproduce the original exact values verbatim.
+  L=8/L=10 are exhaustive; the {3.0:256,...}/{4.0:184,...} rows above are
+  400-sample readouts and are NOT expected to reproduce under exhaustion
+  (different population: 400 sampled loops vs the full 3312 / 48240).
+
+  Multiplicity prediction (written before running the multiplicity pass):
+  most loops should have a UNIQUE minimal filling (multiplicity 1), with a
+  shrinking tail at 2, 3, ... -- based on a 200-walk L=8 pilot that gave
+  {1: 140, 2: 47, 3: 13} (70% unique). Expect the unique-filling fraction to
+  fall somewhat as L grows (more faces available in a bigger bounding box
+  gives more room for an alternate minimal chain), but still >50% at L=10.
+
+  L=4   exhaustive      24 self-avoiding loops   A_min distribution {1.0: 24}   [0.0s]
+  L=6   exhaustive     264 self-avoiding loops   A_min distribution {2.0: 216, 3.0: 48}   [0.3s]
+  L=8   exhaustive    3312 self-avoiding loops   A_min distribution {3.0: 2112, 4.0: 1008, 5.0: 192}   [5.6s]
+  L=10  exhaustive   48240 self-avoiding loops   A_min distribution {4.0: 22200, 5.0: 17280, 6.0: 6840, 7.0: 1680, 8.0: 240}   [336.4s]
+
+  multiplicity distribution (count of minimal-area 2-chains per loop), by L:
+    L=4   {1: 24}
+    L=6   {1: 216, 2: 48}
+    L=8   {1: 2256, 2: 864, 3: 192}
+    L=10  {1: 27120, 2: 13440, 3: 6240, 4: 720, 5: 480, 6: 240}
+
+  joint (A_min, multiplicity) -> loop count:
+    L=4   {(1.0, 1): 24}
+    L=6   {(2.0, 1): 216, (3.0, 2): 48}
+    L=8   {(3.0, 1): 2016, (3.0, 2): 96, (4.0, 1): 240, (4.0, 2): 768, (5.0, 3): 192}
+    L=10  {(4.0, 1): 20280, (4.0, 2): 1920, (5.0, 1): 5760, (5.0, 2): 10080, (5.0, 3): 1440, (6.0, 1): 1080, (6.0, 2): 1440, (6.0, 3): 3840, (6.0, 4): 480, (7.0, 3): 960, (7.0, 4): 240, (7.0, 5): 480, (8.0, 6): 240}
+
+== gates (recomputed on the full, exhaustive population) ==
+  K1  A_min = 1 for every L=4 loop          : PASS  ({1.0: 24})
+  K2  A_min >= L/2 - 1 always                : PASS  (min values [1.0, 2.0, 3.0, 4.0])
+  K3  L=6 gives exactly the values {2,3}    : PASS  ([2.0, 3.0])
+  K4  the value set widens with L            : PASS  (sizes [1, 2, 3, 5])
+
+  reconstruction check (承重对账闸):
+  R1  L=4 exhaustive == target {1.0: 24}      : PASS  ({1.0: 24})
+  R2  L=6 exhaustive == target {2.0: 216, 3.0: 48} : PASS  ({2.0: 216, 3.0: 48})
+
+== falsification arm (multiplicity branch) ==
+  predicted FAIL cell (written before the arm ran): the DFS has one
+  correctness-critical gate -- an edge's partial sum is compared against
+  its required boundary value only once every face touching that edge has
+  been assigned (edge-completeness gate). Deleting it (comparing after the
+  FIRST touching face instead) should undercount multiplicity on loops with
+  nF>3, verified against an independent unpruned brute-force enumeration on
+  a small-nF (<=12) subsample. K1-K4 and the loop counts above do not call
+  this code path at all, so they are structurally unaffected -- checked here
+  by re-reading them unchanged, not re-derived.
+  subsample size (nF<=12, up to 20 per L)   : 80
+  correct DFS vs brute-force ground truth   : 0 mismatches / 80  (PASS)
+  broken DFS (gate deleted) vs ground truth : 60 mismatches / 80  (FAIL as predicted)
+  spillover check: K1-K4/R1-R2 values above were computed before this arm
+  ran and are not re-touched by it; re-printing them unchanged confirms no
+  spillover by inspection: K1=PASS K2=PASS K3=PASS K4=PASS R1=PASS R2=PASS
+
+  total wall time: 345.4s

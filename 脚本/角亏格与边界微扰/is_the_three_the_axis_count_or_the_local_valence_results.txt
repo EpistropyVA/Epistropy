@@ -1,0 +1,78 @@
+==============================================================================
+is the 3 in delta = 2*3^k the axis count, or a local valence?
+  PRE-REGISTERED X1: every T_a has constant row and column sum 3
+  PRE-REGISTERED X2: in (len 3, 2 axes), delta=6 iff the word
+                     contains an opposite pair a-abar
+  PRE-REGISTERED X3: B_a/9 is a rank-2 idempotent and B_a != 9I
+==============================================================================
+
+== X1: the local valence of a single letter ==
+    letter   row sums            col sums            rank
+    x        [0, 3]              [0, 3]              2
+    X        [0, 3]              [0, 3]              2
+    y        [0, 3]              [0, 3]              2
+    Y        [0, 3]              [0, 3]              2
+    z        [0, 3]              [0, 3]              2
+    Z        [0, 3]              [0, 3]              2
+  X1 (row and column sums all 3) : FALSIFIED -- this is the FAIL cell
+    => the 3 is not a constant valence; the reading that the
+       base comes from a per-letter number needs another
+       candidate.  Reported as measured.
+  for reference, the record states T_a has rank 2 with both
+  singular values 3 (bounce identity T_a T_a^T T_a = 9 T_a):
+    T_x nonzero singular values : [3.0, 3.0]
+    T_x T_x^T T_x == 9 T_x (exact ints) : True
+
+== X3: where does a bounce land? ==
+    B_x = T_x T_X : rank 2 , trace 18 , B/9 idempotent True , B == 9I False
+    B_y = T_y T_Y : rank 2 , trace 18 , B/9 idempotent True , B == 9I False
+    B_z = T_z T_Z : rank 2 , trace 18 , B/9 idempotent True , B == 9I False
+  X3 (B_a/9 rank-2 idempotent, B_a != 9I) : CONFIRMED
+
+  A3: do the three bounces land in the same place?
+    dim im(B_x) = 2
+    dim im(B_y) = 2
+    dim im(B_z) = 2
+    dim( im B_x + im B_y + im B_z ) = 6  (each is 2)
+    dim( im B_x & im B_y ) = 0
+    dim( im B_x & im B_z ) = 0
+    dim( im B_y & im B_z ) = 0
+  => a bounce is a rank-2 landing, and the three landings are
+     compared above.  Whether that is 'borrowing a third axis'
+     is a reading; the dimensions are the measurement.
+
+== X2 / A1: the exact rule for delta on length-3 words ==
+    axes  has a-abar  has repeat   #words   delta values
+       1      False        True        6   0:6
+       1       True        True       18   0:18
+       2      False        True       72   0:72
+       2       True       False       72   6:72
+       3      False       False       48   2:48
+  X2 (2-axis words: delta=6 iff an opposite pair is present) : CONFIRMED
+
+== A2: the axis-count reading, as a falsifiable count ==
+    distinct axes used   firing words   max delta reached
+                     1              0   0
+                     2            792   54
+                     3             48   2
+  the decisive number: the largest delta reachable WITHOUT ever
+  using the third axis is 54.
+  => a word that never touches the third axis still picks up
+     a factor of 3.  The base cannot be the number of axes
+     present in the word.  Reading (a) is FALSIFIED in that
+     form.  ⚠ it is NOT falsified in the weaker form 'the
+     base equals the lattice dimension' -- that needs the
+     d != 3 construction, which is not attempted here.
+
+==============================================================================
+SUMMARY
+==============================================================================
+  X1 T_a has constant valence 3        : FALSIFIED
+  X2 2-axis firing iff opposite pair   : CONFIRMED
+  X3 bounce = rank-2 landing, not 9I   : CONFIRMED
+  max delta without the third axis     : 54
+
+  Scope: one body-centred cell, 20 faces, words over the six
+  axial letters.  The dimension dependence of the base (whether
+  it is 3 because the lattice is 3-dimensional) is NOT tested
+  here and cannot be, by this method -- see the module docstring.

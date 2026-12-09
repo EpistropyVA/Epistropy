@@ -1,0 +1,61 @@
+==========================================================================
+GATE G1 (measure): restriction to the Sylow 2-subgroup
+==========================================================================
+  |Sylow_2| = 8
+  module    dim  fix over P  free of rank dim/8
+  M_geo       8  1           YES
+  ST          8  1           YES
+  CUBE        8  4           no
+  triv^8      8  8           no
+  F2[G]     168  21          YES
+  triv        1  -           no
+
+==========================================================================
+GATE G2 (measure): top and socle
+==========================================================================
+  dim Hom(X, S) counts S in the top; dim Hom(S, X) counts S in the socle.
+  M_geo  top {'1': 1, '3': 0, '3bar': 0, '8': 0}   socle {'1': 1, '3': 0, '3bar': 0, '8': 0}
+  ST     top {'1': 0, '3': 0, '3bar': 0, '8': 1}   socle {'1': 0, '3': 0, '3bar': 0, '8': 1}
+  CUBE   top {'1': 2, '3': 1, '3bar': 0, '8': 0}   socle {'1': 2, '3': 0, '3bar': 1, '8': 0}
+
+==========================================================================
+GATE G3 (search): is M_geo the projective cover of the trivial module
+==========================================================================
+  criterion used: projective (free over the Sylow) + simple top.
+  M_geo projective: True;  top is a single simple: True (['1'])
+  => M_geo IS P(1), the projective cover of the trivial module.
+  ST projective: True;  top ['8']  => ST IS P(8).
+
+  dimensions of the projective indecomposables, from Hom(P, F2[G]):
+  dim P(S) = dim Hom(F2[G], S) x |G|_2 is not used; instead the
+  multiplicity of S in the top of F2[G] is dim S, and
+  sum over S of dim S x dim P(S) must equal |G| = 168.
+  8x1 + 16x3 + 16x3 + 8x8 = 168  (must be 168): OK
+
+==========================================================================
+GATE G4 (control, MUST BREAK): the freeness test must reject
+==========================================================================
+  triv^8 (dim 8, trivial action) free over the Sylow: False (fix = 8)
+  must be no: OK
+  CUBE free over the Sylow: False (fix = 4) -- must be no: OK
+  F2[G] free of rank 21 over the Sylow: True (fix = 21) -- must be yes: OK
+
+==========================================================================
+SECOND ARM: galois over GF(2)
+==========================================================================
+  fix over P, M_geo   bitmask   1  galois   1  agree
+  fix over P, ST      bitmask   1  galois   1  agree
+  fix over P, CUBE    bitmask   4  galois   4  agree
+  fix over P, triv^8  bitmask   8  galois   8  agree
+  fix over P, F2[G]   bitmask  21  galois  21  agree
+  disagreements: 0 (OK)
+
+==========================================================================
+PREDICTION LEDGER
+==========================================================================
+  U1 M_geo free of rank 1 over Sylow : PASS
+  U2 M_geo = P(1)                    : PASS
+  U3 ST = P(8)                       : PASS
+  U4 CUBE not projective             : PASS
+  U5 dimensions sum to 168           : PASS
+  U6 control rejects triv^8          : PASS

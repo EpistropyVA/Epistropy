@@ -1,0 +1,103 @@
+==============================================================================
+are the two tetrahedra the W2 pair?
+  PRE-REGISTERED V1: the parity groups ARE W2's T_odd and
+                     T_even + {0}, as point sets (literal)
+  PRE-REGISTERED V2: axial T_a block-ANTI-diagonal, T_0 block-
+                     diagonal, w.r.t. the tetrahedron split
+  PRE-REGISTERED V3: the tetrahedron supertrace is NOT delta,
+                     but both vanish at even length
+==============================================================================
+
+== V1: are they literally W2's two sets? ==
+  corners appearing in the 20 faces : 8
+  my odd  group : [(0, 0, 1), (0, 1, 0), (1, 0, 0), (1, 1, 1)]
+  W2 T_odd      : [(0, 0, 1), (0, 1, 0), (1, 0, 0), (1, 1, 1)]
+  my even group : [(0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 0)]
+  W2 T_even+{0} : [(0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 0)]
+  V1 : CONFIRMED -- the same two point sets, not merely the same family
+
+== setup: the tetrahedron split of the 20 faces ==
+  tet0 faces (10) : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  tet1 faces (10) : [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+
+== G1: the labelling is the translation-equivariant one ==
+  rebuilt T_x by translating REF_FACES, vs the reference : IDENTICAL
+  (the main thread failed exactly this once: re-enumerating at
+   the shifted origin flips the parity and swaps the tetrahedra,
+   giving the right shape and the right nonzero count)
+  G1 : PASS
+
+== V2: block structure w.r.t. the tetrahedron split ==
+    letter   nz(0->0)  nz(0->1)  nz(1->0)  nz(1->1)   verdict
+    x               0         9         9         0   ANTI-diagonal
+    X               0         9         9         0   ANTI-diagonal
+    y               0         9         9         0   ANTI-diagonal
+    Y               0         9         9         0   ANTI-diagonal
+    z               0         9         9         0   ANTI-diagonal
+    Z               0         9         9         0   ANTI-diagonal
+    0              60         0         0        60   block-diagonal
+  V2 : CONFIRMED -- one lattice step is exactly one tetrahedron swap; A is Z/2-graded with the six axial letters ODD and T_0 EVEN
+
+== G2: can V2 fail?  (controls) ==
+  ⚠ FIRST ATTEMPT WAS NOT A CONTROL, recorded rather than deleted:
+    'indices 0-9 vs 10-19' was tried as a deliberately wrong
+    split, but REF_FACES is BUILT tetrahedron-by-tetrahedron
+    (enumerate_simplex_faces loops `for tet in (even, odd)`), so
+    tet0 IS [0..9].  That control was the thing it meant to
+    control against.  Replaced below.
+
+    control                        letter  nz(0->0) nz(0->1) nz(1->0) nz(1->1)  anti?
+    interleaved (even/odd index)   x             4        2        8        4  no
+    interleaved (even/odd index)   y             4        2        8        4  no
+    random split #1                x             4        2        8        4  no
+    random split #1                y             3        6        6        3  no
+    random split #2                x             4        2        8        4  no
+    random split #2                y             6        9        3        0  no
+    random split #3                x             8        4        4        2  no
+    random split #3                y            12        6        0        0  no
+  controls that also came out anti-diagonal : 0 of 8
+  G2 : PASS -- the block test discriminates; V2 is about the tetrahedron split specifically
+
+== V3: the tetrahedron supertrace vs delta ==
+  g = P_tet0 - P_tet1 (diagonal +-1); g^2 == I : True
+  is z/2 equal to g ?  : False
+
+  scanned nonzero words, L <= 5
+    delta != 0                 : 3240
+    tetrahedron supertrace != 0: 0
+    words where they agree     : 1446
+    words where they differ    : 3240
+    delta nonzero at EVEN L    : 0
+    supertrace nonzero at EVEN L: 0
+  G3 (both functionals fire somewhere) : FAIL -- the tetrahedron supertrace is IDENTICALLY ZERO, so 'it differs from delta' is true but empty
+  V3 : CONFIRMED as stated, but read G3 first
+
+  the identically-zero supertrace, split by parity (this is the
+  informative part, and it is NOT one statement but two):
+    L odd  : Q_w is block-ANTI-diagonal (V2), so its diagonal
+             entries are all zero and Tr(g Q_w) = 0 TRIVIALLY.
+             0 bits.
+    L even : Q_w is block-diagonal, and Tr(g Q_w) = Tr(Q|tet0) -
+             Tr(Q|tet1).  Its vanishing says the two diagonal
+             blocks have EQUAL trace.  That is content.
+    even-length nonzero words checked        : 780
+    with Tr(Q|tet0) != Tr(Q|tet1)            : 0
+    => the two tetrahedra carry the same trace on every even
+       word scanned.  In the face space they are trace-
+       indistinguishable, matching W2's statement that on the
+       FULL cube dim C_odd = dim C_even = 4.
+
+==============================================================================
+SUMMARY
+==============================================================================
+  V1 literally W2's T_odd / T_even+{0} : CONFIRMED
+  G1 translation-equivariant labelling : PASS
+  V2 axial letters ODD, T_0 EVEN       : CONFIRMED
+  G2 the block test can fail           : PASS
+  V3 supertrace != delta, both 2-per.  : CONFIRMED
+
+  Scope: one body-centred cell, 20 faces, words of length <= 5.
+  W2's 4:3 asymmetry is NOT tested here and cannot be: it arises
+  only after deleting the origin (the inclusion K -> Q), and this
+  face space is built on the full cube Q, where W2 itself records
+  the two tetrahedra as symmetric (dim C_odd = dim C_even = 4).

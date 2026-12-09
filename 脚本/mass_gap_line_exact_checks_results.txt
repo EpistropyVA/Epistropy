@@ -1,0 +1,69 @@
+
+== G1 colour neutrality = eps d1 = 0 over Z_N ==
+  [PASS] G1 liveness: V=8 E=24
+  [PASS] G1 eps d1 = 0 (column sums): over Z
+  [PASS] G1a rank(d1 mod 2) = V-1: rank=7
+  [PASS] G1b exhaust Z_2^8: mismatches=0 realisable=128 (rank path predicts N^rank=128)
+  [PASS] G1a rank(d1 mod 3) = V-1: rank=7
+  [PASS] G1b exhaust Z_3^8: mismatches=0 realisable=2187 (rank path predicts N^rank=2187)
+  [PASS] G1c baryon (1,1,1): mod 3 YES, over Q NO: mod3=True overQ=False
+  [PASS] G1c diquark N=2 (1,1) YES: 
+  [PASS] G1c N=3 (1,1) NO: 
+  [PASS] G1c meson N=3 (1,-1) YES: 
+  [FALSIFIER-FAILED(as registered)] G1-falsifier open carrier: equivalence must break: mismatches=4374 rank=8
+  [PASS] G1b' L=3 (27 vertices) SAMPLED 1500, Z_3: rank=26 mismatches=0 [sampled, not exhaustive]
+
+== G2 sum-zero projection A_n^* ==
+  [PASS] G2 enumeration stable (R=4 vs R=5): [(Fraction(3, 4), 8), (Fraction(1, 1), 6), (Fraction(2, 1), 12), (Fraction(11, 4), 24), (Fraction(3, 1), 8)]
+  [PASS] G2a A_3^* shells == BCC shells: A3*=[(Fraction(3, 4), 8), (Fraction(1, 1), 6), (Fraction(2, 1), 12), (Fraction(11, 4), 24), (Fraction(3, 1), 8)] BCC=[(Fraction(3, 4), 8), (Fraction(1, 1), 6), (Fraction(2, 1), 12), (Fraction(11, 4), 24), (Fraction(3, 1), 8)]
+  [PASS] G2b A_3 shells == FCC shells: A3=[(2, 12), (4, 6), (6, 24), (8, 12), (10, 24)] FCC=[(2, 12), (4, 6), (6, 24), (8, 12), (10, 24)]
+  [PASS] G2c A_2^* == A_2 / 3: A2*=[(Fraction(2, 3), 6), (Fraction(2, 1), 6), (Fraction(8, 3), 6), (Fraction(14, 3), 12)] A2=[(2, 6), (6, 6), (8, 6), (14, 12)]
+  [PASS] G2d cos(Pe_i,Pe_j) n=2: cos=-1/2 angle=120.0000
+  [PASS] G2e sum Pe_i = 0 n=2: 
+  [OBS] G2 obs (1..1)-component of e_i n=2: = 1/3 (definition-level: U(n+1) trace part; for n=2 equals quark baryon number)
+  [PASS] G2d cos(Pe_i,Pe_j) n=3: cos=-1/3 angle=109.4712
+  [PASS] G2e sum Pe_i = 0 n=3: 
+  [OBS] G2 obs (1..1)-component of e_i n=3: = 1/4 (definition-level: U(n+1) trace part; for n=2 equals quark baryon number)
+  [FALSIFIER-FAILED(as registered)] G2-falsifier (1,1,0,0) shells == BCC: [(Fraction(1, 2), 2), (Fraction(1, 1), 4), (Fraction(3, 2), 8), (Fraction(2, 1), 6), (Fraction(5, 2), 8)]
+
+== G3 refinement Z^3 < (1/2 Z)^3 ==
+  [PASS] G3a subgroups total 16, O_h-invariant = {0},<111>,even,all: subgroups=16 |O_h|=48 invariant=[[0], [0, 3, 5, 6], [0, 7], [0, 1, 2, 3, 4, 5, 6, 7]]
+  [PASS] G3a 111 not in even-weight (BCC not inside FCC): 
+  [PASS] G3b NN counts BCC 8 / FCC 12 / SC(1/2) 6: BCC=(Fraction(3, 4), 8) FCC=(Fraction(1, 2), 12) SC½=(Fraction(1, 4), 6)
+  [PASS] G3c T^3 L=2 Betti F_2 (two arms): bitmask=(1, 3, 3, 1) galois=(1, 3, 3, 1)
+  [PASS] G3c T^3 L=4 Betti F_2 (two arms): bitmask=(1, 3, 3, 1) galois=(1, 3, 3, 1)
+  [PASS] G3d f-vector ratio L=4/L=2 = 8 each dim: f(L=2)=[8, 24, 24, 8] f(L=4)=[64, 192, 192, 64]
+  [FALSIFIER-FAILED(as registered)] G3-falsifier one 3-cube removed still (1,3,3,1): Betti=(1, 3, 3, 0) (registered (1,3,3,0))
+
+== G4 closure = quotient by S^0 (antipodal) ==
+  [PASS] G4a quotient f-vector (3,6,4), chi=1: S^2 f=(6,12,8) quotient f=(3, 6, 4)
+  [PASS] G4b Betti over F_2: (1, 1, 1)
+  [PASS] G4b Betti over F_3: (1, 0, 0)
+  [PASS] G4c in S^2 the segment is not closed: d(c)={4: -1, 5: 1}
+  [PASS] G4c in the quotient d(c)=0 over Z, c != 0: c=[0, 0, -1, 1, 0, 0] d(c)=[0, 0, 0]
+  [PASS] G4d over F_2 closed segment is not a boundary: 
+  [PASS] G4d over Z, 2c is a boundary: solutions in [-2,2]^4: 1
+  [FALSIFIER-FAILED(as registered)] G4-falsifier reflection gives a nonzero closed chain: image={} (registered: zero chain)
+
+== G5 arithmetic (consistency with arm s5) ==
+  [PASS] G5a SU(2) Delta beta per halving: 0.257512 vs arm 0.2575
+  [PASS] G5a SU(3) Delta beta per halving: 0.579402 vs arm 0.5794
+  [OBS] G5b n* Planck -> 1 fm: 65.746 doublings (arithmetic only)
+
+== G6 phonons: stable store, gapless excitations ==
+  [PASS] G6a SC D(0)=0: [0. 0. 0.]
+  [PASS] G6b SC NN+NNN stable on L=12 grid: min eig over k!=0 = 1.340e-01 [float sieve]
+  [OBS] G6 obs SC NN-only zero modes at k!=0: 396 of 1727 grid points
+  [PASS] G6c SC omega_min(16)/omega_min(32): omega_min={8: 0.5412, 16: 0.2759, 32: 0.13862} ratio=1.9904
+  [FALSIFIER-FAILED(as registered)] G6-falsifier SC pinned: ratio still in [1.95,2.05]: ratio=1.2155 (registered ~1)
+  [PASS] G6a BCC D(0)=0: [0. 0. 0.]
+  [PASS] G6b BCC NN+NNN stable on L=12 grid: min eig over k!=0 = 9.086e-02 [float sieve]
+  [OBS] G6 obs BCC NN-only zero modes at k!=0: 33 of 1727 grid points
+  [PASS] G6c BCC omega_min(16)/omega_min(32): omega_min={8: 0.45054, 16: 0.22636, 32: 0.11332} ratio=1.9976
+  [FALSIFIER-FAILED(as registered)] G6-falsifier BCC pinned: ratio still in [1.95,2.05]: ratio=1.1577 (registered ~1)
+
+== G7 W^2 :39 exhaust simple graphs n<=6 ==
+  [PASS] G7 exhaust: graphs=33866 violations=0 union-find vs F_2-rank mismatches=0
+
+== SUMMARY (every verdict class counted) ==
+gates PASS 34 / FAIL 0 | construction PASS 7 / FAIL 0 | falsifiers failed-as-registered 6 / passed(BROKEN) 0 | observations 5 | total 52

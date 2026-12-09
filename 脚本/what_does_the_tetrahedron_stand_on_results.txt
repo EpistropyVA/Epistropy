@@ -1,0 +1,13 @@
+O_h orbit size 6: diagonal rectangle
+O_h orbit size 2: regular tetrahedron
+O_h orbit size 6: face
+equidistant 3-dim subspaces of F2^7: 30
+PASS P1 Construction A(even code) = D_3: sum-even, 12 min vectors norm 2
+PASS P2 |AGL(3,2)|=1344, 14 planes one orbit
+PASS P2 O_h orbits {6,6,2}, the 2 = regular tetrahedra
+PASS P2 tetrahedra = the two cosets of ker(parity)
+PASS P2 even tetrahedron = Fano line {110,101,011} ∪ {0}
+PASS P2 Stab_Oh(tetrahedron) = 24 (got 24)
+PASS P3 regular 7-simplices through 0 on the 7-cube = 30 = 7!/168
+PASS P3 A_7 orbit of one simplex code = 15 (got 15)
+TOTAL 8/8

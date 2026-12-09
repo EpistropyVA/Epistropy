@@ -1,0 +1,12 @@
+N 2 total lifts 512 chunks done 4 / 4 embeddings so far 0 nodes 184
+N 3 total lifts 2097152 chunks done 64 / 64 embeddings so far 156 nodes 276672
+found 156 distinct 156
+exact-BFS confirms embed: 156 / 156
+random 20000 full lifts vs search set mismatches: 0
+invariant under (x,y,z)->(z,x,y) [realises phi on K] + translation: 0
+invariant under (x,y,z)->(y,z,x) + translation: 0
+invariant under ANY affine map realising phi: 0
+combinatorial automorphisms k->ak+b: 42
+nontrivial automorphisms realised affinely (aut: #lifts): {}
+156 set closed under L -> P L o phi^-1 : 156 / 156
+ASSERT PASS: all 11 pre-registered lines reproduced

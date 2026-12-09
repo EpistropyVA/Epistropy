@@ -1,0 +1,11 @@
+VERDICT D1: 命题成立 · S²V≅S²V* False · soc(S²V)=[(3, '≅V')] · soc(S²V*)=[(3, '≅V*')] · 格Γ≅S²V False / ≅S²V* True · 臂 正常
+D1 · Sym²(ρ₃) 模 (θ) vs 𝔽₂³ 上二次型空间
+V 生成元关系 a²=1 True · b³=1 True · (ab)⁷=1 True
+P1 格 S：Sym²(ρ₃) 模 (θ) 与 S²V 逐元相等 : True
+P2 S²V ≅ S²V* ? False（互缠空间维数 1）
+P3 S²V : 子模数 2 · 单子模 [(3, '≅V')] · socle 维数 3
+P4 S²V*（二次型）: 子模数 2 · 单子模 [(3, '≅V*')] · socle 维数 3
+P5 线性型 7 个 ＋ 0 封闭 True · 零集 {0,p} 型 7 个 ＋ 0 封闭 False
+P6 Sym²(ρ₃') 模 (θ) ≅ S²V* : True · Sym²(ρ₃) 模 (θ̄) ≅ S²V* : True
+另报 格 Γ（对称张量基）Sym²(ρ₃) 模 (θ): ≅S²V False · ≅S²V* True · 单子模 [(3, '≅V*')]
+证伪臂① S²V vs 随机共轭：判同构 True（应 True）· 证伪臂② V vs V*：判同构 False（应 False）

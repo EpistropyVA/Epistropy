@@ -1,0 +1,19 @@
+Kagome twin-patch degeneracy: rebuild from output (specification insufficient)
+flat-band target lambda = -2.0
+
+== patch 1: verify_kagome.py box (Wx = 1.5, Wy = sqrt(3)) ==
+  V=41 E=68 F=20 b0=1 chi=-7 beta_1=8 flat=8 corner deg=3 delta=-2.818878384687
+
+== patch 2 search: axis-aligned cuts with V=37, E=60 ==
+  distinct classes: 6
+  F=16 b0=1 chi= -7 beta_1= 8 flat=8 delta=-2.000000 deg=2   boxes= 140  first box x[-2.750,1.750] y[-1.2679,1.0825]
+  F=16 b0=1 chi= -7 beta_1= 8 flat=8 delta=-1.819887 deg=2   boxes=  28  first box x[-2.750,1.750] y[-2.1340,0.0000]
+  F=16 b0=1 chi= -7 beta_1= 8 flat=8 delta=-1.819475 deg=2   boxes= 128  first box x[-2.375,0.250] y[-3.0000,1.0825]
+  F=18 b0=1 chi= -5 beta_1= 6 flat=6 delta=-2.000000 deg=2   boxes= 496  first box x[-2.875,0.750] y[-2.5670,0.6495]
+  F=18 b0=1 chi= -5 beta_1= 6 flat=6 delta=-1.000000 deg=1   boxes= 392  first box x[-2.875,0.750] y[-1.7010,1.5155]
+  F=20 b0=1 chi= -3 beta_1= 4 flat=4 delta=-2.000000 deg=2   boxes=  96  first box x[-2.125,0.500] y[-1.7010,2.1651]
+  classes with chi=-7, beta_1=8: 3 ; their deltas: [np.float64(-2.0), np.float64(-1.819887), np.float64(-1.819475)]
+
+== reconciliation vs audit_provenance.md section 2 (old readings) ==
+  G1 patch 1 V=41 E=68 chi=-7 beta_1=8 delta=-2.818878 : PASS  (new delta -2.818878)
+  G2 a V=37 E=60 chi=-7 beta_1=8 class with delta=-1.819475 : PASS  (selection among 3 chi=-7 classes)

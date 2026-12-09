@@ -1,0 +1,135 @@
+============================================================================
+the_cocycle_is_the_difference_between_the_towers.py -- measured output
+============================================================================
+
+############################################################################
+§1  P50 -- C2 CLOSES, WITH THE MARKED POINT SUPPLIED
+############################################################################
+
+A pair {x,y} of distinct nonzero indices lies on the unique line
+{x, y, x^y}.  The point the pair leaves out is x^y.  Map:
+    {x, y}  |->  ( line {x,y,x^y} ,  marked point x^y )
+
+  unordered pairs : 21      flags (point on line) : 21
+  the marked point always lies on the line : True
+  injective : True      onto the 21 flags : True
+  equivariance violations over 168 x 21 = 3528 checks : 0
+
+  verdict P50 : PASS -- an equivariant bijection from the 21 defect indices onto the 21 flags.  C2 is closed.
+
+  Reading: the pair says which two points it is built from; the flag's
+  marked point is the one it is NOT built from.  A line has three
+  points and a defect uses two, so exactly one is left over, and
+  choosing two of three is the same act as excluding one of three.
+  That is why 21 = 21 here and why it needed the third point named.
+
+############################################################################
+§2  P51 -- THE ASSOCIATOR SIGN IS THE F_2 DETERMINANT
+############################################################################
+
+Both towers have e_x e_y = s(x,y) e_{x^y}.  Associativity is exactly
+the 2-cocycle condition
+    s(y,z) s(x, y^z)  =  s(x,y) s(x^y, z)
+so the associator's sign is the coboundary delta(s)(x,y,z).
+
+  delta(s)(x,y,z) compared with (-1)^{det[x;y;z]}, all 512 triples
+  mismatches : 0
+  joint tally (delta, predicted) : {(-1, -1): 168, (1, 1): 344}
+
+  verdict P51 : PASS -- the associator's sign IS (-1)^det.  Nonvanishing is exactly det != 0, which is exactly F_2-independence.
+
+  ⚠ RELABELLING, REQUIRED.  This session reported 'k-ary structure is
+    nonzero exactly where the k inputs span k dimensions' (P22) as a
+    finding.  It is a COROLLARY of the identity just checked, and that
+    identity is already welded in the corpus at 边界层析:328 (v428):
+      「δε=(−1)^{det_F₂[x;y;z]}」, 168 非共线三元组全过
+    So P22 re-derived a consequence of an existing theorem by a
+    different route.  It is a re-derivation, not a second witness.
+    This is the second time in this session (the first was the 28 S_3
+    subgroups, 同名登记 §10 row 4).
+
+----------------------------------------------------------------------------
+P52  IS THE CLIFFORD SIGN A GENUINE COCYCLE, AT EVERY n
+----------------------------------------------------------------------------
+
+   n   dim   triples   delta(s) != 1   verdict
+   1     2         8               0    cocycle
+   2     4        64               0    cocycle
+   3     8       512               0    cocycle
+   4    16      4096               0    cocycle
+   5    32     32768               0    cocycle
+   6    64    262144               0    cocycle
+   7   128   2097152               0    cocycle
+   8   256  16777216               0    cocycle
+
+  verdict P52 : PASS -- Clifford's sign function is a genuine 2-cocycle at every n tested, so Cl(0,n) is associative for structural reasons, not by accident of low dimension
+
+  ⟹ The difference between the towers, stated once: SAME group
+    (Z/2)^k, SAME shape e_x e_y = +- e_{x^y}, DIFFERENT sign function.
+    Clifford's is a cocycle; CD's is not, and its coboundary is the
+    determinant.  Everything measured about the law ladder today is a
+    statement about that one coboundary.
+
+############################################################################
+§3  P53 -- DOES THE CLIFFORD SIDE EVER LEAVE THE SUBSPACE PICTURE
+############################################################################
+
+Cl is associative, so the associator is useless as a probe there.  The
+analogue is the COMMUTATOR: for each basis element, the set of basis
+indices commuting with it.  Tested past the Bott period.
+
+   n   dim   basis elts   centraliser always an F_2-subspace   codims
+   1     2            2                                 True   [0]
+   2     4            4                                 True   [0, 1]
+   3     8            8                                 True   [0, 1]
+   4    16           16                                 True   [0, 1]
+   5    32           32                                 True   [0, 1]
+   6    64           64                                 True   [0, 1]
+   7   128          128                                 True   [0, 1]
+   8   256          256                                 True   [0, 1]
+   9   512          512                                 True   [0, 1]
+  10  1024         1024                                 True   [0, 1]
+
+  verdict P53 : PASS -- at every n through 10, including past the period, the centraliser of a basis element is an F_2-subspace of codimension 0 or 1.  The subspace picture never breaks on this tower.
+
+############################################################################
+§4  P54 -- THE TWO KERNEL-FRACTION CURVES
+############################################################################
+
+CD: average dim(ker of the associator defect) / dim(algebra), over
+ordered pairs of distinct imaginary units.
+Clifford: average dim(centraliser) / dim(algebra), over basis elements.
+
+   k/n   dim    CD kernel fraction    Clifford centraliser fraction
+     2      4               1.0000                           0.6250
+     3      8               0.5000                           0.6250
+     4     16               0.4500                           0.5312
+     5     32               0.4637                           0.5312
+     6     64               0.4792                           0.5078
+
+  Reading: the CD kernel fraction falls, the Clifford centraliser
+  fraction does not.  On the CD tower what still associates shrinks
+  relative to the algebra; on the Clifford tower what still commutes
+  holds its share.
+
+============================================================================
+WHAT THIS SETTLES AND WHAT IT DOES NOT
+============================================================================
+- SETTLED: C2 closes.  The 21 defects ARE the 21 flags, via the point
+  the pair excludes.
+- SETTLED: the two towers are the same twisted group algebra shape over
+  the same group, differing only in whether the sign function is a
+  cocycle.  CD's coboundary is the F_2 determinant.
+- SETTLED: the Clifford side's subspace picture holds at every n tested
+  including n > 8.
+- RELABELLED: this session's 'arity = span' is a corollary of the
+  corpus's v428 result, not an independent finding.
+- NOT DONE: the Bott reset.  Cl(n+8) = Cl(n) x M_16(R) is neither
+  verified nor used here.  P53 shows the subspace picture surviving
+  past n = 8, but surviving is not the same as being RESET, and
+  nothing here exhibits a reset.  The proposal that 0-8D is glued to
+  8-16D through a period-8 map is NOT tested.
+- The Clifford centraliser is a weaker probe than the CD associator:
+  it is the kernel of a single F_2 functional, so its being a subspace
+  is nearly automatic.  That the analogue holds is therefore weak
+  evidence that the two sides are comparable at all.

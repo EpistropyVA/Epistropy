@@ -1,0 +1,52 @@
+==========================================================================
+WHAT A DIMENSION BUYS THE ALTERNATING WALK
+==========================================================================
+
+--------------------------------------------------------------------------
+CLASS SIZES AND WHAT THEY CAN SPAN
+--------------------------------------------------------------------------
+  n  |even|  |odd|  2^(n-1)  max cell from odd  std faces in odd
+  1       1      1        1                  0                 0   OK
+  2       2      2        2                  1                 0   OK
+  3       4      4        4                  3                 0   OK
+  4       8      8        8                  7                 0   OK
+  5      16     16       16                 15                 0   OK
+  6      32     32       32                 31                 0   OK
+
+  reading: the odd class can support a cell of dimension |odd| - 1.
+  1D buys a point pair (0-cells only).  2D buys an edge.  3D is the
+  first dimension whose odd class holds 4 points, i.e. the first that
+  can close a 3-cell out of alternation alone.
+
+--------------------------------------------------------------------------
+GATE G1 (search): Hamiltonian closed walks and their parity patterns
+--------------------------------------------------------------------------
+  n=2: Hamiltonian closed walks     2   distinct parity patterns 1   strictly alternating True
+        odd-class vertices visited per cycle: 2  -> simplex of dimension 1 available
+  n=3: Hamiltonian closed walks    12   distinct parity patterns 1   strictly alternating True
+        odd-class vertices visited per cycle: 4  -> simplex of dimension 3 available
+  n=4: Hamiltonian closed walks  2688   distinct parity patterns 1   strictly alternating True
+        odd-class vertices visited per cycle: 8  -> simplex of dimension 7 available
+
+--------------------------------------------------------------------------
+F_2^3 IN DETAIL: where the 35 triples come from
+--------------------------------------------------------------------------
+  triples on the 7 nonzero points: 35 = 7 standard + 28 non-standard
+  parity content      standard  non-standard
+  0 odd / 3 even             1             0
+  1 odd / 2 even             0            12
+  2 odd / 1 even             6            12
+  3 odd / 0 even             0             4
+
+  T_odd = (1, 2, 4, 7)   its 3-subsets: 4
+  of those, standard (Fano lines): 0
+  => every face the odd class builds is non-standard, forced by parity
+
+--------------------------------------------------------------------------
+CLOSURE NEEDS NON-STANDARD FACES: can a closed surface use only Fano
+lines?  (each edge of a closed surface carries exactly 2 faces)
+--------------------------------------------------------------------------
+  faces-per-edge using the 7 Fano lines alone: [1]  over 21 edges
+  closed surface achievable with standard faces only: False
+  => closure is not optional about this: the second face on every edge
+     must come from outside the standard set

@@ -1,0 +1,45 @@
+==============================================================================
+cd_tower_interface_ledger.py -- what each doubling buys and sells
+==============================================================================
+
+level  algebra        dim    commutative    associative    alternative   
+0      R              1      True           True           True          
+1      C              2      True           True           True          
+2      H              4      False          True           True          
+3      O              8      False          False          True          
+4      S (sedenion)   16     False          False          False         
+5      32D            32     False          False          False         
+
+[Z3] commutativity dies at 2, associativity at 3, alternativity at 4 -> PASS
+
+[Z1/Z2] solution set of a*x = 0
+level  dim    max dim ker L_a  zero divisors?   verdict   
+0      1      0                no               ok        
+1      2      0                no               ok        
+2      4      0                no               ok        
+3      8      0                no               ok        
+4      16     4                yes              ok        
+
+[Z1] levels 0..3 are division algebras (dim ker = 0) -> PASS
+[Z2] level 4 has dim ker > 0 -> PASS
+     witness a = e_1 + e_10
+     dim ker L_a = 4  => the solution set is a subspace of that dimension,
+     i.e. infinitely many x with a*x = 0 (over any infinite field)
+
+[Z4] the two-column ledger, one row per interface
+interface                bought           sold                   solution set of a*x=0
+R -> C   (step 1)        one S^0          total order            point
+C -> H   (step 2)        one S^0          commutativity          point
+H -> O   (step 3)        one S^0          associativity          point
+O -> S   (step 4)        one S^0          alternativity + DIVISION positive-dim subspace
+
+==============================================================================
+READING (scope: CD tower over Q, levels <= 5)
+  every step buys exactly one S^0 (dim doubles, index space gains
+  one F2 coordinate) and sells exactly one law.
+  steps 1-3 keep division => a*x=0 still forces x=0 => solution is
+  a point.  step 4 sells division itself, and THAT is where the
+  solution set stops being a point.
+  3 S^0 = the ceiling: O has index space F2^3, the same 3 that today's
+  ledger-sphere run gave as a = 3 for the Fano plane.
+==============================================================================

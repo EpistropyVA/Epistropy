@@ -1,0 +1,32 @@
+[setup] |GL(3,2)| = 168, points = 7, lines = 7
+[H.10 check] quadratic-form orbit sizes = [1, 7, 7, 21, 28]  (sum 64)
+[28_A] rep xy+xz+yz in the 28-orbit: True ; |zero set| = 4  (H.10 says 4)
+[28_B] antiflags = 28   flags = 21   sum = 49
+[stab] |Stab(28_A pt)| = 6   |Stab(28_B pt)| = 6
+[test 1] diagonal orbit sizes on 28_A x 28_B = [28, 84, 84, 84, 168, 168, 168]  (sum 784, should be 784)
+[test 1] orbits of size 28 (= graphs of equivariant bijections): 1
+[test 1] VERDICT: ISOMORPHIC
+[test 2] well-definedness failures over all 28 forms: 0
+[test 2] distinct images: 28 / 28    onto 28_B: True
+[test 2] equivariance violations over 4704 checks: 0
+[test 2] VERDICT: canonical equivariant bijection CONFIRMED
+[stab type] 28_A stabilizer element orders = [1, 2, 2, 2, 3, 3]
+[stab type] 28_B stabilizer element orders = [1, 2, 2, 2, 3, 3]
+[stab type] GL(3,2) has no element of order 6, so both stabilizers are S_3. Isomorphism type alone proves nothing -- conjugacy is what test 1 decides.
+
+[strength] order-6 subgroups of GL(3,2): 28, in 1 conjugacy class(es) [28]
+[strength] ONE class => any transitive GL(3,2)-set of size 28 is isomorphic
+[strength]   to any other. Test 1's verdict is FORCED, not discovered:
+[strength]   transitive + |stab| = 6 already settles it. The content is
+[strength]   NOT 'they match' -- it is test 2: the matching bijection is
+[strength]   UNIQUE (exactly one size-28 orbit above) and basis-free, so
+[strength]   the identification carries no residual choice.
+[strength] Same for the other half of 49: 21 = 168/8, and the order-8
+[strength]   subgroups are Sylow 2-subgroups, hence a single class too.
+[strength] CAVEAT: isomorphic as G-sets does NOT mean the framework's two
+[strength]   uses of 28 carry the same reading. Same object, same symmetry;
+[strength]   what each 28 is being used to count is a separate question.
+
+[sample] recorded instance: frame {1,3,5} |-> (e7, L_infty)
+  frame {1,3,5} -> hub e7, line [2, 4, 6] ; is it the zero set of a 28_A form? True
+  frame {1,2,4} -> hub e7, line [3, 5, 6] ; is it the zero set of a 28_A form? True

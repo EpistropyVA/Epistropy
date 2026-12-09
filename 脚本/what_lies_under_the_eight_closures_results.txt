@@ -1,0 +1,67 @@
+==========================================================================
+WHAT LIES UNDER THE EIGHT CLOSURES
+==========================================================================
+[setup] |GL(3,2)| = 168, closed surfaces = 120, orbit sizes [8, 56, 56]
+[setup] the eight closures all have 7 Fano faces
+
+--------------------------------------------------------------------------
+GATE G1 (search): how does GL(3,2) act on the eight closures?
+--------------------------------------------------------------------------
+  orbits of GL(3,2) restricted to the eight: sizes [8]
+  elements fixing each closure: [21, 21, 21, 21, 21, 21, 21, 21]
+  elements fixing every one of the eight: 1
+  => the eight are one orbit; no GL(3,2)-invariant construction names one, so picking one is a gauge fixing
+
+--------------------------------------------------------------------------
+GATE G2 (search): does a Sylow 2-subgroup act simply transitively?
+--------------------------------------------------------------------------
+  stabiliser of the flag (point 1 in line (1, 2, 3)) has order 8
+  B-orbits on the eight: sizes [8]
+  B acts freely (only the identity fixes any closure): True
+  => the eight form a B-torsor: choosing one equals choosing an element of a Borel subgroup
+
+--------------------------------------------------------------------------
+GATE G3 (search): is there a subgroup fixing exactly one closure?
+--------------------------------------------------------------------------
+  the setwise stabiliser of a single closure has order 21 and fixes exactly 1 of the eight
+  (order 21, odd, so it contains no involution -- the register that would name a flag is absent; see the handshake buy-sell table)
+
+==========================================================================
+WHICH n-BODY RELATIONS GET EVALUATED
+==========================================================================
+  a k-subset of the seven points is a k-body relation;
+  it is evaluated when it is occupied by a cell of the complex.
+
+--------------------------------------------------------------------------
+GATE G4 (search): occupancy per body order, per orbit
+--------------------------------------------------------------------------
+  body order | available | occupied | note
+  orbit size 8, f=7
+     1-body  7  ->  7   (full 1-skeleton kept by construction)
+     2-body 21  ->  21   (full 1-skeleton kept by construction)
+     3-body 35  ->  14   <- the only order that is neither full nor empty
+     4-body 35  ->   0   (no 3-cells in a surface)
+  orbit size 56, f=1
+     1-body  7  ->  7   (full 1-skeleton kept by construction)
+     2-body 21  ->  21   (full 1-skeleton kept by construction)
+     3-body 35  ->  14   <- the only order that is neither full nor empty
+     4-body 35  ->   0   (no 3-cells in a surface)
+  orbit size 56, f=4
+     1-body  7  ->  7   (full 1-skeleton kept by construction)
+     2-body 21  ->  21   (full 1-skeleton kept by construction)
+     3-body 35  ->  14   <- the only order that is neither full nor empty
+     4-body 35  ->   0   (no 3-cells in a surface)
+
+  inside a single 2-flat (a 4-body object: 4 points, 6 pairs, 4 triples)
+  orbit size 8, f=7:
+     (points 4/4, pairs 6/6, own triples 1/4, linear half 1/1) x56
+  orbit size 56, f=1:
+     (points 4/4, pairs 6/6, own triples 1/4, linear half 1/1) x56
+     (points 4/4, pairs 6/6, own triples 2/4, linear half 0/1) x336
+  orbit size 56, f=4:
+     (points 4/4, pairs 6/6, own triples 1/4, linear half 1/1) x224
+     (points 4/4, pairs 6/6, own triples 2/4, linear half 0/1) x168
+
+  => the 1- and 2-body layers are saturated by construction; the whole
+     choice lives at 3-body, and inside each 4-body object exactly two
+     of its five candidate 3-body slots (4 affine + 1 linear) are used.

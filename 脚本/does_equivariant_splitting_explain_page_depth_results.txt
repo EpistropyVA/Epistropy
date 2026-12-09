@@ -1,0 +1,33 @@
+校准（𝔽₂ 立方 · 环）：
+  3-立方 rot90: 页 [27, 9, 3, 3, 1] · β和 1 · 收敛 True · max r 3 · 严格 False · A/B 一致 True
+  2-立方 rot90（正方形）: 页 [9, 9, 3, 3, 1] · β和 1 · 收敛 True · max r 3 · 严格 False · A/B 一致 True
+  2-立方 mirror: 页 [9, 3, 1] · β和 1 · 收敛 True · max r 1 · 严格 False · A/B 一致 True
+  环 C8: 页 [16, 16, 2] · β和 2 · 收敛 True · max r 1 · 严格 False · A/B 一致 True
+
+证伪臂：单 Fano 配 3 阶元 ⟹ 机器必须拒绝
+  拒绝：N 不幂零
+
+#66 单 Fano · 63 个 2-幂阶元（全量）：
+  阶 2: 页前三 [35, 9, 9] · max r 0 · 严格 True · 21 个
+  阶 4: 页前三 [35, 9, 9] · max r 0 · 严格 True · 42 个
+  r∂₂＝id：True · ∂₁s＝id 于偶权 I（dim 6）：True
+  J∉I（点数 7 奇）：True
+  C₁ 分解：im∂₂ 7 ＋ s(I) 6 ＋ H₁'＝ker∂₁∩ker r 8 ＝ 21（预期 7+6+8=21）
+
+对照：环 m 偶 J∈I ⟹ 无等变补：
+  环 C2: 页 [4, 4, 2] · β和 2 · 收敛 True · max r 1 · 严格 False · A/B 一致 True
+  环 C4: 页 [8, 8, 2] · β和 2 · 收敛 True · max r 1 · 严格 False · A/B 一致 True
+  环 C8: 页 [16, 16, 2] · β和 2 · 收敛 True · max r 1 · 严格 False · A/B 一致 True
+  环 C16: 页 [32, 32, 2] · β和 2 · 收敛 True · max r 1 · 严格 False · A/B 一致 True
+
+#69 𝔽₃ 环：
+  环 C3: 页 [6, 6, 2] · β和 2 · 收敛 True · max r 1 · 严格 False · A/B 一致 True
+  环 C9: 页 [18, 18, 2] · β和 2 · 收敛 True · max r 1 · 严格 False · A/B 一致 True
+  环 C27: 页 [54, 54, 2] · β和 2 · 收敛 True · max r 1 · 严格 False · A/B 一致 True
+
+#69 𝔽₃ 立方配体对角轮换（阶 3）：
+  3-立方 轮换: 页 [27, 7, 3, 1] · β和 1 · 收敛 True · max r 2 · 严格 False · A/B 一致 True
+
+对照载体 𝔽₃ · AG(2,3)（K₉＋12 线，平移）：
+  AG(2,3) 平移 (1,0): 页 [57, 27, 23, 17] · β和 17 · 收敛 True · max r 2 · 严格 False · A/B 一致 True
+  同载体 𝔽₃ 线边数 3≡0，r∂₂＝0 ⟹ Fano 的第一个奇数失效

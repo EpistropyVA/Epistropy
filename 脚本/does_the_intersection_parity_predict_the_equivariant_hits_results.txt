@@ -1,0 +1,4 @@
+winding -2 · embeds False: 1
+winding -2 · embeds True : 455
+winding  1 · embeds False: 1044
+FAIL cell (embeds with winding 1): 0 · hits robust at EPS 1e-3: 455/455

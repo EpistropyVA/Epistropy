@@ -1,0 +1,3 @@
+classes in C3 order (x→y→z rotation): [0, 2, 1]
+U_x=<x,-I>: rows = classes (C3 order), cols = x,y,z : [[1, 1, 1], [1, 1, 1], [1, 1, 1]] · permutation matrix False
+T_x=<x,-y>: rows = classes (C3 order), cols = x,y,z : [[1, 1, 1], [1, 1, 1], [1, 1, 1]] · permutation matrix False

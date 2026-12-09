@@ -1,0 +1,21 @@
+G1 same #elements per valuation      66/66
+G2  p k |U1| | max order Z/p^k | max order gr | predicted gr p^ceil(log_p k)
+    2 2    2 |    2 cyclic |    2 | 2
+    2 3    4 |    2 NOT cyclic |    4 | 4
+    2 4    8 |    4 NOT cyclic |    4 | 4
+    2 5   16 |    8 NOT cyclic |    8 | 8
+    3 2    3 |    3 cyclic |    3 | 3
+    3 3    9 |    9 cyclic |    3 | 3
+    3 4   27 |   27 cyclic |    9 | 9
+    3 5   81 |   81 cyclic |    9 | 9
+    5 2    5 |    5 cyclic |    5 | 5
+    5 3   25 |   25 cyclic |    5 | 5
+    5 4  125 |  125 cyclic |    5 | 5
+    5 5  625 |  625 cyclic |    5 | 5
+    7 2    7 |    7 cyclic |    7 | 7
+    7 3   49 |   49 cyclic |    7 | 7
+    7 4  343 |  343 cyclic |    7 | 7
+G2 overall PASS
+X1 p=2, k>=3: Z/2^k U1 not cyclic at [(2, 3), (2, 4), (2, 5)]
+G3 D1 law holds in both rings   436/436
+G3 |P| differs between Z/p^k and gr   10/436

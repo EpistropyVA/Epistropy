@@ -1,0 +1,39 @@
+========================================================================
+fano_primitivity_vs_submodules.py -- set layer vs module layer
+========================================================================
+
+[P1] |GL(3,2)| = 168   expected 168 -> PASS
+     2-transitive on 7 points -> PASS
+
+[P2] nontrivial block systems found: 0
+     primitive -> PASS
+
+[P3] G-invariant subspaces of F2^7: dims = [0, 1, 3, 4, 6, 7]
+     nontrivial proper invariant subspace -> PASS
+        dim 1  size 2  nonzero weights [7]
+        dim 3  size 8  nonzero weights [4]
+        dim 4  size 16  nonzero weights [3, 4, 7]
+        dim 6  size 64  nonzero weights [2, 4, 6]
+
+[P4] cocycle stabiliser |C| = 3
+     orbits on 7 points: [[1], [2, 4, 6], [3, 5, 7]]
+     proper subgroup -> PASS
+     transitive on X -> FAIL
+     nontrivial block systems of C: []
+
+[P5] stabiliser of L_inf={2,4,6} inside C: |D| = 3
+     orbits on affine points [1, 3, 5, 7] : [[1], [3, 5, 7]]
+     expected [[1],[3,5,7]] -> PASS
+
+[P6] D-invariant F2 labelings of X that separate [3, 5, 7] : 0
+     S^0-blind on the triplet -> PASS
+     [positive control] same test on the singleton+triplet split,
+       i.e. labelings separating 1 from 3: 4 (expected > 0; if 0, the probe machinery itself is dead)
+
+========================================================================
+READING (scope: this object only)
+  set layer   : primitive => zero block systems => indecomposable
+  module layer: invariant subspaces exist       => decomposable
+  => 'subsystem' is a function of the probe's value domain,
+     not an intrinsic property of the object.
+========================================================================

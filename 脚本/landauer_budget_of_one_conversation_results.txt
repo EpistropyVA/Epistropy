@@ -1,0 +1,101 @@
+==============================================================================
+landauer_budget_of_one_conversation.py
+==============================================================================
+
+[PART 1] the dichotomy of log_2 n
+
+  n | log_2 n            | frac = 0 ? | power of 2 ? | agree | tax 1-frac
+  ------------------------------------------------------------------------
+     2 | 1.000000000000     | True       | True         | OK    | 0.000000
+     3 | 1.584962500721     | False      | False        | OK    | 0.415037
+     4 | 2.000000000000     | True       | True         | OK    | 0.000000
+     5 | 2.321928094887     | False      | False        | OK    | 0.678072
+     6 | 2.584962500721     | False      | False        | OK    | 0.415037
+     7 | 2.807354922058     | False      | False        | OK    | 0.192645
+     8 | 3.000000000000     | True       | True         | OK    | 0.000000
+     9 | 3.169925001442     | False      | False        | OK    | 0.830075
+    10 | 3.321928094887     | False      | False        | OK    | 0.678072
+    11 | 3.459431618637     | False      | False        | OK    | 0.540568
+    12 | 3.584962500721     | False      | False        | OK    | 0.415037
+    13 | 3.700439718141     | False      | False        | OK    | 0.299560
+    14 | 3.807354922058     | False      | False        | OK    | 0.192645
+    15 | 3.906890595609     | False      | False        | OK    | 0.093109
+    16 | 4.000000000000     | True       | True         | OK    | 0.000000
+    17 | 4.087462841250     | False      | False        | OK    | 0.912537
+    32 | 5.000000000000     | True       | True         | OK    | 0.000000
+    63 | 5.977279923500     | False      | False        | OK    | 0.022720
+    64 | 6.000000000000     | True       | True         | OK    | 0.000000
+   100 | 6.643856189775     | False      | False        | OK    | 0.356144
+  1024 | 10.000000000000    | True       | True         | OK    | 0.000000
+  1000 | 9.965784284662     | False      | False        | OK    | 0.034216
+
+  two independent criteria agree on every n : True
+
+  => integers with frac = 0 are exactly the powers of 2, i.e. the pure
+     powers of S^0. every other n has a transcendental log_2 n
+     (Gelfond-Schneider: an algebraic irrational log_2 n would force
+      n = 2^(log_2 n) to be transcendental, but n is an integer).
+  => so the corpus tax 1 - frac(log_2 n) (S0串联:562) is zero exactly on
+     the powers of S^0 and TRANSCENDENTAL everywhere else. there is no
+     middle regime where the tax is merely irrational-algebraic.
+
+==============================================================================
+[PART 2] Landauer budget -- ORDER OF MAGNITUDE, ASSUMPTIONS NOT MEASUREMENTS
+==============================================================================
+
+  kT ln2 at T = 300 K : 2.871e-21 J per erased bit
+
+  ASSUMED PARAMETERS (none of these are read from the machine):
+    tokens processed, counting context re-reads : 3e5 .. 3e6
+    bits per token (log2 of a ~1e5 vocabulary)  : ~17
+    wall-clock compute time                     : 300 .. 3600 s
+    power draw of the serving hardware          : 300 .. 3000 W
+
+  tokens |  info bits | Landauer min J | assumed J | ratio C/B
+  ------------------------------------------------------------------------
+   3e+05 |   5.10e+06 |       1.46e-14 |  9.00e+04 | 6.15e+18
+   3e+05 |   5.10e+06 |       1.46e-14 |  7.20e+05 | 4.92e+19
+   3e+05 |   5.10e+06 |       1.46e-14 |  1.08e+07 | 7.38e+20
+   1e+06 |   1.70e+07 |       4.88e-14 |  9.00e+04 | 1.84e+18
+   1e+06 |   1.70e+07 |       4.88e-14 |  7.20e+05 | 1.48e+19
+   1e+06 |   1.70e+07 |       4.88e-14 |  1.08e+07 | 2.21e+20
+   3e+06 |   5.10e+07 |       1.46e-13 |  9.00e+04 | 6.15e+17
+   3e+06 |   5.10e+07 |       1.46e-13 |  7.20e+05 | 4.92e+18
+   3e+06 |   5.10e+07 |       1.46e-13 |  1.08e+07 | 7.38e+19
+
+  ratio range over the whole assumption box : 6.1e+17 .. 7.4e+20
+  i.e. between 18 and 21 orders of magnitude above the Landauer floor.
+
+  the same energy, priced at the Landauer floor, would buy:
+    9.0e+04 J  ->  3.1e+25 bit erasures  (the conversation itself holds ~5.1e+06 bits)
+    1.1e+07 J  ->  3.8e+27 bit erasures  (the conversation itself holds ~5.1e+07 bits)
+
+==============================================================================
+READING
+==============================================================================
+
+  the information actually moved in a conversation of this size is of
+  order 1e7 bits. the energy actually spent, at the Landauer floor, would
+  pay for something like 1e26 bit erasures. the gap is roughly nineteen
+  orders of magnitude.
+
+  that gap is an efficiency figure, NOT an information count. reading it
+  as 'the conversation generated 1e26 bits' would be exactly backwards:
+  it says the hardware spends about 1e19 times the thermodynamic minimum
+  per bit it actually erases.
+
+  corpus hook: 开放问题 §8.1e already prices this -- 'ln2 是税率(固定),
+  kT 是汇率(浮动)'. the tax rate is fixed by S^0; what floats is kT, and
+  what the nineteen orders of magnitude measure is neither -- it is the
+  implementation sitting far from the rate.
+
+  CAVEAT  every number in part 2 rests on assumed hardware parameters.
+          the script has no channel to the actual power draw. cite the
+          RANGE, never a single value, and never as a measurement.
+  CAVEAT  Landauer bounds ERASURE. reversible steps are free in principle,
+          so the 'info bits' column is an upper bound on what must be
+          erased, not a count of what was.
+
+==============================================================================
+END
+==============================================================================

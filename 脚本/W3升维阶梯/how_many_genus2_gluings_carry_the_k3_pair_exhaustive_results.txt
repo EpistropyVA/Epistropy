@@ -1,0 +1,46 @@
+labeled solutions (sigma fixed): 3204
+classes: 25
+orbit-stabilizer: sum 288/|Aut| = 3204  == labeled 3204
+|Aut+| dist: {8: 1, 6: 3, 4: 4, 2: 15, 1: 2}
+vertex-stabilizer dist: {1: 17, 2: 4, 3: 3, 4: 1}
+self-mirror classes: 15 / 25
+mirror pairs (chiral): 5
+per class: |Aut| stab selfmirror swaps-vertices elem-orders vertex0-face-occurrence
+   8 4 True True [1, 2, 2, 2, 2, 2, 4, 4] (2, 2, 2, 2, 1, 1, 1, 1)
+   6 3 True True [1, 2, 3, 3, 6, 6] (3, 2, 2, 2, 1, 1, 1)
+   6 3 True True [1, 2, 2, 2, 3, 3] (3, 2, 2, 2, 1, 1, 1)
+   6 3 True True [1, 2, 2, 2, 3, 3] (3, 2, 2, 2, 1, 1, 1)
+   4 2 False True [1, 2, 2, 2] (2, 2, 2, 2, 1, 1, 1, 1)
+   4 2 False True [1, 2, 2, 2] (2, 2, 2, 2, 1, 1, 1, 1)
+   4 2 True True [1, 2, 2, 2] (2, 2, 2, 2, 1, 1, 1, 1)
+   4 2 True True [1, 2, 2, 2] (3, 3, 2, 2, 1, 1)
+   2 1 True True [1, 2] (2, 2, 2, 2, 1, 1, 1, 1)
+   2 1 True True [1, 2] (2, 2, 2, 2, 1, 1, 1, 1)
+   2 1 False True [1, 2] (2, 2, 2, 2, 1, 1, 1, 1)
+   2 1 False True [1, 2] (2, 2, 2, 2, 1, 1, 1, 1)
+   2 1 True True [1, 2] (2, 2, 2, 2, 1, 1, 1, 1)
+   2 1 False True [1, 2] (2, 2, 2, 2, 1, 1, 1, 1)
+   2 1 False True [1, 2] (2, 2, 2, 2, 1, 1, 1, 1)
+   2 1 False True [1, 2] (2, 2, 2, 2, 1, 1, 1, 1)
+   2 1 True True [1, 2] (2, 2, 2, 2, 1, 1, 1, 1)
+   2 1 False True [1, 2] (2, 2, 2, 2, 1, 1, 1, 1)
+   2 1 True True [1, 2] (3, 2, 2, 2, 1, 1, 1)
+   2 1 False True [1, 2] (3, 2, 2, 2, 1, 1, 1)
+   2 1 False True [1, 2] (3, 2, 2, 2, 1, 1, 1)
+   2 1 True True [1, 2] (3, 3, 2, 2, 1, 1)
+   2 1 True True [1, 2] (3, 3, 3, 2, 1)
+   1 1 True False [1] (2, 2, 2, 2, 1, 1, 1, 1)
+   1 1 True False [1] (2, 2, 2, 2, 1, 1, 1, 1)
+joint (|Aut|,stab): {(8, 4): 1, (6, 3): 3, (4, 2): 4, (2, 1): 15, (1, 1): 2}
+D4 class: center size 2
+   ord 1 swapsV False fix V/E/F 2 12 8 central True sq=central-nontriv False
+   ord 2 swapsV False fix V/E/F 2 4 0 central True sq=central-nontriv False
+   ord 2 swapsV True fix V/E/F 0 2 0 central False sq=central-nontriv False
+   ord 2 swapsV True fix V/E/F 0 2 0 central False sq=central-nontriv False
+   ord 2 swapsV True fix V/E/F 0 2 0 central False sq=central-nontriv False
+   ord 2 swapsV True fix V/E/F 0 2 0 central False sq=central-nontriv False
+   ord 4 swapsV False fix V/E/F 2 0 0 central False sq=central-nontriv True
+   ord 4 swapsV False fix V/E/F 2 0 0 central False sq=central-nontriv True
+   abelian: False
+Frobenius labeled count: 3204  enumeration: 3204  match: True
+sum 1/|Aut| = 89/8

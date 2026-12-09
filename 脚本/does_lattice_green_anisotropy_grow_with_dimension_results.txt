@@ -1,0 +1,45 @@
+Does the real-space anisotropy of the Z^n lattice Green's function grow with n?
+== pre-registration: see docstring ==
+sentinel n=3 G(0) = 1.516386059151978  rel.err 1.11e-16  -> PASS
+
+-- n = 3 --
+  axis     |x|, D: (4,+0.31728)  (8,+0.26291)  (12,+0.25526)  (16,+0.25289)  (20,+0.25183)  (24,+0.25126)
+  diagonal |x|, D: (6.928,-0.16784)  (13.856,-0.16706)  (22.517,-0.16683)
+  A(n) = D_axis(24) - D_diag(last) = +0.41809   (previous radii: +0.41889)  converged(10%): True
+  momentum-space factor (1-1/n)/24 = 0.02778   ratio A/(that) = +15.0512
+-- n = 4 --
+  axis     |x|, D: (4,+1.39583)  (8,+1.07494)  (12,+1.02973)  (16,+1.01620)  (20,+1.01023)  (24,+1.00705)
+  diagonal |x|, D: (8.0,-0.50627)  (16.0,-0.50186)  (24.0,-0.50085)
+  A(n) = D_axis(24) - D_diag(last) = +1.50790   (previous radii: +1.51209)  converged(10%): True
+  momentum-space factor (1-1/n)/24 = 0.03125   ratio A/(that) = +48.2529
+-- n = 5 --
+  axis     |x|, D: (4,+3.98396)  (8,+2.77765)  (12,+2.60673)  (16,+2.55771)  (20,+2.53632)  (24,+2.52500)
+  diagonal |x|, D: (6.708,-1.02099)  (13.416,-1.00681)  (22.361,-1.00256)
+  A(n) = D_axis(24) - D_diag(last) = +3.52756   (previous radii: +3.54313)  converged(10%): True
+  momentum-space factor (1-1/n)/24 = 0.03333   ratio A/(that) = +105.8269
+-- n = 6 --
+  axis     |x|, D: (4,+9.50239)  (8,+5.82863)  (12,+5.30634)  (16,+5.16407)  (20,+5.10286)  (24,+5.07066)
+  diagonal |x|, D: (7.348,-1.70090)  (14.697,-1.67750)  (22.045,-1.67164)
+  A(n) = D_axis(24) - D_diag(last) = +6.74230   (previous radii: +6.78035)  converged(10%): True
+  momentum-space factor (1-1/n)/24 = 0.03472   ratio A/(that) = +194.1782
+-- n = 7 --
+  axis     |x|, D: (4,+20.79961)  (8,+10.91687)  (12,+9.51192)  (16,+9.15316)  (20,+9.00154)  (24,+8.92238)
+  diagonal |x|, D: (7.937,-2.54622)  (15.875,-2.51455)  (23.812,-2.50666)
+  A(n) = D_axis(24) - D_diag(last) = +11.42905   (previous radii: +11.51610)  converged(10%): True
+  momentum-space factor (1-1/n)/24 = 0.03571   ratio A/(that) = +320.0133
+
+
+== held-out arm (added after the readout above; formula fitted from the axis/diagonal limits) ==
+  fitted: D -> n(n-2)/24 * ((n+2) w - 3),  w = sum x_i^4 / |x|^4  (axis w=1, diagonal w=1/n);
+  n=3 reduces to the textbook -3/8 + 5/8 w.  Held-out direction: face diagonal (m,m,0..), w=1/2,
+  prediction D -> n(n-2)(n-4)/48, exactly 0 at n=4.
+  FAIL cells: n=4 value not trending to 0 (|D(last)| > 0.02); other n off by > 5% at the last radius.
+  n=3 pred -0.06250  measured (8.485,-0.05750)  (15.556,-0.06105)  (22.627,-0.06182)  -> PASS
+  n=4 pred +0.00000  measured (8.485,+0.02913)  (15.556,+0.00834)  (22.627,+0.00392)  -> PASS
+  n=5 pred +0.31250  measured (8.485,+0.40751)  (15.556,+0.33918)  (22.627,+0.32502)  -> PASS
+  n=6 pred +1.00000  measured (8.485,+1.24233)  (15.556,+1.06635)  (22.627,+1.03102)  -> PASS
+  n=7 pred +2.18750  measured (8.485,+2.72847)  (15.556,+2.33088)  (22.627,+2.25422)  -> PASS
+
+FAIL (i) non-monotone: not triggered
+FAIL (ii) unconverged: not triggered
+FAIL (iii) sign change: not triggered

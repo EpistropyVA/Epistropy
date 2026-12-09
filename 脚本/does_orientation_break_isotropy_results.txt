@@ -1,0 +1,91 @@
+=== main run ===
+[PASS] P1 sigma on H~0(S0;Z) = -1  sigma(v1-v0) = [1, -1]
+[PASS] P1 sigma on H~0(S0;F2) = +1  
+[PASS] P1 point: H~0 = 0  
+     C_3: |Aut|=6 chi+=3 chi-=3 |Stab|=2 |Stab∩ker|=1 orbits(ker-stab on nbrs)=[1, 1]
+     C_4: |Aut|=8 chi+=4 chi-=4 |Stab|=2 |Stab∩ker|=1 orbits(ker-stab on nbrs)=[1, 1]
+     C_5: |Aut|=10 chi+=5 chi-=5 |Stab|=2 |Stab∩ker|=1 orbits(ker-stab on nbrs)=[1, 1]
+     C_6: |Aut|=12 chi+=6 chi-=6 |Stab|=2 |Stab∩ker|=1 orbits(ker-stab on nbrs)=[1, 1]
+     C_7: |Aut|=14 chi+=7 chi-=7 |Stab|=2 |Stab∩ker|=1 orbits(ker-stab on nbrs)=[1, 1]
+     C_8: |Aut|=16 chi+=8 chi-=8 |Stab|=2 |Stab∩ker|=1 orbits(ker-stab on nbrs)=[1, 1]
+[PASS] P2 C_n: orientation leaves homogeneity, kills vertex isotropy  
+[PASS] P3 cube orientation: two implementations agree  
+[PASS] P3 cube: |Aut|=48, chi+ = 24  chi+=24
+[PASS] P3 cube: ker chi homogeneous; stabilizer 6 -> 3, both transitive on 3 nbrs  |Stab|=6 |Stab∩ker|=3 orbits=[3]
+[PASS] P3 cube: chi = +1 <=> link rotation, on stabilizer  
+[PASS] P4 T orientation exists, two implementations agree  
+[PASS] P4 T: |Aut|=42 = AGL(1,7), chi = +1 on all  |Aut|=42 chi+=42
+[PASS] P4 T: vertex stabilizer 6, transitive on 6 nbrs, link action all rotations  orbits=[6] link rot/ref=6/0
+[PASS] P5 tau on T: 21 keep, 21 reverse; keep-stabilizer 3, orbits [3,3]  keep=21 rev=21 orbits=[3, 3] out-nbrs of 0=[1, 2, 4]
+[PASS] P6 Fano: |Aut|=168, point-stab 24 transitive on 6  
+[PASS] P6 Fano: tau-stab 21, reversers 0, its point-stab 3 orbits [3,3]  keep=21 rev=0 orbits=[3, 3] keep transitive on points=True
+[PASS] P7 every face a directed tau 3-cycle; tau x colour = +-orientation  
+
+=== F1: chi := +1 ===
+[PASS] P1 sigma on H~0(S0;Z) = -1  sigma(v1-v0) = [1, -1]
+[PASS] P1 sigma on H~0(S0;F2) = +1  
+[PASS] P1 point: H~0 = 0  
+     C_3: |Aut|=6 chi+=6 chi-=0 |Stab|=2 |Stab∩ker|=2 orbits(ker-stab on nbrs)=[2]
+     C_4: |Aut|=8 chi+=8 chi-=0 |Stab|=2 |Stab∩ker|=2 orbits(ker-stab on nbrs)=[2]
+     C_5: |Aut|=10 chi+=10 chi-=0 |Stab|=2 |Stab∩ker|=2 orbits(ker-stab on nbrs)=[2]
+     C_6: |Aut|=12 chi+=12 chi-=0 |Stab|=2 |Stab∩ker|=2 orbits(ker-stab on nbrs)=[2]
+     C_7: |Aut|=14 chi+=14 chi-=0 |Stab|=2 |Stab∩ker|=2 orbits(ker-stab on nbrs)=[2]
+     C_8: |Aut|=16 chi+=16 chi-=0 |Stab|=2 |Stab∩ker|=2 orbits(ker-stab on nbrs)=[2]
+[FAIL] P2 C_n: orientation leaves homogeneity, kills vertex isotropy  
+[PASS] P3 cube orientation: two implementations agree  
+[FAIL] P3 cube: |Aut|=48, chi+ = 24  chi+=48
+[FAIL] P3 cube: ker chi homogeneous; stabilizer 6 -> 3, both transitive on 3 nbrs  |Stab|=6 |Stab∩ker|=6 orbits=[3]
+[FAIL] P3 cube: chi = +1 <=> link rotation, on stabilizer  
+[PASS] P4 T orientation exists, two implementations agree  
+[PASS] P4 T: |Aut|=42 = AGL(1,7), chi = +1 on all  |Aut|=42 chi+=42
+[PASS] P4 T: vertex stabilizer 6, transitive on 6 nbrs, link action all rotations  orbits=[6] link rot/ref=6/0
+[PASS] P5 tau on T: 21 keep, 21 reverse; keep-stabilizer 3, orbits [3,3]  keep=21 rev=21 orbits=[3, 3] out-nbrs of 0=[1, 2, 4]
+[PASS] P6 Fano: |Aut|=168, point-stab 24 transitive on 6  
+[PASS] P6 Fano: tau-stab 21, reversers 0, its point-stab 3 orbits [3,3]  keep=21 rev=0 orbits=[3, 3] keep transitive on points=True
+[PASS] P7 every face a directed tau 3-cycle; tau x colour = +-orientation  
+
+=== F2: transitivity := always True ===
+[PASS] P1 sigma on H~0(S0;Z) = -1  sigma(v1-v0) = [1, -1]
+[PASS] P1 sigma on H~0(S0;F2) = +1  
+[PASS] P1 point: H~0 = 0  
+     C_3: |Aut|=6 chi+=3 chi-=3 |Stab|=2 |Stab∩ker|=1 orbits(ker-stab on nbrs)=[1, 1]
+     C_4: |Aut|=8 chi+=4 chi-=4 |Stab|=2 |Stab∩ker|=1 orbits(ker-stab on nbrs)=[1, 1]
+     C_5: |Aut|=10 chi+=5 chi-=5 |Stab|=2 |Stab∩ker|=1 orbits(ker-stab on nbrs)=[1, 1]
+     C_6: |Aut|=12 chi+=6 chi-=6 |Stab|=2 |Stab∩ker|=1 orbits(ker-stab on nbrs)=[1, 1]
+     C_7: |Aut|=14 chi+=7 chi-=7 |Stab|=2 |Stab∩ker|=1 orbits(ker-stab on nbrs)=[1, 1]
+     C_8: |Aut|=16 chi+=8 chi-=8 |Stab|=2 |Stab∩ker|=1 orbits(ker-stab on nbrs)=[1, 1]
+[FAIL] P2 C_n: orientation leaves homogeneity, kills vertex isotropy  
+[PASS] P3 cube orientation: two implementations agree  
+[PASS] P3 cube: |Aut|=48, chi+ = 24  chi+=24
+[PASS] P3 cube: ker chi homogeneous; stabilizer 6 -> 3, both transitive on 3 nbrs  |Stab|=6 |Stab∩ker|=3 orbits=[3]
+[PASS] P3 cube: chi = +1 <=> link rotation, on stabilizer  
+[PASS] P4 T orientation exists, two implementations agree  
+[PASS] P4 T: |Aut|=42 = AGL(1,7), chi = +1 on all  |Aut|=42 chi+=42
+[PASS] P4 T: vertex stabilizer 6, transitive on 6 nbrs, link action all rotations  orbits=[6] link rot/ref=6/0
+[FAIL] P5 tau on T: 21 keep, 21 reverse; keep-stabilizer 3, orbits [3,3]  keep=21 rev=21 orbits=[3, 3] out-nbrs of 0=[1, 2, 4]
+[PASS] P6 Fano: |Aut|=168, point-stab 24 transitive on 6  
+[FAIL] P6 Fano: tau-stab 21, reversers 0, its point-stab 3 orbits [3,3]  keep=21 rev=0 orbits=[3, 3] keep transitive on points=True
+[PASS] P7 every face a directed tau 3-cycle; tau x colour = +-orientation  
+
+=== F3: T with B_0 -> (0,2,4) ===
+[PASS] P1 sigma on H~0(S0;Z) = -1  sigma(v1-v0) = [1, -1]
+[PASS] P1 sigma on H~0(S0;F2) = +1  
+[PASS] P1 point: H~0 = 0  
+     C_3: |Aut|=6 chi+=3 chi-=3 |Stab|=2 |Stab∩ker|=1 orbits(ker-stab on nbrs)=[1, 1]
+     C_4: |Aut|=8 chi+=4 chi-=4 |Stab|=2 |Stab∩ker|=1 orbits(ker-stab on nbrs)=[1, 1]
+     C_5: |Aut|=10 chi+=5 chi-=5 |Stab|=2 |Stab∩ker|=1 orbits(ker-stab on nbrs)=[1, 1]
+     C_6: |Aut|=12 chi+=6 chi-=6 |Stab|=2 |Stab∩ker|=1 orbits(ker-stab on nbrs)=[1, 1]
+     C_7: |Aut|=14 chi+=7 chi-=7 |Stab|=2 |Stab∩ker|=1 orbits(ker-stab on nbrs)=[1, 1]
+     C_8: |Aut|=16 chi+=8 chi-=8 |Stab|=2 |Stab∩ker|=1 orbits(ker-stab on nbrs)=[1, 1]
+[PASS] P2 C_n: orientation leaves homogeneity, kills vertex isotropy  
+[PASS] P3 cube orientation: two implementations agree  
+[PASS] P3 cube: |Aut|=48, chi+ = 24  chi+=24
+[PASS] P3 cube: ker chi homogeneous; stabilizer 6 -> 3, both transitive on 3 nbrs  |Stab|=6 |Stab∩ker|=3 orbits=[3]
+[PASS] P3 cube: chi = +1 <=> link rotation, on stabilizer  
+[FAIL] P4 T orientation exists, two implementations agree  
+
+=== summary ===
+main: 15/15
+F1: failed=['P2 C_n: orientation leaves homogeneity, kills vertex isotropy', 'P3 cube: |Aut|=48, chi+ = 24', 'P3 cube: ker chi homogeneous; stabilizer 6 -> 3, both transitive on 3 nbrs', 'P3 cube: chi = +1 <=> link rotation, on stabilizer']  predicted cells all FAIL: True
+F2: failed=['P2 C_n: orientation leaves homogeneity, kills vertex isotropy', 'P5 tau on T: 21 keep, 21 reverse; keep-stabilizer 3, orbits [3,3]', 'P6 Fano: tau-stab 21, reversers 0, its point-stab 3 orbits [3,3]']  predicted cells all FAIL: True
+F3: failed=['P4 T orientation exists, two implementations agree']  predicted cells all FAIL: True

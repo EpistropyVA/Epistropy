@@ -1,0 +1,26 @@
+O_h line orbits (representative, #lines, Hadwiger, |cos| set):
+   ((0, 0, 1), 3, True, [0.0])
+   ((0, 1, 1), 6, True, [0.0, 0.5])
+   ((0, 1, 2), 12, True, [0.0, 0.2, 0.4, 0.6, 0.8])
+   ((0, 1, 3), 12, True, [0.0, 0.1, 0.3, 0.6, 0.8, 0.9])
+   ((0, 2, 3), 12, True, [0.0, 0.307692, 0.384615, 0.461538, 0.692308, 0.923077])
+   ((1, 1, 1), 4, True, [0.333333])
+   ((1, 1, 2), 12, True, [0.166667, 0.333333, 0.5, 0.666667, 0.833333])
+   ((1, 1, 3), 12, True, [0.090909, 0.454545, 0.636364, 0.818182])
+   ((1, 2, 2), 12, True, [0.0, 0.111111, 0.444444, 0.777778, 0.888889])
+   ((1, 2, 3), 24, True, [0.071429, 0.142857, 0.285714, 0.357143, 0.428571, 0.5, 0.642857, 0.714286, 0.785714, 0.857143, 0.928571])
+   ((1, 3, 3), 12, True, [0.052632, 0.157895, 0.473684, 0.789474, 0.894737])
+   ((2, 2, 3), 12, True, [0.058824, 0.235294, 0.470588, 0.529412, 0.941176])
+   ((2, 3, 3), 12, True, [0.136364, 0.181818, 0.409091, 0.636364, 0.954545])
+icosahedral group order 60; line orbits:
+   ('icosahedron vertex', 6, True, [0.447214])
+   ('dodecahedron vertex', 10, True, [0.333333, 0.745356])
+   ('edge midpoint', 15, True, [0.0, 0.309017, 0.5, 0.809017])
+   ('perpendicular to a 2-fold axis', 30, True, '…')
+   ('generic', 60, True, '…')
+PASS O_h orbit sizes ⊂ {3,4,6,12,24}
+PASS icosahedral rotation group order 60, line-orbit sizes = {6,10,15,30,60} (30: lines ⟂ a 2-fold axis)
+PASS every orbit passes Hadwiger (rank-3 projection Gram)
+PASS no 5-line orbit in either family
+PASS (1,1,1) orbit = 4 lines, |cos| = 1/3 (4D calibration)
+TOTAL 5/5

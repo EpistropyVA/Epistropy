@@ -1,0 +1,100 @@
+======================================================================
+s14: Z8 deck-identity gates
+======================================================================
+
+  P0 = (0, 0, 1), pencil through P0: 8 lines
+  Conic x^2+y^2=z^2 has 8 points (expected 8)
+  Pencil line classes: [((0, 1, 0), 'SECANT'), ((1, 0, 0), 'SECANT'), ((1, 1, 0), 'SECANT'), ((1, 2, 0), 'EXTERNAL'), ((1, 3, 0), 'EXTERNAL'), ((1, 4, 0), 'EXTERNAL'), ((1, 5, 0), 'EXTERNAL'), ((1, 6, 0), 'SECANT')]
+
+  Chosen pencil line ell = (0, 1, 0), class = SECANT
+  Points on ell (8): [(0, 0, 1), (1, 0, 0), (1, 0, 1), (1, 0, 2), (1, 0, 3), (1, 0, 4), (1, 0, 5), (1, 0, 6)]
+  Base points for parametrization: Q0=(0, 0, 1), Q1=(1, 0, 0)
+  Bijection PG(1,7) <-> ell well-defined (8 distinct images, matches ell's points): True
+
+  |PGL(2,7)| = 336 (expected 336)
+  Involutions: 49, order-4: 42, order-8: 84
+
+======================================================================
+[GATE-1] Sanity reproduction: regular order-8 subgroups on PG(1,7)
+======================================================================
+  Total distinct order-8 subgroups found: 63
+  Regular order-8 subgroups by type: D4=21, Z8=21, others={}
+  GATE-1 VERDICT: MATCH (21 D4 + 21 Z8 reproduced)
+
+======================================================================
+[GATE-2] Deck position forced in Z8: unique involution, g^4 well-defined, 4 disjoint transpositions
+======================================================================
+  Checked 21 Z8 groups.
+    Z8 #0: n_involutions=1, g^4 consistent across generators=True, g^4==the involution=True, fixed_points=0, transpositions=4, PASS=True
+    Z8 #1: n_involutions=1, g^4 consistent across generators=True, g^4==the involution=True, fixed_points=0, transpositions=4, PASS=True
+    Z8 #2: n_involutions=1, g^4 consistent across generators=True, g^4==the involution=True, fixed_points=0, transpositions=4, PASS=True
+    Z8 #3: n_involutions=1, g^4 consistent across generators=True, g^4==the involution=True, fixed_points=0, transpositions=4, PASS=True
+    Z8 #4: n_involutions=1, g^4 consistent across generators=True, g^4==the involution=True, fixed_points=0, transpositions=4, PASS=True
+    Z8 #5: n_involutions=1, g^4 consistent across generators=True, g^4==the involution=True, fixed_points=0, transpositions=4, PASS=True
+    Z8 #6: n_involutions=1, g^4 consistent across generators=True, g^4==the involution=True, fixed_points=0, transpositions=4, PASS=True
+    Z8 #7: n_involutions=1, g^4 consistent across generators=True, g^4==the involution=True, fixed_points=0, transpositions=4, PASS=True
+    Z8 #8: n_involutions=1, g^4 consistent across generators=True, g^4==the involution=True, fixed_points=0, transpositions=4, PASS=True
+    Z8 #9: n_involutions=1, g^4 consistent across generators=True, g^4==the involution=True, fixed_points=0, transpositions=4, PASS=True
+    Z8 #10: n_involutions=1, g^4 consistent across generators=True, g^4==the involution=True, fixed_points=0, transpositions=4, PASS=True
+    Z8 #11: n_involutions=1, g^4 consistent across generators=True, g^4==the involution=True, fixed_points=0, transpositions=4, PASS=True
+    Z8 #12: n_involutions=1, g^4 consistent across generators=True, g^4==the involution=True, fixed_points=0, transpositions=4, PASS=True
+    Z8 #13: n_involutions=1, g^4 consistent across generators=True, g^4==the involution=True, fixed_points=0, transpositions=4, PASS=True
+    Z8 #14: n_involutions=1, g^4 consistent across generators=True, g^4==the involution=True, fixed_points=0, transpositions=4, PASS=True
+    Z8 #15: n_involutions=1, g^4 consistent across generators=True, g^4==the involution=True, fixed_points=0, transpositions=4, PASS=True
+    Z8 #16: n_involutions=1, g^4 consistent across generators=True, g^4==the involution=True, fixed_points=0, transpositions=4, PASS=True
+    Z8 #17: n_involutions=1, g^4 consistent across generators=True, g^4==the involution=True, fixed_points=0, transpositions=4, PASS=True
+    Z8 #18: n_involutions=1, g^4 consistent across generators=True, g^4==the involution=True, fixed_points=0, transpositions=4, PASS=True
+    Z8 #19: n_involutions=1, g^4 consistent across generators=True, g^4==the involution=True, fixed_points=0, transpositions=4, PASS=True
+    Z8 #20: n_involutions=1, g^4 consistent across generators=True, g^4==the involution=True, fixed_points=0, transpositions=4, PASS=True
+
+  GATE-2 VERDICT: PASS (all 21 Z8 groups checked)
+
+======================================================================
+[GATE-3] D4 spin obstruction census
+======================================================================
+  Checked 21 D4 groups. Involution counts: Counter({5: 21})
+  All D4 groups have exactly 5 involutions: True
+
+  THEOREM (census check, not new computation):
+    SU(2) has a UNIQUE involution (namely -1, the kernel of SU(2)->SO(3)).
+    D4 has FIVE involutions (as verified above).
+    A subgroup embedding into SU(2) must have at most one involution.
+    ==> unique-involution obstruction: D4 admits no SU(2) embedding.
+    ==> D4-EXCLUDED-UNDER-SPIN-LIFT.
+
+  GATE-3 VERDICT: PASS
+
+======================================================================
+[GATE-4] Deck = conic-conjugacy involution (main verdict)
+======================================================================
+
+  Conic-conjugacy involution on chosen line ell=(0, 1, 0) (class SECANT): OK (SECANT line, 2 conic point(s) on it)
+  Involution pairs: [((0, 0, 1), (1, 0, 0)), ((1, 0, 0), (0, 0, 1)), ((1, 0, 1), (1, 0, 1)), ((1, 0, 2), (1, 0, 4)), ((1, 0, 3), (1, 0, 5)), ((1, 0, 4), (1, 0, 2)), ((1, 0, 5), (1, 0, 3)), ((1, 0, 6), (1, 0, 6))]
+
+  [chosen line] Z8 groups matching conic-conjugacy (g^4 == involution): k = 0 / 21
+  [chosen line] D4 groups matching conic-conjugacy (any involution): k = 0 / 21
+
+  GATE-4 VERDICT: DECK-NOT-CONIC-CONJUGACY (k=0, negative result, reported as-is)
+
+======================================================================
+[GATE-4b] Line-class robustness
+======================================================================
+
+  Available line classes among the 8 pencil lines through P0: ['SECANT', 'EXTERNAL']
+
+  Class SECANT: line=(0, 1, 0), bijection well-defined=True, conic-involution status: OK (SECANT line, 2 conic point(s) on it)
+  Class SECANT: k_Z8 = 0 / 21, k_D4 = 0 / 21
+
+  Class EXTERNAL: line=(1, 2, 0), bijection well-defined=True, conic-involution status: OK (EXTERNAL line, 0 conic point(s) on it)
+  Class EXTERNAL: k_Z8 = 1 / 21, k_D4 = 5 / 21
+
+  GATE-4b per-class summary: {'SECANT': (0, 0), 'EXTERNAL': (1, 5)}
+
+======================================================================
+SUMMARY
+======================================================================
+  GATE-1 (sanity 21 D4 + 21 Z8): MATCH (D4=21, Z8=21)
+  GATE-2 (deck forced in Z8): PASS
+  GATE-3 (D4 five involutions / SU(2) obstruction): PASS
+  GATE-4 (deck == conic-conjugacy, chosen line SECANT): k_Z8=0, k_D4=0
+  GATE-4b (per line class): {'SECANT': (0, 0), 'EXTERNAL': (1, 5)}

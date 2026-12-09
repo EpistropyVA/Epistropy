@@ -1,0 +1,13 @@
+﻿pure autos: 21
+fanos: 30 partners: 8
+partners fixed by all of G: [5]
+sigma fixes A: True | sigma fixes some partner: []
+sign patterns -> (|pure autos|, fixed partners): [((21, (0,)), 16), ((21, (1,)), 16), ((21, (2,)), 16), ((21, (3,)), 16), ((21, (4,)), 16), ((21, (5,)), 16), ((21, (6,)), 16), ((21, (7,)), 16)]
+partner 0: Z-cycles=2 fixed_by_G=False table vs o|_A: mixed
+partner 1: Z-cycles=2 fixed_by_G=False table vs o|_A: mixed
+partner 2: Z-cycles=2 fixed_by_G=False table vs o|_A: mixed
+partner 3: Z-cycles=2 fixed_by_G=False table vs o|_A: mixed
+partner 4: Z-cycles=2 fixed_by_G=False table vs o|_A: mixed
+partner 5: Z-cycles=2 fixed_by_G=True table vs o|_A: +o
+partner 6: Z-cycles=2 fixed_by_G=False table vs o|_A: mixed
+partner 7: Z-cycles=2 fixed_by_G=False table vs o|_A: mixed

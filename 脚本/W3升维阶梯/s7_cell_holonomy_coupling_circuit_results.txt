@@ -1,0 +1,224 @@
+======================================================================
+PRECHECK: all 11 points on unit sphere
+======================================================================
+  |e7|^2 = 1  unit=True
+  |E1|^2 = 1  unit=True
+  |E2|^2 = 1  unit=True
+  |E4|^2 = 1  unit=True
+  |E3|^2 = 1  unit=True
+  |E5|^2 = 1  unit=True
+  |E6|^2 = 1  unit=True
+  |f1|^2 = 1  unit=True
+  |f2|^2 = 1  unit=True
+  |f4|^2 = 1  unit=True
+  |f7|^2 = 1  unit=True
+ALL UNIT: True
+
+======================================================================
+Identity check: a = 2*beta  <=>  cos(2*beta) = cos(a) = -1/3
+======================================================================
+cos(2*beta) computed = -1/3   (expect -1/3)
+a = 2*beta VERIFIED: True
+
+======================================================================
+GATE G1: cell holonomy = pi flip
+======================================================================
+f1.f2 = -1/3   f1.f4 = -1/3   f2.f4 = -1/3   (expect -1/3 each)
+Sides = a (dot=-1/3) VERIFIED: True
+Composed holonomy matrix R_total = R(f4->f1) * R(f2->f4) * R(f1->f2):
+  [-1, 0, 0]
+  [0, 7/9, -4*sqrt(2)/9]
+  [0, -4*sqrt(2)/9, -7/9]
+R_total * f1 - f1 (should be zero vector) = Matrix([[0, 0, 0]])
+t1 = (1,0,0); f1.t1 = 0 (expect 0)
+t2 = f1 x t1 = Matrix([[0, 1/3, 2*sqrt(2)/3]]); f1.t2 = 0 (expect 0)
+R_total * t1 = Matrix([[-1, 0, 0]])
+R_total * t1 + t1 (should be zero) = Matrix([[0, 0, 0]])
+R_total * t2 = Matrix([[0, -1/3, -2*sqrt(2)/3]])
+R_total * t2 + t2 (should be zero) = Matrix([[0, 0, 0]])
+G1 SYMBOLIC PASS (exact zero residuals): True
+[50-digit numeric cross-check] |R*f1 - f1| = 0
+[50-digit numeric cross-check] |R*t1 + t1| = 0
+[50-digit numeric cross-check] |R*t2 + t2| = 0
+G1 NUMERIC PASS (residuals < 1e-40): True
+G1 VERDICT: PASS
+
+======================================================================
+GATE G2: coupling circuit lengths
+======================================================================
+E1.E2 = -1/3  (expect -1/3)
+E2.e7 = -1/3  (expect -1/3)
+e7.E3 = -sqrt(3)/3  (expect -1/sqrt(3))
+E3.E1 = sqrt(3)/3  (expect +1/sqrt(3))
+All four dot values VERIFIED: True  detail=[True, True, True, True]
+symbolic total length expression = 2*a + pi
+simplified = 2*a + pi
+target (pi + 2a) = 2*a + pi
+G2 length identity VERIFIED (beta cancels): True
+[numeric] a = arccos(-1/3) = 1.9106332362490185563277142050315155084868293900200
+[numeric] beta = arccos(1/sqrt3) = 0.95531661812450927816385710251575775424341469501001
+[numeric] 2*beta = 1.9106332362490185563277142050315155084868293900200
+[numeric] a - 2*beta = 0
+a = 2*beta NUMERIC VERIFIED: True
+G2 VERDICT: PASS
+
+======================================================================
+GATE G3: circuit census (4-segment closed circuits, length = pi + 2a)
+======================================================================
+Pairwise dot classification (unordered pairs shown once):
+   e7.E1  = -1/3                 class=a
+   e7.E2  = -1/3                 class=a
+   e7.E4  = -1/3                 class=a
+   e7.E3  = -sqrt(3)/3           class=pi-beta
+   e7.E5  = -sqrt(3)/3           class=pi-beta
+   e7.E6  = -sqrt(3)/3           class=pi-beta
+   e7.f1  = 1/3                  class=pi-a
+   e7.f2  = 1/3                  class=pi-a
+   e7.f4  = 1/3                  class=pi-a
+   e7.f7  = -1                   class=pi
+   E1.E2  = -1/3                 class=a
+   E1.E4  = -1/3                 class=a
+   E1.E3  = sqrt(3)/3            class=beta
+   E1.E5  = sqrt(3)/3            class=beta
+   E1.E6  = -sqrt(3)/3           class=pi-beta
+   E1.f1  = -1                   class=pi
+   E1.f2  = 1/3                  class=pi-a
+   E1.f4  = 1/3                  class=pi-a
+   E1.f7  = 1/3                  class=pi-a
+   E2.E4  = -1/3                 class=a
+   E2.E3  = sqrt(3)/3            class=beta
+   E2.E5  = -sqrt(3)/3           class=pi-beta
+   E2.E6  = sqrt(3)/3            class=beta
+   E2.f1  = 1/3                  class=pi-a
+   E2.f2  = -1                   class=pi
+   E2.f4  = 1/3                  class=pi-a
+   E2.f7  = 1/3                  class=pi-a
+   E4.E3  = -sqrt(3)/3           class=pi-beta
+   E4.E5  = sqrt(3)/3            class=beta
+   E4.E6  = sqrt(3)/3            class=beta
+   E4.f1  = 1/3                  class=pi-a
+   E4.f2  = 1/3                  class=pi-a
+   E4.f4  = -1                   class=pi
+   E4.f7  = 1/3                  class=pi-a
+   E3.E5  = 0                    class=pi/2
+   E3.E6  = 0                    class=pi/2
+   E3.f1  = -sqrt(3)/3           class=pi-beta
+   E3.f2  = -sqrt(3)/3           class=pi-beta
+   E3.f4  = sqrt(3)/3            class=beta
+   E3.f7  = sqrt(3)/3            class=beta
+   E5.E6  = 0                    class=pi/2
+   E5.f1  = -sqrt(3)/3           class=pi-beta
+   E5.f2  = sqrt(3)/3            class=beta
+   E5.f4  = -sqrt(3)/3           class=pi-beta
+   E5.f7  = sqrt(3)/3            class=beta
+   E6.f1  = sqrt(3)/3            class=beta
+   E6.f2  = -sqrt(3)/3           class=pi-beta
+   E6.f4  = -sqrt(3)/3           class=pi-beta
+   E6.f7  = sqrt(3)/3            class=beta
+   f1.f2  = -1/3                 class=a
+   f1.f4  = -1/3                 class=a
+   f1.f7  = -1/3                 class=a
+   f2.f4  = -1/3                 class=a
+   f2.f7  = -1/3                 class=a
+   f4.f7  = -1/3                 class=a
+No unexpected dot values outside {a, pi-a, beta, pi-beta, pi/2, pi} (and trivial dot=1).
+
+Total ordered 4-tuples checked (raw, before distinct-circuit dedup): 7920
+Distinct circuits (up to rotation/reflection) achieving length = pi + 2a: 72
+
+Circuit list:
+  [1] cycle=('E1', 'E2', 'E3', 'E4')  segment-classes=['a', 'beta', 'pi-beta', 'a']  cast(tetra_vertex_visits=4, face_center_visits=0, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [2] cycle=('e7', 'E1', 'E2', 'E3')  segment-classes=['a', 'a', 'beta', 'pi-beta']  cast(tetra_vertex_visits=3, face_center_visits=0, branch_point_visits(e7/f7)=1)  has_e7=True has_f7=False
+  [3] cycle=('E1', 'E2', 'E4', 'E3')  segment-classes=['a', 'a', 'pi-beta', 'beta']  cast(tetra_vertex_visits=4, face_center_visits=0, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [4] cycle=('E1', 'E2', 'E4', 'E6')  segment-classes=['a', 'a', 'beta', 'pi-beta']  cast(tetra_vertex_visits=4, face_center_visits=0, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [5] cycle=('E1', 'E2', 'E5', 'E4')  segment-classes=['a', 'pi-beta', 'beta', 'a']  cast(tetra_vertex_visits=4, face_center_visits=0, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [6] cycle=('e7', 'E1', 'E2', 'E6')  segment-classes=['a', 'a', 'beta', 'pi-beta']  cast(tetra_vertex_visits=3, face_center_visits=0, branch_point_visits(e7/f7)=1)  has_e7=True has_f7=False
+  [7] cycle=('E1', 'E2', 'E6', 'f1')  segment-classes=['a', 'beta', 'beta', 'pi']  cast(tetra_vertex_visits=3, face_center_visits=1, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [8] cycle=('e7', 'E2', 'E1', 'E3')  segment-classes=['a', 'a', 'beta', 'pi-beta']  cast(tetra_vertex_visits=3, face_center_visits=0, branch_point_visits(e7/f7)=1)  has_e7=True has_f7=False
+  [9] cycle=('e7', 'E2', 'E1', 'E5')  segment-classes=['a', 'a', 'beta', 'pi-beta']  cast(tetra_vertex_visits=3, face_center_visits=0, branch_point_visits(e7/f7)=1)  has_e7=True has_f7=False
+  [10] cycle=('E1', 'E2', 'f2', 'E5')  segment-classes=['a', 'pi', 'beta', 'beta']  cast(tetra_vertex_visits=3, face_center_visits=1, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [11] cycle=('e7', 'E1', 'E3', 'E4')  segment-classes=['a', 'beta', 'pi-beta', 'a']  cast(tetra_vertex_visits=3, face_center_visits=0, branch_point_visits(e7/f7)=1)  has_e7=True has_f7=False
+  [12] cycle=('e7', 'E4', 'E1', 'E3')  segment-classes=['a', 'a', 'beta', 'pi-beta']  cast(tetra_vertex_visits=3, face_center_visits=0, branch_point_visits(e7/f7)=1)  has_e7=True has_f7=False
+  [13] cycle=('E1', 'E4', 'f4', 'E3')  segment-classes=['a', 'pi', 'beta', 'beta']  cast(tetra_vertex_visits=3, face_center_visits=1, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [14] cycle=('E1', 'E3', 'f4', 'f1')  segment-classes=['beta', 'beta', 'a', 'pi']  cast(tetra_vertex_visits=2, face_center_visits=2, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [15] cycle=('e7', 'E1', 'E3', 'f7')  segment-classes=['a', 'beta', 'beta', 'pi']  cast(tetra_vertex_visits=2, face_center_visits=1, branch_point_visits(e7/f7)=2)  has_e7=True has_f7=True
+  [16] cycle=('E1', 'E3', 'f7', 'f1')  segment-classes=['beta', 'beta', 'a', 'pi']  cast(tetra_vertex_visits=2, face_center_visits=2, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [17] cycle=('E1', 'E4', 'E2', 'E5')  segment-classes=['a', 'a', 'pi-beta', 'beta']  cast(tetra_vertex_visits=4, face_center_visits=0, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [18] cycle=('E1', 'E4', 'E2', 'E6')  segment-classes=['a', 'a', 'beta', 'pi-beta']  cast(tetra_vertex_visits=4, face_center_visits=0, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [19] cycle=('e7', 'E1', 'E4', 'E5')  segment-classes=['a', 'a', 'beta', 'pi-beta']  cast(tetra_vertex_visits=3, face_center_visits=0, branch_point_visits(e7/f7)=1)  has_e7=True has_f7=False
+  [20] cycle=('e7', 'E1', 'E4', 'E6')  segment-classes=['a', 'a', 'beta', 'pi-beta']  cast(tetra_vertex_visits=3, face_center_visits=0, branch_point_visits(e7/f7)=1)  has_e7=True has_f7=False
+  [21] cycle=('E1', 'E4', 'E6', 'f1')  segment-classes=['a', 'beta', 'beta', 'pi']  cast(tetra_vertex_visits=3, face_center_visits=1, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [22] cycle=('e7', 'E4', 'E1', 'E5')  segment-classes=['a', 'a', 'beta', 'pi-beta']  cast(tetra_vertex_visits=3, face_center_visits=0, branch_point_visits(e7/f7)=1)  has_e7=True has_f7=False
+  [23] cycle=('e7', 'E1', 'E5', 'E2')  segment-classes=['a', 'beta', 'pi-beta', 'a']  cast(tetra_vertex_visits=3, face_center_visits=0, branch_point_visits(e7/f7)=1)  has_e7=True has_f7=False
+  [24] cycle=('E1', 'E5', 'f2', 'f1')  segment-classes=['beta', 'beta', 'a', 'pi']  cast(tetra_vertex_visits=2, face_center_visits=2, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [25] cycle=('e7', 'E1', 'E5', 'f7')  segment-classes=['a', 'beta', 'beta', 'pi']  cast(tetra_vertex_visits=2, face_center_visits=1, branch_point_visits(e7/f7)=2)  has_e7=True has_f7=True
+  [26] cycle=('E1', 'E5', 'f7', 'f1')  segment-classes=['beta', 'beta', 'a', 'pi']  cast(tetra_vertex_visits=2, face_center_visits=2, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [27] cycle=('e7', 'E1', 'E6', 'E2')  segment-classes=['a', 'pi-beta', 'beta', 'a']  cast(tetra_vertex_visits=3, face_center_visits=0, branch_point_visits(e7/f7)=1)  has_e7=True has_f7=False
+  [28] cycle=('e7', 'E1', 'E6', 'E4')  segment-classes=['a', 'pi-beta', 'beta', 'a']  cast(tetra_vertex_visits=3, face_center_visits=0, branch_point_visits(e7/f7)=1)  has_e7=True has_f7=False
+  [29] cycle=('e7', 'E2', 'E3', 'E4')  segment-classes=['a', 'beta', 'pi-beta', 'a']  cast(tetra_vertex_visits=3, face_center_visits=0, branch_point_visits(e7/f7)=1)  has_e7=True has_f7=False
+  [30] cycle=('e7', 'E4', 'E2', 'E3')  segment-classes=['a', 'a', 'beta', 'pi-beta']  cast(tetra_vertex_visits=3, face_center_visits=0, branch_point_visits(e7/f7)=1)  has_e7=True has_f7=False
+  [31] cycle=('E2', 'E4', 'f4', 'E3')  segment-classes=['a', 'pi', 'beta', 'beta']  cast(tetra_vertex_visits=3, face_center_visits=1, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [32] cycle=('E2', 'E3', 'f4', 'f2')  segment-classes=['beta', 'beta', 'a', 'pi']  cast(tetra_vertex_visits=2, face_center_visits=2, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [33] cycle=('e7', 'E2', 'E3', 'f7')  segment-classes=['a', 'beta', 'beta', 'pi']  cast(tetra_vertex_visits=2, face_center_visits=1, branch_point_visits(e7/f7)=2)  has_e7=True has_f7=True
+  [34] cycle=('E2', 'E3', 'f7', 'f2')  segment-classes=['beta', 'beta', 'a', 'pi']  cast(tetra_vertex_visits=2, face_center_visits=2, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [35] cycle=('e7', 'E2', 'E4', 'E5')  segment-classes=['a', 'a', 'beta', 'pi-beta']  cast(tetra_vertex_visits=3, face_center_visits=0, branch_point_visits(e7/f7)=1)  has_e7=True has_f7=False
+  [36] cycle=('E2', 'E4', 'E5', 'f2')  segment-classes=['a', 'beta', 'beta', 'pi']  cast(tetra_vertex_visits=3, face_center_visits=1, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [37] cycle=('e7', 'E2', 'E4', 'E6')  segment-classes=['a', 'a', 'beta', 'pi-beta']  cast(tetra_vertex_visits=3, face_center_visits=0, branch_point_visits(e7/f7)=1)  has_e7=True has_f7=False
+  [38] cycle=('e7', 'E4', 'E2', 'E6')  segment-classes=['a', 'a', 'beta', 'pi-beta']  cast(tetra_vertex_visits=3, face_center_visits=0, branch_point_visits(e7/f7)=1)  has_e7=True has_f7=False
+  [39] cycle=('e7', 'E2', 'E5', 'E4')  segment-classes=['a', 'pi-beta', 'beta', 'a']  cast(tetra_vertex_visits=3, face_center_visits=0, branch_point_visits(e7/f7)=1)  has_e7=True has_f7=False
+  [40] cycle=('E2', 'E6', 'f1', 'f2')  segment-classes=['beta', 'beta', 'a', 'pi']  cast(tetra_vertex_visits=2, face_center_visits=2, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [41] cycle=('e7', 'E2', 'E6', 'f7')  segment-classes=['a', 'beta', 'beta', 'pi']  cast(tetra_vertex_visits=2, face_center_visits=1, branch_point_visits(e7/f7)=2)  has_e7=True has_f7=True
+  [42] cycle=('E2', 'E6', 'f7', 'f2')  segment-classes=['beta', 'beta', 'a', 'pi']  cast(tetra_vertex_visits=2, face_center_visits=2, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [43] cycle=('E3', 'f1', 'f2', 'f4')  segment-classes=['pi-beta', 'a', 'a', 'beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [44] cycle=('E3', 'f1', 'f2', 'f7')  segment-classes=['pi-beta', 'a', 'a', 'beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [45] cycle=('E3', 'f1', 'f4', 'f7')  segment-classes=['pi-beta', 'a', 'a', 'beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [46] cycle=('E3', 'f1', 'f7', 'f4')  segment-classes=['pi-beta', 'a', 'a', 'beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [47] cycle=('E3', 'f2', 'f1', 'f4')  segment-classes=['pi-beta', 'a', 'a', 'beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [48] cycle=('E3', 'f2', 'f1', 'f7')  segment-classes=['pi-beta', 'a', 'a', 'beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [49] cycle=('E3', 'f2', 'f4', 'f7')  segment-classes=['pi-beta', 'a', 'a', 'beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [50] cycle=('E3', 'f2', 'f7', 'f4')  segment-classes=['pi-beta', 'a', 'a', 'beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [51] cycle=('E4', 'E5', 'f2', 'f4')  segment-classes=['beta', 'beta', 'a', 'pi']  cast(tetra_vertex_visits=2, face_center_visits=2, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [52] cycle=('e7', 'E4', 'E5', 'f7')  segment-classes=['a', 'beta', 'beta', 'pi']  cast(tetra_vertex_visits=2, face_center_visits=1, branch_point_visits(e7/f7)=2)  has_e7=True has_f7=True
+  [53] cycle=('E4', 'E5', 'f7', 'f4')  segment-classes=['beta', 'beta', 'a', 'pi']  cast(tetra_vertex_visits=2, face_center_visits=2, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [54] cycle=('E4', 'E6', 'f1', 'f4')  segment-classes=['beta', 'beta', 'a', 'pi']  cast(tetra_vertex_visits=2, face_center_visits=2, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [55] cycle=('e7', 'E4', 'E6', 'f7')  segment-classes=['a', 'beta', 'beta', 'pi']  cast(tetra_vertex_visits=2, face_center_visits=1, branch_point_visits(e7/f7)=2)  has_e7=True has_f7=True
+  [56] cycle=('E4', 'E6', 'f7', 'f4')  segment-classes=['beta', 'beta', 'a', 'pi']  cast(tetra_vertex_visits=2, face_center_visits=2, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [57] cycle=('E5', 'f1', 'f2', 'f7')  segment-classes=['pi-beta', 'a', 'a', 'beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [58] cycle=('E5', 'f1', 'f4', 'f2')  segment-classes=['pi-beta', 'a', 'a', 'beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [59] cycle=('E5', 'f1', 'f4', 'f7')  segment-classes=['pi-beta', 'a', 'a', 'beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [60] cycle=('E5', 'f1', 'f7', 'f2')  segment-classes=['pi-beta', 'a', 'a', 'beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [61] cycle=('E5', 'f2', 'f1', 'f4')  segment-classes=['beta', 'a', 'a', 'pi-beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [62] cycle=('E5', 'f2', 'f7', 'f4')  segment-classes=['beta', 'a', 'a', 'pi-beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [63] cycle=('E5', 'f4', 'f1', 'f7')  segment-classes=['pi-beta', 'a', 'a', 'beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [64] cycle=('E5', 'f4', 'f2', 'f7')  segment-classes=['pi-beta', 'a', 'a', 'beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [65] cycle=('E6', 'f1', 'f2', 'f4')  segment-classes=['beta', 'a', 'a', 'pi-beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [66] cycle=('E6', 'f1', 'f4', 'f2')  segment-classes=['beta', 'a', 'a', 'pi-beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=0)  has_e7=False has_f7=False
+  [67] cycle=('E6', 'f1', 'f7', 'f2')  segment-classes=['beta', 'a', 'a', 'pi-beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [68] cycle=('E6', 'f1', 'f7', 'f4')  segment-classes=['beta', 'a', 'a', 'pi-beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [69] cycle=('E6', 'f2', 'f1', 'f7')  segment-classes=['pi-beta', 'a', 'a', 'beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [70] cycle=('E6', 'f2', 'f4', 'f7')  segment-classes=['pi-beta', 'a', 'a', 'beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [71] cycle=('E6', 'f4', 'f1', 'f7')  segment-classes=['pi-beta', 'a', 'a', 'beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+  [72] cycle=('E6', 'f4', 'f2', 'f7')  segment-classes=['pi-beta', 'a', 'a', 'beta']  cast(tetra_vertex_visits=1, face_center_visits=3, branch_point_visits(e7/f7)=1)  has_e7=False has_f7=True
+
+Circuits avoiding BOTH e7 and f7: 24
+  LIST: [('E1', 'E2', 'E3', 'E4'), ('E1', 'E2', 'E4', 'E3'), ('E1', 'E2', 'E4', 'E6'), ('E1', 'E2', 'E5', 'E4'), ('E1', 'E2', 'E6', 'f1'), ('E1', 'E2', 'f2', 'E5'), ('E1', 'E4', 'f4', 'E3'), ('E1', 'E3', 'f4', 'f1'), ('E1', 'E4', 'E2', 'E5'), ('E1', 'E4', 'E2', 'E6'), ('E1', 'E4', 'E6', 'f1'), ('E1', 'E5', 'f2', 'f1'), ('E2', 'E4', 'f4', 'E3'), ('E2', 'E3', 'f4', 'f2'), ('E2', 'E4', 'E5', 'f2'), ('E2', 'E6', 'f1', 'f2'), ('E3', 'f1', 'f2', 'f4'), ('E3', 'f2', 'f1', 'f4'), ('E4', 'E5', 'f2', 'f4'), ('E4', 'E6', 'f1', 'f4'), ('E5', 'f1', 'f4', 'f2'), ('E5', 'f2', 'f1', 'f4'), ('E6', 'f1', 'f2', 'f4'), ('E6', 'f1', 'f4', 'f2')]
+PREREGISTERED GUESS (none avoids both) -> FALSIFIED
+
+G3 VERDICT: census complete. count=72; unexpected dot values=0
+
+======================================================================
+GATE G4: global closure arithmetic
+======================================================================
+4 cells * pi = 4*pi
+2*pi*chi(S^2), chi=2  = 4*pi
+Equal: True
+(-1)^4 = 1  (single-sheet global cancellation, +1)
+G4 VERDICT: PASS (trivial arithmetic)
+
+======================================================================
+SUMMARY
+======================================================================
+G1: PASS
+G2: PASS
+G3: census done, 72 circuits found, 24 circuits avoid both (guess falsified), unexpected dot values: 0
+G4: PASS

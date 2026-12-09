@@ -1,0 +1,40 @@
+[short complex, long flag] cycle graph on m vertices, C_m rotation
+  m      #cells     degrees    flag length  pages with d_r != 0      max r
+  2      4          0,1        2            [1]                      1
+  4      8          0,1        4            [1]                      1
+  8      16         0,1        8            [1]                      1
+  16     32         0,1        16           [1]                      1
+
+[taller complex] n-cube, cyclic coordinate rotation (order n)
+  n      #cells     degrees    flag length  pages with d_r != 0      max r
+  2      9          0..2       2            [1]                      1
+  4      81         0..4       4            [1, 2, 3]                3
+
+[read] the flag length and the page depth come apart. A long flag on a
+  short complex does NOT buy deep pages: the boundary moves a class
+  exactly one flag level, so everything fires on page 1 no matter how
+  long the flag is. Flag length is an UPPER BOUND (and that bound is a
+  theorem: (g-1) is nilpotent of degree <= dim), not a value.
+[read] => '旗的深度被基础空间决定上限' is right as stated -- upper bound.
+  What does not follow is 'therefore the page count equals it'. The
+  degree span is the gate that bites on short complexes, which is
+  exactly what §1b.26's open item asked and had not tested.
+
+[conjecture] §1b.26 lists the two gates separately. On the six objects
+  measured above they combine as a single minimum:
+
+      max r  =  min( 旗长 - 1 ,  次数跨度 )
+
+  object                 flag-1     degree span  predicted    measured
+  cycle m=2              1          1            1            1 
+  cycle m=4              3          1            1            1 
+  cycle m=8              7          1            1            1 
+  cycle m=16             15         1            1            1 
+  cube n=2               1          2            1            1 
+  cube n=4               3          4            3            3 
+  fits all of 6 measured objects.
+  ⚠ This is a fit to six points, not a proof. Both gates are individually
+  necessary (each is realised as the binding one above), but that they
+  are jointly SUFFICIENT -- that no third obstruction ever lowers max r
+  below the minimum -- is not established here. A counterexample would
+  be an object where max r is strictly below min(旗长-1, 次数跨度).

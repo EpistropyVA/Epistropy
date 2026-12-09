@@ -1,0 +1,97 @@
+==============================================================================
+does the fold height count like the sketch?
+  PRE-REGISTERED Y1: delta((xX)^n y) = 2*3^(2n-1), n = 1..4
+                     (n=1,2 known; the content is n=3,4)
+  PRE-REGISTERED Y2: net displacement 0  =>  delta = 0
+  PRE-REGISTERED Y3: the fresh axis choice does not change delta
+==============================================================================
+
+== G1 + Y1: the fold family (xX)^n y ==
+    n   word            length   delta            2*3^(2n-1)   match
+    1   xXy                  3   6                6            yes
+    2   xXxXy                5   54               54           yes
+    3   xXxXxXy              7   486              486          yes
+    4   xXxXxXxXy            9   4374             4374         yes
+  Y1 : CONFIRMED -- the sketch's continuation holds at n=3 and n=4
+
+== Y3: does the choice of fresh axis matter? ==
+    n   appended   delta
+    1   y          6
+    1   Y          6
+    1   z          6
+    1   Z          6
+    2   y          54
+    2   Y          54
+    2   z          54
+    2   Z          54
+    3   y          486
+    3   Y          486
+    3   z          486
+    3   Z          486
+  Y3 : CONFIRMED -- the fresh axis is interchangeable
+
+  for contrast, appending a letter on the SAME axis as the fold:
+    n=1  xXx         delta = 0
+    n=1  xXX         delta = 0
+    n=2  xXxXx       delta = 0
+    n=2  xXxXX       delta = 0
+
+== Y2 / A1: delta against NET LATTICE DISPLACEMENT ==
+  length 3, grouped by |net displacement| (sorted):
+    |disp| sorted   #words   delta values
+    (1, 0, 0)           90   0:18, 6:72
+    (1, 1, 1)           48   2:48
+    (2, 1, 0)           72   0:72
+    (3, 0, 0)            6   0:6
+
+  length 5, grouped by |net displacement| (sorted):
+    |disp| sorted   #words   delta values
+    (1, 0, 0)         1860   0:660, 2:240, 6:480, 18:240, 54:240
+    (1, 1, 1)         1440   0:720, 6:480, 18:240
+    (2, 1, 0)         2640   0:1680, 2:480, 6:480
+    (2, 2, 1)          720   0:480, 2:240
+    (3, 0, 0)          270   0:270
+    (3, 1, 1)          480   0:480
+    (3, 2, 0)          240   0:240
+    (4, 1, 0)          120   0:120
+    (5, 0, 0)            6   0:6
+
+  closed words (net displacement 0) in the L=3,5 scan : 0
+  of those, firing                                    : 0
+  non-closed words that fire                          : 3240
+  CONTROL (closed words exist AND open words fire)    : FAIL -- Y2 carries nothing
+  Y2 : FALSIFIED -- this is the FAIL cell
+
+== A2: folds on two DIFFERENT axes ==
+    xXyY      net disp (0, 0, 0)     delta = 0
+    xXyYz     net disp (0, 0, 1)     delta = 18
+    xXyz      net disp (0, 1, 1)     delta = 0
+    xyXY      net disp (0, 0, 0)     delta = 0
+    xXyYzZ    net disp (0, 0, 0)     delta = 0
+    xXzZy     net disp (0, 1, 0)     delta = 18
+
+== A3: does firing coincide with displacement off the fold axis? ==
+    family                 net disp        delta
+    xXx                    (1, 0, 0)       0
+    xXy                    (0, 1, 0)       6
+    xyz                    (1, 1, 1)       2
+    xXxXy                  (0, 1, 0)       54
+    xXxXx                  (1, 0, 0)       0
+    xyzyx                  (2, 2, 1)       0
+  reading offered, not asserted: in the sketch the fold is pushed
+  off the plane it came from.  The rows above pair each family's
+  net displacement with its delta; whether that is the same thing
+  is a judgement on this table, not a further measurement.
+
+==============================================================================
+SUMMARY
+==============================================================================
+  Y1 delta((xX)^n y) = 2*3^(2n-1), n=1..4 : CONFIRMED
+  Y2 closed walks register nothing        : FALSIFIED
+  Y3 fresh-axis choice irrelevant         : CONFIRMED
+  control: closed exist and open fire     : FAIL
+
+  Scope: one body-centred cell, 20 faces, words over the six
+  axial letters.  The sketch is a picture of a walk on the
+  lattice; delta is a trace in the face algebra.  This script
+  measures the formula the sketch implies, NOT the picture.

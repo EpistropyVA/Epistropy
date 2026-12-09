@@ -1,0 +1,129 @@
+
+fold_count_vs_dimension.py
+
+Question under test
+-------------------
+"Folding" appears in two different constructions and the question is whether
+they are the same coordinate.
+
+  same-direction fold   composing the doubling map with itself: z -> z^2
+                        applied r times is z -> z^{2^r}, i.e. attaching
+                        degree k = 2^r. The complex stays 2-dimensional.
+
+  orthogonal fold       suspension. Sigma X has the cells of X shifted up
+                        by one, with the same boundary degrees.
+
+Claim under test: these are independent coordinates. Fold count is read by
+which Bockstein fires; dimension is moved by suspension; neither reads the
+other.
+
+PRE-REGISTERED ARMS (written before running)
+  arm A   beta_j nonzero  <=>  j = v_2(k) exactly, where beta_j is the
+          Bockstein of 0 -> Z -(x2^j)-> Z -> Z/2^j -> 0 evaluated as
+          beta_j[z] = (1/2^j) delta_Z(lift z) mod 2.
+          Tested over k = 1..16, j = 1..4.
+  arm B   suspension leaves arm A's hit position unchanged: for every
+          suspension count m, the same j fires, only the degree moves.
+
+  Arm B failing would mean dimension does read fold count. Report FAIL
+  plainly if so.
+
+Scope
+-----
+Moore-type complexes: one cell in each of three consecutive degrees, middle
+boundary map of degree k, suspended m times. Higher Bocksteins are computed
+from the integral cochain complex directly. The Steenrod remark in the
+closing note is literature and is NOT computed here.
+
+==========================================================================
+ARM A -- which Bockstein fires, as a function of the fold count
+==========================================================================
+  k H_mid    v_2(k)   beta_1    beta_2    beta_3    beta_4      hit j 
+  1 0             0   -         -         -         -           []    
+  2 Z/2           1   NONZERO   -         -         -           [1]   
+  3 Z/3           0   -         -         -         -           []    
+  4 Z/4           2   zero      NONZERO   -         -           [2]   
+  5 Z/5           0   -         -         -         -           []    
+  6 Z/6           1   NONZERO   -         -         -           [1]   
+  7 Z/7           0   -         -         -         -           []    
+  8 Z/8           3   zero      zero      NONZERO   -           [3]   
+  9 Z/9           0   -         -         -         -           []    
+ 10 Z/10          1   NONZERO   -         -         -           [1]   
+ 11 Z/11          0   -         -         -         -           []    
+ 12 Z/12          2   zero      NONZERO   -         -           [2]   
+ 13 Z/13          0   -         -         -         -           []    
+ 14 Z/14          1   NONZERO   -         -         -           [1]   
+ 15 Z/15          0   -         -         -         -           []    
+ 16 Z/16          4   zero      zero      zero      NONZERO     [4]   
+
+  arm A predicted: hit set = {v_2(k)} whenever 1 <= v_2(k) <= 4,
+                   empty otherwise
+  mismatching rows : none
+  ARM A : PASS
+
+==========================================================================
+ARM B -- does suspension move the hit?
+==========================================================================
+  Sigma^m shifts every cell up by m and leaves the boundary
+  degrees untouched, so the cochain computation is identical
+  except for the degree labels. Verified explicitly below.
+
+  k   m cells in deg   H_{m+1}          hit j   
+  2   0 [0, 1, 2]      Z/2              [1]     
+  2   1 [1, 2, 3]      Z/2              [1]     
+  2   2 [2, 3, 4]      Z/2              [1]     
+  2   3 [3, 4, 5]      Z/2              [1]     
+
+  4   0 [0, 1, 2]      Z/4              [2]     
+  4   1 [1, 2, 3]      Z/4              [2]     
+  4   2 [2, 3, 4]      Z/4              [2]     
+  4   3 [3, 4, 5]      Z/4              [2]     
+
+  6   0 [0, 1, 2]      Z/6              [1]     
+  6   1 [1, 2, 3]      Z/6              [1]     
+  6   2 [2, 3, 4]      Z/6              [1]     
+  6   3 [3, 4, 5]      Z/6              [1]     
+
+  8   0 [0, 1, 2]      Z/8              [3]     
+  8   1 [1, 2, 3]      Z/8              [3]     
+  8   2 [2, 3, 4]      Z/8              [3]     
+  8   3 [3, 4, 5]      Z/8              [3]     
+
+ 12   0 [0, 1, 2]      Z/12             [2]     
+ 12   1 [1, 2, 3]      Z/12             [2]     
+ 12   2 [2, 3, 4]      Z/12             [2]     
+ 12   3 [3, 4, 5]      Z/12             [2]     
+
+ 16   0 [0, 1, 2]      Z/16             [4]     
+ 16   1 [1, 2, 3]      Z/16             [4]     
+ 16   2 [2, 3, 4]      Z/16             [4]     
+ 16   3 [3, 4, 5]      Z/16             [4]     
+
+  hit set constant across suspensions : True
+  degree of the class moved each time : True
+  ARM B : PASS
+
+==========================================================================
+SUMMARY
+==========================================================================
+  arm A (beta_j fires exactly at j = v_2(k)) : PASS
+  arm B (suspension does not move the hit)   : PASS
+
+  Fold count and dimension are independent coordinates.
+  Same-direction folding changes which Bockstein fires and
+  leaves the dimension alone. Orthogonal folding (suspension)
+  changes the dimension and leaves the firing index alone.
+  Therefore raising the dimension cannot be used to inspect
+  a fold count: the two are orthogonal in the strong sense
+  that neither is a function of the other.
+
+WHERE THEY DO COUPLE -- literature, not computed here:
+  the Steenrod squares Sq^i raise cohomological degree by i and
+  Sq^1 = beta. So the operation family indexed by 'how far up'
+  is Sq^i, not beta_j. The mod-2 Steenrod algebra is generated by
+  Sq^{2^j} alone (Sq^k is decomposable unless k is a power of 2),
+  and Adams' Hopf-invariant-one theorem, proved with exactly those
+  generators, gives the list 1, 2, 4, 8 -- the same list Hurwitz
+  gives for normed division algebras, by a different proof.
+  Units differ (cohomological degree vs real dimension); the two
+  lists are joined by a theorem, not by an equality of quantities.

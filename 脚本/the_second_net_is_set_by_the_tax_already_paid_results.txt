@@ -1,0 +1,108 @@
+==========================================================================
+THE SECOND NET IS SET BY THE TAX ALREADY PAID
+==========================================================================
+
+--------------------------------------------------------------------------
+GATE G1 (control, must reproduce the 7 x 6 x r run)
+--------------------------------------------------------------------------
+  P = 7 x 6 = 42,  k(P) = 6,  tax(P) = 22
+  additive r in 1..7 : [1, 2, 4, 7]   (recorded {1, 2, 4, 7})
+G1: PASS
+
+--------------------------------------------------------------------------
+GATE G2 (search): does the threshold formula match brute force?
+--------------------------------------------------------------------------
+  P = 2..399, r = 1..199 : 79202 cases
+  mismatches between formula and brute force : 0
+  theta(P) = 2^{k(P)-1} / P  reproduces additivity exactly : True
+G2: PASS
+
+  and the same threshold written through the tax:
+  theta(P) = (1 + tax(P)/P) / 2  for P = 2..399 : True
+
+--------------------------------------------------------------------------
+GATE G3 (search): the net's width as a function of the tax paid
+--------------------------------------------------------------------------
+  P          k      tax      tax/P        theta = width of the net    
+  8          3      0        0            1/2 = 0.5000                
+  16         4      0        0            1/2 = 0.5000                
+  32         5      0        0            1/2 = 0.5000                
+  7          3      1        1/7          4/7 = 0.5714                
+  42         6      22       11/21        16/21 = 0.7619              
+  168        8      88       11/21        16/21 = 0.7619              
+  30         5      2        1/15         8/15 = 0.5333               
+  21         5      11       11/21        16/21 = 0.7619              
+  5040       13     3152     197/315      256/315 = 0.8127            
+  33         6      31       31/33        32/33 = 0.9697              
+  65         7      63       63/65        64/65 = 0.9846              
+  129        8      127      127/129      128/129 = 0.9922            
+
+  tax = 0  -> theta = 1/2 : the WIDEST net, any r in the upper half passes
+  tax -> P -> theta -> 1  : the net closes
+  powers of two give exactly 1/2 : True
+  a P just above a power of two gives a narrower net than 42, than 8 : True
+G3: PASS
+
+--------------------------------------------------------------------------
+GATE G4 (search): the GL(n,2) chain, step by step against its own net
+--------------------------------------------------------------------------
+  n = 3 :
+    next f     k(f)     f/2^k    P before   theta(P)     clears?   
+    7          3        7/8      1          0.5000       True      
+    6          3        3/4      7          0.5714       True      
+    4          2        1        42         0.7619       True      
+    final product 168, k = 8, sum of k = 8, additive: True
+
+  n = 4 :
+    next f     k(f)     f/2^k    P before   theta(P)     clears?   
+    15         4        15/16    1          0.5000       True      
+    14         4        7/8      15         0.5333       True      
+    12         4        3/4      210        0.6095       True      
+    8          3        1        2520       0.8127       True      
+    final product 20160, k = 15, sum of k = 15, additive: True
+
+  n = 5 :
+    next f     k(f)     f/2^k    P before   theta(P)     clears?   
+    31         5        31/32    1          0.5000       True      
+    30         5        15/16    31         0.5161       True      
+    28         5        7/8      930        0.5505       True      
+    24         5        3/4      26040      0.6292       True      
+    16         4        1        624960     0.8389       True      
+    final product 9999360, k = 24, sum of k = 24, additive: True
+
+  reading: every forced factor 2^i(2^m - 1) has ratio
+  f / 2^{k(f)} = (2^m - 1) / 2^m = 1 - 2^{-m}, which is >= 1/2 for m >= 1,
+  and the accumulated product keeps its own tax small enough that the
+  next factor always clears.  The Mersenne shape is what does it.
+  every forced factor has ratio >= 1/2, n = 2..9 : True
+G4: PASS
+
+--------------------------------------------------------------------------
+GATE G5 (control, MUST BREAK): tested where it was not derived
+--------------------------------------------------------------------------
+  P        r        brute      theta(P)     r/2^k(r)   agree?    
+  8        3        True       0.5000       0.7500     True      
+  16       5        True       0.5000       0.6250     True      
+  33       2        True       0.9697       1.0000     True      
+  65       63       False      0.9846       0.9844     True      
+  129      128      True       0.9922       1.0000     True      
+  1024     513      True       0.5000       0.5010     True      
+  1024     512      True       0.5000       1.0000     True      
+
+  includes tax = 0 (P = 8, 16, 1024) and tax near P (P = 33, 65, 129)
+G5: PASS
+
+--------------------------------------------------------------------------
+SUMMARY
+--------------------------------------------------------------------------
+  G1: PASS
+  G2: PASS
+  G3: PASS
+  G4: PASS
+  G5: PASS
+
+  ANSWER.  The second net is not independent of the first.  Its width is
+           theta(P) = (1 + tax(P)/P) / 2,
+  so the tax already paid sets how hard the next step is.  Zero tax gives
+  the widest net; a large tax nearly closes it.  'No idle slot' is not
+  only thrift -- it is what keeps the next interception net open.

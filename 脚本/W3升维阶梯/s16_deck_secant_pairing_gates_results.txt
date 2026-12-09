@@ -1,0 +1,110 @@
+======================================================================
+s16: deck = secant pairing through the pole
+======================================================================
+
+  Points total: 57, Lines total: 57, Conic points: 8
+  [setup] Line census: {'EXTERNAL': 21, 'SECANT': 28, 'TANGENT': 8} (SECANT=28, TANGENT=8, EXTERNAL=21) OK
+  [setup] Point census: {'INTERNAL': 21, 'EXTERNAL': 28, 'ON-CONIC': 8} (ON-CONIC=8, INTERNAL=21, EXTERNAL=28) OK
+
+======================================================================
+[GATE-1] Incidence census by point class
+======================================================================
+
+  class     n_pts  secant  tangent  external verdict
+  INTERNAL  21     4       0        4        PASS  ORIGIN-NEVER-ON-SHELL
+  ON-CONIC  8      7       1        0        PASS
+  EXTERNAL  28     3       2        3        PASS
+
+  GATE-1 VERDICT: PASS (21/21 internal, 8/8 shell, 28/28 external)
+
+  |PGL(2,7)| = 336 (expected 336)
+
+======================================================================
+[GATE-2] MAIN -- deck = secant pairing through the pole
+======================================================================
+
+  Polarity ell -> pole(ell) bijects onto the 21 internal points: True
+
+  ell       pole      #secants  #pairsA  #pairsB  match
+  (0, 0, 1) (0, 0, 1) 4         4        4        PASS
+  (0, 1, 3) (0, 1, 4) 4         4        4        PASS
+  (0, 1, 4) (0, 1, 3) 4         4        4        PASS
+  (1, 0, 3) (1, 0, 4) 4         4        4        PASS
+  (1, 0, 4) (1, 0, 3) 4         4        4        PASS
+  (1, 1, 2) (1, 1, 5) 4         4        4        PASS
+  (1, 1, 5) (1, 1, 2) 4         4        4        PASS
+  (1, 2, 0) (1, 2, 0) 4         4        4        PASS
+  (1, 2, 3) (1, 2, 4) 4         4        4        PASS
+  (1, 2, 4) (1, 2, 3) 4         4        4        PASS
+  (1, 3, 0) (1, 3, 0) 4         4        4        PASS
+  (1, 3, 2) (1, 3, 5) 4         4        4        PASS
+  (1, 3, 5) (1, 3, 2) 4         4        4        PASS
+  (1, 4, 0) (1, 4, 0) 4         4        4        PASS
+  (1, 4, 2) (1, 4, 5) 4         4        4        PASS
+  (1, 4, 5) (1, 4, 2) 4         4        4        PASS
+  (1, 5, 0) (1, 5, 0) 4         4        4        PASS
+  (1, 5, 3) (1, 5, 4) 4         4        4        PASS
+  (1, 5, 4) (1, 5, 3) 4         4        4        PASS
+  (1, 6, 2) (1, 6, 5) 4         4        4        PASS
+  (1, 6, 5) (1, 6, 2) 4         4        4        PASS
+
+  GATE-2 VERDICT: PASS (21/21 internal points matched)
+
+======================================================================
+[GATE-3] 4x2 realization -- Z8/<deck> ~= Z4 acts regularly on the 4 secants
+======================================================================
+
+  ell       detail
+  (0, 0, 1) kernel_size=2 image_size=4 transitive=True regular=True kernel=<deck>=True -> PASS
+  (0, 1, 3) kernel_size=2 image_size=4 transitive=True regular=True kernel=<deck>=True -> PASS
+  (0, 1, 4) kernel_size=2 image_size=4 transitive=True regular=True kernel=<deck>=True -> PASS
+  (1, 0, 3) kernel_size=2 image_size=4 transitive=True regular=True kernel=<deck>=True -> PASS
+  (1, 0, 4) kernel_size=2 image_size=4 transitive=True regular=True kernel=<deck>=True -> PASS
+  (1, 1, 2) kernel_size=2 image_size=4 transitive=True regular=True kernel=<deck>=True -> PASS
+  (1, 1, 5) kernel_size=2 image_size=4 transitive=True regular=True kernel=<deck>=True -> PASS
+  (1, 2, 0) kernel_size=2 image_size=4 transitive=True regular=True kernel=<deck>=True -> PASS
+  (1, 2, 3) kernel_size=2 image_size=4 transitive=True regular=True kernel=<deck>=True -> PASS
+  (1, 2, 4) kernel_size=2 image_size=4 transitive=True regular=True kernel=<deck>=True -> PASS
+  (1, 3, 0) kernel_size=2 image_size=4 transitive=True regular=True kernel=<deck>=True -> PASS
+  (1, 3, 2) kernel_size=2 image_size=4 transitive=True regular=True kernel=<deck>=True -> PASS
+  (1, 3, 5) kernel_size=2 image_size=4 transitive=True regular=True kernel=<deck>=True -> PASS
+  (1, 4, 0) kernel_size=2 image_size=4 transitive=True regular=True kernel=<deck>=True -> PASS
+  (1, 4, 2) kernel_size=2 image_size=4 transitive=True regular=True kernel=<deck>=True -> PASS
+  (1, 4, 5) kernel_size=2 image_size=4 transitive=True regular=True kernel=<deck>=True -> PASS
+  (1, 5, 0) kernel_size=2 image_size=4 transitive=True regular=True kernel=<deck>=True -> PASS
+  (1, 5, 3) kernel_size=2 image_size=4 transitive=True regular=True kernel=<deck>=True -> PASS
+  (1, 5, 4) kernel_size=2 image_size=4 transitive=True regular=True kernel=<deck>=True -> PASS
+  (1, 6, 2) kernel_size=2 image_size=4 transitive=True regular=True kernel=<deck>=True -> PASS
+  (1, 6, 5) kernel_size=2 image_size=4 transitive=True regular=True kernel=<deck>=True -> PASS
+
+  GATE-3 VERDICT: PASS (21/21)
+  SEWING-4x2-REALIZED: 4 secants x 2 shell-points, deck = within-secant swap.
+
+======================================================================
+[GATE-4] Trichotomy closure
+======================================================================
+
+  Each shell point has a unique tangent line: True (8/8)
+
+  secant(i,j) -> pole(secant) == tangent_i meet tangent_j: 28/28 match
+
+  Secants total: 28 (expect 28); distinct shell-pairs induced: 28 (expect C(8,2)=28) -> OK
+  {pole(secant)} == 28 EXTERNAL points, injective: True (poles all EXTERNAL: True, distinct pole count: 28)
+
+  Tangent line -> its own tangency point: 8/8
+  External line -> internal point (recount): 21/21
+
+  GATE-4 VERDICT: PASS
+
+  Trichotomy ledger (completed):
+    8  shell     (ON-CONIC) = conic cut
+    21 internal  (INTERNAL) = addressing registers (Sylow)
+    28 external  (EXTERNAL) = shell-pair shadows
+
+======================================================================
+SUMMARY
+======================================================================
+  GATE-1 (incidence census by point class): PASS
+  GATE-2 (MAIN: deck = secant pairing through the pole): PASS (21/21)
+  GATE-3 (4x2 realization): PASS (21/21)
+  GATE-4 (trichotomy closure): PASS

@@ -1,0 +1,42 @@
+============================================================
+REPORT FOR: Complex A: Original 8D Base (13V)
+============================================================
+Quotient simplices: m0=9, m1=28, m2=23, m3=0
+Degenerated counts: edges=0, triangles=0, tetrahedra=0
+Ranks of boundaries: r1=8, r2=20, r3=0
+ℤ-Betti numbers: beta₀=1, beta₁=0, beta₂=3, beta₃=0
+Torsion subgroups:
+  Torsion H₀: 0 (trivial)
+  Torsion H₁: 0 (trivial)
+  Torsion H₂: 0 (trivial)
+  Torsion H₃: 0 (trivial)
+
+
+============================================================
+REPORT FOR: Complex B: Symmetric base + cube faces (21V)
+============================================================
+Quotient simplices: m0=9, m1=28, m2=26, m3=0
+Degenerated counts: edges=0, triangles=0, tetrahedra=0
+Ranks of boundaries: r1=8, r2=20, r3=0
+ℤ-Betti numbers: beta₀=1, beta₁=0, beta₂=6, beta₃=0
+Torsion subgroups:
+  Torsion H₀: 0 (trivial)
+  Torsion H₁: 0 (trivial)
+  Torsion H₂: 0 (trivial)
+  Torsion H₃: 0 (trivial)
+
+
+============================================================
+REPORT FOR: Complex C: Complex B + v8-v12 edge
+============================================================
+Quotient simplices: m0=9, m1=29, m2=30, m3=6
+Degenerated counts: edges=0, triangles=0, tetrahedra=0
+Ranks of boundaries: r1=8, r2=21, r3=6
+ℤ-Betti numbers: beta₀=1, beta₁=0, beta₂=3, beta₃=0
+Torsion subgroups:
+  Torsion H₀: 0 (trivial)
+  Torsion H₁: 0 (trivial)
+  Torsion H₂: 0 (trivial)
+  Torsion H₃: 0 (trivial)
+
+

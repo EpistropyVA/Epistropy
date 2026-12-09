@@ -1,0 +1,66 @@
+﻿==============================================================================
+Gluing two Fano planes: direct sum or not, and where the data goes
+==============================================================================
+PG(3,2): 15 points, 15 planes
+
+------------------------------------------------------------------------------
+G0 LIVENESS -- one Fano must reproduce the corpus's own numbers
+------------------------------------------------------------------------------
+  7/21/7, chi, (b0,b1,b2), invariant factors : (7, 21, 7, -7, 1, 8, 0, {1})
+[PASS] G0 single Fano = 7/21/7, chi=-7, H=(Z, Z^8, 0), all inv factors 1: expected=(7,21,7,-7,1,8,0) and {1} got=(7, 21, 7, -7, 1, 8, 0, {1})
+[PASS] G0b all 15 planes identical reading: expected=b1=8 on 15/15 got=yes
+
+------------------------------------------------------------------------------
+G1 CONTROL (forced by the dimension formula -- NOT evidence)
+------------------------------------------------------------------------------
+  intersection sizes over 105 pairs : {3: 105}
+  intersection is a face of BOTH    : {True: 105}
+[PASS] G1 control: 105 pairs meet in a 3-point set that is a face of both: expected={3:105} and {True:105} got={3: 105} and {True: 105}
+
+------------------------------------------------------------------------------
+G4 LATERAL CHANNEL -- intra-plane vs inter-plane shared edges
+------------------------------------------------------------------------------
+  edges shared by two faces INSIDE one Fano : 0
+  edges in a face of A and a face of B      : {3: 105}
+[PASS] G4 intra-plane lateral channel is empty, inter-plane is a 3-edge line: expected=intra=0 and inter={3:105} got=intra=0 and inter={3: 105}
+
+------------------------------------------------------------------------------
+G2 PREDICTION -- H_0, beta_1, beta_2, torsion of A U B on 105 pairs
+------------------------------------------------------------------------------
+  (V, E, F, b0, b1, b2) census over 105 unions:
+    (11, 39, 13, 1, 16, 0)  x105
+  torsion (invariant factors != 1) : none
+[PASS] G2 prediction: H_0 = Z (one origin) and beta_1 = 16, no torsion: expected=b0=1, b1=16, no torsion on 105/105 got=[(1, 16)], torsion=none
+
+------------------------------------------------------------------------------
+G3 DESTRUCTIVE -- the ABSTRACT join (disjoint vertex sets, no shared face)
+------------------------------------------------------------------------------
+  abstract join: V=14 E=42 F=14 chi=-14  (b0,b1,b2)=(2,16,0)
+  PG(3,2) join : V=11 E=39 F=13 chi=-15  (b0,b1,b2)=(1,16,0)
+  differ in degree 0? True   agree in degree 1? True
+[PASS] G3 abstract join has TWO origins, glued join has ONE, and both give the same beta_1: expected=b0: 2 vs 1, b1 equal got=b0: 2 vs 1, b1: 16 vs 16
+
+------------------------------------------------------------------------------
+G5 SECOND ARM -- bitmask 𝔽₂ vs galois GF(2)
+------------------------------------------------------------------------------
+[PASS] G5 two independent 𝔽₂ arms agree on all 105 unions: expected=0 disagreements got=0 disagreements
+
+==============================================================================
+SUMMARY
+==============================================================================
+  [PASS] G0 single Fano = 7/21/7, chi=-7, H=(Z, Z^8, 0), all inv factors 1
+         expected=(7,21,7,-7,1,8,0) and {1}  got=(7, 21, 7, -7, 1, 8, 0, {1})
+  [PASS] G0b all 15 planes identical reading
+         expected=b1=8 on 15/15  got=yes
+  [PASS] G1 control: 105 pairs meet in a 3-point set that is a face of both
+         expected={3:105} and {True:105}  got={3: 105} and {True: 105}
+  [PASS] G4 intra-plane lateral channel is empty, inter-plane is a 3-edge line
+         expected=intra=0 and inter={3:105}  got=intra=0 and inter={3: 105}
+  [PASS] G2 prediction: H_0 = Z (one origin) and beta_1 = 16, no torsion
+         expected=b0=1, b1=16, no torsion on 105/105  got=[(1, 16)], torsion=none
+  [PASS] G3 abstract join has TWO origins, glued join has ONE, and both give the same beta_1
+         expected=b0: 2 vs 1, b1 equal  got=b0: 2 vs 1, b1: 16 vs 16
+  [PASS] G5 two independent 𝔽₂ arms agree on all 105 unions
+         expected=0 disagreements  got=0 disagreements
+
+  7 pass / 0 fail

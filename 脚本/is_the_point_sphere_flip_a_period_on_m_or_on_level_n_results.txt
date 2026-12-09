@@ -1,0 +1,35 @@
+A: diameter space RP^{m-1} over Z[1/2]
+  m=2: betti=[1, 1] -> sphere
+  m=3: betti=[1, 0, 0] -> point
+  m=4: betti=[1, 0, 0, 1] -> sphere
+  m=5: betti=[1, 0, 0, 0, 0] -> point
+  m=6: betti=[1, 0, 0, 0, 0, 1] -> sphere
+  m=7: betti=[1, 0, 0, 0, 0, 0, 0] -> point
+  m=8: betti=[1, 0, 0, 0, 0, 0, 0, 1] -> sphere
+  m=9: betti=[1, 0, 0, 0, 0, 0, 0, 0, 0] -> point
+A over Z/2^k: |H_j(RP^{m-1}; Z/2^k)| per degree (which coefficients see the period?)
+  Z/2: m2:[2, 2]  m3:[2, 2, 2]  m4:[2, 2, 2, 2]  m5:[2, 2, 2, 2, 2]  m6:[2, 2, 2, 2, 2, 2]  m7:[2, 2, 2, 2, 2, 2, 2]
+  Z/4: m2:[4, 4]  m3:[4, 2, 2]  m4:[4, 2, 2, 4]  m5:[4, 2, 2, 2, 2]  m6:[4, 2, 2, 2, 2, 4]  m7:[4, 2, 2, 2, 2, 2, 2]
+  Z/8: m2:[8, 8]  m3:[8, 2, 2]  m4:[8, 2, 2, 8]  m5:[8, 2, 2, 2, 2]  m6:[8, 2, 2, 2, 2, 8]  m7:[8, 2, 2, 2, 2, 2, 2]
+  Z/16: m2:[16, 16]  m3:[16, 2, 2]  m4:[16, 2, 2, 16]  m5:[16, 2, 2, 2, 2]  m6:[16, 2, 2, 2, 2, 16]  m7:[16, 2, 2, 2, 2, 2, 2]
+B: modular curve X(N)
+  N=1: |PSL(2,Z/N)|=1 genus=0 -> sphere
+  N=2: |PSL(2,Z/N)|=6 genus=0 -> sphere
+  N=3: |PSL(2,Z/N)|=12 genus=0 -> sphere
+  N=4: |PSL(2,Z/N)|=24 genus=0 -> sphere
+  N=5: |PSL(2,Z/N)|=60 genus=0 -> sphere
+  N=6: |PSL(2,Z/N)|=72 genus=1 -> torus
+  N=7: |PSL(2,Z/N)|=168 genus=3 -> genus 3
+  N=8: |PSL(2,Z/N)|=192 genus=5 -> genus 5
+  N=9: |PSL(2,Z/N)|=324 genus=10 -> genus 10
+  N=10: |PSL(2,Z/N)|=360 genus=13 -> genus 13
+  N=11: |PSL(2,Z/N)|=660 genus=26 -> genus 26
+  N=12: |PSL(2,Z/N)|=576 genus=25 -> genus 25
+  N=13: |PSL(2,Z/N)|=1092 genus=50 -> genus 50
+bridge: N = 2^m - 1 = |P^{m-1}(F2)|; compare |GL(m,2)| with |PSL(2,N)| (N prime)
+  m=2: N=3 prime=True |GL(m,2)|=6 |PSL(2,N)|=12 equal=False
+  m=3: N=7 prime=True |GL(m,2)|=168 |PSL(2,N)|=168 equal=True
+  m=4: N=15 prime=False |GL(m,2)|=20160 |PSL(2,N)|=- equal=False
+  m=5: N=31 prime=True |GL(m,2)|=9999360 |PSL(2,N)|=14880 equal=False
+  m=6: N=63 prime=False |GL(m,2)|=20158709760 |PSL(2,N)|=- equal=False
+  m=7: N=127 prime=True |GL(m,2)|=163849992929280 |PSL(2,N)|=1024128 equal=False

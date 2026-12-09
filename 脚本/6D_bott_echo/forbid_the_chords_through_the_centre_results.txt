@@ -1,0 +1,12 @@
+﻿  [PASS] liveness: 4 chords, a perfect matching of the 8 points
+  [PASS] F1 f-vector (8, 24, 32, 16) -- (8, 24, 32, 16)
+  [PASS] F2 Betti (1, 0, 0, 1): a 3-sphere -- [1, 0, 0, 1]
+  [PASS] F2 every triangle in exactly 2 tetrahedra
+  [PASS] F2 every vertex link is an octahedron (6, 12, 8)
+  [PASS] control: the full 7-simplex is contractible -- [1, 0, 0, 0, 0, 0, 0, 0]
+  [PASS] F3 the 16 tetrahedra are exactly the transversals of the 4 S⁰
+  [MEASURED] F3 tetrahedra that are affine 2-flats of F2^3 -- 8 of 16
+  [MEASURED] F4 faces of T containing a forbidden chord (Fano / twin) -- 3/7 / 3/7
+  [MEASURED] F4 chord-free faces of T: count, edge multiplicities -- 8, {2: 6, 1: 12}
+
+  PASS: 7 | FAIL: 0 | total verdicts: 7 | MEASURED (no prediction): 3

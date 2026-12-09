@@ -1,0 +1,22 @@
+Does sigma (the swap on S^0) survive each of the four 'functorial images' of S^0?
+
+== input morphism: sigma (x -> -x)
+  pi0 (Top->Set)                         -> {1: -1, -1: 1}   survives
+  bool via beta0 {1: 0, -1: 1}           -> {0: 1, 1: 0}   survives
+  bool via beta1 {1: 1, -1: 0}           -> {0: 1, 1: 0}   survives
+  info log2|.|                           -> {'bits_before': 1.0, 'bits_after': 1.0}   forgotten
+  degree on H_1(Sigma S^0; Z)            -> -1   survives
+  degree on H_1(Sigma S^0; F2)           -> 1   forgotten
+
+== input morphism: id (falsification arm)
+  pi0 (Top->Set)                         -> {1: 1, -1: -1}   forgotten
+  bool via beta0 {1: 0, -1: 1}           -> {0: 0, 1: 1}   forgotten
+  bool via beta1 {1: 1, -1: 0}           -> {0: 0, 1: 1}   forgotten
+  info log2|.|                           -> {'bits_before': 1.0, 'bits_after': 1.0}   forgotten
+  degree on H_1(Sigma S^0; Z)            -> 1   forgotten
+  degree on H_1(Sigma S^0; F2)           -> 1   forgotten
+
+arm: id -> every row 'forgotten'  PASS
+the two bijections {+1,-1}->{0,1} differ by NOT, i.e. the labeling choice is itself a sigma-torsor
+
+summary for sigma: pi0=kept, bool0=kept, bool1=kept, info=lost, deg_Z=kept, deg_F2=lost

@@ -1,0 +1,64 @@
+==========================================================================
+THE CYCLIC AXIS READS WHERE THE CHAIN COMPLEX READS ZERO
+==========================================================================
+
+--------------------------------------------------------------------------
+GATE G1 (control): Hochschild homology of the ground field A = Q
+--------------------------------------------------------------------------
+  HH_n(Q), n = 0..8 : [1, 0, 0, 0, 0, 0, 0, 0, 0]
+  textbook: HH_0 = Q, HH_n = 0 for n > 0  -> True
+G1: PASS
+
+--------------------------------------------------------------------------
+GATE G2 (search): cyclic homology of the same object
+--------------------------------------------------------------------------
+  dim C^lambda_n     : [1, 0, 1, 0, 1, 0, 1, 0, 1]
+  rank b-bar_n       : [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  HC_n(Q), n = 0..8 : [1, 0, 1, 0, 1, 0, 1, 0, 1]
+
+  n      HH_n(Q)    HC_n(Q)   
+  0      1          1         
+  1      0          0         
+  2      0          1            <- cyclic reads, chain complex reads zero
+  3      0          0         
+  4      0          1            <- cyclic reads, chain complex reads zero
+  5      0          0         
+  6      0          1            <- cyclic reads, chain complex reads zero
+  7      0          0         
+  8      0          1            <- cyclic reads, chain complex reads zero
+
+--------------------------------------------------------------------------
+GATE G3 (control, must break): does the reader ever collapse HC onto HH?
+--------------------------------------------------------------------------
+  degrees where HH and HC differ: [2, 4, 6, 8]
+  reader is seeing the cyclic operator: True
+G3: PASS
+
+--------------------------------------------------------------------------
+GATE G4 (search): a second algebra, to check the reader responds to input
+--------------------------------------------------------------------------
+  A = Q[x]/(x^2)
+  HH_n, n = 0..5 : [2, 1, 1, 1, 1, 1]
+  HC_n, n = 0..5 : [2, 0, 2, 0, 2, 0]
+  readings differ from the ground field's: True
+G4: PASS
+
+--------------------------------------------------------------------------
+GATE G5 (control): Connes periodicity S on the ground field
+--------------------------------------------------------------------------
+  HC_n = HC_{n-2} for every n >= 2 : True
+  derivation this is meant to match: HH_n = 0 for n >= 1 makes
+  S : HC_n -> HC_{n-2} an isomorphism in Connes' SBI sequence,
+  with HC_0 = HH_0 = Q and HC_1 = 0.
+G5: PASS
+
+--------------------------------------------------------------------------
+SUMMARY
+--------------------------------------------------------------------------
+  G1: PASS
+  G3: PASS
+  G4: PASS
+  G5: PASS
+
+  FILLED: the separating instance for the cyclic axis is the ground field.
+  HH_*(Q) = (1, 0, 0, 0, ...)   HC_*(Q) = [1, 0, 1, 0, 1, 0, 1, 0, 1]

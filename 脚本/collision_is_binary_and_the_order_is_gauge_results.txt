@@ -1,0 +1,196 @@
+============================================================================
+collision_is_binary_and_the_order_is_gauge.py -- measured output
+============================================================================
+
+----------------------------------------------------------------------------
+SETUP -- the two complexes, rebuilt here from their face lists
+----------------------------------------------------------------------------
+
+  T^2 (7-vertex minimal)
+    f-vector      : (7, 21, 14)   chi = 0
+    dim H^1 (F_2) : 2
+    dim H^2 (F_2) : 1
+
+  S^1 v S^1 v S^2
+    f-vector      : (8, 12, 4)   chi = 0
+    dim H^1 (F_2) : 2
+    dim H^2 (F_2) : 1
+
+  Control: both carry dim H^1 = 2 and dim H^2 = 1 over F_2, so the
+  additive ledger cannot tell them apart.  That is the corpus reading of
+  S0串联 1b.27 and it is reproduced, not re-witnessed.
+
+----------------------------------------------------------------------------
+P4 / P5  SWEEP EVERY TOTAL ORDER ON THE VERTICES
+----------------------------------------------------------------------------
+For each of the n! orderings the AW cut is recomputed from scratch and
+the H^1 x H^1 -> H^2 matrix is read off.  Nothing about invariance is
+assumed; the ranks are collected and counted.
+
+  Two things are counted separately and this separation is the point:
+    CHAIN level -- the raw 2-cochain a cup b, one per pair of H^1 reps
+    CLASS level -- the same thing read modulo im delta^1
+
+  complex                     orderings   distinct chain   distinct class   ranks
+  T^2 (7-vertex minimal)           5040              480                1   [2]
+  S^1 v S^1 v S^2                 40320                1                1   [0]
+
+  verdict P4 : PASS -- the class, and so the rank, is constant
+
+  verdict P5, reported PER COMPLEX because a single AND would hide the
+  reason one of the arms is flat:
+    T^2 (7-vertex minimal)     PASS -- 480 chain-level values over 5040 orderings
+    S^1 v S^1 v S^2            VACUOUS -- one chain value over 40320 orderings; the cup
+                               product is identically zero at chain level here, so
+                               there is nothing for the ordering to move.
+
+  Note on gate design: an earlier version of this script compared only
+  the class level and found one matrix over 5040 orderings.  That is a
+  PASS with zero discriminating power -- the quantity being checked for
+  invariance had no way to vary.  The chain-level count is the arm that
+  makes the invariance statement carry content.
+
+----------------------------------------------------------------------------
+THE FIBRES -- is the map 'ordering -> chain-level value' regular
+----------------------------------------------------------------------------
+If the orderings that give the same chain-level cochain formed the
+cosets of a subgroup of S_n, every fibre would have the same size and
+that size would divide n!.  The sizes are counted, not assumed.
+
+  T^2 (7-vertex minimal)   (n! = 5040, distinct values = 480)
+    fibre size   how many fibres   size x count
+             1               22             22
+             2               32             64
+             3               54            162
+             4               44            176
+             5               34            170
+             6               62            372
+             7               10             70
+             8               26            208
+             9               18            162
+            10               20            200
+            11               12            132
+            12               20            240
+            13                4             52
+            14               10            140
+            15               14            210
+            16                6             96
+            17                4             68
+            18               18            324
+            19                6            114
+            20                4             80
+            22                4             88
+            23                2             46
+            24                4             96
+            25                6            150
+            26                6            156
+            28                4            112
+            30               10            300
+            33                4            132
+            36                6            216
+            39                2             78
+            45                2             90
+            46                2             92
+            48                2             96
+            49                2             98
+            51                2            102
+            63                2            126
+    sum = 5040   (must equal n! = 5040) : True
+    all fibres the same size : False
+    every fibre size divides n! : False
+    n! / (number of values) = 10.5000  -- an integer : False
+    verdict : IRREGULAR -- the fibres are not all the same size, so the orderings that agree are not the cosets of a subgroup
+
+  Reading: the total order is what makes the binary operation writable
+  at chain level.  If it moves the chain and not the class, it is gauge.
+  Then the datum a chain complex lacks is not the ordering -- the
+  ordering is the coordinate.  The datum is that a binary operation
+  exists at all: two elements meeting, not one element decaying.
+
+----------------------------------------------------------------------------
+ARITY -- how much data a unary and a binary operation can hold
+----------------------------------------------------------------------------
+On a set of n elements: a unary map is one of n^n; a binary one of
+n^(n^2).  The exponent is the count of INPUT SLOTS, so the gap between
+the two ledgers is not a constant, it grows with the set.
+
+   n     log2(#unary)     log2(#binary)      ratio
+   2            2.00              4.00        2.0
+   3            4.75             14.26        3.0
+   4            8.00             32.00        4.0
+   5           11.61             58.05        5.0
+   6           15.51             93.06        6.0
+   7           19.65            137.56        7.0
+   8           24.00            192.00        8.0
+
+  Reading: binary/unary = n exactly.  Nothing is added from outside the
+  set; the second slot is filled by the set itself.
+
+----------------------------------------------------------------------------
+P6  IS THE ORDER DATUM CARRIABLE BY THE JOIN'S AXIS-S^0's
+----------------------------------------------------------------------------
+(S^0)^{*j} = S^{j-1} spends one S^0 per axis, so it offers j bits.
+A total order on j elements costs log2(j!) bits and is presented by
+C(j,2) pairwise bits.  Both numbers are counted, not asserted.
+
+   j    axis bits j    log2(j!)     pairwise C(j,2)    j! fits in j bits
+   2            2         1.00                 1                 True
+   3            3         2.58                 3                 True
+   4            4         4.58                 6                False
+   5            5         6.91                10                False
+   6            6         9.49                15                False
+   7            7        12.30                21                False
+   8            8        15.30                28                False
+
+  first j where log2(j!) exceeds j : 4
+
+Linearity of the consistent pairwise assignments.  A pairwise assignment
+is a tournament: one bit per unordered pair.  It globalises to a total
+order exactly when it is transitive.  Question: do the transitive ones
+form an F_2-subspace of F_2^{C(j,2)}, or a coset of one?
+
+   j   tournaments   transitive = j!   XOR-closed   coset of a subspace
+   3             8                 6        False                 False
+   4            64                24        False                 False
+   5          1024               120        False                 False
+
+  verdict P6 : PASS -- pairwise, over budget for j>=4, and not linear
+
+----------------------------------------------------------------------------
+THE IRREGULAR PART -- what the failure set looks like
+----------------------------------------------------------------------------
+Tournaments that do NOT globalise are exactly those containing a
+3-cycle.  Their count and their share are measured below, together with
+the check that they are not a subspace either (0 is transitive, so the
+failure set cannot contain 0 and cannot be a subspace by that alone --
+the sizes are reported so the shape is visible).
+
+   j   total     globalise   fail      fail share   is fail a power of 2
+   3        8            6        2        0.2500                True
+   4       64           24       40        0.6250               False
+   5     1024          120      904        0.8828               False
+   6    32768          720    32048        0.9780               False
+
+  Reading: the globalising set has size j!, which is not a power of 2
+  for j >= 3.  A subspace or coset of F_2^{C(j,2)} has size a power of
+  2.  So the consistent pairwise data is not an F_2-linear object, and
+  cannot be a set of independent axis-S^0's.  The kernel of 'pairwise
+  data -> global order' is not a subgroup; it is irregular.
+
+============================================================================
+NOT SETTLED HERE
+============================================================================
+- P4 says the rank survives every reordering of THESE two complexes at
+  degree (1,1).  It is not a proof of order-independence of the cup
+  product, which is a standard theorem; the sweep is a check that the
+  implementation agrees with it, plus a measurement of how much the
+  chain-level matrix moves.
+- P6 shows the order datum is not carriable by j independent axis-S^0's.
+  It does NOT construct what does carry it, and it does not identify
+  the AW front/back S^0 with any object in the join.  The open item of
+  S0串联 1b.27 stays open; what changes is that one candidate answer
+  (same object as an axis-S^0) is now excluded with a mechanism.
+- 'elements colliding' is modelled here as 'the operation is binary'.
+  No dynamics, no time and no evaluation order enter the computation.
+- The arity table counts operations on a bare set.  It is a budget, not
+  a claim that the cup product uses all of it.

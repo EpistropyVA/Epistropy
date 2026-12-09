@@ -1,0 +1,59 @@
+==============================================================================
+what transfers across dimension, and what does not
+  B4 有序传递律 reframes the question: not 'why only d=3' but
+  'then what transfers'.
+  PRE-REGISTERED W1: rank(T_a at d) == F(d-1), d = 3,4,5
+  PRE-REGISTERED W2: bounce identity <=> T T^T has ONE distinct
+                     nonzero eigenvalue (minpoly degree 2)
+==============================================================================
+
+== G1: entry ticket -- reproduce d=3 elementwise ==
+  my T_(1,0,0) vs bcc_image_method_test's : IDENTICAL
+  shape (20, 20) , nonzeros 18
+  G1 : PASS
+
+== W1 / W2 : per dimension ==
+    d   faces   F(d-1)   rank(T_a)   rank==F(d-1)   TTT=cT   c    minpoly deg
+    3      20        2           2          True     True  9    2
+    4     168       20          20          True    False  -    6
+    5    1360      168         168          True    False  -    8
+
+  W1 (rank == F(d-1) at d=3,4,5) : CONFIRMED -- independently re-derived, not taken from the subagent
+  W2 (bounce identity <=> minpoly degree 2) : CONFIRMED
+
+== G2: two-prime agreement ==
+    d=3  ranks {1000003: 2, 998244353: 2}   minpoly degrees {1000003: 2, 998244353: 2}
+    d=4  ranks {1000003: 20, 998244353: 20}   minpoly degrees {1000003: 6, 998244353: 6}
+    d=5  ranks {1000003: 168, 998244353: 168}   minpoly degrees {1000003: 8, 998244353: 8}
+  ⚠ degree over GF(p) can only DROP relative to Q.  A degree > 2
+    mod p therefore CERTIFIES degree > 2 over Q (the d>=4 case).
+    A degree of 2 mod p does not by itself certify 2 over Q -- but
+    for d=3 the identity (T T^T)^2 == 9 (T T^T) is checked below
+    in exact integers, which settles it without the modulus.
+
+== G3: the two sides of W2, computed independently ==
+    d=3 : (T T^T)^2 == c (T T^T) exactly : True   c = 9
+    d=4 : (T T^T)^2 == c (T T^T) exactly : False  c = -
+    d=5 : (T T^T)^2 == c (T T^T) exactly : False  c = -
+  (this is the eigenvalue side; the TTT=cT column above is the
+   identity side.  They are computed from different products.)
+
+==============================================================================
+SUMMARY
+==============================================================================
+  G1 d=3 reproduced elementwise      : PASS
+  W1 rank(T_a at d) == F(d-1)        : CONFIRMED
+  W2 bounce identity <=> minpoly 2   : CONFIRMED
+
+  W3 (a READING of W1 and W2, not a measurement): the rank
+  relation TRANSFERS across d; the bounce identity does not.
+  B4 有序传递律 says the realised structure is selected by
+  transferability rather than by optimality, and the bounce
+  identity is precisely the degenerate/extremal case (all nonzero
+  singular values equal).  Whether that makes this a B4 instance
+  is a judgement for the main document, not a reading here.
+
+  Scope: the transfer block T_a for one axial shift, dimensions
+  3, 4, 5.  d=6 would have F(6)=10912 faces; not attempted.
+  Inter-axis symmetry for d>3 is NOT verified: only the shift
+  (1,0,...,0) is built.

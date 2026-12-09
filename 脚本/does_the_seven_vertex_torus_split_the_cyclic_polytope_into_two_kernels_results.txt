@@ -1,0 +1,10 @@
+dC(7,4): facets=14  triangles=28  closed pseudomanifold=True
+labelled 7-vertex tori (A,B ordered pairs tried): 240  distinct tori: 120
+(A,B) pairs lying in dC(7,4): 2
+  x2: sides=2 tets/side=(7, 7) H1(side)=(rank,torsion) [(1, []), (1, [])] rank ker phi=[1, 1] gcd minors=1 neg-control gcd=0
+       per-side list of (A-triangles, B-triangles) carried by each tet: ['[(1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)]', '[(1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)]']
+G0 carrier closed: PASS
+G1 torus found: PASS
+G2 two solid-torus sides: PASS
+G3 kernels span H_1 over Z: PASS
+G4 negative control fails: PASS

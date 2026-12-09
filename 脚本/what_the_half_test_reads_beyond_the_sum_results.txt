@@ -1,0 +1,52 @@
+== m=3 (exhaustive) non-affine sets: 204
+   class ('0 mod 4', 'sigma!=0'): 56
+   class ('2 mod 4', 'sigma!=0'): 28
+   class ('odd', 'sigma!=0'): 105
+   class ('odd', 'sigma=0'): 15
+   F1 forced subset of E for all: PASS
+   F2 ('0 mod 4', 'sigma!=0') forced-set circuit (0=none,3,4): 4 -> 56
+   F2 ('2 mod 4', 'sigma!=0') forced-set circuit (0=none,3,4): 3 -> 28
+   F2 ('odd', 'sigma!=0') forced-set circuit (0=none,3,4): 3 -> 105
+   F2 ('odd', 'sigma=0') forced-set circuit (0=none,3,4): 3 -> 15
+   info: H(E) = 3.869 bits; H(E | k mod 4, sigma, dim) = 0.771 bits; residual class H(E | same) = 0.000 bits over 0 sets
+== m=4 (exhaustive) non-affine sets: 65228
+   class ('0 mod 4', 'sigma!=0'): 15360
+   class ('0 mod 4', 'sigma=0'): 980
+   class ('2 mod 4', 'sigma!=0'): 15240
+   class ('2 mod 4', 'sigma=0'): 896
+   class ('odd', 'sigma!=0'): 30705
+   class ('odd', 'sigma=0'): 2047
+   F1 forced subset of E for all: PASS
+   F2 ('0 mod 4', 'sigma!=0') forced-set circuit (0=none,3,4): 4 -> 15360
+   F2 ('0 mod 4', 'sigma=0') forced-set circuit (0=none,3,4): 0 -> 980
+   F2 ('2 mod 4', 'sigma!=0') forced-set circuit (0=none,3,4): 3 -> 15240
+   F2 ('2 mod 4', 'sigma=0') forced-set circuit (0=none,3,4): 3 -> 896
+   F2 ('odd', 'sigma!=0') forced-set circuit (0=none,3,4): 3 -> 30705
+   F2 ('odd', 'sigma=0') forced-set circuit (0=none,3,4): 3 -> 2047
+   F3 residual ('0 mod 4', 'sigma=0') E has circuit (0=none,3,4): 3 -> 140
+   F3 residual ('0 mod 4', 'sigma=0') E has circuit (0=none,3,4): 4 -> 840
+   info: H(E) = 6.108 bits; H(E | k mod 4, sigma, dim) = 2.351 bits; residual class H(E | same) = 7.079 bits over 980 sets
+== m=5 (sample 60000, k uniform 3..29) non-affine sets: 59920
+   class ('0 mod 4', 'sigma!=0'): 15088
+   class ('0 mod 4', 'sigma=0'): 419
+   class ('2 mod 4', 'sigma!=0'): 12946
+   class ('2 mod 4', 'sigma=0'): 422
+   class ('odd', 'sigma!=0'): 30112
+   class ('odd', 'sigma=0'): 933
+   F1 forced subset of E for all: PASS
+   F2 ('0 mod 4', 'sigma!=0') forced-set circuit (0=none,3,4): 4 -> 15088
+   F2 ('0 mod 4', 'sigma=0') forced-set circuit (0=none,3,4): 0 -> 419
+   F2 ('2 mod 4', 'sigma!=0') forced-set circuit (0=none,3,4): 3 -> 12946
+   F2 ('2 mod 4', 'sigma=0') forced-set circuit (0=none,3,4): 3 -> 422
+   F2 ('odd', 'sigma!=0') forced-set circuit (0=none,3,4): 3 -> 30112
+   F2 ('odd', 'sigma=0') forced-set circuit (0=none,3,4): 3 -> 933
+   F3 residual ('0 mod 4', 'sigma=0') E has circuit (0=none,3,4): 3 -> 410
+   F3 residual ('0 mod 4', 'sigma=0') E has circuit (0=none,3,4): 4 -> 9
+   info: H(E) = 8.611 bits; H(E | k mod 4, sigma, dim) = 3.985 bits; residual class H(E | same) = 8.510 bits over 419 sets
+all F1 held: True
+--- quadratic refinement on the residual class (m=4 exhaustive) ---
+   Q1 q(a+b)=q(a)+q(b)+B(a,b) all residual sets: PASS
+   Q2 k=8: E == q^-1(1): {True: 840}
+   Q3 k=12: (E==q^-1(1), E subset q^-1(1)): {(False, False): 140}
+   (k, rank B) -> count: {(8, 2): 840, (12, 2): 140}
+   (k, |q^-1(1)|) -> count: {(8, 4): 840, (12, 12): 140}

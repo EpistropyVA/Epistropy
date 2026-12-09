@@ -1,0 +1,134 @@
+
+three_kinds_of_zero_and_selfref_depth.py
+
+Question
+--------
+Sq^2 reads zero on the cascade's runtime floor. Is that zero produced by
+cancellation, the way the boundary of the torus is? This script separates
+the kinds of zero and locates each measured zero in the right kind.
+
+PART A -- three kinds of zero, with a witness for each
+    cancelled   terms present, signed total zero      (torus d_2)
+    no target   the operation is defined, but the group it would land in
+                is the zero group                     (Sq^1 on the Fano complex)
+    no operator the operation does not exist at that index at all
+                                                      (Sq^i with i > |x|)
+
+PART B -- self-reference depth
+    Sq^i(x) = x cup_{|x|-i} x, and the higher cup products cup_j exist only
+    for j >= 0. So a class of degree d admits exactly d+1 operations,
+    Sq^0 .. Sq^d, and the top one is the square:
+        Sq^d(x) = x cup_0 x = x^2
+    PRE-REGISTERED: the count of available operations on a degree-d class is
+    d+1, and the top one is always the cup square.
+
+PART C -- the degree-zero case
+    A class of degree 0 admits exactly one operation, Sq^0 = identity, and
+    every Sq^i with i > 0 kills it. Depth zero.
+    This is compared with the framework's theta_4, which reads "S^0 exhausts
+    1's self-reference in one act, and d^n for n >= 3 are free corollaries".
+
+PART D -- which kind is the Fano zero?
+    H^2 of the Fano 2-complex over F2 is computed; if it is the zero group,
+    the vanishing of Sq^1 there is of the "no target" kind, which is a
+    stronger and more basic statement than "the complex is torsion-free".
+
+Scope
+-----
+Mod-2 cohomology. The cup-i formula for Sq^i is the standard definition and
+is used as the definition here, not derived.
+
+==========================================================================
+PART A -- three kinds of zero
+==========================================================================
+  [1] CANCELLED
+      torus d_2 from the word abAB
+      gross term count per letter : {'a': 2, 'b': 2}
+      signed total per letter     : {'a': 0, 'b': 0}
+      terms present but total zero -> cancellation
+
+  [2] NO TARGET
+      the operation exists and is applied, but the group it
+      lands in is zero. Witness computed in part D.
+
+  [3] NO OPERATOR
+      Sq^i(x) = x cup_{|x|-i} x, and cup_j exists only for j >= 0.
+      For i > |x| the index is negative: there is no operation to
+      apply, so nothing is cancelled and nothing is targeted.
+        |x| = 1 : Sq^1(x) = x cup_0 x = x^2
+        |x| = 1 : Sq^2 : cup_{-1} does not exist -> no operator
+        |x| = 1 : Sq^3 : cup_{-2} does not exist -> no operator
+        |x| = 2 : Sq^2(x) = x cup_0 x = x^2
+        |x| = 2 : Sq^3 : cup_{-1} does not exist -> no operator
+        |x| = 2 : Sq^4 : cup_{-2} does not exist -> no operator
+
+==========================================================================
+PART B -- self-reference depth equals the degree
+==========================================================================
+   |x|         available operations      count top operation         
+     0                         Sq^0          1 Sq^0(x) = x^2         
+     1                   Sq^0, Sq^1          2 Sq^1(x) = x^2         
+     2             Sq^0, Sq^1, Sq^2          3 Sq^2(x) = x^2         
+     3       Sq^0, Sq^1, Sq^2, Sq^3          4 Sq^3(x) = x^2         
+     4 Sq^0, Sq^1, Sq^2, Sq^3, Sq^4          5 Sq^4(x) = x^2         
+     5 Sq^0, Sq^1, Sq^2, Sq^3, Sq^4 ...          6 Sq^5(x) = x^2         
+     6 Sq^0, Sq^1, Sq^2, Sq^3, Sq^4 ...          7 Sq^6(x) = x^2         
+
+  operation count is degree + 1 in every row : True
+
+  READING: the family of Steenrod squares on a class is exactly
+  as long as the class's degree. The last one is the class times
+  itself. Above that the family stops -- not because the values
+  cancel, but because the cup-i products run out of index.
+
+==========================================================================
+PART C -- the degree-zero case, next to theta_4
+==========================================================================
+  |x| = 0 : available operations = [Sq^0] only, count = 1
+            Sq^0 = identity ; Sq^i = 0 for every i > 0
+            self-reference depth = 0
+
+  framework theta_4 reads: 'S^0 exhausts 1's self-reference in
+  one act; d^n for n >= 3 are free corollaries, not candidates'.
+
+  Both say the same thing about the same place: at the bottom of
+  the grading, self-reference is available once and then exhausted.
+  The two are stated in different languages and neither is derived
+  from the other here; the agreement is recorded, not welded.
+
+  Consequence for the cascade: raising the dimension by one raises
+  the self-reference depth by one, so dimension n admits exactly
+  Sq^0 .. Sq^n on its top class. The bound dim >= 2i splits into
+  two independent requirements:
+      depth : the class must have degree at least i
+      room  : the target degree |x| + i must exist
+
+==========================================================================
+PART D -- which kind is the Fano zero?
+==========================================================================
+  over F2 : rank d_1 = 6, rank d_2 = 7
+  dim H^0(;F2) = 1
+  dim H^1(;F2) = 8
+  dim H^2(;F2) = 0   <-- the target of Sq^1
+
+  H^2 is the zero group. Sq^1 : H^1 -> H^2 is applied to eight
+  nonzero classes and every value lands in a group with one
+  element. This is the NO TARGET kind, not cancellation.
+
+  It is also stronger than 'the complex is torsion-free'.
+  Torsion-freeness would make the Bockstein vanish; here
+  there is not even a place for a nonzero value to sit, so
+  the vanishing holds for a reason that does not mention
+  torsion at all.
+
+==========================================================================
+SUMMARY
+==========================================================================
+  A  three kinds of zero separated: cancelled / no target /
+     no operator
+  B  operation count on a degree-d class is d+1, top one is the
+     cup square                                        : True
+  C  degree 0 admits one operation only; same shape as theta_4
+  D  Fano: dim H^*(;F2) = (1, 8, 0); Sq^1 vanishes for lack of
+     a target, not by cancellation and not (primarily) by
+     torsion-freeness

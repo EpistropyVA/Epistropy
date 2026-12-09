@@ -1,0 +1,156 @@
+======================================================================
+PRECHECK: all 11 points on unit sphere
+======================================================================
+  |e7|^2 = 1  unit=True
+  |E1|^2 = 1  unit=True
+  |E2|^2 = 1  unit=True
+  |E3|^2 = 1  unit=True
+  |E4|^2 = 1  unit=True
+  |E5|^2 = 1  unit=True
+  |E6|^2 = 1  unit=True
+  |f1|^2 = 1  unit=True
+  |f2|^2 = 1  unit=True
+  |f4|^2 = 1  unit=True
+  |f7|^2 = 1  unit=True
+ALL UNIT: True
+
+======================================================================
+GATE G1: re-census of 4-segment closed circuits, length = pi + 2a
+======================================================================
+Total ordered 4-tuples of distinct points checked: 7920
+Anomalous (unclassifiable) segment values encountered: 0
+Raw ordered hits (before dedup): 576
+Distinct circuits (up to rotation/reflection): 72
+G1 GATE (expected 72): PASS
+
+======================================================================
+GATE G2: per-circuit holonomy (Rodrigues composition, mpmath dps=50)
+======================================================================
+Max fixed-point residual over all 72 circuits: 1.433110417e-50
+Circuits containing >=1 antipodal ('pi'-class) edge (geodesic non-unique, convention-dependent axis used): 24
+
+======================================================================
+GATE G3: independent cross-check via spherical Gauss-Bonnet
+======================================================================
+Circuits skipped (antipodal-edge ambiguous, no unique arc): 24
+Circuits tested for simplicity: 48
+  simple: 48   non-simple: 0
+Gauss-Bonnet vs holonomy MISMATCHES among simple circuits: 0
+
+======================================================================
+GATE G4: double-gate census -- phi = pi carriers + correlation table
+======================================================================
+'Epsilon-flip carriers' (phi = pi exactly, tol 1e-40): 0
+
+Correlation table: rows=phi-bucket, cols=(branch pt present?, #mids visited)
+phi_bucket          br=False,m=0br=False,m=1br=False,m=2 br=True,m=0 br=True,m=1 br=True,m=2   total
+11pi/6                         0           3           0           0           1           0   4
+3pi/2                          0          10           0           0          19           0   29
+5pi/6                          0           0           0           0           4           0   4
+7pi/6                          0           0           0           0           4           0   4
+pi/2                           0           8           0           0          19           0   27
+pi/6                           0           3           0           0           1           0   4
+
+Full histogram of phi values across all circuits:
+  11pi/6: 4
+  3pi/2: 29
+  5pi/6: 4
+  7pi/6: 4
+  pi/2: 27
+  pi/6: 4
+
+======================================================================
+GATE G5: blocking arithmetic identities (sympy exact)
+======================================================================
+(a) arccos(-1/3) - pi/2 = arcsin(1/3):  lhs=-pi/2 + acos(-1/3)  rhs=asin(1/3)  diff=-pi/2 - asin(1/3) + acos(-1/3)  numeric_diff=0E-165  VERDICT=PASS
+(b) zone(theta in [pi/2, arccos(-1/3)]) area = 2*pi*(cos(pi/2)-cos(arccos(-1/3))) = 2*pi/3  target=2*pi/3=2*pi/3  VERDICT=PASS
+(c) (2*pi/3)/(4*pi) = 1/6  target=1/6  VERDICT=PASS
+(d) arcsin(1/4) = asin(1/4)  (separate quick value, not equal to anything above)
+    zone area (2*pi/4) = pi/2    fraction of 4*pi = 1/8  target=1/8  VERDICT=PASS
+
+======================================================================
+FULL PER-CIRCUIT TABLE
+======================================================================
+   # sequence                     seg-classes                      phi(match)                   residual     simple   GB-check
+   1 ('e7', 'E1', 'E2', 'E3')     ['a', 'a', 'beta', 'pi-beta']    3pi/2 (d=0.0)                7.40473e-51  True     MATCH (area, diff=1.0691e-50)
+   2 ('e7', 'E1', 'E2', 'E6')     ['a', 'a', 'beta', 'pi-beta']    pi/2 (d=2.67276e-51)         4.54681e-51  True     MATCH (area, diff=5.3455e-51)
+   3 ('e7', 'E1', 'E3', 'E4')     ['a', 'beta', 'pi-beta', 'a']    3pi/2 (d=0.0)                6.30524e-51  True     MATCH (area, diff=0.0)
+   4 ('e7', 'E1', 'E3', 'f7')     ['a', 'beta', 'beta', 'pi']      pi/6 (d=0.0)                 2.0205e-51   AMBIG    SKIPPED (antipodal edge, arc undefined)
+   5 ('e7', 'E1', 'E4', 'E5')     ['a', 'a', 'beta', 'pi-beta']    pi/2 (d=5.34553e-51)         7.40473e-51  True     MATCH (area, diff=1.3364e-50)
+   6 ('e7', 'E1', 'E4', 'E6')     ['a', 'a', 'beta', 'pi-beta']    3pi/2 (d=0.0)                4.54681e-51  True     MATCH (area, diff=0.0)
+   7 ('e7', 'E1', 'E5', 'E2')     ['a', 'beta', 'pi-beta', 'a']    pi/2 (d=0.0)                 6.30524e-51  True     MATCH (area, diff=2.6728e-51)
+   8 ('e7', 'E1', 'E5', 'f7')     ['a', 'beta', 'beta', 'pi']      11pi/6 (d=1.06911e-50)       2.0205e-51   AMBIG    SKIPPED (antipodal edge, arc undefined)
+   9 ('e7', 'E1', 'E6', 'E2')     ['a', 'pi-beta', 'beta', 'a']    pi/2 (d=0.0)                 9.58224e-51  True     MATCH (area, diff=2.6728e-51)
+  10 ('e7', 'E1', 'E6', 'E4')     ['a', 'pi-beta', 'beta', 'a']    3pi/2 (d=0.0)                9.58224e-51  True     MATCH (area, diff=0.0)
+  11 ('e7', 'E2', 'E1', 'E3')     ['a', 'a', 'beta', 'pi-beta']    pi/2 (d=5.34553e-51)         7.72577e-51  True     MATCH (area, diff=1.3364e-50)
+  12 ('e7', 'E2', 'E1', 'E5')     ['a', 'a', 'beta', 'pi-beta']    3pi/2 (d=0.0)                7.74911e-51  True     MATCH (area, diff=0.0)
+  13 ('e7', 'E2', 'E3', 'E4')     ['a', 'beta', 'pi-beta', 'a']    pi/2 (d=2.67276e-51)         9.58035e-51  True     MATCH (area, diff=0.0)
+  14 ('e7', 'E2', 'E3', 'f7')     ['a', 'beta', 'beta', 'pi']      7pi/6 (d=5.34553e-51)        5.20686e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  15 ('e7', 'E2', 'E4', 'E5')     ['a', 'a', 'beta', 'pi-beta']    pi/2 (d=2.67276e-51)         6.98181e-51  True     MATCH (area, diff=0.0)
+  16 ('e7', 'E2', 'E4', 'E6')     ['a', 'a', 'beta', 'pi-beta']    3pi/2 (d=0.0)                7.80461e-51  True     MATCH (area, diff=1.0691e-50)
+  17 ('e7', 'E2', 'E5', 'E4')     ['a', 'pi-beta', 'beta', 'a']    pi/2 (d=2.67276e-51)         7.8963e-51   True     MATCH (area, diff=0.0)
+  18 ('e7', 'E2', 'E6', 'f7')     ['a', 'beta', 'beta', 'pi']      3pi/2 (d=0.0)                5.57647e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  19 ('e7', 'E3', 'E1', 'E4')     ['pi-beta', 'beta', 'a', 'a']    3pi/2 (d=1.06911e-50)        8.40404e-51  True     MATCH (area, diff=1.0691e-50)
+  20 ('e7', 'E3', 'E2', 'E4')     ['pi-beta', 'beta', 'a', 'a']    pi/2 (d=2.67276e-51)         6.79925e-51  True     MATCH (area, diff=0.0)
+  21 ('e7', 'E4', 'E1', 'E5')     ['a', 'a', 'beta', 'pi-beta']    3pi/2 (d=0.0)                7.72577e-51  True     MATCH (area, diff=1.0691e-50)
+  22 ('e7', 'E4', 'E2', 'E6')     ['a', 'a', 'beta', 'pi-beta']    pi/2 (d=0.0)                 7.80461e-51  True     MATCH (area, diff=8.0183e-51)
+  23 ('e7', 'E4', 'E5', 'f7')     ['a', 'beta', 'beta', 'pi']      5pi/6 (d=0.0)                5.20686e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  24 ('e7', 'E4', 'E6', 'f7')     ['a', 'beta', 'beta', 'pi']      pi/2 (d=0.0)                 5.57647e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  25 ('E1', 'E2', 'E3', 'E4')     ['a', 'beta', 'pi-beta', 'a']    pi/2 (d=1.06911e-50)         7.13433e-51  True     MATCH (area, diff=1.3364e-50)
+  26 ('E1', 'E2', 'E4', 'E3')     ['a', 'a', 'pi-beta', 'beta']    pi/2 (d=2.67276e-51)         5.82516e-51  True     MATCH (area, diff=5.3455e-51)
+  27 ('E1', 'E2', 'E4', 'E6')     ['a', 'a', 'beta', 'pi-beta']    pi/2 (d=5.34553e-51)         5.38713e-51  True     MATCH (area, diff=2.6728e-51)
+  28 ('E1', 'E2', 'E5', 'E4')     ['a', 'pi-beta', 'beta', 'a']    pi/2 (d=1.06911e-50)         7.82098e-51  True     MATCH (area, diff=1.3364e-50)
+  29 ('E1', 'E2', 'E6', 'f1')     ['a', 'beta', 'beta', 'pi']      3pi/2 (d=0.0)                4.86451e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  30 ('E1', 'E2', 'f2', 'E5')     ['a', 'pi', 'beta', 'beta']      3pi/2 (d=0.0)                5.51005e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  31 ('E1', 'E3', 'f4', 'E4')     ['beta', 'beta', 'pi', 'a']      3pi/2 (d=0.0)                6.01372e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  32 ('E1', 'E3', 'f4', 'f1')     ['beta', 'beta', 'a', 'pi']      pi/6 (d=4.00915e-51)         2.98824e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  33 ('E1', 'E3', 'f7', 'f1')     ['beta', 'beta', 'a', 'pi']      7pi/6 (d=5.34553e-51)        2.67276e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  34 ('E1', 'E4', 'E2', 'E5')     ['a', 'a', 'pi-beta', 'beta']    3pi/2 (d=0.0)                5.82516e-51  True     MATCH (area, diff=1.0691e-50)
+  35 ('E1', 'E4', 'E2', 'E6')     ['a', 'a', 'beta', 'pi-beta']    3pi/2 (d=1.06911e-50)        5.38713e-51  True     MATCH (area, diff=0.0)
+  36 ('E1', 'E4', 'E6', 'f1')     ['a', 'beta', 'beta', 'pi']      pi/2 (d=5.34553e-51)         4.06445e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  37 ('E1', 'E5', 'f2', 'f1')     ['beta', 'beta', 'a', 'pi']      11pi/6 (d=1.06911e-50)       4.59305e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  38 ('E1', 'E5', 'f7', 'f1')     ['beta', 'beta', 'a', 'pi']      5pi/6 (d=0.0)                3.55148e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  39 ('E2', 'E3', 'f4', 'E4')     ['beta', 'beta', 'pi', 'a']      pi/2 (d=0.0)                 5.38713e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  40 ('E2', 'E3', 'f4', 'f2')     ['beta', 'beta', 'a', 'pi']      11pi/6 (d=1.06911e-50)       4.53189e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  41 ('E2', 'E3', 'f7', 'f2')     ['beta', 'beta', 'a', 'pi']      5pi/6 (d=0.0)                5.55041e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  42 ('E2', 'E4', 'E5', 'f2')     ['a', 'beta', 'beta', 'pi']      3pi/2 (d=0.0)                4.06445e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  43 ('E2', 'E6', 'f1', 'f2')     ['beta', 'beta', 'a', 'pi']      pi/6 (d=4.00915e-51)         2.00457e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  44 ('E2', 'E6', 'f7', 'f2')     ['beta', 'beta', 'a', 'pi']      7pi/6 (d=5.34553e-51)        4.67734e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  45 ('E3', 'f1', 'f2', 'f4')     ['pi-beta', 'a', 'a', 'beta']    pi/2 (d=8.01829e-51)         2.31468e-51  True     MATCH (area, diff=5.3455e-51)
+  46 ('E3', 'f1', 'f2', 'f7')     ['pi-beta', 'a', 'a', 'beta']    3pi/2 (d=1.06911e-50)        1.00006e-50  True     MATCH (area, diff=1.0691e-50)
+  47 ('E3', 'f1', 'f4', 'f7')     ['pi-beta', 'a', 'a', 'beta']    3pi/2 (d=0.0)                7.19664e-51  True     MATCH (area, diff=0.0)
+  48 ('E3', 'f1', 'f7', 'f4')     ['pi-beta', 'a', 'a', 'beta']    pi/2 (d=2.67276e-51)         7.3501e-51   True     MATCH (area, diff=0.0)
+  49 ('E3', 'f2', 'f1', 'f4')     ['pi-beta', 'a', 'a', 'beta']    3pi/2 (d=0.0)                5.55041e-51  True     MATCH (area, diff=0.0)
+  50 ('E3', 'f2', 'f1', 'f7')     ['pi-beta', 'a', 'a', 'beta']    pi/2 (d=2.67276e-51)         4.67734e-51  True     MATCH (area, diff=5.3455e-51)
+  51 ('E3', 'f2', 'f4', 'f7')     ['pi-beta', 'a', 'a', 'beta']    pi/2 (d=2.67276e-51)         1.21933e-50  True     MATCH (area, diff=0.0)
+  52 ('E3', 'f2', 'f7', 'f4')     ['pi-beta', 'a', 'a', 'beta']    3pi/2 (d=0.0)                1.39042e-50  True     MATCH (area, diff=1.0691e-50)
+  53 ('E4', 'E5', 'f2', 'f4')     ['beta', 'beta', 'a', 'pi']      pi/6 (d=1.33638e-51)         4.86451e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  54 ('E4', 'E5', 'f7', 'f4')     ['beta', 'beta', 'a', 'pi']      7pi/6 (d=5.34553e-51)        6.84692e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  55 ('E4', 'E6', 'f1', 'f4')     ['beta', 'beta', 'a', 'pi']      11pi/6 (d=1.06911e-50)       3.40712e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  56 ('E4', 'E6', 'f7', 'f4')     ['beta', 'beta', 'a', 'pi']      5pi/6 (d=0.0)                5.21874e-51  AMBIG    SKIPPED (antipodal edge, arc undefined)
+  57 ('E5', 'f1', 'f2', 'f7')     ['pi-beta', 'a', 'a', 'beta']    pi/2 (d=5.34553e-51)         7.19664e-51  True     MATCH (area, diff=2.6728e-51)
+  58 ('E5', 'f1', 'f4', 'f2')     ['pi-beta', 'a', 'a', 'beta']    3pi/2 (d=0.0)                2.31468e-51  True     MATCH (area, diff=0.0)
+  59 ('E5', 'f1', 'f4', 'f7')     ['pi-beta', 'a', 'a', 'beta']    pi/2 (d=5.34553e-51)         1.00006e-50  True     MATCH (area, diff=8.0183e-51)
+  60 ('E5', 'f1', 'f7', 'f2')     ['pi-beta', 'a', 'a', 'beta']    3pi/2 (d=0.0)                7.3501e-51   True     MATCH (area, diff=0.0)
+  61 ('E5', 'f2', 'f1', 'f4')     ['beta', 'a', 'a', 'pi-beta']    3pi/2 (d=0.0)                6.3037e-51   True     MATCH (area, diff=0.0)
+  62 ('E5', 'f2', 'f7', 'f4')     ['beta', 'a', 'a', 'pi-beta']    3pi/2 (d=0.0)                1.43311e-50  True     MATCH (area, diff=1.0691e-50)
+  63 ('E5', 'f4', 'f1', 'f7')     ['pi-beta', 'a', 'a', 'beta']    3pi/2 (d=0.0)                4.67734e-51  True     MATCH (area, diff=0.0)
+  64 ('E5', 'f4', 'f2', 'f7')     ['pi-beta', 'a', 'a', 'beta']    3pi/2 (d=0.0)                1.21933e-50  True     MATCH (area, diff=0.0)
+  65 ('E6', 'f1', 'f2', 'f4')     ['beta', 'a', 'a', 'pi-beta']    pi/2 (d=5.34553e-51)         6.71524e-51  True     MATCH (area, diff=2.6728e-51)
+  66 ('E6', 'f1', 'f4', 'f2')     ['beta', 'a', 'a', 'pi-beta']    3pi/2 (d=0.0)                6.71524e-51  True     MATCH (area, diff=0.0)
+  67 ('E6', 'f1', 'f7', 'f2')     ['beta', 'a', 'a', 'pi-beta']    3pi/2 (d=0.0)                5.00028e-51  True     MATCH (area, diff=0.0)
+  68 ('E6', 'f1', 'f7', 'f4')     ['beta', 'a', 'a', 'pi-beta']    pi/2 (d=2.67276e-51)         5.00028e-51  True     MATCH (area, diff=0.0)
+  69 ('E6', 'f2', 'f1', 'f7')     ['pi-beta', 'a', 'a', 'beta']    3pi/2 (d=0.0)                5.00028e-51  True     MATCH (area, diff=0.0)
+  70 ('E6', 'f2', 'f4', 'f7')     ['pi-beta', 'a', 'a', 'beta']    3pi/2 (d=0.0)                8.55702e-51  True     MATCH (area, diff=0.0)
+  71 ('E6', 'f4', 'f1', 'f7')     ['pi-beta', 'a', 'a', 'beta']    pi/2 (d=5.34553e-51)         5.00028e-51  True     MATCH (area, diff=2.6728e-51)
+  72 ('E6', 'f4', 'f2', 'f7')     ['pi-beta', 'a', 'a', 'beta']    pi/2 (d=0.0)                 8.55702e-51  True     MATCH (area, diff=2.6728e-51)
+
+======================================================================
+SUMMARY
+======================================================================
+G1: circuit count = 72 (expected 72) -> MATCH
+G1: anomalous segment classifications = 0
+G2: max fixed-point residual = 1.433110417e-50; circuits with antipodal-edge convention-dependence = 24
+G3: simple circuits = 48; non-simple = 0; skipped(antipodal) = 24; GB mismatches among simple = 0
+G4: epsilon-flip carriers (phi=pi exactly) = 0
+G5: (a)=PASS (b)=PASS (c)=PASS (d)=PASS

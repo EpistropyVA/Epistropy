@@ -1,0 +1,7 @@
+m=2 mask size 3: witness |S| profile -> #masks: {((3, 4),): 1}
+m=3 mask size 3: witness |S| profile -> #masks: {((6, 4),): 7}
+m=3 mask size 4: witness |S| profile -> #masks: {((4, 8),): 7}
+   e.g. 4-mask [(0, 0, 1), (0, 1, 0), (1, 0, 0), (1, 1, 1)] min witness [(0, 0, 0), (0, 0, 1), (0, 1, 0), (1, 0, 0)]
+m=4 mask size 3: witness |S| profile -> #masks: {((12, 4),): 35}
+m=4 mask size 4: witness |S| profile -> #masks: {((8, 8),): 105}
+   e.g. 4-mask [(0, 0, 1, 0), (0, 1, 0, 0), (1, 0, 0, 0), (1, 1, 1, 0)] min witness [(0, 0, 0, 0), (0, 0, 0, 1), (0, 0, 1, 0), (0, 0, 1, 1), (0, 1, 0, 0), (0, 1, 0, 1), (1, 0, 0, 0), (1, 0, 0, 1)]

@@ -1,0 +1,25 @@
+[M1] full-alphabet collapse Q_w = 3^b(w) Ehat^L_{c,b}, L = 1..7
+  L=1: 6 words, 6 cells, collapse OK (min-bounce per cell: all 0)
+  L=2: 30 words, 30 cells, collapse OK (min-bounce per cell: [0, 1])
+  L=3: 150 words, 36 cells, collapse OK (min-bounce per cell: all 0)
+  L=4: 750 words, 36 cells, collapse OK (min-bounce per cell: all 0)
+  L=5: 3750 words, 36 cells, collapse OK (min-bounce per cell: all 0)
+  L=6: 18750 words, 36 cells, collapse OK (min-bounce per cell: all 0)
+  L=7: 93750 words, 36 cells, collapse OK (min-bounce per cell: all 0)
+[M2] Ehat state periodicity (36-cell states)
+  period 2 from L=3
+[M3] cycle-state transfer: Ehat_{cd} T_a == 3^[a=-d] Ehat'_{ca}
+  state s_3: OK
+  state s_4: OK
+[M4] cycle-state trace table: Tr(Ehat^T Ehat') = 18 f f
+  state s_3: 1296 cell pairs, 0 failures -> PASS
+  state s_4: 1296 cell pairs, 0 failures -> PASS
+
+NORMAL FORM THEOREM (full 6-letter alphabet, all lengths):
+  Q_w = 3^{b(w)} Ehat^{L mod 2}_{first(w), last(w)}   (L >= 3)
+  with the finite Ehat tables cycling with period 2.
+Corollaries: 9^b norm grading; merged trace law
+  Tr(Q_w^T Q_w') = 18*3^{b+b'} f(first) f(last)  (same length, all L);
+  three-value endpoint law (b=0); positive endpoint law; flatness.
+QED
+total 7.8s

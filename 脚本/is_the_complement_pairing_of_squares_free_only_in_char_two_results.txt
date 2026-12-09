@@ -1,0 +1,53 @@
+Is the complement pairing j <-> m-j on surviving squares free, and only in char 2?
+
+== pre-registration: see script docstring (C1-C4, contrast arm, FAIL cells) ==
+
+-- p = 2, m <= 1024 (C2/C3 read up to 2049) --
+  arm L vs arm P mismatches: 0 / 2050
+  C1 |S(m)| = 2^popcount(m): violations 0 / 1025  []
+  C2 S(2m) = 2 S(m):         violations 0 / 1025  []
+  C3 |S(2m+1)| = 2|S(m)|:    violations 0 / 1025  []
+  C4 positive control m=0: fixed points [0]  -> LIVE
+  C4 m>0 with a fixed point: 0 / 1024  []
+  m>0 with |S(m)| odd: 0  (free pairing requires even)
+  sample: m, S(m), pairs
+    m=0   S=[0]  pairs=[(0, 0)]
+    m=1   S=[0, 1]  pairs=[(0, 1)]
+    m=2   S=[0, 2]  pairs=[(0, 2)]
+    m=3   S=[0, 1, 2, 3]  pairs=[(0, 3), (1, 2)]
+    m=4   S=[0, 4]  pairs=[(0, 4)]
+    m=5   S=[0, 1, 4, 5]  pairs=[(0, 5), (1, 4)]
+    m=6   S=[0, 2, 4, 6]  pairs=[(0, 6), (2, 4)]
+    m=7   S=[0, 1, 2, 3, 4, 5, 6, 7]  pairs=[(0, 7), (1, 6), (2, 5), (3, 4)]
+    m=8   S=[0, 8]  pairs=[(0, 8)]
+    m=12  S=[0, 4, 8, 12]  pairs=[(0, 12), (4, 8)]
+
+-- contrast arms, m <= 300 --
+  Z    arm L n/a over Z · even m>0 keeping the fixed point j=m/2: 150 / 150 · first [2, 4, 6, 8, 10, 12, 14, 16]
+  F_3  arm L vs P mismatches 0 · even m>0 keeping the fixed point j=m/2: 31 / 150 · first [2, 6, 8, 18, 20, 24, 26, 54]
+  F_5  arm L vs P mismatches 0 · even m>0 keeping the fixed point j=m/2: 36 / 150 · first [2, 4, 10, 12, 14, 20, 22, 24]
+
+  FAIL cell of contrast arm: F_3 keeps no fixed point for even m>0 -> see F_3 line.
+
+-- count ratio |S_F2(m)| / |S_Z(m)| = 2^popcount(m) / (m+1), m = 2^k - 1 and 2^k --
+    m=0     popcount=0  |S_F2|=1     |S_Z|=1
+    m=1     popcount=1  |S_F2|=2     |S_Z|=2
+    m=2     popcount=1  |S_F2|=2     |S_Z|=3
+    m=3     popcount=2  |S_F2|=4     |S_Z|=4
+    m=4     popcount=1  |S_F2|=2     |S_Z|=5
+    m=7     popcount=3  |S_F2|=8     |S_Z|=8
+    m=8     popcount=1  |S_F2|=2     |S_Z|=9
+    m=15    popcount=4  |S_F2|=16    |S_Z|=16
+    m=16    popcount=1  |S_F2|=2     |S_Z|=17
+    m=31    popcount=5  |S_F2|=32    |S_Z|=32
+    m=32    popcount=1  |S_F2|=2     |S_Z|=33
+    m=63    popcount=6  |S_F2|=64    |S_Z|=64
+    m=64    popcount=1  |S_F2|=2     |S_Z|=65
+    m=127   popcount=7  |S_F2|=128   |S_Z|=128
+    m=128   popcount=1  |S_F2|=2     |S_Z|=129
+    m=255   popcount=8  |S_F2|=256   |S_Z|=256
+    m=256   popcount=1  |S_F2|=2     |S_Z|=257
+    m=511   popcount=9  |S_F2|=512   |S_Z|=512
+    m=512   popcount=1  |S_F2|=2     |S_Z|=513
+    m=1023  popcount=10 |S_F2|=1024  |S_Z|=1024
+    m=1024  popcount=1  |S_F2|=2     |S_Z|=1025

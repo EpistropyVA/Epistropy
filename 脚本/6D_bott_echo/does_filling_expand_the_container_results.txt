@@ -1,0 +1,92 @@
+﻿==============================================================================
+Does filling expand the container?  set semantics vs re-registration
+==============================================================================
+PG(3,2): 15 points, 15 planes, each 7/21/7
+
+------------------------------------------------------------------------------
+G0 LIVENESS -- reproduce the corpus's own three gain rows on one Fano
+------------------------------------------------------------------------------
+  single Fano: V=7 E=21 capacity=15   (corpus: 容量 15)
+  收进第 8 个点（带 7 条新边）: +6   (corpus +6)
+  重复登记一条已有边          : +1   (corpus +1)
+  加一个孤立点                : +0   (corpus  0)
+[PASS] G0 corpus gain rows reproduce (capacity 15, gains +6 / +1 / 0): expected=15 and (+6, +1, 0) got=15 and (+6, +1, +0)
+
+------------------------------------------------------------------------------
+G1 GAIN FORMULA AS A PREDICTOR -- Delta(cap) == brought - merged
+------------------------------------------------------------------------------
+  mismatches, set semantics      : 0
+  mismatches, register semantics : 0
+[PASS] G1 corpus gain formula predicts every step of 500 orders x 2 semantics: expected=0 mismatches on both got=0 and 0
+
+------------------------------------------------------------------------------
+G2/G3 THE CEILING, censused over 500 random orders (never one order)
+------------------------------------------------------------------------------
+    k              SET capacity (census)      REGISTER capacity  21k-14
+    1                          {15: 500}              {15: 500}       7
+    2                          {29: 500}              {32: 500}      28
+    3                  {42: 456, 43: 44}      {49: 44, 51: 456}      49
+    4         {53: 314, 54: 42, 55: 144} {70: 144, 71: 314, 72: 42}      70
+    5                  61..67 (4 values)     {91: 343, 92: 157}      91
+    6                  68..79 (4 values)    {112: 455, 113: 45}     112
+    7                  71..91 (5 values)    {133: 489, 134: 11}     133
+    8                  71..91 (5 values)     {154: 499, 155: 1}     154
+    9                  79..91 (4 values)             {175: 500}     175
+   10         {85: 51, 88: 293, 91: 156}             {196: 500}     196
+   11                 {88: 152, 91: 348}             {217: 500}     217
+   12                  {88: 30, 91: 470}             {238: 500}     238
+   13                          {91: 500}             {259: 500}     259
+   14                          {91: 500}             {280: 500}     280
+   15                          {91: 500}             {301: 500}     301
+[FAIL] G2 SET semantics saturates at capacity 56: expected=single value 56 at k=15 got={91: 500}
+[PASS] G2b REGISTER semantics does NOT saturate (pre-registered 21k-14 = 301): expected=capacity at k=15 far above 56, ideally 301 got={301: 500}
+
+  k values where SET capacity is order-INDEPENDENT      : [1, 2, 13, 14, 15]
+  k values where REGISTER capacity is order-INDEPENDENT : [1, 2, 9, 10, 11, 12, 13, 14, 15]
+[PASS] G3 which semantics gives an order-independent (= structural) reading: expected=reported either way got=set: [1, 2, 13, 14, 15]   register: [1, 2, 9, 10, 11, 12, 13, 14, 15]
+
+------------------------------------------------------------------------------
+G4 WHAT THE SET UNION DISCARDED -- register minus set, per k
+------------------------------------------------------------------------------
+    k  min discarded  max discarded
+    1              0              0
+    2              3              3
+    3              6              9
+    4             15             19
+    5             24             31
+    6             33             45
+    7             42             63
+    8             63             84
+    9             84             96
+   10            105            111
+   11            126            129
+   12            147            150
+   13            168            168
+   14            189            189
+   15            210            210
+  READING: this column is the number of re-registrations, i.e. the
+    relations that the fixed-container reading counted as zero and
+    the corpus's own gain formula counts as +1 each.
+
+------------------------------------------------------------------------------
+G5 CONSISTENCY ARM (NOT a second source -- §8.1 CAUTION: same identity)
+------------------------------------------------------------------------------
+[PASS] G5 union-find capacity == |E| - rank d1 (consistency, not independence): expected=0 mismatches got=0 mismatches
+
+==============================================================================
+SUMMARY
+==============================================================================
+  [PASS] G0 corpus gain rows reproduce (capacity 15, gains +6 / +1 / 0)
+         expected=15 and (+6, +1, 0)  got=15 and (+6, +1, +0)
+  [PASS] G1 corpus gain formula predicts every step of 500 orders x 2 semantics
+         expected=0 mismatches on both  got=0 and 0
+  [FAIL] G2 SET semantics saturates at capacity 56
+         expected=single value 56 at k=15  got={91: 500}
+  [PASS] G2b REGISTER semantics does NOT saturate (pre-registered 21k-14 = 301)
+         expected=capacity at k=15 far above 56, ideally 301  got={301: 500}
+  [PASS] G3 which semantics gives an order-independent (= structural) reading
+         expected=reported either way  got=set: [1, 2, 13, 14, 15]   register: [1, 2, 9, 10, 11, 12, 13, 14, 15]
+  [PASS] G5 union-find capacity == |E| - rank d1 (consistency, not independence)
+         expected=0 mismatches  got=0 mismatches
+
+  5 pass / 1 fail

@@ -1,0 +1,25 @@
+|GL(3,2)| = 168   faithful on 7 points: True
+subgroup lattice: 179 subgroups
+lines in PG(2,2): 7
+
+[C1] all orbit sizes are powers of 2
+    |H|=  1  count=  1   C1:  1   C2{1,2,4}:  0   C3 flag-nested:  0   shapes=[(1, 1, 1, 1, 1, 1, 1)]
+    |H|=  2  count= 21   C1: 21   C2{1,2,4}:  0   C3 flag-nested:  0   shapes=[(1, 1, 1, 2, 2)]
+    |H|=  3  count= 28   C1:  0   C2{1,2,4}:  0   C3 flag-nested:  0   shapes=[(1, 3, 3)]
+    |H|=  4  count= 35   C1: 35   C2{1,2,4}: 21   C3 flag-nested: 21   shapes=[(1, 1, 1, 4), (1, 2, 2, 2), (1, 2, 4)]
+    |H|=  6  count= 28   C1:  0   C2{1,2,4}:  0   C3 flag-nested:  0   shapes=[(1, 3, 3)]
+    |H|=  7  count=  8   C1:  0   C2{1,2,4}:  0   C3 flag-nested:  0   shapes=[(7,)]
+    |H|=  8  count= 21   C1: 21   C2{1,2,4}: 21   C3 flag-nested: 21   shapes=[(1, 2, 4)]
+    |H|= 12  count= 14   C1:  0   C2{1,2,4}:  0   C3 flag-nested:  0   shapes=[(1, 6), (3, 4)]
+    |H|= 21  count=  8   C1:  0   C2{1,2,4}:  0   C3 flag-nested:  0   shapes=[(7,)]
+    |H|= 24  count= 14   C1:  0   C2{1,2,4}:  0   C3 flag-nested:  0   shapes=[(1, 6), (3, 4)]
+    |H|=168  count=  1   C1:  0   C2{1,2,4}:  0   C3 flag-nested:  0   shapes=[(7,)]
+
+totals: C1=78   C2=42   C3=42   |H|=8 (Borel conjugates)=21
+
+VERDICT
+  Borel => C1 ?  True   (every 2-group has 2-power orbits, Borel included)
+  C1 => Borel ?  False   -> C1 holds for 78 subgroups, only 21 are Borel
+  C2 => Borel ?  False   -> C2 holds for 42 subgroups
+  C3 => Borel ?  False   -> C3 holds for 42 subgroups
+  Borel => C3 ?  True

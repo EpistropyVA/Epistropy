@@ -1,0 +1,70 @@
+==============================================================================
+Period-3 beta_2 second arm  +  coefficient-field split
+==============================================================================
+
+------------------------------------------------------------------------------
+Exclude pair {8}, 1 step(s): V=25 E=172 T=448 Tet=448
+------------------------------------------------------------------------------
+[PASS] V=25 F-E: G is an involution in every degree (mod 3): expected=True got=True
+[PASS] V=25 F-E: dim(C+) + dim(C-) == dim(C) in every degree: expected=True got=True
+  ARM-1 (hand mod-3)  beta = (1, 0, 5, 153)   [0.02s]
+[PASS] V=25 ARM-1 reproduces the archived F_3 reading: expected=(1, 0, 5, 153) got=(1, 0, 5, 153)
+  ARM-2 (galois GF3)  beta = (1, 0, 5, 153)   [0.88s]
+[PASS] V=25 F-A: ARM-2 agrees with ARM-1 (independent impl.): expected=(1, 0, 5, 153) got=(1, 0, 5, 153)
+  ARM-3 (bitset mod-2) beta = (1, 0, 5, 153)   [0.00s]
+[ANOMALY -> F-B: collision NOT dissolved by units] V=25 F-B/F-C: beta_2 over F_2 -- does the '5' survive the field change?: expected=!= 5 would dissolve the collision got=5
+[PASS] V=25 F-D: Euler consistency over F_3 (gate on the elimination, not an arm): expected=-147 got=-147
+[PASS] V=25 F-D: Euler consistency over F_2 (gate on the elimination, not an arm): expected=-147 got=-147
+
+------------------------------------------------------------------------------
+Exclude pair {8}, 2 step(s): V=27 E=220 T=776 Tet=1320
+------------------------------------------------------------------------------
+[PASS] V=27 F-E: G is an involution in every degree (mod 3): expected=True got=True
+[PASS] V=27 F-E: dim(C+) + dim(C-) == dim(C) in every degree: expected=True got=True
+  ARM-1 (hand mod-3)  beta = (1, 0, 5, 743)   [0.07s]
+[PASS] V=27 ARM-1 reproduces the archived F_3 reading: expected=(1, 0, 5, 743) got=(1, 0, 5, 743)
+  ARM-2 (galois GF3)  beta = (1, 0, 5, 743)   [0.15s]
+[PASS] V=27 F-A: ARM-2 agrees with ARM-1 (independent impl.): expected=(1, 0, 5, 743) got=(1, 0, 5, 743)
+  ARM-3 (bitset mod-2) beta = (1, 0, 5, 743)   [0.01s]
+[ANOMALY -> F-B: collision NOT dissolved by units] V=27 F-B/F-C: beta_2 over F_2 -- does the '5' survive the field change?: expected=!= 5 would dissolve the collision got=5
+[PASS] V=27 F-D: Euler consistency over F_3 (gate on the elimination, not an arm): expected=-737 got=-737
+[PASS] V=27 F-D: Euler consistency over F_2 (gate on the elimination, not an arm): expected=-737 got=-737
+
+------------------------------------------------------------------------------
+Exclude pair {8}, 3 step(s): V=29 E=272 T=1200 Tet=2848
+------------------------------------------------------------------------------
+[PASS] V=29 F-E: G is an involution in every degree (mod 3): expected=True got=True
+[PASS] V=29 F-E: dim(C+) + dim(C-) == dim(C) in every degree: expected=True got=True
+  ARM-1 (hand mod-3)  beta = (1, 0, 5, 1897)   [0.19s]
+[PASS] V=29 ARM-1 reproduces the archived F_3 reading: expected=(1, 0, 5, 1897) got=(1, 0, 5, 1897)
+  ARM-2 (galois GF3)  beta = (1, 0, 5, 1897)   [0.38s]
+[PASS] V=29 F-A: ARM-2 agrees with ARM-1 (independent impl.): expected=(1, 0, 5, 1897) got=(1, 0, 5, 1897)
+  ARM-3 (bitset mod-2) beta = (1, 0, 5, 1897)   [0.03s]
+[ANOMALY -> F-B: collision NOT dissolved by units] V=29 F-B/F-C: beta_2 over F_2 -- does the '5' survive the field change?: expected=!= 5 would dissolve the collision got=5
+[PASS] V=29 F-D: Euler consistency over F_3 (gate on the elimination, not an arm): expected=-1891 got=-1891
+[PASS] V=29 F-D: Euler consistency over F_2 (gate on the elimination, not an arm): expected=-1891 got=-1891
+
+==============================================================================
+PASS: 18 | FAIL: 0 | ANOMALY: 3 | TOTAL: 21
+==============================================================================
+  PASS | V=25 F-E: G is an involution in every degree (mod 3) | expected=True got=True
+  PASS | V=25 F-E: dim(C+) + dim(C-) == dim(C) in every degree | expected=True got=True
+  PASS | V=25 ARM-1 reproduces the archived F_3 reading | expected=(1, 0, 5, 153) got=(1, 0, 5, 153)
+  PASS | V=25 F-A: ARM-2 agrees with ARM-1 (independent impl.) | expected=(1, 0, 5, 153) got=(1, 0, 5, 153)
+  ANOMALY -> F-B: collision NOT dissolved by units | V=25 F-B/F-C: beta_2 over F_2 -- does the '5' survive the field change? | expected=!= 5 would dissolve the collision got=5
+  PASS | V=25 F-D: Euler consistency over F_3 (gate on the elimination, not an arm) | expected=-147 got=-147
+  PASS | V=25 F-D: Euler consistency over F_2 (gate on the elimination, not an arm) | expected=-147 got=-147
+  PASS | V=27 F-E: G is an involution in every degree (mod 3) | expected=True got=True
+  PASS | V=27 F-E: dim(C+) + dim(C-) == dim(C) in every degree | expected=True got=True
+  PASS | V=27 ARM-1 reproduces the archived F_3 reading | expected=(1, 0, 5, 743) got=(1, 0, 5, 743)
+  PASS | V=27 F-A: ARM-2 agrees with ARM-1 (independent impl.) | expected=(1, 0, 5, 743) got=(1, 0, 5, 743)
+  ANOMALY -> F-B: collision NOT dissolved by units | V=27 F-B/F-C: beta_2 over F_2 -- does the '5' survive the field change? | expected=!= 5 would dissolve the collision got=5
+  PASS | V=27 F-D: Euler consistency over F_3 (gate on the elimination, not an arm) | expected=-737 got=-737
+  PASS | V=27 F-D: Euler consistency over F_2 (gate on the elimination, not an arm) | expected=-737 got=-737
+  PASS | V=29 F-E: G is an involution in every degree (mod 3) | expected=True got=True
+  PASS | V=29 F-E: dim(C+) + dim(C-) == dim(C) in every degree | expected=True got=True
+  PASS | V=29 ARM-1 reproduces the archived F_3 reading | expected=(1, 0, 5, 1897) got=(1, 0, 5, 1897)
+  PASS | V=29 F-A: ARM-2 agrees with ARM-1 (independent impl.) | expected=(1, 0, 5, 1897) got=(1, 0, 5, 1897)
+  ANOMALY -> F-B: collision NOT dissolved by units | V=29 F-B/F-C: beta_2 over F_2 -- does the '5' survive the field change? | expected=!= 5 would dissolve the collision got=5
+  PASS | V=29 F-D: Euler consistency over F_3 (gate on the elimination, not an arm) | expected=-1891 got=-1891
+  PASS | V=29 F-D: Euler consistency over F_2 (gate on the elimination, not an arm) | expected=-1891 got=-1891

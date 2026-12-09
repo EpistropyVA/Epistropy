@@ -1,0 +1,53 @@
+[setup] PG(3,2): 15 points, 35 lines
+[grassmann] dim L + dim M = dim(cap) + dim(span) on all 595 pairs, violations: 0
+
+[table] meets?   dim(cap)     dim(span)    codim(span)    count
+        False    0            4            0              280
+        True     1            3            1              315
+
+[verdict] dim(cap) = codim(span) in every row -- the two readings are the
+  SAME number, not complements. So the meet/skew invariant is:
+     meeting : dim(cap) = 1 = codim(span) = 1
+     skew    : dim(cap) = 0 = codim(span) = 0
+  It takes two values, so it IS an S^0 worth of information. But it is
+  not a bare sign: the value is a DIMENSION. The 'unit' the sign carries
+  is one axis -- and it is the same one axis on both readings, namely
+  the quotient F_2^4 / <L,M>.
+
+[one axis] the 'extra axis to record the meeting', tested directly:
+  codim of the span, over meeting pairs: [1]
+  codim of the span, over skew pairs:    [0]
+  => meeting lines leave EXACTLY one dimension outside their span; skew
+     lines leave none. So 'an extra axis unfolds to record the meeting'
+     is exact in this form: the recording axis is the 1-dimensional
+     quotient, and it exists iff the lines meet.
+  Note the direction: the extra axis is what is LEFT OVER when two lines
+  meet, not something added. Skewness is not 'a further axis appears' --
+  it is 'the leftover axis is used up'.
+
+[xy->z] the two-axis picture, in F_2^4 with basis e1..e4:
+  L1 = <e1,e2>, L2 = <e1,e3> meet in <e1>:
+     dim(cap) = 1, dim(span) = 3, codim = 1
+     the leftover direction is e4 -- one axis, and it is the only one.
+  L1 = <e1,e2>, L3 = <e3,e4> are skew:
+     dim(cap) = 0, dim(span) = 4, codim = 0
+     nothing left over.
+
+[against §1b.27] the doc says '加轴时界面与环境同步升维、余维恒 1;
+  加深时环境不动、界面吃掉余维'. Both moves are visible here:
+  - two MEETING lines: their span is a hyperplane, codim 1. That is the
+    doc's 余维恒 1 case -- the interface (the plane they span) rose with
+    the ambient space and kept codimension 1.
+  - two SKEW lines: codim 0. That is the doc's 厚即余维零 -- the
+    configuration has eaten its codimension.
+  So meet/skew is, in the doc's own vocabulary, 缝 (codim 1) vs 厚 (codim
+  0). That is a MATCH OF VOCABULARY, and it is worth registering, but:
+  the doc's 缝/厚 is about interfaces in a cobordism, and this is about
+  a pair of lines in a projective space. No conversion quantity has been
+  exhibited between the two settings. 按住不焊.
+
+[open] The framework's other codim-2 statements (维度树:581 curvature on
+  codim-2 cells; 协边表 3.1 '余维2全常性承载') concern a SINGLE line in
+  3-space, codim 2. The bit here is a property of a PAIR of lines and
+  lives in codim 0 or 1. Different objects; the shared word 余维 is not
+  a bridge. This is the same failure mode 边界层析:499 rejected for 奇偶.

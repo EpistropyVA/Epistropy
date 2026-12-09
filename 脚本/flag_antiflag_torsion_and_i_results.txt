@@ -1,0 +1,108 @@
+============================================================================
+flag_antiflag_torsion_and_i.py
+============================================================================
+
+[A] |GL(3,2)| = 168 = 8 * 3 * 7. What does each torsion class fix?
+    order  count  fixed points  invariant lines  incidence of the pair
+    1      1      [(7, 7, '-')]
+    2      21     [(3, 3, '-')]
+    3      56     [(1, 1, 'NOT IN')]
+    4      42     [(1, 1, 'IN')]
+    7      48     [(0, 0, '-')]
+    -> order 2 : a transvection has a centre and an axis, centre IN
+       axis  => an involution names a FLAG.
+    -> order 3 : one fixed point, one invariant line, point NOT IN
+       line  => an order-3 element names an ANTI-FLAG.
+    -> order 7 : nothing fixed (Singer cycle) => names neither.
+
+[A2] the two namings are bijections
+    involutions : 21   flags : 21
+    every involution has a unique centre and a unique pointwise-fixed
+    axis, and the centre lies on the axis : True
+    distinct (centre, axis) pairs realised : 21
+    order-3 elements : 56   order-3 subgroups : 28
+    distinct (fixed point, invariant line) anti-flags realised : 28
+    all of them non-incident : True
+
+[A3] so the complementarity is structural, not just 21+28=49
+      flags      21  <->  2-torsion (transvections)      <->  Borel, order 8
+      anti-flags 28  <->  3-torsion (C_3)                <->  stabiliser order 6
+      neither     -   <->  7-torsion (Singer)            <->  transitive
+
+[B] THE OCTONION SIDE SEES ONLY ONE OF THE TWO
+    Aut of a repaired table is C_7 : C_3, order 21 -- an ODD number.
+    An odd-order group contains no involution, hence no transvection,
+    hence names no flag. Checked against the 168:
+      elements of order 2 in a group of order 21 : 0 (Lagrange)
+      21 = 3 * 7 : exactly the anti-flag prime and the Singer prime
+    -> the flag / 2-torsion / i side lies entirely OUTSIDE the
+       symmetry of the octonion table. That is why no flag reaches
+       the 1+3+3 orbits: the group that produces them has no 2 in it.
+
+    exact factorisation check: |Borel| * |Aut| = 8 * 21 = 168 = |GL(3,2)|
+    |B| = 8  |A21| = 21  |B cap A21| = 1
+    |B * A21| = 168  -> GL(3,2) = B . A21 is an exact factorisation : True
+    -> the group splits cleanly into a flag part and an algebra part.
+
+[C] WHERE IS i? lifts into G(1344) = F_2^3 : GL(3,2)
+    element (g,v); (g,v)^n = (g^n, (1+g+...+g^(n-1)) v)
+
+    INSTRUMENT CONTROL -- corpus records: each of the 21 involutions
+    has 8 lifts, 4 of order 2 and 4 of order 4.
+      one involution, lift order distribution : {2: 4, 4: 4}
+      CONTROL PASS : True
+
+    lift order distribution by base order, over all of GL(3,2):
+      base order 1   -> lift orders {1: 1, 2: 7}   (per element: {1: 1, 2: 7})
+      base order 2   -> lift orders {2: 84, 4: 84}   (per element: {2: 4, 4: 4})
+      base order 3   -> lift orders {3: 224, 6: 224}   (per element: {3: 4, 6: 4})
+      base order 4   -> lift orders {4: 336}   (per element: {4: 8})
+      base order 7   -> lift orders {7: 384}   (per element: {7: 8})
+    -> order 4 occurs over base orders 2 and 4, and GL(3,2) already
+       contains 42 elements of order 4 in its own right. Per [A] those
+       order-4 elements fix a point ON their invariant line: they name
+       FLAGS too. So every carrier of order 4, lifted or not, sits on
+       the flag side.
+    -> over base order 3 (anti-flags) the lifts are order 3 and 6 only.
+       Order 4 never occurs there: no i on the anti-flag side.
+
+[C2] i^2 = epsilon, and epsilon is named
+    For a lift (g,v) of order 4 over an involution g,
+    (g,v)^2 = (1, (1+g)v), a NONZERO element of the kernel (Z/2)^3.
+    That kernel is the sign register. So i^2 lands in it: this is
+    W^3 sec 2's i^2 = epsilon, with an explicit carrier.
+      involution with centre e_1 and axis (1, 2, 3)
+      the squares of its four order-4 lifts : [1]
+      is that exactly the centre of the transvection : True
+    -> i^2 = epsilon = THE POINT OF THE FLAG. The sign bit that i
+       squares to is the flag's 0-level, not an extra datum.
+
+[D] READ-BACK against V's framing
+    'one is an order-action, the other a count'
+      flag      : an ordered chain V_1 < V_2 < V_3; stabiliser is a
+                  2-group of order 8 = three S^0 in series (sec 1b.29:
+                  flag length = ord(g), pure series has all levels 1).
+      anti-flag : an unordered non-incident pair; its C_3 tallies mod 3
+                  and has no chain at all (sec 1b.26: a flag exists iff
+                  ord(g) is a power of 2, so order 3 has none).
+    'imaginary unit i'
+      i = order 4, and order 4 occurs only over the flag side. So i is
+      a datum of the ORDER side, not of the COUNT side.
+      This matches v459 verbatim: V_4 does not embed in S^1, so to
+      merge into a cyclic group one needs i first -- i is what turns a
+      2-step chain into a 4-cycle. The count side is already cyclic
+      (C_3 in S^1 needs nothing added) and therefore never asks for i.
+
+[E] NOT SETTLED HERE
+    - G(1344) is modelled as the SPLIT extension. The 4+4 control
+      passes, so the split model reproduces the recorded reading, but
+      that does not prove the corpus object is split.
+    - the corpus i lives on a holonomy of loops in W^3 sec 2; the i
+      found here lives in a signed extension of GL(3,2). Both have
+      order 4 and both square to a sign. SHAPE MATCH ONLY -- no map
+      between the two is constructed here. Registered, not welded.
+    - 'the anti-flag is the complement of the flag' is confirmed as a
+      set complement and as a torsion-prime complement. Whether the
+      28 and the 21 are dual in any stronger sense is not tested.
+
+============================================================================

@@ -1,0 +1,27 @@
+silver_geometry_and_fresh_primes.py — P3 (fresh primes, two-sided criterion with ord(z0), ord(-z0)) and P4 (real-space flat-band kernel along the body diagonal).
+Scope: P3 exact F_{p^f}, f<=2, L=3..60; P4 float64 k-grid sum, Nk=32 and 48.
+
+P3:
+  p=67   ord(z0)=68   ord(-z0)=68   violations=[]
+  p=71   ord(z0)=35   ord(-z0)=70   violations=[]
+  p=73   ord(z0)=36   ord(-z0)=36   violations=[]
+  p=79   ord(z0)=13   ord(-z0)=26   violations=[]
+  p=83   ord(z0)=84   ord(-z0)=84   violations=[]
+  p=89   ord(z0)=44   ord(-z0)=44   violations=[]
+  p=97   ord(z0)=48   ord(-z0)=48   violations=[]
+  p=101  ord(z0)=102  ord(-z0)=51   violations=[]
+  p=103  ord(z0)=17   ord(-z0)=34   violations=[]
+  p=107  ord(z0)=108  ord(-z0)=108  violations=[]
+  p=109  ord(z0)=110  ord(-z0)=55   violations=[]
+  p=113  ord(z0)=28   ord(-z0)=28   violations=[]
+P3 HELD: 0 violations in 211 (p,L) cells
+P4:
+  Nk=32: ||P(n,n,n)|| n=0..4 = ['1.795424e+00', '2.951734e-02', '2.684467e-04', '3.500957e-06', '5.066528e-08']
+          ratios n=1->2,2->3,3->4 = ['0.009095', '0.013042', '0.014472']   target 0.029437
+  Nk=48: ||P(n,n,n)|| n=0..4 = ['1.795424e+00', '2.951734e-02', '2.684467e-04', '3.500957e-06', '5.066528e-08']
+          ratios n=1->2,2->3,3->4 = ['0.009095', '0.013042', '0.014472']   target 0.029437
+  reading: P4 FAIL. Target was also mis-derived (diagonal phase is z^{3n}); the silver point is not the dominant singularity of the real-space kernel.
+Companion (exact, Q(sqrt2)/Q(sqrt3), dim ker (H+3I)^j): z=(3+2sqrt2) and -(3+2sqrt2) on the diagonal -> 6,8,10,10,10; z=2, 1+sqrt2 -> 6,6,6,6,6.
+Companion (exact, nullity (H+3I)^3 at (z1,z2,z3), s=3+2sqrt2; two independent implementations: sympy rank over Q(sqrt2), and 40x40 rational regular-representation elimination):
+  (s,-s,2) 6 | (s,-1/s,2) 6 | (s,s,-s) 8 | (s,1/s,-s) 8 | (s,s,s) 10 | (-s,-s,-s) 10 | (s,s,2) 8 | (s,2,2) 6 | (r3,r3,r3) 7 | (r3,r3,2) 6  (r3=2+sqrt3)
+Companion: G(-3,Gamma) = 7077888 = 2^18 * 3^3 on all four lines (diagonal_polynomial_factorization_results.txt).

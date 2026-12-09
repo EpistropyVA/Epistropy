@@ -1,0 +1,6 @@
+positive control (class b, no deck): 609 / 2000 embed
+dim0 point reflection (eps=-1, B=-I): 0 / 2000 embed
+dim1 (eps=-1, B=refl): 0 / 2000 embed
+dim2 fix P (eps=-1, B=I): 0 / 2000 embed
+dim2' fix Q+c (eps=+1, B=-I): 0 / 2000 embed
+dim3 mirror (eps=+1, B=refl): 0 / 2000 embed

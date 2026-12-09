@@ -1,0 +1,43 @@
+--- S^0 ---
+ n |  A rank H_n(Z) |    torsion |  B t_n |  C dim H_n(F2) | A + t_n + t_n-1 | ok
+ 0 |              2 |          - |      0 |              2 |               2 | OK
+
+--- S^1 ---
+ n |  A rank H_n(Z) |    torsion |  B t_n |  C dim H_n(F2) | A + t_n + t_n-1 | ok
+ 0 |              1 |          - |      0 |              1 |               1 | OK
+ 1 |              1 |          - |      0 |              1 |               1 | OK
+
+--- S^2 ---
+ n |  A rank H_n(Z) |    torsion |  B t_n |  C dim H_n(F2) | A + t_n + t_n-1 | ok
+ 0 |              1 |          - |      0 |              1 |               1 | OK
+ 1 |              0 |          - |      0 |              0 |               0 | OK
+ 2 |              1 |          - |      0 |              1 |               1 | OK
+
+--- S^3 ---
+ n |  A rank H_n(Z) |    torsion |  B t_n |  C dim H_n(F2) | A + t_n + t_n-1 | ok
+ 0 |              1 |          - |      0 |              1 |               1 | OK
+ 1 |              0 |          - |      0 |              0 |               0 | OK
+ 2 |              0 |          - |      0 |              0 |               0 | OK
+ 3 |              1 |          - |      0 |              1 |               1 | OK
+
+--- cube surface ---
+ n |  A rank H_n(Z) |    torsion |  B t_n |  C dim H_n(F2) | A + t_n + t_n-1 | ok
+ 0 |              1 |          - |      0 |              1 |               1 | OK
+ 1 |              0 |          - |      0 |              0 |               0 | OK
+ 2 |              1 |          - |      0 |              1 |               1 | OK
+
+--- RP^2 ---
+ n |  A rank H_n(Z) |    torsion |  B t_n |  C dim H_n(F2) | A + t_n + t_n-1 | ok
+ 0 |              1 |          - |      0 |              1 |               1 | OK
+ 1 |              0 |        Z/2 |      1 |              1 |               1 | OK
+ 2 |              0 |          - |      0 |              1 |               1 | OK
+
+universal-coefficient identity holds on every row: True
+
+column collapse check  (A == C on every degree?)
+  S^0            A == C : True
+  S^1            A == C : True
+  S^2            A == C : True
+  S^3            A == C : True
+  cube surface   A == C : True
+  RP^2           A == C : False

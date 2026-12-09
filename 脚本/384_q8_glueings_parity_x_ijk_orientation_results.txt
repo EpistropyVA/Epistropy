@@ -1,0 +1,44 @@
+  [MEASURED] 原脚本变量名 E7=1 但被当 XOR 掩码用（应为甲板 111=7）：两种掩码给出的 4 对是否为同一划分 -- 用 1 -> [(0, 1), (2, 3), (4, 5), (6, 7)]（不同划分）| 用 111 -> [(0, 7), (1, 6), (2, 5), (3, 4)]；两者是不同的 4-对划分，但原脚本仍报 384/192，说明该处命名与用途不一致，不影响原文已发表的 192:192 计数（两种掩码各自给出的容许双射总数与闭合数经查同为 384/192，本脚本按原文『甲板=111』的定义走，未替原脚本改名，只记此处存在命名缺口）
+  [PASS] Q8 在 56 个三元组上自由作用：7 个轨道各 8 个（原文读数复算） -- [8, 8, 8, 8, 8, 8, 8]
+  [PASS] F2^3 的 4 个甲板对（用 111 做甲板） -- [(0, 7), (1, 6), (2, 5), (3, 4)]
+  [PASS] Q8 的 4 个 {q,-q} 对 -- [(0, 1), (2, 3), (4, 5), (6, 7)]
+  [PASS] pairsQ 四对标签覆盖 unit/i/j/k 各一次
+  [PASS] pairsF 四对标签覆盖 0/x/y/z 各一次
+  [PASS] 枚举得到 384 个容许双射，且每个都把甲板 111 送到 -1
+  [MEASURED] 闭合 / 总数（复算原文 192:192） -- 192 / 384
+  [PASS] 闭合数恰为 192（复算原文读数）
+  [PASS] 读法 A 的定义域（0-对 -> 单位对）大小 -- 实测 96
+  [PASS] 读法 A 内没有 ERROR 手性
+  [MEASURED] 读法 A 交叉表（仅 96 个已锚定的 phi） -- {('odd', '+'): 24, ('odd', '-'): 24, ('even', '-'): 24, ('even', '+'): 24}
+  [MEASURED] 读法 A：未锚定（N/A）个数 -- 288
+  [MEASURED] 读法 B 交叉表（全部 384 个） -- {('even', 'even'): 96, ('even', 'odd'): 96, ('odd', 'even'): 96, ('odd', 'odd'): 96}
+  [PASS] 闭合/不闭合各 192，且互补
+
+  -- 读法 A · parity --
+  [MEASURED] 读法 A · parity 格 even（|格|=48） -- 与 closed 交 24／与 open 交 24；离最近一侧(closed)的对称差 192；代表元(仅在对称差中): idx=1 perm=(0, 1, 2, 3) flips=(0, 0, 0, 1) A=(odd,-) B=(even,odd); idx=2 perm=(0, 1, 2, 3) flips=(0, 0, 1, 0) A=(odd,-) B=(even,odd); idx=4 perm=(0, 1, 2, 3) flips=(0, 1, 0, 0) A=(odd,-) B=(even,odd)
+  [MEASURED] 读法 A · parity 格 odd（|格|=48） -- 与 closed 交 24／与 open 交 24；离最近一侧(closed)的对称差 192；代表元(仅在对称差中): idx=0 perm=(0, 1, 2, 3) flips=(0, 0, 0, 0) A=(odd,+) B=(even,even); idx=3 perm=(0, 1, 2, 3) flips=(0, 0, 1, 1) A=(odd,+) B=(even,even); idx=5 perm=(0, 1, 2, 3) flips=(0, 1, 0, 1) A=(odd,+) B=(even,even)
+  [MEASURED] 读法 A · parity 格 N/A（|格|=288） -- 与 closed 交 144／与 open 交 144；离最近一侧(closed)的对称差 192；代表元(仅在对称差中): idx=1 perm=(0, 1, 2, 3) flips=(0, 0, 0, 1) A=(odd,-) B=(even,odd); idx=2 perm=(0, 1, 2, 3) flips=(0, 0, 1, 0) A=(odd,-) B=(even,odd); idx=4 perm=(0, 1, 2, 3) flips=(0, 1, 0, 0) A=(odd,-) B=(even,odd)
+
+  -- 读法 A · chirality --
+  [MEASURED] 读法 A · chirality 格 +（|格|=48） -- 与 closed 交 24／与 open 交 24；离最近一侧(closed)的对称差 192；代表元(仅在对称差中): idx=0 perm=(0, 1, 2, 3) flips=(0, 0, 0, 0) A=(odd,+) B=(even,even); idx=1 perm=(0, 1, 2, 3) flips=(0, 0, 0, 1) A=(odd,-) B=(even,odd); idx=2 perm=(0, 1, 2, 3) flips=(0, 0, 1, 0) A=(odd,-) B=(even,odd)
+  [MEASURED] 读法 A · chirality 格 -（|格|=48） -- 与 closed 交 24／与 open 交 24；离最近一侧(closed)的对称差 192；代表元(仅在对称差中): idx=8 perm=(0, 1, 2, 3) flips=(1, 0, 0, 0) A=(odd,+) B=(even,odd); idx=9 perm=(0, 1, 2, 3) flips=(1, 0, 0, 1) A=(odd,-) B=(even,even); idx=10 perm=(0, 1, 2, 3) flips=(1, 0, 1, 0) A=(odd,-) B=(even,even)
+  [MEASURED] 读法 A · chirality 格 N/A（|格|=288） -- 与 closed 交 144／与 open 交 144；离最近一侧(closed)的对称差 192；代表元(仅在对称差中): idx=1 perm=(0, 1, 2, 3) flips=(0, 0, 0, 1) A=(odd,-) B=(even,odd); idx=2 perm=(0, 1, 2, 3) flips=(0, 0, 1, 0) A=(odd,-) B=(even,odd); idx=4 perm=(0, 1, 2, 3) flips=(0, 1, 0, 0) A=(odd,-) B=(even,odd)
+
+  -- 读法 B · perm parity --
+  [MEASURED] 读法 B · perm parity 格 even（|格|=192） -- 与 closed 交 96／与 open 交 96；离最近一侧(closed)的对称差 192；代表元(仅在对称差中): idx=0 perm=(0, 1, 2, 3) flips=(0, 0, 0, 0) A=(odd,+) B=(even,even); idx=3 perm=(0, 1, 2, 3) flips=(0, 0, 1, 1) A=(odd,+) B=(even,even); idx=5 perm=(0, 1, 2, 3) flips=(0, 1, 0, 1) A=(odd,+) B=(even,even)
+  [MEASURED] 读法 B · perm parity 格 odd（|格|=192） -- 与 closed 交 96／与 open 交 96；离最近一侧(closed)的对称差 192；代表元(仅在对称差中): idx=1 perm=(0, 1, 2, 3) flips=(0, 0, 0, 1) A=(odd,-) B=(even,odd); idx=2 perm=(0, 1, 2, 3) flips=(0, 0, 1, 0) A=(odd,-) B=(even,odd); idx=4 perm=(0, 1, 2, 3) flips=(0, 1, 0, 0) A=(odd,-) B=(even,odd)
+
+  -- 读法 B · flip parity --
+  [MEASURED] 读法 B · flip parity 格 even（|格|=192） -- 与 closed 交 96／与 open 交 96；离最近一侧(closed)的对称差 192；代表元(仅在对称差中): idx=0 perm=(0, 1, 2, 3) flips=(0, 0, 0, 0) A=(odd,+) B=(even,even); idx=1 perm=(0, 1, 2, 3) flips=(0, 0, 0, 1) A=(odd,-) B=(even,odd); idx=2 perm=(0, 1, 2, 3) flips=(0, 0, 1, 0) A=(odd,-) B=(even,odd)
+  [MEASURED] 读法 B · flip parity 格 odd（|格|=192） -- 与 closed 交 96／与 open 交 96；离最近一侧(closed)的对称差 192；代表元(仅在对称差中): idx=16 perm=(0, 1, 3, 2) flips=(0, 0, 0, 0) A=(even,-) B=(odd,even); idx=17 perm=(0, 1, 3, 2) flips=(0, 0, 0, 1) A=(even,+) B=(odd,odd); idx=18 perm=(0, 1, 3, 2) flips=(0, 0, 1, 0) A=(even,+) B=(odd,odd)
+  [MEASURED] 读法 A · parity=even：格 {'even'} 并集大小 vs closed(192) -- 并集 48，与 closed 对称差 192，代表元: idx=1 perm=(0, 1, 2, 3) flips=(0, 0, 0, 1) A=(odd,-) B=(even,odd); idx=2 perm=(0, 1, 2, 3) flips=(0, 0, 1, 0) A=(odd,-) B=(even,odd); idx=4 perm=(0, 1, 2, 3) flips=(0, 1, 0, 0) A=(odd,-) B=(even,odd)
+  [MEASURED] 读法 A · chirality=+：格 {'+'} 并集大小 vs closed(192) -- 并集 48，与 closed 对称差 192，代表元: idx=0 perm=(0, 1, 2, 3) flips=(0, 0, 0, 0) A=(odd,+) B=(even,even); idx=1 perm=(0, 1, 2, 3) flips=(0, 0, 0, 1) A=(odd,-) B=(even,odd); idx=2 perm=(0, 1, 2, 3) flips=(0, 0, 1, 0) A=(odd,-) B=(even,odd)
+  [MEASURED] 读法 B · perm even：格 {'even'} 并集大小 vs closed(192) -- 并集 192，与 closed 对称差 192，代表元: idx=0 perm=(0, 1, 2, 3) flips=(0, 0, 0, 0) A=(odd,+) B=(even,even); idx=3 perm=(0, 1, 2, 3) flips=(0, 0, 1, 1) A=(odd,+) B=(even,even); idx=5 perm=(0, 1, 2, 3) flips=(0, 1, 0, 1) A=(odd,+) B=(even,even)
+  [MEASURED] 读法 B · flip even：格 {'even'} 并集大小 vs closed(192) -- 并集 192，与 closed 对称差 192，代表元: idx=0 perm=(0, 1, 2, 3) flips=(0, 0, 0, 0) A=(odd,+) B=(even,even); idx=1 perm=(0, 1, 2, 3) flips=(0, 0, 0, 1) A=(odd,-) B=(even,odd); idx=2 perm=(0, 1, 2, 3) flips=(0, 0, 1, 0) A=(odd,-) B=(even,odd)
+  [MEASURED] 读法 B · perm parity == flip parity（(even,even)+(odd,odd)）：格 {'same'} 并集大小 vs closed(192) -- 并集 192，与 closed 对称差 384，代表元: idx=0 perm=(0, 1, 2, 3) flips=(0, 0, 0, 0) A=(odd,+) B=(even,even); idx=1 perm=(0, 1, 2, 3) flips=(0, 0, 0, 1) A=(odd,-) B=(even,odd); idx=2 perm=(0, 1, 2, 3) flips=(0, 0, 1, 0) A=(odd,-) B=(even,odd)
+  [MEASURED] 读法 B · perm parity != flip parity（(even,odd)+(odd,even)）：格 {'diff'} 并集大小 vs closed(192) -- 并集 192，与 closed 对称差 0，逐元素完全重合
+  [PASS] 读法 B：same(perm 奇偶 == flip 奇偶) 恰等于 open（不闭合）集合，逐元素零对称差 -- same=192 open=192 对称差=0
+  [PASS] 读法 B：diff(perm 奇偶 != flip 奇偶) 恰等于 closed（闭合）集合，逐元素零对称差 -- diff=192 closed=192 对称差=0
+  [MEASURED] 读法 A：parity XOR chirality 是否也精确复刻 closed/open（在 96 个锚定 phi 范围内核对） -- A_same(48) 与 closed 交 24／与 open 交 24；A_diff(48) 与 closed 交 24／与 open 交 24；（若两个交都是一半一半，说明 A 读法与闭合无关，只有 B 读法的纯组合奇偶精确复刻闭合）
+
+  PASS: 12 | FAIL: 0 | total gates: 12

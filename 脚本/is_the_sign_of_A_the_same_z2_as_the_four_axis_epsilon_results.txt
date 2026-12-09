@@ -1,0 +1,21 @@
+## 1. Readings
+trefoil diagram: crossings=5, writhe=-3, f(A)={4: 1, 12: 1, 16: -1}; chiral (f != f(A^-1)): True
+figure-eight diagram: crossings=8, writhe=0, f(A)={-8: 1, -4: -1, 0: 1, 4: -1, 8: 1}; amphichiral (f == f(A^-1)): True
+check det3 = eps*sgn(pi): 48/48
+G1 A-sign action (trefoil) == det3 : 48/48   pre-reg PASS -> PASS
+G2 A-sign action (trefoil) == eps  : 24/48   pre-reg FAIL(24/48) -> FAIL as predicted
+G3 on G (sgn pi=+, |G|=24) A == eps : 24/24   pre-reg PASS -> PASS
+G4 rotation-sense bit (g R(z,+90) g^-1 = R(gz, s*90)) s == det3 : 48/48 -> PASS
+F1 figure-eight: A-action trivial 48/48 ; "A-action == det" 0/48 (pre-reg FAIL) -> FAIL as predicted
+F2 t2 flipped: eps uniform on four axes 12/48 (expect 12); A-action column independent of axis reps by construction
+
+## 2. det / eps / sgn(pi) joint distribution (count) ; kernels
+  (det,eps,sgnpi)=(-1, -1, 1): 12
+  (det,eps,sgnpi)=(-1, 1, -1): 12
+  (det,eps,sgnpi)=(1, -1, -1): 12
+  (det,eps,sgnpi)=(1, 1, 1): 12
+  ker det = O (rotations), ker eps = T_d (tetrahedron stabilizer), ker sgnpi = T_h = G
+
+## 3. Counterexamples (one-sided flips)
+  eps flips, A-sign kept (C4 about z): g=[[0, 1, 0], [-1, 0, 0], [0, 0, 1]] det=1 eps=-1 sgnpi=-1 A-action=1
+  A-sign flips, eps kept (diagonal mirror x<->y): g=[[0, 1, 0], [1, 0, 0], [0, 0, 1]] det=-1 eps=1 sgnpi=-1 A-action=-1

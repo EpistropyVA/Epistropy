@@ -1,0 +1,213 @@
+Geometry sanity: all 12 faces have side^2=3 (side=sqrt3), station-diag^2=4, mid-diag^2=8.  PASS
+
+==============================================================================
+G1: FACE ACCOUNT (independent perpendicular-bisector clip)
+==============================================================================
+Area(station cell) = 5*sqrt(2)/8  (~0.883883476483)   [expect 5*sqrt2/8]
+Area(mid cell)     = 3*sqrt(2)/8  (~0.530330085890)   [expect 3*sqrt2/8]
+Exact match to 5*sqrt2/8, 3*sqrt2/8: True
+R_face = station_total/mid_total = 5/3   exact-equals-5/3: True
+GATE G1 (R_face == 5/3 exact): PASS
+
+==============================================================================
+G2: DIRECTION-VORONOI ACCOUNT (scipy SphericalVoronoi, independent route)
+==============================================================================
+Station cell degrees: [6, 6, 6, 6, 6, 6, 6, 6]
+Mid cell degrees:     [4, 4, 4, 4, 4, 4]
+Total solid angle = 12.566370614359  (expect 4pi=12.566370614359)
+Station omega spread = 0.000e+00, mid spread = 0.000e+00
+R_angle = 8*Om_station / 6*Om_mid = 1.4590155788
+Target (doc) = 1.45902, match to >=5 sig figs: True  (diff=-4.42e-06)
+GATE G2: PASS
+
+==============================================================================
+G3/G4/G5/G6: EMBEDDED PROJECTION ACCOUNT R0 and D-curve f(D)
+==============================================================================
+Cross-check: sympy station cell vertices = [(1.0, 0.0), (0.5, 0.7071067811865476), (0.0, 0.3535533905932738), (0.0, -0.3535533905932738), (0.5, -0.7071067811865476)]
+             hardcoded pentagon (S1)     = [(1.0, 0.0), (0.5, 0.7071067811865476), (0.0, 0.3535533905932738), (0.0, -0.3535533905932738), (0.5, -0.7071067811865476)]
+
+R0 (embedded/center observer, D=0) = 2.1179018789   (total omega = 12.5663706144, expect 4pi=12.5663706144)
+Target (doc) = 2.117902, match to >=5 sig figs: True  (diff=-1.21e-07)
+GATE G3 (R0 matches embedded-projection account 2.117902): PASS
+
+tension = R0 / R_face = 1.27074113  (target 1.2707, diff=4.11e-05)
+GATE G4 (tension matches 1.2707 to >=4 digits): PASS
+
+==============================================================================
+D-CURVE f(D): direction-averaged flow, Fibonacci-sphere quadrature
+==============================================================================
+      D           f(D)       stderr       f(D)-5/3
+   2.00     2.72639909     3.52e-02     1.05973243
+   2.20     2.11980968     2.10e-02     0.45314301
+   2.50     1.82317515     1.27e-02     0.15650849
+   2.80     1.72507081     8.83e-03     0.05840414
+   3.00     1.69610586     7.17e-03     0.02943919
+   3.30     1.67473844     5.45e-03     0.00807177
+   3.60     1.66544288     4.28e-03    -0.00122378
+   4.00     1.66065273     3.21e-03    -0.00601394
+   4.50     1.65923538     2.34e-03    -0.00743129
+   5.00     1.65946304     1.77e-03    -0.00720363
+   5.50     1.66014195     1.38e-03    -0.00652472
+   6.00     1.66088740     1.10e-03    -0.00577927
+   6.50     1.66157774     8.97e-04    -0.00508893
+   7.00     1.66218314     7.42e-04    -0.00448352
+   8.00     1.66314532     5.29e-04    -0.00352134
+   9.00     1.66384539     3.93e-04    -0.00282128
+  10.00     1.66436191     3.03e-04    -0.00230475
+  12.00     1.66504938     1.94e-04    -0.00161729
+  15.00     1.66562281     1.14e-04    -0.00104386
+  20.00     1.66607450     5.82e-05    -0.00059216
+  30.00     1.66640098     2.33e-05    -0.00026568
+  50.00     1.66657020     7.66e-06    -0.00009647
+  80.00     1.66662878     2.83e-06    -0.00003789
+ 120.00     1.66664977     1.22e-06    -0.00001690
+ 200.00     1.66666057     4.28e-07    -0.00000610
+
+Sign of (f(D)-5/3) by D (look for the crossing / overshoot):
+  D=   2.00  f-5/3=+1.059732
+  D=   2.20  f-5/3=+0.453143
+  D=   2.50  f-5/3=+0.156508
+  D=   2.80  f-5/3=+0.058404
+  D=   3.00  f-5/3=+0.029439
+  D=   3.30  f-5/3=+0.008072
+  D=   3.60  f-5/3=-0.001224
+  D=   4.00  f-5/3=-0.006014
+  D=   4.50  f-5/3=-0.007431
+  D=   5.00  f-5/3=-0.007204
+  D=   5.50  f-5/3=-0.006525
+  D=   6.00  f-5/3=-0.005779
+  D=   6.50  f-5/3=-0.005089
+  D=   7.00  f-5/3=-0.004484
+  D=   8.00  f-5/3=-0.003521
+  D=   9.00  f-5/3=-0.002821
+  D=  10.00  f-5/3=-0.002305
+  D=  12.00  f-5/3=-0.001617
+  D=  15.00  f-5/3=-0.001044
+  D=  20.00  f-5/3=-0.000592
+  D=  30.00  f-5/3=-0.000266
+  D=  50.00  f-5/3=-0.000096
+  D=  80.00  f-5/3=-0.000038
+  D= 120.00  f-5/3=-0.000017
+  D= 200.00  f-5/3=-0.000006
+
+Detected local extrema in the scanned D grid: [(4.5, np.float64(1.6592353757060532), 'min')]
+
+Fine scan around D=4.5 (extremum candidate):
+  D=  2.700  f(D)=1.74776466  f-5/3=+0.08109799
+  D=  3.075  f(D)=1.68895897  f-5/3=+0.02229230
+  D=  3.450  f(D)=1.66914851  f-5/3=+0.00248185
+  D=  3.825  f(D)=1.66210266  f-5/3=-0.00456401
+  D=  4.200  f(D)=1.65973800  f-5/3=-0.00692867
+  D=  4.575  f(D)=1.65920956  f-5/3=-0.00745711
+  D=  4.950  f(D)=1.65941034  f-5/3=-0.00725632
+  D=  5.325  f(D)=1.65988591  f-5/3=-0.00678076
+  D=  5.700  f(D)=1.66044160  f-5/3=-0.00622507
+  D=  6.075  f(D)=1.66099568  f-5/3=-0.00567099
+  D=  6.450  f(D)=1.66151243  f-5/3=-0.00515424
+  D=  6.825  f(D)=1.66198137  f-5/3=-0.00468529
+  D=  7.200  f(D)=1.66240079  f-5/3=-0.00426588
+Refined extremum: D*=4.5750, f(D*)=1.65920956 (f(D*)-5/3=-0.00745711)
+
+Large-D tail (D>=10) power-law fit: |f(D)-5/3| ~ D^(-1.9817) (coefficient exp(intercept)=0.2232)
+Measured exponent = 1.9817  (expect close to 2 for 1/D^2 convergence)
+GATE G5 (f(D)->5/3 as D grows): PASS
+GATE G6 (tail convergence exponent ~2, i.e. 1/D^2): PASS  (measured 1.982)
+
+==============================================================================
+NEAR-FIELD ANISOTROPY BAND
+==============================================================================
+Reproducing the ORIGINAL source-script grid exactly (w3_observer_flow.py T2/T4):
+Outside branch, single-direction, D in {2.2,2.5,3,4,6,10,20,50} (visibility-restricted):
+  station (1,1,1)/sqrt3      D= 2.20  nvis= 3  R=5.085542
+  station (1,1,1)/sqrt3      D= 2.50  nvis= 3  R=3.393677
+  station (1,1,1)/sqrt3      D= 3.00  nvis= 3  R=2.474202
+  station (1,1,1)/sqrt3      D= 4.00  nvis= 3  R=1.972045
+  station (1,1,1)/sqrt3      D= 6.00  nvis= 3  R=1.763188
+  station (1,1,1)/sqrt3      D=10.00  nvis= 3  R=1.693755
+  station (1,1,1)/sqrt3      D=20.00  nvis= 3  R=1.672342
+  station (1,1,1)/sqrt3      D=50.00  nvis= 3  R=1.667486
+  mid (1,0,0)                D= 2.20  nvis= 4  R=0.189313
+  mid (1,0,0)                D= 2.50  nvis= 4  R=0.460325
+  mid (1,0,0)                D= 3.00  nvis= 4  R=0.822783
+  mid (1,0,0)                D= 4.00  nvis= 4  R=1.234285
+  mid (1,0,0)                D= 6.00  nvis= 4  R=1.510396
+  mid (1,0,0)                D=10.00  nvis= 4  R=1.622183
+  mid (1,0,0)                D=20.00  nvis= 4  R=1.657632
+  mid (1,0,0)                D=50.00  nvis= 4  R=1.665404
+  face (1,1,0)/sqrt2         D= 2.20  nvis= 1  R=2.839051
+  face (1,1,0)/sqrt2         D= 2.50  nvis= 1  R=2.369415
+  face (1,1,0)/sqrt2         D= 3.00  nvis= 5  R=2.014416
+  face (1,1,0)/sqrt2         D= 4.00  nvis= 5  R=1.779804
+  face (1,1,0)/sqrt2         D= 6.00  nvis= 5  R=1.697602
+  face (1,1,0)/sqrt2         D=10.00  nvis= 5  R=1.674781
+  face (1,1,0)/sqrt2         D=20.00  nvis= 5  R=1.668363
+  face (1,1,0)/sqrt2         D=50.00  nvis= 5  R=1.666917
+
+Inside branch, single-direction, t/exit in {0,0.25,0.5,0.75,0.9} (visibility not restricted):
+  station (1,1,1)/sqrt3      t=0.0000 (ratio=0.00)  R=2.117902
+  station (1,1,1)/sqrt3      t=0.4330 (ratio=0.25)  R=2.138254
+  station (1,1,1)/sqrt3      t=0.8660 (ratio=0.50)  R=2.444483
+  station (1,1,1)/sqrt3      t=1.2990 (ratio=0.75)  R=3.962099
+  station (1,1,1)/sqrt3      t=1.5588 (ratio=0.90)  R=6.402367
+  mid (1,0,0)                t=0.0000 (ratio=0.00)  R=2.117902
+  mid (1,0,0)                t=0.5000 (ratio=0.25)  R=2.063008
+  mid (1,0,0)                t=1.0000 (ratio=0.50)  R=1.424869
+  mid (1,0,0)                t=1.5000 (ratio=0.75)  R=0.472655
+  mid (1,0,0)                t=1.8000 (ratio=0.90)  R=0.206800
+  face (1,1,0)/sqrt2         t=0.0000 (ratio=0.00)  R=2.117902
+  face (1,1,0)/sqrt2         t=0.3536 (ratio=0.25)  R=2.121500
+  face (1,1,0)/sqrt2         t=0.7071 (ratio=0.50)  R=2.183839
+  face (1,1,0)/sqrt2         t=1.0607 (ratio=0.75)  R=2.568051
+  face (1,1,0)/sqrt2         t=1.2728 (ratio=0.90)  R=3.405109
+
+Band over the ORIGINAL grid: [0.18931, 6.40237]  (doc reference [0.19, 6.40])
+Lower bound match ~0.19: True (got 0.18931)
+Upper bound match ~6.40: True (got 6.40237)
+
+EXTENDED scan closer to the shell (beyond the original grid) -- diagnostic only,
+to check whether [0.19, 6.40] is a true bound or just the original sample range:
+  outside station (1,1,1)/sqrt3      D= 1.80  nvis= 3  R=33.632096
+  outside station (1,1,1)/sqrt3      D= 2.00  nvis= 3  R=8.559137
+  outside station (1,1,1)/sqrt3      D= 2.10  nvis= 3  R=6.328425
+  outside mid (1,0,0)                D= 2.10  nvis= 4  R=0.094433
+  outside face (1,1,0)/sqrt2         D= 1.60  nvis= 1  R=10.503593
+  outside face (1,1,0)/sqrt2         D= 1.80  nvis= 1  R=4.977014
+  outside face (1,1,0)/sqrt2         D= 2.00  nvis= 1  R=3.487820
+  outside face (1,1,0)/sqrt2         D= 2.10  nvis= 1  R=3.108118
+  inside  station (1,1,1)/sqrt3      t=1.6454 (ratio=0.95)  R=7.662401
+  inside  station (1,1,1)/sqrt3      t=1.7147 (ratio=0.99)  R=8.880351
+  inside  mid (1,0,0)                t=1.9000 (ratio=0.95)  R=0.158289
+  inside  mid (1,0,0)                t=1.9800 (ratio=0.99)  R=0.128626
+  inside  face (1,1,0)/sqrt2         t=1.3435 (ratio=0.95)  R=3.944200
+  inside  face (1,1,0)/sqrt2         t=1.4001 (ratio=0.99)  R=4.527986
+Extended range reached [0.09443, 33.63210] -- i.e. the band widens further as D approaches the wall/vertex; [0.19, 6.40] is NOT a global near-field bound, it is the specific finite sample grid used in the source script (T2 D-list / T4 ratio-list).
+
+==============================================================================
+DEVIATION TABLE: f(D) relative to asymptotic value 5/3, by order of magnitude of D
+==============================================================================
+(D is a dimensionless 'effective observation distance' in units of the SC lattice
+ edge length = 1, used ONLY as a geometric parameter of this shell model. No
+ correspondence to any physical/astronomical distance scale is asserted.)
+
+       D           f(D)   deviation from 5/3    pct deviation
+     2.0     2.72639909           1.05973243         63.5839%
+     3.0     1.69610586           0.02943919          1.7664%
+     5.0     1.65946304          -0.00720363         -0.4322%
+    10.0     1.66436191          -0.00230475         -0.1383%
+    20.0     1.66607450          -0.00059216         -0.0355%
+    50.0     1.66657020          -0.00009647         -0.0058%
+   100.0     1.66664237          -0.00002430         -0.0015%
+   300.0     1.66666395          -0.00000271         -0.0002%
+  1000.0     1.66666642          -0.00000024         -0.0000%
+
+==============================================================================
+SUMMARY
+==============================================================================
+G1 face account R_face=5/3 exact:            PASS
+G2 direction-Voronoi R_angle~=1.45902:        PASS  (got 1.459016)
+G3 embedded-projection R0~=2.117902:          PASS  (got 2.117902)
+G4 tension R0/R_face~=1.2707:                 PASS  (got 1.270741)
+G5 f(D)->5/3 as D->infty:                     PASS
+G6 tail convergence order ~1/D^2:             PASS  (exponent 1.982)
+Near-field band scanned: [0.18931, 6.40237]  vs doc [0.19, 6.40]
+Non-monotonic segment: local min near D~4.5

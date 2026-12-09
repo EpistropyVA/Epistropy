@@ -1,0 +1,20 @@
+========================================================================
+do_the_seven_lines_twist_when_w2_is_flattened_onto_fano.py
+========================================================================
+  S^2 carrier: V=14 E=36 F=24 chi=2
+  [PASS] G1 quotient simplicial, (V,E,F)=(7,18,12), chi=1; diagonals 4 + axes 3
+  H1(Z): free rank 0, torsion [2]   H1(F2) dim 1
+  [PASS] G2 H1(Z) = Z/2, H1(F2) = F2
+  [PASS] G3 sign cochain is a cocycle on all 12 triangles
+  min twisted edges over all 2^7 gauges: 6
+  [PASS] G4 twist not removable by any of the 2^7 representative choices
+  2D analog RP^1: V=4 E=4  H1(Z) free rank 1, no 2-cells -> torsion none;  min twisted edges 1
+  [PASS] G5 2D analog: twist present (min >= 1) but H1 = Z, no torsion -> twist != torsion
+  [PASS] G6 mod-2 fundamental cycle (every edge in 2 triangles) and w1^2 = 1 on it
+  W3 gauge (axes forced to -e_i, 16 diagonal choices): twisted-edge counts [6, 6, 6, 6, 8, 8, 8, 10, 10, 10, 10, 10, 10, 12, 12, 12]
+  minimal configurations: [['da', 'da', 'da', 'da', 'dd', 'dd'], ['da', 'da', 'da', 'dd', 'dd', 'dd'], ['da', 'da', 'da', 'da', 'dd', 'dd'], ['da', 'da', 'da', 'da', 'dd', 'dd']]
+  [PASS] G7 W3 occupancy gauge still twisted (min >= 1) -- reported
+  seam lengths over 2^12 lift choices: min 3  max 15  distribution [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  [PASS] G8 every lift choice: boundary coefficients in {0,+-2}, seam/2 is an essential cycle (area wraps the line twice)
+
+  8/8 PASS

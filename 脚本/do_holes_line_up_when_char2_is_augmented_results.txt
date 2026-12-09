@@ -1,0 +1,14 @@
+m=2 C1 #involutions by r: {1: 3} · C2 dim H = m-2r: True
+m=3 C1 #involutions by r: {1: 21} · C2 dim H = m-2r: True
+m=4 C1 #involutions by r: {1: 105, 2: 210} · C2 dim H = m-2r: True
+m=3 C3 transvection subgroups of order 4: 14 · common axis 7 · common centre 7
+m=4 C3 transvection subgroups of order 8: 30 · common axis 15 · common centre 15
+m=4 C4 join table (r_sigma, r_tau) -> r_{sigma tau} : #ordered pairs
+    (1, 1) -> 1 : 1260
+    (1, 1) -> 2 : 1260
+    (1, 2) -> 1 : 1260
+    (1, 2) -> 2 : 630
+    (2, 1) -> 1 : 1260
+    (2, 1) -> 2 : 630
+    (2, 2) -> 1 : 630
+    (2, 2) -> 2 : 2940

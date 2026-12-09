@@ -1,0 +1,7 @@
+Fano torus automorphisms: 42
+T1 Fano torus vertex 0: deg=6 |stab|=6 orbit lengths on star=[6] elements generating a free C4 on the star=0
+   (any free action of a group of order 4 needs 4 | deg; Fano torus deg 6, Klein {3,7} deg 7 -> impossible)
+T2 rhombic dodecahedron, axis vertex (2,0,0): deg=4 |stab|=8 orbit lengths on star=[4] elements generating a free C4 on the star=2
+T3 rhombic dodecahedron, station (1,1,1)  : deg=3 |stab|=6 orbit lengths on star=[3] elements generating a free C4 on the star=0
+T2' cube shell, face-centre vertex (2,0,0) : deg=4 |stab|=8 orbit lengths on star=[4] elements generating a free C4 on the star=2
+T3' cube shell, corner (2,2,2)              : deg=3 |stab|=6 orbit lengths on star=[3] elements generating a free C4 on the star=0

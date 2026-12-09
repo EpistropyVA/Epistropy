@@ -1,0 +1,52 @@
+F0 constructed: 7 lines
+  [0, 1, 2]
+  [0, 3, 4]
+  [0, 5, 6]
+  [1, 3, 5]
+  [1, 4, 6]
+  [2, 3, 6]
+  [2, 4, 5]
+F0 verified as valid S(2,3,7): PASS
+
+Total permutations in S7: 5040 (expect 5040)
+
+===== GATE G1: orbit size and validity =====
+Orbit size of F0 under S7: 30 (expect 30)
+G1 orbit-size gate: PASS
+All 30 orbit members valid S(2,3,7): PASS
+Orbit-stabilizer prediction: |S7|/|orbit| = 5040/30 = 168 (expect 168)
+
+-- Independent direct-search cross-check --
+Total possible triples C(7,3) = 35 (expect 35)
+Direct random search: attempts=43, distinct valid S(2,3,7) systems found=8
+All directly-found valid systems lie in computed S7-orbit: PASS
+
+G1 OVERALL: PASS
+
+===== GATE G2: stabilizer of F0 in S7 =====
+Stabilizer size (brute force over all 5040 perms): 168 (expect 168)
+G2 gate: PASS
+
+===== GATE G3: A7-orbit split of the 30 structures =====
+Even permutations (A7): 2520 (expect 2520)
+Odd permutations: 2520 (expect 2520)
+Number of A7-orbits found: 2
+Orbit sizes: [15, 15]
+G3 gate (exactly 2 orbits of size 15): PASS
+
+===== GATE G4: odd-permutation swap + stabilizer-in-A7 =====
+Tested all 2520 odd permutations for orbitA -> orbitB swap.
+All odd permutations swap the two 15-orbits setwise: PASS
+Single-transposition (swap 0,1) test: orbitA -> orbitB: PASS
+
+Stabilizer of F0 total size: 168
+Stabilizer elements that are EVEN (in A7): 168
+Stabilizer elements that are ODD: 0
+G4 stabilizer-in-A7 gate (all 168 stabilizer elements even, i.e. PSL(2,7) subset A7): PASS
+
+===== SUMMARY =====
+G1 (orbit=30, valid, cross-check, orbit-stab=168): PASS
+G2 (stabilizer order = 168):                        PASS
+G3 (A7-orbits = 2 x 15):                             PASS
+G4 (odd perms swap orbits):                          PASS
+G4-addendum (stabilizer-in-A7 order 168 / all even):  PASS

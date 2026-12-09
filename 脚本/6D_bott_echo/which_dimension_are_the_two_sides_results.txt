@@ -1,0 +1,22 @@
+  [PASS] liveness: the loop splits the 14 faces into two sides -- sizes [10, 4]
+  [PASS] liveness: the circle face is on the circle side
+  [PASS] D1 trace = weight parity for all 8 elements
+  [PASS] D1 circle side: vertex set with no interior vertex; circle = T_even minus 000
+  [PASS] D1 e7 side: interior vertex {e7}; e7 with the + axes = T_odd
+  [PASS] D2 circle is a line of PG(2,2) (projective dim 1)
+  [PASS] D2 T_odd is the complement of that line (affine plane AG(2,2), dim 2)
+  [PASS] liveness: W2 table's e1..e7 map to SC names by F2 label (100=e1=x+, 110=e3=z-, 011=e6=x-) -- e1(100)=x+ e2(010)=y+ e4(001)=z+ e3(110)=z- e5(101)=y- e6(011)=x-
+  [PASS] D3 T_odd spans a 3-simplex in R^3 -- affine rank 3
+  [PASS] D3 the circle spans a triangle (rank 2) -- affine rank 2
+  [PASS] D3 circle + the absent 000 spans a 3-simplex again -- affine rank 3
+  [PASS] control: H1 counter is live (torus rank 2, W2 rank 8) -- torus 2, W2 8
+  [PASS] D4 circle side = disc (chi 1, H1 0) -- chi 1, H1 0
+  [PASS] D4 e7 side = punctured torus (chi -1, H1 rank 2) -- chi -1, H1 2
+  [PASS] D5 circle-side faces sit below the loop, e7-side faces above -- mean z: circle side -0.5163 | loop -0.4553 | e7 side -0.1399
+  [PASS] D6 circle side interior cells use only weight-2 vertices
+  [PASS] D6 e7 side's only interior vertex has weight 3
+  e7-side interior edges by endpoint weights: {(1, 1): 3, (1, 2): 3, (1, 3): 3, (2, 3): 3}
+  circle-side faces by weights: [(1, 2, 2), (1, 2, 2), (1, 2, 2), (2, 2, 2)]
+  e7-side faces by weights:     [(1, 1, 1), (1, 1, 2), (1, 1, 2), (1, 1, 2), (1, 2, 3), (1, 2, 3), (1, 2, 3), (1, 2, 3), (1, 2, 3), (1, 2, 3)]
+
+  PASS: 17 | FAIL: 0 | total verdicts: 17

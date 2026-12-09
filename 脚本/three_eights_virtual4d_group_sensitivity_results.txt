@@ -1,0 +1,20 @@
+============================================================================
+VIRTUAL-4D  8 = 4 x 2 : sensitivity of the verdict to the group assignment
+============================================================================
+G_full = B4                  |G|=384  orbits=[8]            stab(0)=48  rank=3
+      invariant 4+4 splits = 0 ; invariant 2x4 matchings = 1
+        matching : [(0, 1), (2, 3), (4, 5), (6, 7)]
+
+G_bcc  = Stab_B4((1,1,1,1))  |G|=24   orbits=[4, 4]         stab(0)=6   rank=8
+      invariant 4+4 splits = 1 ; invariant 2x4 matchings = 1
+        split    : [0, 2, 4, 6] | [1, 3, 5, 7]
+        matching : [(0, 1), (2, 3), (4, 5), (6, 7)]
+
+============================================================================
+READOUT
+============================================================================
+assignment-sensitive : YES
+Under G_full there is no invariant 4+4 split; under G_bcc there is exactly one,
+namely {+e_i} vs {-e_i}. Whether decomposition (iii) carries a global two-valued
+readout is therefore NOT determined by the corpus as it stands -- it is fixed only
+once the group is fixed, and the corpus states the count 4x2 without a group.

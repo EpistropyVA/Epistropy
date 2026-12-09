@@ -1,0 +1,34 @@
+== r=2 ==
+   q=2 y*y=0e+0y  域=False y 的周期=None 幂零=True 幂等=False
+   q=2 y*y=0e+1y  域=False y 的周期=None 幂零=False 幂等=True
+   q=2 y*y=1e+0y  域=False y 的周期=2 幂零=False 幂等=False
+   q=2 y*y=1e+1y  域=True y 的周期=3 幂零=False 幂等=False
+[PASS] K1 四格读数 
+[PASS] K1 y 循环 ⟺ a=1 
+   q= 2 域表 1 · 其中 a=0 0 · b=0 0
+   q= 3 域表 3 · 其中 a=0 0 · b=0 1
+   q= 5 域表 10 · 其中 a=0 0 · b=0 2
+   q= 7 域表 21 · 其中 a=0 0 · b=0 3
+   q=11 域表 55 · 其中 a=0 0 · b=0 5
+   q=13 域表 78 · 其中 a=0 0 · b=0 6
+[PASS] K2 a=0 无 ÷（全部 q） 
+[PASS] K2 b=0 有 ÷ ⟺ q 奇 
+   F4 轨道: [(1, 0), (0, 1), (1, 1)]
+[PASS] K3 F4 碰头点 e+y 在第 2 拍 
+   F8 模 0b1011：三元组 [[0, 1, 3], [0, 2, 6], [0, 4, 5]] ...
+   F8 模 0b1101：三元组 [[0, 1, 5], [0, 2, 3], [0, 4, 6]] ...
+[PASS] K3 F8 碰头表 7 条且为一条的 Z/7 平移 
+== r=3 ==
+   q=2: {'assoc': 76, 'single': 56, 'double_comm': 8, 'double_noncomm': 12, 'field': 8} {'single': {2: 24, 4: 12, 3: 12, 7: 8}, 'double_comm': {2: 4, 1: 4}, 'double_noncomm': {2: 12}, 'field': {7: 8}}
+[PASS] K4 76 = 56 ＋ 8 ＋ 12 
+[PASS] K4 双钟单位阶<=2 
+[PASS] K4 ÷ 8 张全单钟周期 7 
+   q=3: {'assoc': 801, 'single': 720, 'double_comm': 9, 'double_noncomm': 72, 'field': 144} {'single': {6: 288, 2: 72, 8: 216, 26: 144}, 'double_comm': {6: 9}, 'double_noncomm': {6: 72}, 'field': {26: 144}}
+[PASS] K5 预期 FAIL 成立：q=3 存在双钟且单位阶>=3 
+   |Stab(e)| = 24
+   F2^3 全部 4096 表的规范轨道数 192（24 阶群）· 轨道大小分布 {4: 4, 8: 6, 12: 28, 24: 154}
+[PASS] K6 轨道和 = 4096 
+[PASS] K7 单位被两个不同幂等元等权劈开 
+   非结合 4020：单元素自碰分叉 3136 · 单元素全一致、两元素碰头才分叉 884
+[PASS] K8 总数 4020 且存在只在两元素碰头才分叉的表 
+总计 PASS 13 / 13 · FAIL 0

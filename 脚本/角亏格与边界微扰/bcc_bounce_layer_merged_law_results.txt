@@ -1,0 +1,11 @@
+[setup] 36 cell bases rebuilt, dims all 2
+[B1] cell Gram step identities: Tr((XT_a)^T XT_a) = 9^[a=-d] Tr(X^T X)
+  -> PASS: polarized identity holds on every cell x letter;
+     induction on length => |Q_w|^2 = 18 * 9^b(w) for ALL L.  QED
+[B2] merged law candidate Tr = 18 * 3^(b+b') * f(first) * f(last)
+  L=2: 465 pairs, hits 465, misses 0
+  L=3: 11325 pairs, hits 11325, misses 0
+  L=4: 281625 pairs, hits 281625, misses 0
+  L=5: 7033125 pairs, hits 7033125, misses 0
+
+total 30.9s

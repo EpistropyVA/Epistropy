@@ -1,0 +1,31 @@
+
+[H1/H2] 两块复现闸
+  [PASS] H1 刚性 · FANO：V=14 F=32 E=72 χ=−26 边重数{1:48,2:24} 奇棱48 -- 14 32 72 -26 {1: 48, 2: 24} 48
+  [PASS] H2 mod2 · T：3-胞层闭合（奇面 0） -- 0
+  [PASS] H2 mod2 · FANO：3-胞层奇面 56 -- 56
+  [PASS] H1 刚性 · T：3-胞层奇面 64 -- 64
+
+[H3] mod 2 在 2-胞层闭不闭
+  [MEASURED] H3 mod2 · FANO -- V=8 F=56 E=28 χ=36 边重数={6: 28} 奇棱=0 奇面=56
+  [MEASURED] H3 mod2 · T -- V=8 F=56 E=28 χ=36 边重数={6: 28} 奇棱=0 奇面=0
+  [PASS] H3 mod 2 在 2-胞层对两种面集都闭合（奇棱 0） -- FANO 0 · T 0
+
+[H4] 结构对照：阻碍住在非自由那一半
+  [PASS] H4 刚性·FANO：判据 |Stab|·n 逐个重现跨拷贝重数
+  [MEASURED] H4 刚性·FANO 轨道谱 (轨道大小,|Stab|,n_O,积) → 条数 · 奇轨道数 -- {(4, 2, 1, 2): 6, (8, 1, 1, 1): 1} · 1
+  [PASS] H4 mod2·FANO：判据 |Stab|·n 逐个重现跨拷贝重数
+  [MEASURED] H4 mod2·FANO 轨道谱 (轨道大小,|Stab|,n_O,积) → 条数 · 奇轨道数 -- {(8, 1, 1, 1): 7} · 7
+  [PASS] H4 mod2·T：判据 |Stab|·n 逐个重现跨拷贝重数
+  [MEASURED] H4 mod2·T 轨道谱 (轨道大小,|Stab|,n_O,积) → 条数 · 奇轨道数 -- {(8, 1, 2, 2): 7} · 0
+  [FAIL] H4 刚性有奇轨道、mod2 无（两种面集）
+
+[H5] 「甲板共享」在面复形上的可数形式
+  [MEASURED] H5 mod2·FANO：互异面集在甲板对合下稳定？ -- True · 被甲板固定的面 0/56
+  [MEASURED] H5 mod2·T：互异面集在甲板对合下稳定？ -- True · 被甲板固定的面 0/56
+  [MEASURED] H5 刚性·FANO：互异面集在甲板对合下稳定？ -- True · 被甲板固定的面 0/32
+  [MEASURED] H5 刚性·T：互异面集在甲板对合下稳定？ -- True · 被甲板固定的面 0/88
+
+[H6] 证伪臂：mod 2 上只打乱一份拷贝的标号
+  [PASS] H6 打乱一份后 2-胞层闭合被破 -- 奇棱 12（原 0）· 奇面 48（原 56）
+
+  PASS: 9 | FAIL: 1 | total verdicts: 10 | MEASURED (no prediction): 9

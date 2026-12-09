@@ -1,0 +1,28 @@
+  neighbour : field element beta^k
+    x+ = 100 = beta^1
+    x- = 011 = beta^5
+    y+ = 010 = beta^2
+    y- = 101 = beta^3
+    z+ = 001 = beta^4
+    z- = 110 = beta^6
+    v0 = 111 = beta^0
+  [PASS] H1 the six neighbours are F8 minus F2, the hub is 1
+  [PASS] H2 a(x)=x+1 is the SC antipode on all six
+  [PASS] H2 m(x)=1/x pairs the six differently from the antipode -- m-pairs [('x+', 'z-'), ('x-', 'y+'), ('y-', 'z+')]
+  [PASS] H3 <a,m> has order 6 and is non-abelian (S3)
+  [PASS] H3 <a,m> acts regularly on the six
+  [PASS] H3 union of the two matchings is ONE closed 6-cycle -- [(6, [2, 2, 2, 2, 2, 2])]
+  loop: x+(b^1) -> x-(b^5) -> y+(b^2) -> y-(b^3) -> z+(b^4) -> z-(b^6) -> x+(b^1)
+  [PASS] H4 bipartition {+}/{-} = logs {1,2,4} (QR) / {3,5,6}
+  [PASS] H5 Frobenius commutes with a and m
+  [PASS] H5 Frobenius is not in <a,m>
+  [PASS] H5 Frobenius maps the loop to itself (rotation by two steps)
+  [PASS] H5 Frobenius fixes exactly {0, 1} = the body diagonal
+  [PASS] H6 <f,m> is abelian of order 6 and regular on the six
+  [PASS] H6 the two order-6 structures share exactly {id, m} -- |S ∩ Z6| = 2
+  [PASS] H7 x -> x^2+x is 2-to-1 onto the trace-0 plane, every fibre is {x, x+1}
+  [PASS] H8 a∘m has order 3 on P^1(F8) and no fixed point there -- fixed []
+  [PASS] H8 x^2+x+1 has no root in F8 (its roots live in F4)
+  [PASS] H3 control: antipode + xy-mirror does NOT give one 6-cycle -- [(4, [2, 2, 2, 2]), (2, [2, 2])]
+
+  PASS: 17 | FAIL: 0 | total verdicts: 17

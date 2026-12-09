@@ -1,0 +1,37 @@
+=== relations among coordinates at zero points (class, components, #pairs z_i=z_j^{+-1}, #pairs z_i=-z_j^{+-1}, #coords=+-1) ===
+  ('extra2-off-silver', 'S+', 'pairs z_i=z_j^+-1: 0', 'pairs z_i=-z_j^+-1: 0', '#coords in {+-1}: 0') : 240
+  ('extra2-off-silver', 'S+', 'pairs z_i=z_j^+-1: 0', 'pairs z_i=-z_j^+-1: 0', '#coords in {+-1}: 1') : 72
+  ('extra2-off-silver', 'S+', 'pairs z_i=z_j^+-1: 0', 'pairs z_i=-z_j^+-1: 1', '#coords in {+-1}: 0') : 48
+  ('extra2-off-silver', 'S+', 'pairs z_i=z_j^+-1: 0', 'pairs z_i=-z_j^+-1: 1', '#coords in {+-1}: 1') : 24
+  ('extra2-off-silver', 'S+', 'pairs z_i=z_j^+-1: 0', 'pairs z_i=-z_j^+-1: 1', '#coords in {+-1}: 2') : 36
+  ('extra2-off-silver', 'S+', 'pairs z_i=z_j^+-1: 1', 'pairs z_i=-z_j^+-1: 1', '#coords in {+-1}: 0') : 48
+  ('extra2-off-silver', 'S+', 'pairs z_i=z_j^+-1: 3', 'pairs z_i=-z_j^+-1: 0', '#coords in {+-1}: 0') : 24
+  ('extra2-off-silver', 'S+S-', 'pairs z_i=z_j^+-1: 0', 'pairs z_i=-z_j^+-1: 0', '#coords in {+-1}: 0') : 96
+  ('extra2-off-silver', 'S+S-', 'pairs z_i=z_j^+-1: 0', 'pairs z_i=-z_j^+-1: 1', '#coords in {+-1}: 0') : 816
+  ('extra2-off-silver', 'S+S-', 'pairs z_i=z_j^+-1: 0', 'pairs z_i=-z_j^+-1: 1', '#coords in {+-1}: 1') : 144
+  ('extra2-off-silver', 'S+S-', 'pairs z_i=z_j^+-1: 1', 'pairs z_i=-z_j^+-1: 0', '#coords in {+-1}: 0') : 24
+  ('extra2-off-silver', 'S+S-', 'pairs z_i=z_j^+-1: 1', 'pairs z_i=-z_j^+-1: 0', '#coords in {+-1}: 1') : 24
+  ('extra2-off-silver', 'S-', 'pairs z_i=z_j^+-1: 0', 'pairs z_i=-z_j^+-1: 0', '#coords in {+-1}: 0') : 240
+  ('extra2-off-silver', 'S-', 'pairs z_i=z_j^+-1: 0', 'pairs z_i=-z_j^+-1: 0', '#coords in {+-1}: 1') : 72
+  ('extra2-off-silver', 'S-', 'pairs z_i=z_j^+-1: 0', 'pairs z_i=-z_j^+-1: 1', '#coords in {+-1}: 0') : 48
+  ('extra2-off-silver', 'S-', 'pairs z_i=z_j^+-1: 0', 'pairs z_i=-z_j^+-1: 1', '#coords in {+-1}: 1') : 24
+  ('extra2-off-silver', 'S-', 'pairs z_i=z_j^+-1: 0', 'pairs z_i=-z_j^+-1: 1', '#coords in {+-1}: 2') : 36
+  ('extra2-off-silver', 'S-', 'pairs z_i=z_j^+-1: 1', 'pairs z_i=-z_j^+-1: 1', '#coords in {+-1}: 0') : 48
+  ('extra2-off-silver', 'S-', 'pairs z_i=z_j^+-1: 3', 'pairs z_i=-z_j^+-1: 0', '#coords in {+-1}: 0') : 24
+--- all other zero points (components, #pairs z_i=z_j^{+-1}) : count ---
+  ('S+', 'pairs z_i=z_j^+-1: 0') : 4836
+  ('S+', 'pairs z_i=z_j^+-1: 1') : 3969
+  ('S+', 'pairs z_i=z_j^+-1: 3') : 216
+  ('S+S-', 'pairs z_i=z_j^+-1: 0') : 144
+  ('S+S-', 'pairs z_i=z_j^+-1: 1') : 408
+  ('S-', 'pairs z_i=z_j^+-1: 0') : 4788
+  ('S-', 'pairs z_i=z_j^+-1: 1') : 4185
+  ('S-', 'pairs z_i=z_j^+-1: 3') : 224
+
+=== (b') gcd_z3(S+,S-) on the curve P=0: is the fibre 2 points or 1 double point ? ===
+z1=1 z2=0.10735617 : roots S+ [0.369185, 2.70867] ; S- [0.369185, 2.70867] ; common 2
+z1=1 z2=0.36918476 : roots S+ [0.107356, 9.31479] ; S- [0.107356, 9.31479] ; common 2
+z1=-1 z2=-9.3147882 : roots S+ [-2.70867, -0.369185] ; S- [-2.70867, -0.369185] ; common 2
+z1=-1 z2=-2.7086709 : roots S+ [-9.31479, -0.107356] ; S- [-9.31479, -0.107356] ; common 2
+z1=2 z2=0.10318416 : roots S+ [0.536462, 1.86407] ; S- [0.536462, 1.86407] ; common 2
+z1=2 z2=0.53646167 : roots S+ [0.103184, 9.69141] ; S- [0.103184, 9.69141] ; common 2

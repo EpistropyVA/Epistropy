@@ -1,0 +1,56 @@
+
+======================================================================
+F3 (recorded failure) -- generating set missing the odd sign changes
+======================================================================
+  |<W(D_4), T>| = 384   index in Aut(D_4) = 3
+  distinct induced permutations reachable : 2  (of 6)
+  => a 3-cycle is not reachable from this generating set at all
+
+======================================================================
+Full Aut(D_4) and its action on D_4*/D_4
+======================================================================
+  |Aut(D_4)| = 1152          [Q1 expects 1152]
+
+  induced permutation of (v, s, c) -> element count
+    ('c', 's', 'v')   192
+    ('c', 'v', 's')   192
+    ('s', 'c', 'v')   192
+    ('s', 'v', 'c')   192
+    ('v', 'c', 's')   192
+    ('v', 's', 'c')   192
+
+  distinct permutations : 6      [Q2 expects 6 = |S_3|]
+  kernel size           : 192    [Q3 expects 192 = |W(D_4)|]
+  orbit-stabiliser      : 6 x 192 = 1152
+
+  elements inducing the 3-cycle v->s->c->v : 192
+  orders occurring among them              : [3, 6, 12]
+  of order exactly 3                       : 24    [Q4]
+  one such isometry (rows):
+      ('1/2', '1/2', '-1/2', '1/2')
+      ('-1/2', '-1/2', '-1/2', '1/2')
+      ('-1/2', '1/2', '1/2', '1/2')
+      ('1/2', '-1/2', '1/2', '1/2')
+
+======================================================================
+Isometry control
+======================================================================
+  norm violations over 300 sampled elements : 0   (expected 0)
+  a matrix set that failed to preserve norms would not be Aut(D_4)
+
+======================================================================
+Pre-registered results
+======================================================================
+  PASS   Q1 |Aut(D_4)| = 1152
+  PASS   Q2 induced action is full S_3
+  PASS   Q3 kernel = 192 = |W(D_4)|
+  PASS   Q4 an order-3 element induces the 3-cycle
+
+  all held : True
+
+  READING.  The three nonzero classes of D_4*/D_4 all carry q = 1 and
+  are permuted transitively by Aut(D_4); no class is distinguished by
+  the lattice alone.  Distinguishing one of them requires data the
+  lattice does not carry -- which is the same statement as the
+  unimodularity defect being stored on the boundary rather than in
+  the form.

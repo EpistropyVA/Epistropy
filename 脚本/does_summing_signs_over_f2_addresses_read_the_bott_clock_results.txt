@@ -1,0 +1,10 @@
+S/2^floor(n/2) by (m, n mod 2): {(0, 0): 1.0, (1, 1): 2.0, (2, 0): 1.0, (3, 1): 0.0, (4, 0): -1.0, (5, 1): -2.0, (6, 0): -1.0, (7, 1): 0.0}
+phase of T in units of pi/4, by m: {0: 0.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 7.0, 5: 7.0, 6: 7.0, 7: 7.0}
+(S/2^floor(n/2), S_even/2^floor((n-1)/2)) by m: {0: (1.0, 2.0), 1: (2.0, 1.0), 2: (1.0, 0.0), 3: (0.0, -1.0), 4: (-1.0, -2.0), 5: (-2.0, -1.0), 6: (-1.0, 0.0), 7: (0.0, 1.0)}
+PASS B1 S/2^floor(n/2) is a function of m = p-q mod 8 (n ≤ 12, all p,q)
+PASS B2 sign(S) reads R(+)/H(-)/C(0); |S| = 2^{(n+1)/2} exactly on split types
+FAIL B3 |T| = 2^{n/2} and arg T is an 8th root of unity separating all 8 classes of m
+PASS B4 hand check Cl(0,2) = H gives S = -2
+PASS B5 whole sum + even-part sum separate all 8 classes of m (2 ≤ n ≤ 12)
+PASS F  without the reversal sign the sum is no longer a function of m (falsification arm)
+TOTAL 5/6

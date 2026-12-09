@@ -1,0 +1,11 @@
+PASS n=1 control: (1±ω)/2 NOT idempotent
+PASS n=3 P1 central idempotent split, ω = p₊ − p₋
+PASS n=3 P2 p₊ = Reynolds average over {1, ω}
+PASS n=3 P3 antipode fixes 1, flips ω, swaps p₊↔p₋
+PASS n=3 P4 alternating p₊/p₋ complex exact (ranks 4/4)
+PASS n=5 control: (1±ω)/2 NOT idempotent
+PASS n=7 P1 central idempotent split, ω = p₊ − p₋
+PASS n=7 P2 p₊ = Reynolds average over {1, ω}
+PASS n=7 P3 antipode fixes 1, flips ω, swaps p₊↔p₋
+PASS n=7 P4 alternating p₊/p₋ complex exact (ranks 64/64)
+TOTAL 10/10

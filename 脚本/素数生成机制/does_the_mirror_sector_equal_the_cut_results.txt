@@ -1,0 +1,53 @@
+Scope: third-person readout. Reflection R_x on periodic BCC face graph A (N=2M, 20N^3 faces) vs induced open-cut subgraph C. Not a verdict.
+## 1D (ring N=2(L+1), R:j->-j; antisym basis (e_j-e_-j)/sqrt2, j=1..L)
+L=3 N=8 fixed=[0, 4] S_-==open chain adjacency: True dim S_-=3 dim S_+=5 (=L+2:True); S_+ extra vs (2 isolated fixed pts + chain) [index order: fixed0,fixedN/2, pairs 1..L]: [(0, 2, 1.4142), (1, 4, 1.4142)]
+L=4 N=10 fixed=[0, 5] S_-==open chain adjacency: True dim S_-=4 dim S_+=6 (=L+2:True); S_+ extra vs (2 isolated fixed pts + chain) [index order: fixed0,fixedN/2, pairs 1..L]: [(0, 2, 1.4142), (1, 5, 1.4142)]
+L=5 N=12 fixed=[0, 6] S_-==open chain adjacency: True dim S_-=5 dim S_+=7 (=L+2:True); S_+ extra vs (2 isolated fixed pts + chain) [index order: fixed0,fixedN/2, pairs 1..L]: [(0, 2, 1.4142), (1, 6, 1.4142)]
+L=6 N=14 fixed=[0, 7] S_-==open chain adjacency: True dim S_-=6 dim S_+=8 (=L+2:True); S_+ extra vs (2 isolated fixed pts + chain) [index order: fixed0,fixedN/2, pairs 1..L]: [(0, 2, 1.4142), (1, 7, 1.4142)]
+## M=2 N=4 faces=1280 AR=RA:True fixed=0 strict-rep(0<x<M)=640 nonfixed_bary_on_mirror=0
+  fixed bary-x: {}
+  dim S_-=640 dim S_+=640 sum=1280 vs 20N^3=1280 -> PASS; pairs not represented in strict rep = 0
+  S_- vs C (strict-rep basis): same=False; #nonzero D (ordered)=576; values={-1: 576}
+  faces involved=192; bary-x layers: {0.167: 32, 0.333: 64, 1.667: 64, 1.833: 32}
+  D diagonal nonzeros=192, off-diagonal ordered=384
+  involved faces with A[f,Rf]=1 (share edge with own image)=192 of 192
+  all strict-rep faces with A[f,Rf]=1 by bary-x: {0.167: 32, 0.333: 64, 1.667: 64, 1.833: 32}
+  involved faces nearer x=0 mirror: 96; nearer x=M mirror: 96
+  D entries by (x_row,x_col): {(0.167, 0.167): 32, (0.167, 0.333): 64, (0.333, 0.167): 64, (0.333, 0.333): 128, (1.667, 1.667): 128, (1.667, 1.833): 64, (1.833, 1.667): 64, (1.833, 1.833): 32}
+  S_+ (strict-rep pairs + fixed faces) vs C(+)A_fixed: pair-pair diff=+A[rep,Rrep] nnz=576 vals={1: 576}; pair-fixed entries sqrt2*A[rep,fixed] nnz(per triangle)=0 (C(+)A_fixed has 0 there); fixed-fixed block A_ff nnz=0 (identical to induced)
+  total S_+ difference entries ordered = 576
+  time 0.0s
+## M=3 N=6 faces=4320 AR=RA:True fixed=0 strict-rep(0<x<M)=2160 nonfixed_bary_on_mirror=0
+  fixed bary-x: {}
+  dim S_-=2160 dim S_+=2160 sum=4320 vs 20N^3=4320 -> PASS; pairs not represented in strict rep = 0
+  S_- vs C (strict-rep basis): same=False; #nonzero D (ordered)=1296; values={-1: 1296}
+  faces involved=432; bary-x layers: {0.167: 72, 0.333: 144, 2.667: 144, 2.833: 72}
+  D diagonal nonzeros=432, off-diagonal ordered=864
+  involved faces with A[f,Rf]=1 (share edge with own image)=432 of 432
+  all strict-rep faces with A[f,Rf]=1 by bary-x: {0.167: 72, 0.333: 144, 2.667: 144, 2.833: 72}
+  involved faces nearer x=0 mirror: 216; nearer x=M mirror: 216
+  D entries by (x_row,x_col): {(0.167, 0.167): 72, (0.167, 0.333): 144, (0.333, 0.167): 144, (0.333, 0.333): 288, (2.667, 2.667): 288, (2.667, 2.833): 144, (2.833, 2.667): 144, (2.833, 2.833): 72}
+  S_+ (strict-rep pairs + fixed faces) vs C(+)A_fixed: pair-pair diff=+A[rep,Rrep] nnz=1296 vals={1: 1296}; pair-fixed entries sqrt2*A[rep,fixed] nnz(per triangle)=0 (C(+)A_fixed has 0 there); fixed-fixed block A_ff nnz=0 (identical to induced)
+  total S_+ difference entries ordered = 1296
+  time 0.2s
+## M=4 N=8 faces=10240 AR=RA:True fixed=0 strict-rep(0<x<M)=5120 nonfixed_bary_on_mirror=0
+  fixed bary-x: {}
+  dim S_-=5120 dim S_+=5120 sum=10240 vs 20N^3=10240 -> PASS; pairs not represented in strict rep = 0
+  S_- vs C (strict-rep basis): same=False; #nonzero D (ordered)=2304; values={-1: 2304}
+  faces involved=768; bary-x layers: {0.167: 128, 0.333: 256, 3.667: 256, 3.833: 128}
+  D diagonal nonzeros=768, off-diagonal ordered=1536
+  involved faces with A[f,Rf]=1 (share edge with own image)=768 of 768
+  all strict-rep faces with A[f,Rf]=1 by bary-x: {0.167: 128, 0.333: 256, 3.667: 256, 3.833: 128}
+  involved faces nearer x=0 mirror: 384; nearer x=M mirror: 384
+  D entries by (x_row,x_col): {(0.167, 0.167): 128, (0.167, 0.333): 256, (0.333, 0.167): 256, (0.333, 0.333): 512, (3.667, 3.667): 512, (3.667, 3.833): 256, (3.833, 3.667): 256, (3.833, 3.833): 128}
+  S_+ (strict-rep pairs + fixed faces) vs C(+)A_fixed: pair-pair diff=+A[rep,Rrep] nnz=2304 vals={1: 2304}; pair-fixed entries sqrt2*A[rep,fixed] nnz(per triangle)=0 (C(+)A_fixed has 0 there); fixed-fixed block A_ff nnz=0 (identical to induced)
+  total S_+ difference entries ordered = 2304
+  time 0.9s
+## kernels (Q proxy = GF(1000003)); gen = dim ker (X+3I)^8; delta = value - Q value (Q value: ker; for gen compare to Q ker)
+M=2 Aper kerQ=384  p=5: ker=384 (d=0) gen8=384 (d=0)  p=7: ker=384 (d=0) gen8=420 (d=36)  p=11: ker=384 (d=0) gen8=396 (d=12)  p=13: ker=384 (d=0) gen8=390 (d=6)
+M=2 Sminus kerQ=224  p=5: ker=224 (d=0) gen8=224 (d=0)  p=7: ker=224 (d=0) gen8=254 (d=30)  p=11: ker=224 (d=0) gen8=226 (d=2)  p=13: ker=224 (d=0) gen8=226 (d=2)
+M=2 C kerQ=160  p=5: ker=160 (d=0) gen8=160 (d=0)  p=7: ker=160 (d=0) gen8=162 (d=2)  p=11: ker=160 (d=0) gen8=170 (d=10)  p=13: ker=160 (d=0) gen8=164 (d=4)
+M=3 Aper kerQ=1296  p=5: ker=1296 (d=0) gen8=1856 (d=560)  p=7: ker=1296 (d=0) gen8=1600 (d=304)  p=11: ker=1296 (d=0) gen8=1344 (d=48)  p=13: ker=1296 (d=0) gen8=1362 (d=66)
+M=3 Sminus kerQ=720  p=5: ker=720 (d=0) gen8=1000 (d=280)  p=7: ker=720 (d=0) gen8=864 (d=144)  p=11: ker=720 (d=0) gen8=740 (d=20)  p=13: ker=720 (d=0) gen8=756 (d=36)
+M=3 C kerQ=576  p=5: ker=576 (d=0) gen8=816 (d=240)  p=7: ker=576 (d=0) gen8=680 (d=104)  p=11: ker=576 (d=0) gen8=604 (d=28)  p=13: ker=576 (d=0) gen8=606 (d=30)
+M=4 kernels: not computed (n=10240 dense elimination out of budget)

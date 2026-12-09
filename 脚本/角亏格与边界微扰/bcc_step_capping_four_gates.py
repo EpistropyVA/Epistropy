@@ -3,7 +3,7 @@
 """
 bcc_step_capping_four_gates.py -- finite verification of the step-capping
 theorem v3 (阶梯封顶定理) on the 200-dim BCC transfer algebra A = Mat(10)^2
-inside Mat(20).  Spec: diary v421 完成12 / intel_theory 阶梯封顶定理v3.
+inside Mat(20).  Spec: v421 完成12 / 阶梯封顶定理v3.
 
 SENTINEL (must reproduce): dim_GF(p)(A) = 200 for p=1000003 and p=998244353
 (two-prime agreement, same BFS as bcc_algebra_structure_wedderburn.py).

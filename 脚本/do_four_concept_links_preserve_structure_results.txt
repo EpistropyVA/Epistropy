@@ -1,0 +1,32 @@
+== K2 ==
+   (1, 1, 1): loop 6 = 2*e1 6 · LP area 3 vs e2 3 · #JI 1 vs e3 1 · True
+   (1, 1, 2): loop 8 = 2*e1 8 · LP area 5 vs e2 5 · #JI 2 vs e3 2 · True
+   (1, 2, 2): loop 10 = 2*e1 10 · LP area 8 vs e2 8 · #JI 4 vs e3 4 · True
+   (1, 1, 3): loop 10 = 2*e1 10 · LP area 7 vs e2 7 · #JI 3 vs e3 3 · True
+   (2, 2, 2): loop 12 = 2*e1 12 · LP area 12 vs e2 12 · #JI 8 vs e3 8 · True
+   (1, 2, 3): loop 12 = 2*e1 12 · LP area 11 vs e2 11 · #JI 6 vs e3 6 · True
+   (1, 3, 3): loop 14 = 2*e1 14 · LP area 15 vs e2 15 · #JI 9 vs e3 9 · True
+   (2, 2, 3): loop 14 = 2*e1 14 · LP area 16 vs e2 16 · #JI 12 vs e3 12 · True
+   e_k(1,1,1) = (1,) + (3, 3, 1) -> (1,3,3,1) = axis-subset counts C(3,k): True
+== K5 ==
+   ranks d2 7 · d1 6 · d0(augmentation) 1 · H_1 = 8 · augmentation layer ker 1 im 1
+   augmentation: im == ker -> B-type zero (occupied): True
+   H^1(GL(3,2); F2^3) = 2 elements (imported, where_do_the_two_families_..._results.txt)
+== K6 ==
+   GL(3,2) on 7 points  hole -> #subsets {0: 128}
+   AGL(3,2) on 8 points hole -> #subsets {0: 256}
+   O_h on 8 points      hole -> #subsets {0: 184, 1: 8, 2: 24, 4: 40}
+== K7 ==
+   anti g order 2: F 2 · <g> free True · anti half free True
+   anti g order 6: F 1 · <g> free False · anti half free True
+   anti g order 6: F 1 · <g> free False · anti half free True
+   anti g order 2: F 2 · <g> free True · anti half free True
+   anti g order 2: F 2 · <g> free True · anti half free True
+   anti g order 2: F 4 · <g> free True · anti half free True
+   (a)<=>(c) everywhere: True · (a)<=>(b) fails somewhere: True
+
+K2: PASS
+K5: PASS
+K6: PASS
+K7: PASS
+VERDICT: PASS

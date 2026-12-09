@@ -65,6 +65,13 @@ from math import comb
 
 import numpy as np
 
+import os
+
+def _here(name):
+    """Path to a file sitting next to this script."""
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), name)
+
+
 t_start = time.time()
 
 np.set_printoptions(precision=6, suppress=True, linewidth=200)
@@ -568,7 +575,7 @@ log(f"Runtime: {runtime:.2f} s")
 log("")
 log(f"{n_pass}/{len(order)} PASS")
 
-out_path = r"d:\AI thoery\.agent\scripts\有趣的拓扑和几何的互洽\角亏格与边界微扰\fano_generation_grading_check_results.txt"
+out_path = _here("fano_generation_grading_check_results.txt")
 with open(out_path, "w", encoding="utf-8") as f:
     f.write("\n".join(lines) + "\n")
 

@@ -1,0 +1,18 @@
+  [PASS] Q1 Q8: closed table, unique involution -1, and -1 = i^2
+  [PASS] Q1 free action on triples: 7 orbits of size 8 (Q8 and F2^3)
+  [PASS] Q2 control: F2^3 translations give n_O = (2,...,2) and close -- (2, 2, 2, 2, 2, 2, 2)
+  [PASS] liveness: 384 admissible bijections, each sends the deck to -1
+  [PASS] check: orbit-parity criterion agrees with direct multiplicity count (384/384)
+  [MEASURED] Q3 admissible (deck -> -1): closed / total -- 192 / 384
+  [MEASURED] Q3 admissible: orbit-hit vectors n_O (sorted) -> count -- {(1, 1, 1, 2, 2, 2, 5): 192, (2, 2, 2, 2, 2, 2, 2): 192}
+  [MEASURED] Q4 all 8! bijections: closed / total -- 26880 / 40320
+  [MEASURED] Q4 all bijections: orbit-hit vectors n_O -> count -- {(0, 2, 2, 2, 2, 2, 4): 16128, (1, 1, 2, 2, 2, 3, 3): 8064, (2, 2, 2, 2, 2, 2, 2): 6720, (1, 1, 1, 2, 2, 2, 5): 5376, (0, 0, 2, 2, 2, 4, 4): 4032} ...
+
+  PASS: 5 | FAIL: 0 | total verdicts: 5 | MEASURED (no prediction): 4
+-- det-coset alignment --
+admissible bijections 384 · closed 192 · ordered pairs 147456
+det values seen [-1, 1] (must be [-1, 1])
+det  character: mismatches 0 / 147456   (claim: 0)
+flip character: mismatches 73728 / 147456  (discrimination: must be > 0)
+perm character: mismatches 73728 / 147456  (discrimination: must be > 0)
+VERDICT: PASS -- closing set is exactly one det coset

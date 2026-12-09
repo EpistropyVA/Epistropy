@@ -1,0 +1,57 @@
+====================================================================
+fano_probe_capacity.py
+====================================================================
+
+S1 . naive addressing capacity of one interface
+   interface cells (7 points + origin) = 8 = 2^3
+   probes attachable with no raw overflow : k <= 3
+   with k = 7 probes : raw states = 128, raw overflow factor = 16
+
+S2 . collineation group
+   invertible 3x3 matrices over F_2 : 168
+   distinct induced permutations of the 7 points : 168
+   |PGL(3,2)| == 168 : PASS
+   every permutation preserves the 7 lines : PASS
+
+S3 . orbits of the 128 configurations
+   total configurations : 128
+   orbit count          : 10
+
+   weight  size   class
+     0        1   weight-0
+     1        7   weight-1
+     2       21   weight-2
+     3        7   line
+     3       28   triangle
+     4        7   line-complement
+     4       28   triangle-complement
+     5       21   weight-5
+     6        7   weight-6
+     7        1   weight-7
+   orbit sizes sum to 128 : PASS
+
+S4 . Burnside cross-check
+   (1/|G|) * sum_g 2^cycles(g) = 1680 / 168 = 10.0
+   agrees with S3 orbit count : PASS
+
+S5 . effective capacity
+   raw input          : 7.0000 bit  (7 independent probes)
+   distinguishable    : 3.3219 bit  (log2 of orbit count)
+   labelling redundancy: 3.6781 bit
+
+ARM . is Hamming weight a complete orbit invariant?
+   weights present : [0, 1, 2, 3, 4, 5, 6, 7]
+   weights splitting into >1 orbit : [3, 4]
+      weight 3 -> ['line', 'triangle']
+      weight 4 -> ['line-complement', 'triangle-complement']
+   weight alone is NOT complete : PASS
+
+====================================================================
+SUMMARY
+   PASS  S2 |PGL(3,2)| = 168
+   PASS  S2 line set preserved
+   PASS  S3 orbit sizes partition 128
+   PASS  S4 Burnside agrees with direct orbit count
+   PASS  ARM weight is not a complete invariant
+   READING  orbit count = 10, effective capacity = 3.3219 bit of 7
+====================================================================

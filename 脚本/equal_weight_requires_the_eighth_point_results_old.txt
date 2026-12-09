@@ -1,0 +1,30 @@
+Equal weight requires the eighth point: orbit counts
+
+pre-registered: E1 GL(3,2) has TWO orbits on F_2^3, sizes 1 and 7.
+                E2 AGL(3,2) has ONE orbit, size 8, and |AGL| = 1344.
+                E3 in PG(3,2) the number of planes through a point is 7.
+                E4 each other point of PG(3,2) lies in 3 of those 7 planes.
+
+== E1: GL(3,2) acting on the eight points of F_2^3 ==
+  |GL(3,2)| = 168    orbit sizes = [1, 7]    number of orbits = 2
+
+== E2: AGL(3,2) = GL translated ==
+  |AGL(3,2)| = 1344    orbit sizes = [8]    number of orbits = 1
+
+== E3/E4: PG(3,2) -- planes through a fixed point ==
+  points 15   planes 15   points per plane [7]
+  planes through the fixed point (0, 0, 0, 1) : 7
+  each other point lies in how many of those planes : [3]
+  number of other points covered : 14
+
+== gates ==
+  E1 GL: two orbits, 1 + 7 (the origin is fixed)       : PASS
+  E2 AGL: one orbit of 8, order 1344                   : PASS
+  E3 seven Fano planes through each point of PG(3,2)   : PASS
+  E4 every other point lies in exactly 3 of the seven  : PASS
+
+  reading (hangs on E1 and E2): with seven points the acting group that
+  preserves the structure fixes the origin, so the origin is not on equal
+  footing with them -- the orbit spectrum is 7 + 1. Admitting the eighth
+  point replaces GL by AGL, translations act, and all eight fall into a
+  single orbit. Equal weight is exactly the passage from two orbits to one.

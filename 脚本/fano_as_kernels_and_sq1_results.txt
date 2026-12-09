@@ -1,0 +1,143 @@
+
+fano_as_kernels_and_sq1.py
+
+Two things are both "2": the lowest dimension at which torsion is said to be
+born, and the lowest dimension that can carry a nonzero Sq^1. This script
+asks whether they are one kernel or two kernels whose images happen to meet.
+
+PART A -- the discriminant
+    A Moore space M(Z/3, 1) is a 2-complex, carries torsion, and has
+    Sq^1 = 0 because the mod-2 Bockstein is blind to odd torsion.
+    PRE-REGISTERED: this separates the two, so they are two kernels, and
+    their images meet at 2-torsion rather than at torsion.
+
+PART B -- the 2D interface as a complex
+    The framework's 2D row is F_2^3 -> PG(2,F_2), the Fano plane. Realised
+    as a 2-complex: 7 vertices, all 21 edges, and the 7 lines as triangles.
+    Computed here: integral homology with Smith normal form, mod-2
+    cohomology, and Sq^1 at cochain level.
+    PRE-REGISTERED: Sq^1 = 0, on the grounds that the framework measured
+    "torsion = 0 in every dimension" across its cascade. A nonzero result
+    would conflict with that measurement and is to be reported as a
+    conflict, not smoothed over.
+    Cross-check available: the framework records chi = -7 and b_1 = 8 for
+    this object, so those two numbers act as an independent check that the
+    complex built here is the same one.
+
+PART C -- the interface packaged as kernels
+    The 7 lines of PG(2,F_2) are the kernels of the 7 nonzero linear
+    functionals F_2^3 -> F_2. Counted and checked, together with the image
+    of each functional.
+
+Scope
+-----
+One complex, one Moore space. Sq^1 is computed as the integral Bockstein at
+cochain level, not quoted.
+
+==========================================================================
+PART A -- does 'torsion at dimension 2' equal 'Sq^1 can live at
+          dimension 2'?
+==========================================================================
+   k      H_1    dim H^1(;F2) nonzero   Sq^1        
+   2      Z/2      2 True               nonzero     
+   3      Z/3      2 False              -           
+   4      Z/4      2 True               ZERO        
+   5      Z/5      2 False              -           
+   6      Z/6      2 True               nonzero     
+   9      Z/9      2 False              -           
+
+  2-complexes carrying torsion while Sq^1 vanishes : ['k=3, H_1=Z/3', 'k=4, H_1=Z/4', 'k=5, H_1=Z/5', 'k=9, H_1=Z/9']
+
+  READING: M(Z/3,1) is two-dimensional and has torsion, and Sq^1
+  is identically zero on it -- there is not even a class in
+  H^1(;F2) for Sq^1 to act on. So 'torsion is born at 2' and
+  'Sq^1 needs dimension 2' are not the same statement.
+  One direction does hold: Sq^1 nonzero forces 2-torsion, since
+  the image of the Bockstein is the 2-torsion subgroup. The
+  converse fails at every odd k.
+
+  => two kernels. Their images meet at 2-torsion, not at torsion.
+
+==========================================================================
+PART B -- the 2D interface as a complex: Fano plane
+==========================================================================
+  cells                : V=7  E=21  F=7
+  chi = V - E + F      : -7
+  rank d_1 = 6   rank d_2 = 7
+  Betti (over Q)       : b0=1  b1=8  b2=0
+  chi from Betti       : -7
+  invariant factors d_1: [1]
+  invariant factors d_2: [1]
+  torsion in H_0       : none
+  torsion in H_1       : none
+
+  framework cross-check: it records chi = -7 and b_1 = 8 for this
+  object. measured here: chi = -7, b_1 = 8 -> MATCH
+
+  over F2: rank d_1 = 6, rank d_2 = 7, dim H^1(;F2) = 8
+  2-torsion in H_1     : none
+  Sq^1 on this complex : ZERO
+
+  PREDICTION HOLDS. The Fano 2-complex is torsion-free, so the
+  Bockstein vanishes on it, consistent with the framework's
+  own measurement of torsion = 0 across the cascade.
+
+==========================================================================
+PART C -- the 2D interface packaged as kernels
+==========================================================================
+  Each nonzero linear functional f : F_2^3 -> F_2 is v |-> <a,v>
+  for one of the 7 nonzero a. Its kernel is a 2-dimensional
+  subspace, i.e. a line of PG(2,F_2) together with 0.
+
+     a   a binary kernel (nonzero part)      image         |ker|
+     1        001 (2, 4, 6)                  [0, 1]            4
+     2        010 (1, 4, 5)                  [0, 1]            4
+     3        011 (3, 4, 7)                  [0, 1]            4
+     4        100 (1, 2, 3)                  [0, 1]            4
+     5        101 (2, 5, 7)                  [0, 1]            4
+     6        110 (1, 6, 7)                  [0, 1]            4
+     7        111 (3, 5, 6)                  [0, 1]            4
+
+  distinct kernels                     : 7
+  each kernel's nonzero part has size  : [3]
+  every image is F_2 = {0,1}, size     : 2
+  kernels' nonzero parts equal the 7 Fano lines : True
+
+  READING: the 2D interface is seven kernels, each with image of
+  size 2. That 2 is the cardinality of the value field. The 2 in
+  'Sq^1 needs dimension 2' is a cohomological degree. Different
+  units; the coincidence of the numeral is not evidence, and is
+  logged as such rather than welded.
+
+==========================================================================
+PART D -- beta~ (integral) versus beta = Sq^1 (mod 2)
+==========================================================================
+   k     H^2(-;Z)    beta~(z) in Z/k    reduced mod 2 Sq^1      
+   2          Z/2       1  (nonzero)                1 nonzero   
+   4          Z/4       2  (nonzero)                0 ZERO      
+   6          Z/6       3  (nonzero)                1 nonzero   
+   8          Z/8       4  (nonzero)                0 ZERO      
+  12         Z/12       6  (nonzero)                0 ZERO      
+  16         Z/16       8  (nonzero)                0 ZERO      
+
+  k where beta~ is nonzero but Sq^1 vanishes : [4, 8, 12, 16]
+
+  READING: beta~ is nonzero for every even k, and its image is
+  exactly the 2-torsion subgroup, as the standard formula says.
+  Sq^1 is the reduction of beta~, and the reduction kills k/2
+  whenever k/2 is even. So the formula 'image of the Bockstein =
+  2-torsion' is a statement about beta~, while the operator that
+  equals Sq^1 is beta. One letter, two operators; the difference
+  is exactly the set above.
+
+==========================================================================
+SUMMARY
+==========================================================================
+  A  a 2-complex with torsion and Sq^1 = 0 exists    : True
+     => two kernels, images meeting at 2-torsion
+  B  Fano 2-complex: chi = -7, b_1 = 8, Sq^1 zero
+  C  interface = 7 kernels, each image of size 2     : True
+     units differ from the Sq^1 bound; logged, not welded
+  D  beta~ nonzero while Sq^1 vanishes at k = [4, 8, 12, 16]
+     => 'image of the Bockstein = 2-torsion' is about beta~,
+        not about the operator that equals Sq^1

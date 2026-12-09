@@ -1,0 +1,65 @@
+=== G1: solid angle formula anchors ===
+G1(a): theta=pi/2 -> cos(theta)=0 -> cos(alpha)=0 -> alpha=pi/2 -> Omega=pi/2
+G1(a) PASS = True  (expected cos(alpha)=0, alpha=pi/2, Omega=pi/2)
+G1(b): cos(theta)=-1/3 -> cos(alpha)=-1/2 -> alpha=2*pi/3 -> Omega=pi
+G1(b) PASS = True  (expected cos(alpha)=-1/2, alpha=2*pi/3, Omega=pi)
+
+=== G2: integer-solution enumeration ===
+f(x) = cos(alpha) = x/(1+x), f'(x) = (x + 1)**(-2) = 1/(1+x)^2 > 0 for x in [-1/2,1) -- confirmed symbolically
+Monotonicity method: chain rule via monotone composition (not direct dOmega/dtheta symbolic differentiation of acos(cos(theta)/(1+cos(theta))) directly, done via intermediate variable x=cos(theta)):
+  theta in (0, 2pi/3] : x=cos(theta) is strictly DECREASING (cos is decreasing on (0,pi))
+  f(x)=x/(1+x) is strictly INCREASING on x in [-1/2,1)  since f'(x)=1/(1+x)^2>0
+  => x decreasing => f(x) decreasing in theta
+  alpha = acos(f(x)), acos is strictly DECREASING in its argument
+  => f(x) decreasing in theta => alpha increasing in theta
+  => Omega = 3*alpha - pi strictly increasing in theta on (0, 2pi/3]
+Direct symbolic dOmega/dtheta = 3*sin(theta)/(sqrt((2*cos(theta) + 1)/(cos(theta) + 1)**2)*(cos(theta) + 1)**2)
+dOmega/dtheta at theta=pi/2 = 3 (numeric check: 3.000000) -- positive confirms increasing
+
+Enumerating integer k with 8*Omega(theta) = 4*pi*k, i.e. Omega(theta) = k*pi/2, theta in (0, 2pi/3]:
+lim theta->0+ Omega(theta) = 0
+Omega(theta=2pi/3) [endpoint, IN domain since theta<=2pi/3 closed] = 2*pi
+=> Omega maps (0, 2pi/3] BIJECTIVELY and increasingly onto (0, 2*pi]  (NOT onto (0,pi] -- correcting an earlier mis-assumption:
+   cos(theta)=-1/3 at G1(b) is just an interior checkpoint, not the domain edge. The true domain edge is cos(theta)=-1/2 (theta=2pi/3), where cos(alpha)=-1, alpha=pi, Omega=3pi-pi=2*pi.)
+k=1: alpha_target=(k*pi/2+pi)/3=pi/2, alpha_target in (0,pi)=True, cos(alpha_target)=0, solved cos(theta)=0, cos(theta) in [-1/2,1)=True  => VALID SOLUTION = True
+k=2: alpha_target=(k*pi/2+pi)/3=2*pi/3, alpha_target in (0,pi)=True, cos(alpha_target)=-1/2, solved cos(theta)=-1/3, cos(theta) in [-1/2,1)=True  => VALID SOLUTION = True
+k=3: alpha_target=(k*pi/2+pi)/3=5*pi/6, alpha_target in (0,pi)=True, cos(alpha_target)=-sqrt(3)/2, solved cos(theta)=3 - 2*sqrt(3), cos(theta) in [-1/2,1)=True  => VALID SOLUTION = True
+k=4: alpha_target=(k*pi/2+pi)/3=pi, alpha_target in (0,pi)=True, cos(alpha_target)=-1, solved cos(theta)=-1/2, cos(theta) in [-1/2,1)=True  => VALID SOLUTION = True
+k=5: alpha_target=(k*pi/2+pi)/3=7*pi/6, alpha_target in (0,pi)=False, cos(alpha_target)=-sqrt(3)/2, solved cos(theta)=3 - 2*sqrt(3), cos(theta) in [-1/2,1)=True  => VALID SOLUTION = False
+G2 k=1 gate (cos theta == 0): PASS = True, value = 0
+G2 k=2 gate (cos theta == -1/3 exactly): PASS = True, value = -1/3
+G2 k=3 exact cos(theta) = 3 - 2*sqrt(3)  (VALID SOLUTION = True)
+G2 k=4 exact cos(theta) = -1/2  (VALID SOLUTION = True)
+G2 k=5: alpha_target=7*pi/6, alpha_target in (0,pi) = False (7pi/6 > pi -- the acos-based inversion for k=5 is ALIASED/spurious, since cos(7pi/6)=cos(5pi/6)=-sqrt(3)/2 identically -- the algebraic solve reproduces the k=3 root but it does not satisfy Omega(theta)=5pi/2)
+G2 k=5 VALID SOLUTION = False  (expected False)
+G2 no-k>=5-solutions confirmed: PASS = True  (Omega range on domain is (0, 2*pi]; k*pi/2 <= 2*pi <=> k <= 4; k=5 target 5pi/2 exceeds the max)
+
+Range check (corrected): Omega maps (0, 2pi/3] increasingly onto (0, 2*pi]. Since target = k*pi/2 must lie in (0,2*pi] for a real theta-domain solution,
+k*pi/2 <= 2*pi  <=>  k <= 4.  Hence k=1,2,3,4 ALL admit a genuine theta in the physical domain (0, 2pi/3]; k=5 (target=5pi/2) exceeds the achievable range and its
+algebraic root is a spurious alias (alpha_target=7pi/6 outside acos principal range (0,pi)).
+k values with VALID SOLUTION in domain (0,2pi/3]: [1, 2, 3, 4]
+=> Full enumeration result: k in {1,2,3,4} each have an exact cos(theta) solution in the physical domain; k>=5 has none. Reported as-is.
+
+=== G3: deck transformation = antipodal = parity swap ===
+Even-parity set: [(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)]
+Antipodal images of even-parity set: [(-1, -1, -1), (-1, 1, 1), (1, -1, 1), (1, 1, -1)]
+Odd-parity set: [(-1, -1, -1), (-1, 1, 1), (1, -1, 1), (1, 1, -1)]
+Antipodal map maps even-parity set EXACTLY bijectively onto odd-parity set: PASS = True
+All 8 cube vertices: [(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1), (-1, -1, -1), (-1, 1, 1), (1, -1, 1), (1, 1, -1)]
+Fixed points of antipodal map among 8 vertices: []
+No fixed points on antipodal map over 8 vertices: PASS = True
+G3 overall PASS = True
+
+=== G4: excess bookkeeping identity ===
+Omega(arccos(-1/3)) - Omega(pi/2) = pi - pi/2 = pi/2
+G4(a) PASS (== pi/2 exactly) = True
+8 * (pi/2) = 4*pi  ==  4*pi exactly: PASS = True
+4*pi == 2*pi*chi with chi=2: 2*pi*chi = 4*pi; PASS = True
+G4 overall PASS = True
+
+=== SUMMARY ===
+G1(a) PASS=True, G1(b) PASS=True
+G2: k=1 cos(theta)=0 PASS=True; k=2 cos(theta)=-1/3 PASS=True; k=3 exact cos(theta)=3 - 2*sqrt(3) (VALID SOLUTION=True); k=4 exact cos(theta)=-1/2 (VALID SOLUTION=True); k=5 VALID SOLUTION=False (no k>=5 solutions in domain, confirmed)
+G3 PASS=True
+G4 PASS=True
+OVERALL ALL-GATES PASS = True

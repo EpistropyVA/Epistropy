@@ -1,0 +1,128 @@
+==========================================================================
+NATIVE OPERATIONS IN PLACE OF log, AND WHAT FALLS OUT
+==========================================================================
+
+--------------------------------------------------------------------------
+GATE G1 (control, must reproduce the tree)
+--------------------------------------------------------------------------
+  30 x 168 = 5040 = 7!                             True
+  840 x 432 = 9!                                   True
+  30 x 16 = 480 (octonion multiplication tables)   True
+  C(35,7) = 6724520 (naive search space)           True
+  tax(7) = 1                                       True
+  tax(8) = 0                                       True
+  16 = 2^4 (alternativity survivors)               True
+G1: PASS
+
+--------------------------------------------------------------------------
+GATE G2 (search): every quantity the session priced with a log, natively
+--------------------------------------------------------------------------
+  quantity                                             k     tax      tax=0?  
+  blocks at the start, K7                              3     1        False   
+  blocks at the start, K8                              3     0        True    
+  capacity of K7                                       4     1        False   
+  S0 of K7                                             5     11       False   
+  Steiner systems on 7 points                          5     2        False   
+  cyclic orders on the Fano points (order-7 elements)  5     8        False   
+  |GL(3,2)|                                            8     88       False   
+  Singer structures                                    3     0        True    
+  cyclic orders on 7 elements, 6!                      10    304      False   
+  total orders on 7 elements, 7!                       13    3152     False   
+  |AGL(3,2)|                                           11    704      False   
+  total orders on 8 elements, 8!                       16    25216    False   
+  2^7 - 2 (non-trivial S0 configurations on K7)        7     2        False   
+  octonion multiplication tables                       9     32       False   
+  alternativity survivors                              4     0        True    
+
+  the only zero-tax rows are the powers of two:  ['blocks at the start, K8', 'Singer structures', 'alternativity survivors']
+
+--------------------------------------------------------------------------
+GATE G3 (THE TEST): is k additive on the framework's own identities?
+--------------------------------------------------------------------------
+  A. the |subgroup| x |index| = 168 rows
+  a        b        a*b      k(a)     k(b)     additive?
+  1        168      168      0        8        True
+  2        84       168      1        7        True
+  3        56       168      2        6        True
+  4        42       168      2        6        True
+  6        28       168      3        5        True
+  7        24       168      3        5        True
+  8        21       168      3        5        True
+  12       14       168      4        4        True
+  21       8        168      5        3        True
+  24       7        168      5        3        True
+  168      1        168      8        0        True
+  -> 11 / 11 additive
+
+  B. the other identities the session used
+  30       168      5040     5        8        True
+  840      432      362880   10       9        True
+  168      8        1344     8        3        True
+  7        3        21       3        2        True
+  30       16       480      5        4        True
+  7        720      5040     3        10       True
+  8        5040     40320    3        13       True
+  16       30       480      4        5        True
+  21       8        168      5        3        True
+  15       6        90       4        3        True
+  -> 10 / 10 additive
+
+  FRAMEWORK IDENTITY RATE: 21 / 21 = 1.000
+
+--------------------------------------------------------------------------
+GATE G5 (control, the baseline): arbitrary factorisations
+--------------------------------------------------------------------------
+  all non-trivial factorisations a*b = n for n = 2..4000
+  additive: 7918 / 12934 = 0.612
+
+  framework identities : 1.000
+  arbitrary baseline   : 0.612
+  gap                  : +0.388
+
+  is there a signal (gap > 0.05)? True
+G5: PASS
+
+  MECHANISM (exact, one line).  a > 2^{k(a)-1} and b > 2^{k(b)-1}, so
+  ab > 2^{k(a)+k(b)-2}; additivity holds iff ab > 2^{k(a)+k(b)-1}, i.e.
+  iff the product does NOT lose a bit.  So k is subadditive always and
+  additive exactly when the two leading remainders do not cancel.
+  subadditivity k(ab) <= k(a)+k(b) on [1,59]^2 : True
+
+--------------------------------------------------------------------------
+GATE G4 (search): the connectivity purchase, natively
+--------------------------------------------------------------------------
+  REAL account   : one number, log2(7) = 2.807... bits destroyed
+  NATIVE account : a sequence of block counts
+
+  K7 : blocks 7 -> 6 -> 5 -> 4 -> 3 -> 2 -> 1   -> 6 merges, each removing exactly one block
+  K8 : blocks 8 -> 7 -> 6 -> 5 -> 4 -> 3 -> 2 -> 1 -> 7 merges
+
+  what the scalar throws away: the sequence has LENGTH 6 and the scalar
+  has none.  The scalar is log of the PRODUCT of the ratios
+  7/6 x 6/5 x ... x 2/1 = 7, so it records only the endpoints.
+
+  native invariant that the scalar cannot carry: the number of merges,
+  which is |V| - 1 and is exactly the connectivity purchase of §8.1.
+  -> in the native account 'bits destroyed' and 'connectivity bought'
+     are THE SAME COUNT (6), not two quantities related by a log.
+  merges = |V| - 1 on both carriers: True
+G4: PASS
+
+--------------------------------------------------------------------------
+EXTRA (search): where does tax = 0 sit among the session's quantities?
+--------------------------------------------------------------------------
+  tax = 0 (no idle slot, natively addressable) : 3 of 15
+    blocks at the start, K8                              n = 8
+    Singer structures                                    n = 8
+    alternativity survivors                              n = 16
+
+  tax > 0 (needs an external register)         : 12 of 15
+  every 'expensive' quantity of the session is in the second list.
+
+--------------------------------------------------------------------------
+SUMMARY
+--------------------------------------------------------------------------
+  G1: PASS
+  G4: PASS
+  G5: PASS
+  G2 / G3 are search arms -- read the tables above.

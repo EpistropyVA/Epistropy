@@ -1,0 +1,7 @@
+single holes: dim H_sigma over 21 involutions = [1] (count 21)
+J0 D^2=0 <=> commute   420/420
+joined pairs with D^2 = 0 (ordered, distinct):
+  dim H(D) | dim ker D | dim(ker N_s ∩ ker N_t) | rank D | #pairs
+         1 |         2 |                      1 |      1 | 42
+         1 |         2 |                      2 |      1 | 42
+non-commuting pairs: 336

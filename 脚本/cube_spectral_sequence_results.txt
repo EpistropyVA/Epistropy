@@ -1,0 +1,130 @@
+cube_spectral_sequence.py -- measured output
+
+==========================================================================
+SECTION 1 -- what the skeletal degree costs, counted in axes
+==========================================================================
+A p-cell of the n-cube is: choose p coordinates to be FREE (an interval),
+fix the remaining n-p to 0 or 1. So the count is C(n,p) * 2^(n-p).
+
+n    cell counts by degree        check: sum = 3^n
+------------------------------------------------------------------
+1    [2, 1]                       3  (3^1 = 3)  ok
+2    [4, 4, 1]                    9  (3^2 = 9)  ok
+3    [8, 12, 6, 1]                27  (3^3 = 27)  ok
+4    [16, 32, 24, 8, 1]           81  (3^4 = 81)  ok
+5    [32, 80, 80, 40, 10, 1]      243  (3^5 = 243)  ok
+6    [64, 192, 240, 160, 60, 12, 1] 729  (3^6 = 729)  ok
+
+Reading: the homological degree p is exactly the number of axes spent.
+  Each unspent axis still carries a 2-element choice (an S^0), which is
+  where the factor 2^(n-p) comes from. The total 3^n is the count of
+  'per axis: 0, 1, or free'.
+  So the skeletal degree is a COUNT OF AXES, not a depth along one axis.
+
+==========================================================================
+SECTION 2 -- does the flag depth live on one axis, and does the ambient
+             dimension split the blocks?
+==========================================================================
+Same rotation of the (x,y) plane, embedded in squares/cubes of growing
+dimension: the extra axes are untouched by the rotation.
+
+ambient degree   nilp k   Jordan type        dim
+--------------------------------------------------------------
+2      0        4        (4,)               4
+2      1        4        (4,)               4
+2      2        1        (1,)               1
+
+3      0        4        (4, 4)             8
+3      1        4        (4, 4, 4)          12
+3      2        4        (4, 1, 1)          6
+3      3        1        (1,)               1
+
+4      0        4        (4, 4, 4, 4)       16
+4      1        4        (4, 4, 4, 4, 4, 4, 4, 4) 32
+4      2        4        (4, 4, 4, 4, 4, 1, 1, 1, 1) 24
+4      3        4        (4, 1, 1, 1, 1)    8
+4      4        1        (1,)               1
+
+Reading: the rotation touches two axes only. The flag DEPTH k stays the
+  same as the ambient dimension grows; what grows is the NUMBER of blocks.
+  Untouched axes multiply the blocks, they do not deepen the flag.
+  => depth is a property of the axes the operator acts on; block count is
+     a property of the ambient. The 'splitting by background' is countable
+     and it is a splitting into MORE blocks of the SAME size.
+
+==========================================================================
+SECTION 3 -- the spectral sequence of the flag filtration (solid cube)
+==========================================================================
+filtration dims  F^s cap C_n   (rows s = 0..5, cols n = 0..3)
+  s    n=0  n=1  n=2  n=3
+  0      8   12    6    1
+  1      6    9    3    0
+  2      4    6    2    0
+  3      2    3    1    0
+  4      0    0    0    0
+  5      0    0    0    0
+
+E_r pages: dim E_r^{s,n}. Blank = 0.
+
+  --- page r = 0 ---
+  s    n=0  n=1  n=2  n=3
+  0      2    3    3    1
+  1      2    3    1    .
+  2      2    3    1    .
+  3      2    3    1    .
+  4      .    .    .    .
+  5      .    .    .    .
+  tot    8   12    6    1
+
+  --- page r = 1 ---
+  s    n=0  n=1  n=2  n=3
+  0      1    1    1    .
+  1      1    1    .    .
+  2      1    1    .    .
+  3      1    1    .    .
+  4      .    .    .    .
+  5      .    .    .    .
+  tot    4    4    1    0
+
+  --- page r = 2 ---
+  s    n=0  n=1  n=2  n=3
+  0      1    .    1    .
+  1      .    .    .    .
+  2      .    .    .    .
+  3      .    1    .    .
+  4      .    .    .    .
+  5      .    .    .    .
+  tot    1    1    1    0
+
+  --- page r = 3 ---
+  s    n=0  n=1  n=2  n=3
+  0      1    .    1    .
+  1      .    .    .    .
+  2      .    .    .    .
+  3      .    1    .    .
+  4      .    .    .    .
+  5      .    .    .    .
+  tot    1    1    1    0
+
+  --- page r = 4 ---
+  s    n=0  n=1  n=2  n=3
+  0      1    .    .    .
+  1      .    .    .    .
+  2      .    .    .    .
+  3      .    .    .    .
+  4      .    .    .    .
+  5      .    .    .    .
+  tot    1    0    0    0
+
+  target homology of the SOLID cube over F2: H0=1, H1=0, H2=0, H3=0
+  convergence check on last page computed: PASS
+
+  Any page r >= 2 whose totals differ from page r-1 means a nonzero d_r
+  actually fired. Compare the 'tot' rows above.
+
+==========================================================================
+NOT COMPUTED HERE
+==========================================================================
+* the differentials themselves as maps; only the page dimensions.
+* any filtration other than the one induced by this single rotation.
+* anything about transcendence.

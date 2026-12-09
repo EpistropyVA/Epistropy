@@ -1,0 +1,123 @@
+============================================================================
+s13_singlet_after_repair.py
+============================================================================
+
+[0] INSTRUMENT CONTROL -- reproduce the section 12 chi table on the
+    document orientation before using chi on anything else.
+    expected from doc sec 12: (2,4,6) is the unique 1+3 line, and with
+    L_inf=(2,4,6) the chi=3 point is e_1
+      L_inf=(1, 2, 3)  aff=[4, 5, 6, 7] chi=(0, 1, 2, 3)  all-different
+      L_inf=(1, 4, 5)  aff=[2, 3, 6, 7] chi=(2, 3, 0, 1)  all-different
+      L_inf=(1, 6, 7)  aff=[2, 3, 4, 5] chi=(0, 1, 2, 3)  all-different
+      L_inf=(2, 4, 6)  aff=[1, 3, 5, 7] chi=(3, 1, 1, 1)  1+3
+      L_inf=(2, 5, 7)  aff=[1, 3, 4, 6] chi=(1, 1, 2, 2)  2+2
+      L_inf=(3, 4, 7)  aff=[1, 2, 5, 6] chi=(1, 2, 1, 2)  2+2
+      L_inf=(3, 5, 6)  aff=[1, 2, 4, 7] chi=(1, 2, 2, 1)  2+2
+    unique 1+3 line on doc table : [(2, 4, 6)]
+    chi=3 point at L_inf=(2,4,6) : [1]
+    CONTROL PASS : True
+
+[1] THE SINGLET MOVES -- chi at L_inf=(2,4,6), per branch
+    branch              alternative  chi(e1,e3,e5,e7)  type  odd-one-out  polar(L_inf)
+    doc                 no(96)       (3, 1, 1, 1)      1+3   [1]          n/a |Aut|=3
+    b1{(246)}           yes          (3, 1, 1, 1)      1+3   [1]          1
+    b2{(123),(257)}     yes          (2, 2, 2, 0)      1+3   [7]          7
+    b3{(167),(356)}=CD  yes          (2, 2, 0, 2)      1+3   [5]          5
+    b4{(145),(347)}     yes          (2, 0, 2, 2)      1+3   [3]          3
+    -> sec 13 was built on the DOC row, whose odd-one-out is e_1 with
+       chi=3 (maximally coherent, the word 'singlet' in sec 13).
+    -> on branch 2 the odd-one-out is e_7, and its chi is 0, NOT 3.
+       So the marked point after repair is maximally INCOHERENT with
+       L_inf. The 1+3 shape survives; the sign of the reading inverts.
+    -> branch 1 (the single flip) is the only repair keeping chi=3.
+
+[2] INDEPENDENCE TEST A -- is chi-argmax an independent selector, or is
+    it forced to equal the polar point?
+    Mechanism to beat: chi is a function of (table, L_inf) alone, hence
+    invariant under Stab_Aut(L_inf); that subgroup has point orbits
+    1+3+3, so a chi-argmax consisting of a single point MUST be the
+    fixed point, i.e. the polar point. Checked over branches x lines:
+      doc                 |Aut|=3 -> no polarity, skipped
+      chi odd-one-out == polar point : 28 / 28
+      (the 7 non-matches are the all-different lines, where no point is
+       the odd one out; on every 1+3 line the match is forced)
+    VERDICT: chi and polarity are NOT two independent witnesses.
+             They are two readings of one object (same-source).
+
+[3] INDEPENDENCE TEST B -- where does the e_7 of W^2 come from?
+    W^2 sec 3.2-3.4 uses the embedding F_2^3 -> {0,1}^3 in R^3, in which
+    e_7=(111) is the unique odd-weight degree-3 hub. That embedding needs
+    a BASIS. Enumerate all unordered bases and their hub = xor of basis:
+        hub e_1 : 4 bases [(2, 4, 7), (2, 5, 6), (3, 4, 6), (3, 5, 7)]
+        hub e_2 : 4 bases [(1, 4, 7), (1, 5, 6), (3, 4, 5), (3, 6, 7)]
+        hub e_3 : 4 bases [(1, 4, 6), (1, 5, 7), (2, 4, 5), (2, 6, 7)]
+        hub e_4 : 4 bases [(1, 2, 7), (1, 3, 6), (2, 3, 5), (5, 6, 7)]
+        hub e_5 : 4 bases [(1, 2, 6), (1, 3, 7), (2, 3, 4), (4, 6, 7)]
+        hub e_6 : 4 bases [(1, 2, 5), (1, 3, 4), (2, 3, 7), (4, 5, 7)]
+        hub e_7 : 4 bases [(1, 2, 4), (1, 3, 5), (2, 3, 6), (4, 5, 6)]
+    -> every point is the hub of exactly 4 bases; the hub is pure frame
+       data and carries no information about the multiplication table.
+    -> so 'W^2 says e_7' is by itself a LABELLING CONVENTION, not a
+       derivation. It is the SC marked centre v_0 of the sec 11 label
+       table, entering from the cobordism side, as sec 12 note 3 states.
+
+[4] Given the branch-2 table AND hub e_7, how do the 4 bases with hub
+    e_7 split under Stab_Aut(e_7)?
+      |Aut(B2)| = 21   |Stab(e_7)| = 3
+      Stab(e_7) point orbits : [[7], [2, 4, 6], [1, 3, 5]]
+      orbit size 3 : [(1, 2, 4), (2, 3, 6), (4, 5, 6)]
+      orbit size 1 : [(1, 3, 5)]
+    W^2 sec 3.2 uses basis (1,2,4). Its orbit size:
+      -> 3
+    the singleton orbit, if any, is the one frame the algebra itself
+    distinguishes:
+      -> (1, 3, 5)
+
+[5] SECTION 13 REBUILT WITH singlet = e_7 ON THE BRANCH-2 TABLE
+    5a. complex coordinates C_k = (matter m in L_inf, force f = s xor m)
+        matter e_2  force e_5 = e_7 xor e_2  {2,5,7} is a line: True
+        matter e_4  force e_3 = e_7 xor e_4  {4,3,7} is a line: True
+        matter e_6  force e_1 = e_7 xor e_6  {6,1,7} is a line: True
+        triplet = [1, 3, 5]   (old sec 13 triplet on singlet e_1 was [3,5,7])
+        triplet == the non-L_inf, non-e_7 Stab_Aut(L_inf) orbit : True
+        NOTE: {m, s xor m, s} is a Fano line BY CONSTRUCTION, so 'the
+              C_k are the star lines through the singlet' is a tautology,
+              not a check. It held equally for the old singlet e_1. What
+              is new: star(singlet) now COINCIDES with star(e_7) of W^2
+              sec 3.2; under singlet e_1 they were two different stars.
+
+    5a2. CD split O = H + H*e_s needs H = span(1, L_inf) closed.
+        {0} u L_inf closed under branch-2 multiplication : True
+        s = e_7 lies outside H : True
+        dim H + dim H*e_s = 4 + 4 = 8 : True
+
+    5b. is J(x) = e_s * x a complex structure on the other 6 units?
+        J^2 = -Id on the 6-dim complement : True
+
+    5c. SU(2) from L_inf: are the commutators cyclic?
+        [e_2,e_4] = 2*(+1) e_6
+        [e_4,e_6] = 2*(+1) e_2
+        [e_6,e_2] = 2*(+1) e_4
+        branch 2 does not flip the line (2,4,6), so these signs are
+        unchanged from the document; the su(2) claim survives verbatim.
+
+    5d. triplet overflow: do triplet products land in L_inf?
+        e_1 * e_3 = +1 e_2   in L_inf: True
+        e_1 * e_5 = -1 e_4   in L_inf: True
+        e_3 * e_5 = +1 e_6   in L_inf: True
+        doc sec 13 printed e3*e5=+e6, e5*e7=+e2, e3*e7=-e4 for the OLD
+        triplet {3,5,7}; the new triplet {1,3,5} needs the row above.
+
+[6] NOT SETTLED BY THIS SCRIPT
+    - Stab_{G_2}(e_s) = SU(3) is Guenaydin-Gursey and holds for ANY unit
+      imaginary of a genuine octonion algebra. It is void on the document
+      table (not octonion) and valid on any repaired table. The repair
+      therefore RESTORES sec 13 rather than altering its group content.
+      This script checks only the F_2 skeleton; it does not build G_2.
+    - Whether the SC side independently forces hub = v_0 = e_7, as
+      opposed to fixing it by convention, is a question about W^2/SC.
+      Section [3] shows this table cannot answer it.
+    - Branch 2 was SELECTED because it makes polar(L_inf) = e_7. That
+      same coincidence cannot then be cited as evidence for branch 2.
+
+============================================================================

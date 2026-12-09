@@ -1,9 +1,0 @@
-========================================================================
-Exact principal angles between matched (2,4,14) sectors
-========================================================================
-
-[2-sector] cos^2 principal angles V_15(S) vs V_100(M): {'4/25': 2}
-           sum = 8/25  (target 8/25: PASS)
-
-[4-sector] cos^2 principal angles V_6(S) vs V_4(M): {'1/4': 4}
-           sum = 1  (target 1: PASS)

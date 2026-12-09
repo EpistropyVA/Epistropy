@@ -1,0 +1,7 @@
+m=3: extras 4; no explaining w: 0; #explaining-w distribution {1: 4}
+   explaining w by weight: {3: 4}
+   sets invariant under translation by an explaining w: 4/4
+m=4: extras 596; no explaining w: 192; #explaining-w distribution {1: 352, 0: 192, 3: 52}
+   explaining w by weight: {3: 192, 4: 204, 2: 96, 1: 16}
+   sets invariant under translation by an explaining w: 404/596
+done

@@ -1,0 +1,13 @@
+﻿Fano start: capacity=15 filled=7 open=8 candidate triangles=35
+
+C1 first step at which b2 hits 1 (500 orders): min=1 max=9 census={1: 103, 2: 77, 3: 70, 4: 67, 5: 58, 6: 42, 7: 42, 8: 28, 9: 13}
+   open capacity still REMAINING at that moment: {0: 13, 1: 28, 2: 42, 3: 42, 4: 58, 5: 67, 6: 70, 7: 77, 8: 103}
+
+C2 b2 after ALL 35 triangles placed: {27: 500}
+   check: cells 42 - rank 15 ... max b2 = total 2-cells - rank d2 = 42 - 15 = 27
+
+C3 routing-rule violations over 500 x 35 steps: 0
+
+MINIMUM cells to get b2 >= 1, exhaustive over single additions:
+   triangles that are ALREADY dependent on the 7 line-cells: 7/35
+   -> b2 >= 1 reachable in ONE step, no allowance spent at all: True

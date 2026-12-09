@@ -1,0 +1,6 @@
+n=2: (v,a) pairs in Z^n + v/2: 12/12
+n=3: (v,a) pairs in Z^n + v/2: 56/56
+n=4: (v,a) pairs in Z^n + v/2: 240/240
+n=5: (v,a) pairs in Z^n + v/2: 992/992
+total 1300/1300 (fibres 650, each counted twice)
+control (wrong partner misses Z^n + v/2): PASS

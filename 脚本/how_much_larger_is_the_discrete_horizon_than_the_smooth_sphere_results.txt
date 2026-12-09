@@ -1,0 +1,16 @@
+ R  | SC squares/4piR^2  SC edges/4piR^2 | BCC area/4piR^2  BCC faces/4piR^2  BCC edges/4piR^2
+  5 |           1.54699          3.09397 |         1.53388          6.61448         16.76856
+ 10 |           1.51356          3.02713 |         1.50871          6.50466         16.49164
+ 20 |           1.50043          3.00087 |         1.49931          6.46766         16.39375
+ 40 |           1.49954          2.99908 |         1.49762          6.45602         16.36928
+analytic SC limit: mean over sphere of |nx|+|ny|+|nz| = 3/2
+ d | f_d = 2*kappa(d-1)/kappa(d) | float | rational with power-of-2 denominator?
+ 1 | 1                        | 1.000000 | True
+ 2 | 4/pi                     | 1.273240 | False
+ 3 | 3/2                      | 1.500000 | True
+ 4 | 16/(3*pi)                | 1.697653 | False
+ 5 | 15/8                     | 1.875000 | True
+ 6 | 32/(5*pi)                | 2.037183 | False
+ 7 | 35/16                    | 2.187500 | True
+ 8 | 256/(35*pi)              | 2.328209 | False
+ 9 | 315/128                  | 2.460938 | True

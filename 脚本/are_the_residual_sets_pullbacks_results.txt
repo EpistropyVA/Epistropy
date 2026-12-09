@@ -1,0 +1,2 @@
+m=4 residual k=8: 840, invariant under a translation (pullback from m=3): 840
+m=5 residual sample: 2000, pullbacks 173; by k (n, pullbacks): {12: [399, 9], 16: [433, 7], 8: [406, 62], 24: [366, 82], 20: [396, 13]}

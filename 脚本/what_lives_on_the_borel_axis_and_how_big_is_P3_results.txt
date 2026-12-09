@@ -1,0 +1,83 @@
+==========================================================================
+GATE G1 (measure): how B acts on each axis
+==========================================================================
+  |B| = 8  |N| = 21  |S4| = 24
+  |G/B| = 21  |G/N| = 8  |G/S4| = 7
+  B-orbits on G/N (8)   : [8]   free (size 8) orbits: 1
+  B-orbits on G/B (21)  : [8, 4, 4, 2, 2, 1]   free (size 8) orbits: 1
+  B-orbits on G/S4 (7)  : [4, 2, 1]   free (size 8) orbits: 0
+  B free AND transitive on G/N: True
+  B free on the 7 points      : False  (control, must be False)
+
+==========================================================================
+GATE G2 (search): G-maps between the three axes
+==========================================================================
+  a G-map G/H -> G/K exists iff H sits inside a conjugate of K.
+    G/B  -> G/N  : False  (fibre -)
+    G/B  -> G/S4 : True   (fibre 3)
+    G/N  -> G/B  : False  (fibre -)
+    G/N  -> G/S4 : False  (fibre -)
+    G/S4 -> G/B  : False  (fibre -)
+    G/S4 -> G/N  : False  (fibre -)
+
+==========================================================================
+GATE G3 (measure): the Borel axis module F2[G/B], dimension 21
+==========================================================================
+  socle  {'1': 1, '3': 1, '3b': 1, '8': 1}
+  top    {'1': 1, '3': 1, '3b': 1, '8': 1}
+  dim End = 6 (= number of B\G/B double cosets)
+  fixed dim over B = 6 ; free rank over B = 1 ; 21 = 8 x 2 + 5
+  Loewy layers: not computed here -- the radical series on 21 dimensions
+  costs more than the rest of this run put together; socle and top above
+  already carry the reading.
+  projective (dim divisible by 8): False
+
+==========================================================================
+GATE G4 (search): split POINTS tensor M_geo and measure dim P(3)
+==========================================================================
+  dim = 24
+  fixed dim over B = 3 ; free of rank 3 over B: True
+  top   {'3': 1, '8': 1}
+  socle {'3': 1, '8': 1}
+  projective, so it is a sum of P(S) with multiplicities given by the top.
+  => top has 2 simples: ['3', '8']; the split below isolates P(3)
+  dim Hom(ST, T24) = 1
+  embedding ST -> T24 of rank 8 found: True
+  quotient T24 / ST has dim 16
+  => dim P(3) = 16, MEASURED (not derived from the group algebra)
+
+==========================================================================
+GATE G5 (measure): the split pieces
+==========================================================================
+  piece of dim 16:
+    top    {'3': 1}
+    socle  {'3': 1}
+    Loewy  {'3': 1}  /  {'1': 1, '3b': 1}  /  {'3': 1}  /  {'3b': 1}  /  {'3': 1}
+    residue delta = (0, 0, 0, 0)
+    free over B of rank 2: True
+    self-dual: False  (expected False if this is P(3))
+
+==========================================================================
+SECOND ARM: galois over GF(2)
+==========================================================================
+  End F2[G/B]    bitmask   6  galois   6  agree
+  End T24        bitmask   4  galois   4  agree
+  Hom(1,T24)     bitmask   0  galois   0  agree
+  Hom(T24,1)     bitmask   0  galois   0  agree
+  Hom(3,T24)     bitmask   1  galois   1  agree
+  Hom(T24,3)     bitmask   1  galois   1  agree
+  Hom(3b,T24)    bitmask   0  galois   0  agree
+  Hom(T24,3b)    bitmask   0  galois   0  agree
+  Hom(8,T24)     bitmask   1  galois   1  agree
+  Hom(T24,8)     bitmask   1  galois   1  agree
+  disagreements: 0 (OK)
+
+==========================================================================
+PREDICTION LEDGER
+==========================================================================
+  Z1 B free+transitive on G/N     : PASS
+  Z2 dim P(3) = 16                : PASS (measured 16)
+  Z3 F2[G/B] not projective       : PASS
+  Z4 no G-map to or from G/N      : PASS
+  Z5 the 16-dim piece not self-dual: PASS
+  Z6 control: B not free on points : PASS

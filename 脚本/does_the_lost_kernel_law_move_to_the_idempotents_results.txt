@@ -1,0 +1,4 @@
+S1 squarefree n<=60: stratified law 1296/1296
+S2 non-squarefree n: stratified law FAILs at 23/23 n  first [4, 8, 9, 12, 16, 18, 20, 24]
+S3 squarefree n: #idempotents = 2^omega  36/36
+X1 squarefree composite n: unstratified law FAIL count 568

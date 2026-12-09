@@ -1,0 +1,5 @@
+L1 |S^-1 R| = |R|/|S-torsion|        1829/1829
+L2 |S^-1 R| = |e R|, e idempotent     1829/1829
+L3 S-torsion = (1-e) R                1829/1829
+X1 one-step ann(s) instead: FAIL squarefree 0 · non-squarefree 219
+P0 |(Z/8)[1/2]| = 1

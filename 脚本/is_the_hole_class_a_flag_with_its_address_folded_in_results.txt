@@ -1,0 +1,7 @@
+A1 hole classes are pairs {w, w+c} (two-in-one): 7/7
+A2 classes = lines through c: 7/7 · total 21 = flags of PG(W) (7 lines x 3 points = 21)
+B1 F2: Q additive on {0,1}^4: True
+B2 Z/2: records |x|^2 exactly up to m = 1 (fails first at m = 2) · predicted 2^j - 1 = 1
+B2 Z/4: records |x|^2 exactly up to m = 3 (fails first at m = 4) · predicted 2^j - 1 = 3
+B2 Z/8: records |x|^2 exactly up to m = 7 (fails first at m = 8) · predicted 2^j - 1 = 7
+B3 Z/4: q(x+y) = q(x) + q(y) + 2 x.y for m <= 6: True

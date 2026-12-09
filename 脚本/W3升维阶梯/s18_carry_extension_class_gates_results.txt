@@ -1,0 +1,97 @@
+======================================================================
+s18: carry function as nontrivial 2-cocycle; Z8 vs Z4xZ2 as
+     extensions; F7 layer-bookkeeping = carry, axis/diagonal = parity hom
+======================================================================
+
+======================================================================
+[GATE-1] carry satisfies the 2-cocycle identity
+======================================================================
+
+  checked 64 triples (a,b,c) in Z4^3
+  identity: carry(b,c) - carry(a+b,c) + carry(a,b+c) - carry(a,b) == 0 mod 2
+  failures: 0
+
+  GATE-1 VERDICT: PASS
+
+======================================================================
+[GATE-2] carry is not a coboundary; |H^2(Z4,Z2)|
+======================================================================
+
+  enumerated all 16 functions f:Z4->Z2 and their coboundaries
+  distinct coboundaries found: 8
+  carry in coboundary set: False -> CARRY-CLASS-NONTRIVIAL: PASS
+  zero cocycle present among coboundaries: True -> PASS
+
+  |Z^2| (2-cocycles among all 2^16 functions Z4xZ4->Z2) = 16
+  |B^2| (coboundaries) = 8
+  |H^2(Z4,Z2)| = |Z^2|/|B^2| = 2 (expected 2) -> PASS
+
+  GATE-2 VERDICT: PASS
+
+======================================================================
+[GATE-3] E_carry ~= Z8, E_zero ~= Z4xZ2
+======================================================================
+
+  E_carry: |E_carry| = 8 (expect 8) -> PASS
+  element orders: [1, 2, 4, 4, 8, 8, 8, 8]
+  has order-8 element: True -> PASS
+  Z8=NONTRIVIAL-EXTENSION
+
+  E_zero: |E_zero| = 8 (expect 8) -> PASS
+  element orders: [1, 2, 2, 2, 4, 4, 4, 4]
+  has order-8 element: False (expect False)
+  |center| = 8 of 8, center == whole group: True
+  Z4xZ2=TRIVIAL-EXTENSION
+
+  GATE-3 VERDICT: PASS
+
+======================================================================
+[GATE-4] F7 realization: class=parity homomorphism, layer=carry coboundary
+======================================================================
+
+  8-cycle addresses k=0..7 (start=(0,1,1)):
+    k=0: point=(0, 1, 1), tag=axis
+    k=1: point=(1, 6, 3), tag=diagonal
+    k=2: point=(1, 0, 6), tag=axis
+    k=3: point=(1, 1, 3), tag=diagonal
+    k=4: point=(0, 1, 6), tag=axis
+    k=5: point=(1, 6, 4), tag=diagonal
+    k=6: point=(1, 0, 1), tag=axis
+    k=7: point=(1, 1, 4), tag=diagonal
+
+  (a) class(k)=k mod 2 reproduces axis/diagonal tags exactly: True
+      class(0)-tag=axis, class(1)-tag=diagonal
+      class is homomorphism Z8->Z2 (class(j+k)=class(j)+class(k)): True (failures: 0)
+      deck (+4) preserves class: True
+      -> PASS
+
+  (b) layer(k)=floor(k/4) is NOT a homomorphism: True
+      deck (+4) flips layer for all k: True
+      delta_layer(j,k) = layer(j+k mod 8)+layer(j)+layer(k) mod 2 == carry(j mod4,k mod4) for all 64 pairs: True
+      -> PASS
+      LAYER-BOOKKEEPING-COBOUNDARY = CARRY
+
+  GATE-4 VERDICT: PASS
+
+======================================================================
+[GATE-5] deck-class action parity-of-dimension control
+======================================================================
+
+  deck = R^4 on the 8 affine conic points: preserves axis/diagonal class: True
+
+  DECK-CLASS-ACTION = (-1)^d
+    d=2 (affine chart, deck=-I flips 2 coordinate signs): predicted PRESERVE, recomputed here: PRESERVE -> PASS
+    d=3 (s2: deck=-I flips 3 signs, exchanges parity tetrahedra): EXCHANGE -> CITED (not recomputed here)
+
+  GATE-5 VERDICT: PASS
+
+======================================================================
+SUMMARY
+======================================================================
+  GATE-1 (cocycle law): PASS
+  GATE-2 (nontriviality, |H^2|): PASS
+  GATE-3 (extension reconstruction Z8 vs Z4xZ2): PASS
+  GATE-4 (F7 realization dictionary): PASS
+  GATE-5 (parity-of-dimension control on deck): PASS
+
+  ALL GATES: PASS

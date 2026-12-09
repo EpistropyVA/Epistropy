@@ -1,0 +1,6 @@
+﻿(1) (1+i)H == D4 in box: True | sizes 1201 1201
+(4) (1+i)Z^4 proper in D4: True | sizes 625 1201
+(2) |H / (1+i)H| = 4 | reps (doubled): [(-6, -6, -6, -6), (-6, -6, -6, -4), (-5, -5, -5, -5), (-5, -5, -5, -3)]
+(3) classes: 0 -> 0 | 1 -> 1 | w -> 3 | w^2 -> 2 | w^2+w+1 -> 0 | field of order 4 (w^2+w+1 = 0, classes 0,1,w,w^2 distinct): True
+D2: (1+i)Z[i] == {a+bi : a+b even} (|a|,|b|<=6): True
+T_odd edge vectors: norms [2] | sums even (in D3): True

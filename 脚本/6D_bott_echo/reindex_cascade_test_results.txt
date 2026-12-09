@@ -1,0 +1,116 @@
+========================================================================
+ REINDEX CASCADE TEST — Shifted-Frame Hypothesis (F3 coefficients)
+========================================================================
+
+Building cascade steps...
+
+────────────────────────────────────────────────────────────────────────
+Step                                             V     E     T   Tet    b0    b1    b2    b3
+────────────────────────────────────────────────────────────────────────
+  Step 0: Base (cube + apex, V=9)                9    20    12     0     1     0     0     0
+  Step 1: +v9,v19 (V=11)                        11    26    12     0     1     4     0     0
+  Step 2: +v10,v20 (V=13)                       13    34    12     0     1    10     0     0
+  Step 3: +v11,v21 (V=15)                       15    42    12     0     1    16     0     0
+  Step 4: +v12,v22 [P1 CLOSE] (V=17)            17    62    52     0     1     0     6     0
+  Step 4b: +cube faces (V=17, more simplices)   17    68    64     0     1     0    12     0
+  Step 5: +v13,v23 (V=19)                       19    90   122    24     1     0    27     1
+  Step 6: +v14,v24 (V=21)                       21   108   158    32     1     0    39     1
+  Step 7: +v15,v25 (V=23)                       23   128   208    56     1     0    49     3
+  Step 8: +v16,v26 [P2/K CLOSE] (V=25)          25   174   464   472     1     0     0   158
+
+────────────────────────────────────────────────────────────────────────
+ Computing relative homology H*(X_step8, X_step4; F3)...
+ (Isolates what Period 2 added on top of Period 1 closed structure)
+────────────────────────────────────────────────────────────────────────
+  Relative generators:  n0=8, n1=112, n2=412, n3=472
+  Relative Betti H*(X,A): (0, 0, 0, 164)
+
+========================================================================
+ HYPOTHESIS COMPARISON: Shifted Frame
+========================================================================
+
+  HYPOTHESIS: After P1 closes beta_1 -> 0, the active pair shifts:
+    Period 1: active modes = (beta_1, beta_2)
+    Period 2: active modes = (beta_2, beta_3)  [same cascade, shifted +1 dim]
+  If the cascade is self-similar under dimension shift, then the RATIO
+  and structure of Period 2 should echo Period 1.
+
+  Period 1 Betti at each step:
+    Step 0 (start):  (1, 0, 0, 0)   <- base state
+    Step 1:          (1, 4, 0, 0)
+    Step 2:          (1, 10, 0, 0)
+    Step 3 (peak):   (1, 16, 0, 0)   <- beta_1 peak
+    Step 4 (close):  (1, 0, 6, 0)   <- beta_1 -> 0, beta_2 residual
+
+  Period 2 Betti at each step:
+    Step 4b (start): (after cube faces added)
+    Step 5:          (1, 0, 27, 1)
+    Step 6:          (1, 0, 39, 1)
+    Step 7 (peak):   (1, 0, 49, 3)   <- beta_2 peak
+    Step 8 (close):  (1, 0, 0, 158)   <- beta_2 -> 0, beta_3 residual
+
+────────────────────────────────────────────────────────────────────────
+ SHIFTED FRAME: Does P2 look like P1 with dim +1?
+────────────────────────────────────────────────────────────────────────
+
+  P1 active pairs (beta_1, beta_2):
+    start   : (0, 0)
+    step1   : (4, 0)
+    step2   : (10, 0)
+    peak    : (16, 0)
+    close   : (0, 6)
+
+  P2 active pairs (beta_2, beta_3) [shifted frame]:
+    step5   : (27, 1)
+    step6   : (39, 1)
+    peak    : (49, 3)
+    close   : (0, 158)
+
+  Peak values:
+    P1 beta_1 peak (Step 3):  16
+    P2 beta_2 peak (Step 7):  49
+    Ratio (P2 peak / P1 peak): 3.0625  [49/16]
+
+  Residuals at close:
+    P1 close: beta_2 (residual) = 6
+    P2 close: beta_3 (residual) = 158
+
+  Initial conditions of each period (active pair at start):
+    P1 start: (beta_1, beta_2) = (0, 0)
+    P2 start: (beta_2, beta_3) at P1 close = (6, 0)
+      <- P2 inherits beta_2=6 (NOT 0), so it starts SHIFTED
+         from a non-zero base. Hypothesis predicts non-identical but
+         structurally analogous cascade.
+
+========================================================================
+ VERDICT
+========================================================================
+
+  The shifted-frame hypothesis makes two claims:
+
+  CLAIM 1: The cascade has exactly 2 active modes at any time.
+    P1 active: beta_1 (rising) + beta_2 (residual/preview)
+    P2 active: beta_2 (rising) + beta_3 (residual/preview)
+    -> Check: Is beta_3 = 0 throughout P1? Is beta_1 = 0 after P1 close?
+
+    P1 close: beta = (1, 0, 6, 0)
+    At P1 close: beta_1=0, beta_3=0
+    CONFIRMED: beta_1=0 after P1 close
+    beta_3=0 at P1 close (2 active modes)
+
+  CLAIM 2: beta_3 is not independent — it's beta_1 in a shifted frame.
+    P1 start: beta_1=0, period builds to 16, closes to 0, leaves beta_2=6
+    P2 start: beta_2=6 (inherited), builds to 49, closes to 0, leaves beta_3=158
+
+    Ratio of peak amplitudes: 49/16 = 3.06
+    Ratio of initial conditions: 6/0
+
+    If cascade is self-similar, expect: peak_ratio ~ initial_condition_ratio * some_amplification
+
+  RELATIVE HOMOLOGY H*(X_step8, X_step4; F3):
+    This is the "pure P2 contribution" stripped of the P1 skeleton.
+    rel_beta = (0, 0, 0, 164)
+    Compare to P1 absolute at close: (1, 0, 6, 0)
+    SHAPE DIFFERENCE: rel (0,0,0,164) vs P1 (1, 0, 6, 0)
+
+========================================================================

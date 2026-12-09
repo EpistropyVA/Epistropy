@@ -1,0 +1,13 @@
+H1/H2 S=(1, 2, 4): squared distances [7.0] · metric areas [np.float64(3.031088913)]
+   omega on A faces [1.984313483] · on B faces [1.984313483] · omega/sqrt7: A [np.float64(0.75)] B [np.float64(0.75)]
+H2 one value per colour, opposite sign: False
+H3 x->2x preserves omega: True · x->-x reverses omega: True
+X1 S=(1, 2, 3): squared distances [7.0] · metric areas [np.float64(3.031088913)]
+   omega on A faces [0.661437828] · on B faces [0.661437828] · omega/sqrt7: A [np.float64(0.25)] B [np.float64(0.25)]
+X1 S={1,2,3} also separates colours cleanly: False (predicted False)
+S=(1, 2, 4): signed omega on oriented T: A [1.984313] B [-1.984313] · signs {1, -1} · total omega(T) = 0.0
+   补出处 S=(1, 2, 4): MATCH
+S=(1, 2, 3): signed omega on oriented T: A [0.661438] B [-0.661438] · signs {1, -1} · total omega(T) = 0.0
+   补出处 S=(1, 2, 3): MATCH
+S=(1, 2): signed omega on oriented T: A [1.322876] B [-1.322876] · signs {1, -1} · total omega(T) = 0.0
+   补出处 S=(1, 2): MATCH

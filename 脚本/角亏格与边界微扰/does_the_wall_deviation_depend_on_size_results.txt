@@ -1,0 +1,38 @@
+VERDICT: slab strict W-independence FALSIFIED (A1 FAIL cell hit), finite-size deviation decays exponentially · A2 PASS · B1 PASS · ARM PASS · C1 PASS
+[ref] bulk kernel N_k=32: S1=-0.997421930634850 D2=0.001550141380592 T3=0.001476840288546 maxflatdev=1.6e-14
+[ref] 1+S1 = 0.002578069365150 ; corner 3(1+S1)+3D2+T3 = 0.013861472525773
+
+Part A: open slab, face deviation vs 1+S1
+  grid=16 W=1: dev_face=-1.000000000000000  dev-(1+S1)=-1.0026e+00  maxflatdev=1.2e-14
+  grid=16 W=2: dev_face=0.000000000000000  dev-(1+S1)=-2.5781e-03  maxflatdev=1.2e-14
+  grid=16 W=3: dev_face=0.002566788582147  dev-(1+S1)=-1.1281e-05  maxflatdev=1.4e-14
+  grid=16 W=4: dev_face=0.002578008578214  dev-(1+S1)=-6.0787e-08  maxflatdev=1.1e-14
+  grid=16 W=5: dev_face=0.002578068995437  dev-(1+S1)=-3.6971e-10  maxflatdev=1.3e-14
+  grid=16 W=6: dev_face=0.002578069362721  dev-(1+S1)=-2.4297e-12  maxflatdev=1.2e-14
+  grid=16 W=8: dev_face=0.002578069365145  dev-(1+S1)=-4.9960e-15  maxflatdev=1.1e-14
+  grid=32 W=1: dev_face=-1.000000000000000  dev-(1+S1)=-1.0026e+00  maxflatdev=1.2e-14
+  grid=32 W=2: dev_face=0.000000000000000  dev-(1+S1)=-2.5781e-03  maxflatdev=1.2e-14
+  grid=32 W=3: dev_face=0.002566788582148  dev-(1+S1)=-1.1281e-05  maxflatdev=1.5e-14
+  grid=32 W=4: dev_face=0.002578008578185  dev-(1+S1)=-6.0787e-08  maxflatdev=1.3e-14
+  grid=32 W=5: dev_face=0.002578068995446  dev-(1+S1)=-3.6970e-10  maxflatdev=1.4e-14
+  grid=32 W=6: dev_face=0.002578069362727  dev-(1+S1)=-2.4235e-12  maxflatdev=1.2e-14
+  grid=32 W=8: dev_face=0.002578069365150  dev-(1+S1)=-5.5511e-16  maxflatdev=1.2e-14
+  A1 |dev-(1+S1)| W=3..6 (grid 32): 1.1281e-05, 6.0787e-08, 3.6970e-10, 2.4235e-12 ; successive ratios 185.6, 164.4, 152.5
+  A1 strict W-independence: FALSIFIED
+  A2 max |grid16 - grid32| = 2.93e-14 -> PASS
+
+Part B: cube corner delta(L) vs image sum on the 2L torus
+  L=3: 2L-torus image sum = 0.013782448753754  delta(L) = 0.013782448753754  diff = +4.89e-16  ok
+  L=4: 2L-torus image sum = 0.013860972404878  delta(L) = 0.013860972404878  diff = -8.67e-18  ok
+  L=5: 2L-torus image sum = 0.013861469165205  delta(L) = 0.013861469165205  diff = -6.59e-17  ok
+  L=6: 2L-torus image sum = 0.013861472502280  delta(L) = 0.013861472502280  diff = +3.04e-16  ok
+  ARM bulk kernel instead of 2L torus at L=3: diff = 7.902e-05 (must be > 1e-6) -> PASS
+
+Part C: slab with y,z grid 2W vs 1+S1 on the 2W torus
+  W=3: slab(grid 6) dev_face = 0.002566810003536  1+S1_(2W) = 0.002566810003537  diff = -1.22e-15  ok
+  W=4: slab(grid 8) dev_face = 0.002578008733588  1+S1_(2W) = 0.002578008733589  diff = -1.44e-15  ok
+  W=5: slab(grid 10) dev_face = 0.002578068996419  1+S1_(2W) = 0.002578068996415  diff = +3.55e-15  ok
+  W=6: slab(grid 12) dev_face = 0.002578069362727  1+S1_(2W) = 0.002578069362730  diff = -3.55e-15  ok
+
+VERDICT: slab strict W-independence FALSIFIED (A1 FAIL cell hit), finite-size deviation decays exponentially · A2 PASS · B1 PASS · ARM PASS · C1 PASS
+Total 26.8s

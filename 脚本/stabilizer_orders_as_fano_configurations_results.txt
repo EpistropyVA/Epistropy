@@ -1,0 +1,47 @@
+[setup] 179 subgroups, 15 conjugacy classes, 28 triangles
+
+[table] each subgroup class, its Fano orbit shape, and what it is the
+        FULL stabiliser of
+
+  order  index  pt orbits      ln orbits      fix p fix L full stabiliser of
+  1      168    1+1+1+1+1+1+1  1+1+1+1+1+1+1  7     7     ordered basis (frame with an order)
+  2      84     2+2+1+1+1      2+2+1+1+1      3     3     pointed triangle (triangle, one vertex)
+  3      56     3+3+1          3+3+1          1     1     oriented triangle
+  4      42     4+2+1          4+2+1          1     1     order-4 element (4+2+1 motion of the points)
+  4      42     2+2+2+1        4+1+1+1        1     3     ordered line pair
+  4      42     4+1+1+1        2+2+2+1        3     1     ordered point pair
+  6      28     3+3+1          3+3+1          1     1     antiflag (p not in L) | triangle (frame) | pair {point, line} disjoint roles
+  7      24     7              7              0     0     7-cycle on the points (order-7 element)
+  8      21     4+2+1          4+2+1          1     1     flag (p in L) | point pair | line pair | pair {point, line} disjoint roles | pointed line (line, one of its points) | involution (transvection: centre on axis)
+  12     14     4+3            6+1            0     1     line + orientation class of its 4 external points
+  12     14     6+1            4+3            1     0     point + orientation class of the 4 lines missing it
+  21     8      7              7              0     0     Singer structure (order-7 subgroup)
+  24     7      6+1            4+3            1     0     point
+  24     7      4+3            6+1            0     1     line | point triple on a line
+  168    1      7              7              0     0     the plane itself (all 7 points)
+
+[order 3] the row asked about
+  point orbits 1+3+3, line orbits 1+3+3 -- the framework's 1+3+3
+  fixed point  = e6
+  fixed line   = {1,4,5}
+  fixed point on fixed line? False  => the pair is an ANTIFLAG
+  the two 3-orbits on points: [[2, 3, 7], [1, 4, 5]]
+  |Stab(triangle)| = 6 = S_3 ; C_3 is its index-2 subgroup
+  => 3 = the stabiliser of an ORIENTED triangle. 6 = unoriented triangle.
+     The 2 between them is the orientation, i.e. which cyclic order.
+
+[boundary] V's reading, tested: is the 'boundary' of a triangle a line?
+  for all 28 triangles, the three pairwise sums form a LINE: True
+  and the triangle's own sum a+b+c is a POINT off that line (antiflag).
+  => d(triangle) = line, and the triangle's 'centre' a+b+c is the point
+     the line misses. Vertices 3, sides 3, centre 1 -> 3+3+1 = 7.
+  This is the same 1+3+3 the order-3 subgroup shows, from the other side:
+     fixed point = the centre, fixed line = the sides, 3-orbits = the
+     vertices and one more triple.
+
+[caution] 'full stabiliser of' is not unique: a subgroup can be the full
+  stabiliser of several configurations at once (see rows with '|').
+  Those are genuinely the same subgroup wearing several geometric names,
+  which is the same situation as the two 28s -- one object, several
+  presentations. It is NOT evidence that the configurations are 'the
+  same thing' in any reading beyond having equal symmetry.

@@ -1,0 +1,155 @@
+
+===== RP^2 (positive control) =====
+dims (C_0..C_2) = [1, 1, 1]
+boundary matrices dimension-consistent and d∘d=0 verified.
+H_0(X;Z) = Z^1
+H_1(X;Z) = Z^0 ⊕ Z/2
+H_2(X;Z) = Z^0
+H^0(X;Z) [UCT from H_*] = Z^1
+H^1(X;Z) [UCT from H_*] = Z^0
+H^2(X;Z) [UCT from H_*] = Z^0 ⊕ Z/2
+dim H^0(X;F2): UCT=1, direct-cochain=1  [MATCH]
+dim H^1(X;F2): UCT=1, direct-cochain=1  [MATCH]
+dim H^2(X;F2): UCT=1, direct-cochain=1  [MATCH]
+H^0(X;Z/4) = Z/4
+H^1(X;Z/4) = Z/2
+H^2(X;Z/4) = Z/2
+Sq1: H^0(F2)[dim1] -> H^1(F2)[dim1] : rank=0 (zero); linearity self-check over all 2 elements: True; ArmB ker-dim predicted=1 vs actual=1 [MATCH]
+Sq1: H^1(F2)[dim1] -> H^2(F2)[dim1] : rank=1 (NONZERO); linearity self-check over all 2 elements: True; ArmB ker-dim predicted=0 vs actual=0 [MATCH]
+Sq1: H^2(F2)[dim1] -> H^3(F2)[dim0] : rank=0 (zero); linearity self-check over all 2 elements: True; ArmB ker-dim predicted=1 vs actual=1 [MATCH]
+[lift check] deg 0: dim H^0(F2)=1, #F2-lifting classes (ker Sq1) = 1, H^0(X;Z/4) group = [4]
+[lift check] deg 1: dim H^1(F2)=1, #F2-lifting classes (ker Sq1) = 0, H^1(X;Z/4) group = [2]
+[lift check] deg 2: dim H^2(F2)=1, #F2-lifting classes (ker Sq1) = 1, H^2(X;Z/4) group = [2]
+
+*** SURVIVAL GATE PASSED: Sq1 on H^1(RP^2;F2) has rank 1 (nonzero). Proceeding. ***
+
+===== S^2 (negative control) =====
+dims (C_0..C_2) = [1, 0, 1]
+boundary matrices dimension-consistent and d∘d=0 verified.
+H_0(X;Z) = Z^1
+H_1(X;Z) = Z^0
+H_2(X;Z) = Z^1
+H^0(X;Z) [UCT from H_*] = Z^1
+H^1(X;Z) [UCT from H_*] = Z^0
+H^2(X;Z) [UCT from H_*] = Z^1
+dim H^0(X;F2): UCT=1, direct-cochain=1  [MATCH]
+dim H^1(X;F2): UCT=0, direct-cochain=0  [MATCH]
+dim H^2(X;F2): UCT=1, direct-cochain=1  [MATCH]
+H^0(X;Z/4) = Z/4
+H^1(X;Z/4) = 0
+H^2(X;Z/4) = Z/4
+Sq1: H^0(F2)[dim1] -> H^1(F2)[dim0] : rank=0 (zero); linearity self-check over all 2 elements: True; ArmB ker-dim predicted=1 vs actual=1 [MATCH]
+Sq1: H^1(F2)[dim0] -> H^2(F2)[dim1] : rank=0 (zero); linearity self-check over all 1 elements: True; ArmB ker-dim predicted=0 vs actual=0 [MATCH]
+Sq1: H^2(F2)[dim1] -> H^3(F2)[dim0] : rank=0 (zero); linearity self-check over all 2 elements: True; ArmB ker-dim predicted=1 vs actual=1 [MATCH]
+[lift check] deg 0: dim H^0(F2)=1, #F2-lifting classes (ker Sq1) = 1, H^0(X;Z/4) group = [4]
+[lift check] deg 1: dim H^1(F2)=0, #F2-lifting classes (ker Sq1) = 0, H^1(X;Z/4) group = 0
+[lift check] deg 2: dim H^2(F2)=1, #F2-lifting classes (ker Sq1) = 1, H^2(X;Z/4) group = [4]
+
+===== Fano plane PG(2,F2) incidence complex (7 pts/21 edges/7 faces) =====
+dims (C_0..C_2) = [7, 21, 7]
+boundary matrices dimension-consistent and d∘d=0 verified.
+H_0(X;Z) = Z^1
+H_1(X;Z) = Z^8
+H_2(X;Z) = Z^0
+H^0(X;Z) [UCT from H_*] = Z^1
+H^1(X;Z) [UCT from H_*] = Z^8
+H^2(X;Z) [UCT from H_*] = Z^0
+dim H^0(X;F2): UCT=1, direct-cochain=1  [MATCH]
+dim H^1(X;F2): UCT=8, direct-cochain=8  [MATCH]
+dim H^2(X;F2): UCT=0, direct-cochain=0  [MATCH]
+H^0(X;Z/4) = Z/4
+H^1(X;Z/4) = Z/4 ⊕ Z/4 ⊕ Z/4 ⊕ Z/4 ⊕ Z/4 ⊕ Z/4 ⊕ Z/4 ⊕ Z/4
+H^2(X;Z/4) = 0
+Sq1: H^0(F2)[dim1] -> H^1(F2)[dim8] : rank=0 (zero); linearity self-check over all 2 elements: True; ArmB ker-dim predicted=1 vs actual=1 [MATCH]
+Sq1: H^1(F2)[dim8] -> H^2(F2)[dim0] : rank=0 (zero); linearity self-check over all 256 elements: True; ArmB ker-dim predicted=8 vs actual=8 [MATCH]
+Sq1: H^2(F2)[dim0] -> H^3(F2)[dim0] : rank=0 (zero); linearity self-check over all 1 elements: True; ArmB ker-dim predicted=0 vs actual=0 [MATCH]
+[lift check] deg 0: dim H^0(F2)=1, #F2-lifting classes (ker Sq1) = 1, H^0(X;Z/4) group = [4]
+[lift check] deg 1: dim H^1(F2)=8, #F2-lifting classes (ker Sq1) = 8, H^1(X;Z/4) group = [4, 4, 4, 4, 4, 4, 4, 4]
+[lift check] deg 2: dim H^2(F2)=0, #F2-lifting classes (ker Sq1) = 0, H^2(X;Z/4) group = 0
+
+===== RP^3 = L(2,1) =====
+dims (C_0..C_3) = [1, 1, 1, 1]
+boundary matrices dimension-consistent and d∘d=0 verified.
+H_0(X;Z) = Z^1
+H_1(X;Z) = Z^0 ⊕ Z/2
+H_2(X;Z) = Z^0
+H_3(X;Z) = Z^1
+H^0(X;Z) [UCT from H_*] = Z^1
+H^1(X;Z) [UCT from H_*] = Z^0
+H^2(X;Z) [UCT from H_*] = Z^0 ⊕ Z/2
+H^3(X;Z) [UCT from H_*] = Z^1
+dim H^0(X;F2): UCT=1, direct-cochain=1  [MATCH]
+dim H^1(X;F2): UCT=1, direct-cochain=1  [MATCH]
+dim H^2(X;F2): UCT=1, direct-cochain=1  [MATCH]
+dim H^3(X;F2): UCT=1, direct-cochain=1  [MATCH]
+H^0(X;Z/4) = Z/4
+H^1(X;Z/4) = Z/2
+H^2(X;Z/4) = Z/2
+H^3(X;Z/4) = Z/4
+Sq1: H^0(F2)[dim1] -> H^1(F2)[dim1] : rank=0 (zero); linearity self-check over all 2 elements: True; ArmB ker-dim predicted=1 vs actual=1 [MATCH]
+Sq1: H^1(F2)[dim1] -> H^2(F2)[dim1] : rank=1 (NONZERO); linearity self-check over all 2 elements: True; ArmB ker-dim predicted=0 vs actual=0 [MATCH]
+Sq1: H^2(F2)[dim1] -> H^3(F2)[dim1] : rank=0 (zero); linearity self-check over all 2 elements: True; ArmB ker-dim predicted=1 vs actual=1 [MATCH]
+Sq1: H^3(F2)[dim1] -> H^4(F2)[dim0] : rank=0 (zero); linearity self-check over all 2 elements: True; ArmB ker-dim predicted=1 vs actual=1 [MATCH]
+[lift check] deg 0: dim H^0(F2)=1, #F2-lifting classes (ker Sq1) = 1, H^0(X;Z/4) group = [4]
+[lift check] deg 1: dim H^1(F2)=1, #F2-lifting classes (ker Sq1) = 0, H^1(X;Z/4) group = [2]
+[lift check] deg 2: dim H^2(F2)=1, #F2-lifting classes (ker Sq1) = 1, H^2(X;Z/4) group = [2]
+[lift check] deg 3: dim H^3(F2)=1, #F2-lifting classes (ker Sq1) = 1, H^3(X;Z/4) group = [4]
+
+===== L(7,1) =====
+dims (C_0..C_3) = [1, 1, 1, 1]
+boundary matrices dimension-consistent and d∘d=0 verified.
+H_0(X;Z) = Z^1
+H_1(X;Z) = Z^0 ⊕ Z/7
+H_2(X;Z) = Z^0
+H_3(X;Z) = Z^1
+H^0(X;Z) [UCT from H_*] = Z^1
+H^1(X;Z) [UCT from H_*] = Z^0
+H^2(X;Z) [UCT from H_*] = Z^0 ⊕ Z/7
+H^3(X;Z) [UCT from H_*] = Z^1
+dim H^0(X;F2): UCT=1, direct-cochain=1  [MATCH]
+dim H^1(X;F2): UCT=0, direct-cochain=0  [MATCH]
+dim H^2(X;F2): UCT=0, direct-cochain=0  [MATCH]
+dim H^3(X;F2): UCT=1, direct-cochain=1  [MATCH]
+H^0(X;Z/4) = Z/4
+H^1(X;Z/4) = 0
+H^2(X;Z/4) = 0
+H^3(X;Z/4) = Z/4
+Sq1: H^0(F2)[dim1] -> H^1(F2)[dim0] : rank=0 (zero); linearity self-check over all 2 elements: True; ArmB ker-dim predicted=1 vs actual=1 [MATCH]
+Sq1: H^1(F2)[dim0] -> H^2(F2)[dim0] : rank=0 (zero); linearity self-check over all 1 elements: True; ArmB ker-dim predicted=0 vs actual=0 [MATCH]
+Sq1: H^2(F2)[dim0] -> H^3(F2)[dim1] : rank=0 (zero); linearity self-check over all 1 elements: True; ArmB ker-dim predicted=0 vs actual=0 [MATCH]
+Sq1: H^3(F2)[dim1] -> H^4(F2)[dim0] : rank=0 (zero); linearity self-check over all 2 elements: True; ArmB ker-dim predicted=1 vs actual=1 [MATCH]
+[lift check] deg 0: dim H^0(F2)=1, #F2-lifting classes (ker Sq1) = 1, H^0(X;Z/4) group = [4]
+[lift check] deg 1: dim H^1(F2)=0, #F2-lifting classes (ker Sq1) = 0, H^1(X;Z/4) group = 0
+[lift check] deg 2: dim H^2(F2)=0, #F2-lifting classes (ker Sq1) = 0, H^2(X;Z/4) group = 0
+[lift check] deg 3: dim H^3(F2)=1, #F2-lifting classes (ker Sq1) = 1, H^3(X;Z/4) group = [4]
+
+===== L(7,2) =====
+dims (C_0..C_3) = [1, 1, 1, 1]
+boundary matrices dimension-consistent and d∘d=0 verified.
+H_0(X;Z) = Z^1
+H_1(X;Z) = Z^0 ⊕ Z/7
+H_2(X;Z) = Z^0
+H_3(X;Z) = Z^1
+H^0(X;Z) [UCT from H_*] = Z^1
+H^1(X;Z) [UCT from H_*] = Z^0
+H^2(X;Z) [UCT from H_*] = Z^0 ⊕ Z/7
+H^3(X;Z) [UCT from H_*] = Z^1
+dim H^0(X;F2): UCT=1, direct-cochain=1  [MATCH]
+dim H^1(X;F2): UCT=0, direct-cochain=0  [MATCH]
+dim H^2(X;F2): UCT=0, direct-cochain=0  [MATCH]
+dim H^3(X;F2): UCT=1, direct-cochain=1  [MATCH]
+H^0(X;Z/4) = Z/4
+H^1(X;Z/4) = 0
+H^2(X;Z/4) = 0
+H^3(X;Z/4) = Z/4
+Sq1: H^0(F2)[dim1] -> H^1(F2)[dim0] : rank=0 (zero); linearity self-check over all 2 elements: True; ArmB ker-dim predicted=1 vs actual=1 [MATCH]
+Sq1: H^1(F2)[dim0] -> H^2(F2)[dim0] : rank=0 (zero); linearity self-check over all 1 elements: True; ArmB ker-dim predicted=0 vs actual=0 [MATCH]
+Sq1: H^2(F2)[dim0] -> H^3(F2)[dim1] : rank=0 (zero); linearity self-check over all 1 elements: True; ArmB ker-dim predicted=0 vs actual=0 [MATCH]
+Sq1: H^3(F2)[dim1] -> H^4(F2)[dim0] : rank=0 (zero); linearity self-check over all 2 elements: True; ArmB ker-dim predicted=1 vs actual=1 [MATCH]
+[lift check] deg 0: dim H^0(F2)=1, #F2-lifting classes (ker Sq1) = 1, H^0(X;Z/4) group = [4]
+[lift check] deg 1: dim H^1(F2)=0, #F2-lifting classes (ker Sq1) = 0, H^1(X;Z/4) group = 0
+[lift check] deg 2: dim H^2(F2)=0, #F2-lifting classes (ker Sq1) = 0, H^2(X;Z/4) group = 0
+[lift check] deg 3: dim H^3(F2)=1, #F2-lifting classes (ker Sq1) = 1, H^3(X;Z/4) group = [4]
+
+===== L(7,1) vs L(7,2) comparison =====
+H_*(X;Z) identical for L(7,1) and L(7,2) under the standard one-cell-per-dimension CW model: True. This model's boundary maps are d1=0, d2=×7, d3=0, independent of q (the q-dependence of a lens space's cellular boundary map (t^q-1) always evaluates to 0 upon augmentation t->1, which is exactly the computation performed here), so this non-distinguishing outcome is an expected structural feature of this minimal cell model, not a computational error. Distinguishing L(p,q1) from L(p,q2) (e.g. via linking form / Reidemeister torsion) requires finer data than this ordinary-(co)homology computation provides.

@@ -1,0 +1,20 @@
+nonzero T blocks: 7; flat multiplicity m = 6
+calibration p=13 (scan: first at L=4):
+  p=13 d=  1: zeros of G(-3) on mu_d^3 = 0/1   flatness-violations 0
+  p=13 d=  2: zeros of G(-3) on mu_d^3 = 6/8   flatness-violations 0
+  p=13 d=  3: zeros of G(-3) on mu_d^3 = 0/27   flatness-violations 0
+  p=13 d=  4: zeros of G(-3) on mu_d^3 = 6/64   flatness-violations 0
+calibration p=7 (scan: first at L=3):
+  p=7 d=  1: zeros of G(-3) on mu_d^3 = 0/1   flatness-violations 0
+  p=7 d=  2: zeros of G(-3) on mu_d^3 = 0/8   flatness-violations 0
+  p=7 d=  3: zeros of G(-3) on mu_d^3 = 20/27   flatness-violations 0
+CALIBRATION FAIL
+p=23 on F_23 (d | 22):
+  p=23 d=  1: zeros of G(-3) on mu_d^3 = 0/1   flatness-violations 0
+  p=23 d=  2: zeros of G(-3) on mu_d^3 = 0/8   flatness-violations 0
+  p=23 d= 11: zeros of G(-3) on mu_d^3 = 160/1331   flatness-violations 0
+  p=23 d= 22: zeros of G(-3) on mu_d^3 = 1160/10648   flatness-violations 0
+p=23: first d with a zero on mu_d^3 = 11  (-> predicted first L = that d, if the scan were exact)
+L=11, p=23: zero points 160/1331; zero points with a zero coordinate: 24
+  orbits by size -> [count, lit]: {1: [1, 0], 6: [5, 5], 8: [5, 5], 12: [5, 5], 24: [30, 20], 48: [10, 0]}
+  size-24 orbits: 30 (claim 33); lit: 20 (claim 20); lit & no-zero-coordinate: 20; no-zero-coordinate size-24 orbits in total: 20

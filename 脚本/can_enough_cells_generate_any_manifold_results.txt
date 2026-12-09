@@ -1,0 +1,48 @@
+==========================================================================
+CAN ENOUGH CELLS GENERATE ANY MANIFOLD?
+==========================================================================
+[setup] 7 vertices, K_7 fixed (21 edges), faces drawn from 35 triples
+[setup] ker d1 has dimension 21 - 6 = 15
+
+--------------------------------------------------------------------------
+GATE G1 (check, failure mode live): is b2 - b1 fixed by |F| alone?
+--------------------------------------------------------------------------
+  random face sets tested: 400   violations of b2 - b1 = |F| - 15: 0   PASS
+  => the face count alone fixes b2 - b1.  Adding one face raises the
+     difference by exactly one, whichever face it is.
+
+--------------------------------------------------------------------------
+GATE G2 (search): which rank(d2), hence which (b1, b2), is reachable
+--------------------------------------------------------------------------
+  |F|    rank range found              (b1, b2) range
+    0                0..0              (15..15, 0..0)
+    1                1..1              (14..14, 0..0)
+    3                3..3              (12..12, 0..0)
+    5                4..5              (10..11, 0..1)
+    7                6..7                (8..9, 0..1)
+   10               8..10                (5..7, 0..2)
+   14              10..14                (1..5, 0..4)
+   15              11..15                (0..4, 0..4)
+   20              13..15                (0..2, 5..7)
+   28              14..15              (0..1, 13..14)
+   35              15..15              (0..0, 20..20)
+
+  Fano-only face set (7 faces): rank 7, the maximum for 7 faces
+  => b1 can be driven to 0 only at rank 15, which needs |F| >= 15.
+     Below that b1 > 0 is forced; above it b2 > 0 is forced.
+
+--------------------------------------------------------------------------
+GATE G3 (exhaustive search): every closed surface on these 7 vertices
+--------------------------------------------------------------------------
+  face sets with every edge in exactly 2 faces: 120
+  each uses 14 faces (forced: 2*21/3 = 14)
+  of those, with every vertex link a single cycle (a surface): 120
+  homology profiles found:
+    (b1, b2) = (2, 1)   count 120   Fano faces per surface: [1, 4, 7]
+
+  chi of each: 7 - 21 + 14 = 0
+  => every closed surface on 7 vertices with the full K_7 1-skeleton has
+     chi = 0 and F2 Betti (1, 2, 1).  There is exactly one homeomorphism
+     type available, not an arbitrary one.
+  external anchor: Heawood -- K_7 embeds in the torus, essentially
+  uniquely.  Reached here by search, not by citation.

@@ -1,0 +1,56 @@
+==========================================================================
+GATE G1 (measure): the two subgroups
+==========================================================================
+  |G| = 168
+  B = upper unitriangular, |B| = 8, index 21
+  B is a 2-group: True
+  N = normaliser of a Sylow 7-subgroup, |N| = 21, index 8
+  number of Sylow 7-subgroups = 8 (= [G:N]: True)
+  element orders in B: [1, 2, 4]
+  element orders in N: [1, 3, 7]
+  complete flags in F2^3: 21
+  stabiliser of one flag has order 8, and equals B up to conjugacy: True
+
+==========================================================================
+GATE G2 (search): does every element factor as b times n
+==========================================================================
+  B intersect N = trivial (order 1)
+  products b.n computed: 168, distinct: 168, collisions: 0
+  covers all of G: True
+  => 168 = 8 x 21 is an exact factorisation: True
+
+==========================================================================
+GATE G3/G4 (search): which G-set is which coset space
+==========================================================================
+  |G/B| = 21, |edges| = 21, |flags| = 21
+  edges  = G/B : True
+  flags  = G/B : True
+  edges  = flags : True
+  |G/N| = 8, |Sylow 7-subgroups| = 8
+  Sylow-7 set = G/N : True
+
+==========================================================================
+GATE G5 (control, MUST BREAK): the seven points
+==========================================================================
+  stabiliser of a point has order 24, index 7
+  points = G/B : False (must be False)
+  points = G/N : False (must be False)
+  control: OK
+
+==========================================================================
+GATE G6 (measure): is either factor normal
+==========================================================================
+  B normal in G: False
+  N normal in G: False
+  => the factorisation is a Zappa-Szep product: neither factor is a quotient
+
+==========================================================================
+PREDICTION LEDGER
+==========================================================================
+  Y1 |B| = 8, Sylow 2, index 21 = flags : PASS
+  Y2 |N| = 21, index 8 = Sylow 7 count  : PASS
+  Y3 exact factorisation G = B.N        : PASS
+  Y4 edges = flags = G/B                : PASS
+  Y5 Sylow-7 set = G/N                  : PASS
+  Y6 control: points match neither      : PASS
+  Y7 neither factor normal              : PASS

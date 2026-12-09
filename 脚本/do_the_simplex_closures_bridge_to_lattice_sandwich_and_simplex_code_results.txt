@@ -1,0 +1,25 @@
+n=3  m=2 det L=1 glue[m] norm=1 parity=odd integral=True
+n=8  m=3 det L=1 glue[m] norm=2 parity=even integral=True
+n=15 m=4 det L=1 glue[m] norm=3 parity=odd integral=True
+n=24 m=5 det L=1 glue[m] norm=4 parity=even integral=True
+n=3 norm-1 vectors in L: 6
+n=8 norm-2 vectors: A_8 72 + [3] 84 + [6] 84 = 240
+k=1 n=1 codewords=2 pairwise distances={1}
+k=2 n=3 codewords=4 pairwise distances={2}
+k=3 n=7 codewords=8 pairwise distances={4}
+k=4 n=15 codewords=16 pairwise distances={8}
+Fano lines: 7  nonzero codeword supports == line complements: True
+PASS (a) n=3 unimodular & integral
+PASS (a) n=3 parity odd
+PASS (a) n=8 unimodular & integral
+PASS (a) n=8 parity even
+PASS (a) n=15 unimodular & integral
+PASS (a) n=24 unimodular & integral
+PASS (a) n=3 L has 6 unit vectors (≅ Z^3 = SC)
+PASS (a) n=8 roots 72+84+84 = 240 (≅ E_8)
+PASS (b) k=1: 2 codewords form regular 1-simplex in Z^1
+PASS (b) k=2: 4 codewords form regular 3-simplex in Z^3
+PASS (b) k=3: 8 codewords form regular 7-simplex in Z^7
+PASS (b) k=4: 16 codewords form regular 15-simplex in Z^15
+PASS (b) k=3 nonzero codewords = complements of the 7 Fano lines
+TOTAL 13/13

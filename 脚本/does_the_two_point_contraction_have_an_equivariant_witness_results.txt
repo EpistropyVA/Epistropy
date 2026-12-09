@@ -1,0 +1,35 @@
+[C] 两点、σ、𝔽₂；N = σ+id = ((1, 1), (1, 1))。16 个 2×2 矩阵中 N h + h N = id 的解：4 个
+  h: 1↦1′, 1′↦0 · h²=0 True · 可逆 False · σhσ: 1↦0, 1′↦1 · h+σhσ = ((0, 1), (1, 0))（=σ） · h(1+1′) = 1′
+  h: 1↦0, 1′↦1 · h²=0 True · 可逆 False · σhσ: 1↦1′, 1′↦0 · h+σhσ = ((0, 1), (1, 0))（=σ） · h(1+1′) = 1
+  h: 1↦1+1′, 1′↦1′ · h²=0 False · 可逆 True · σhσ: 1↦1, 1′↦1+1′ · h+σhσ = ((0, 1), (1, 0))（=σ） · h(1+1′) = 1
+  h: 1↦1, 1′↦1+1′ · h²=0 False · 可逆 True · σhσ: 1↦1+1′, 1′↦1′ · h+σhσ = ((0, 1), (1, 0))（=σ） · h(1+1′) = 1′
+  R1：与 σ 交换的解 0 个 · σ 共轭的不动解 0 个 · 轨道 2 条（由 G2 推出：h 与 σ 交换 ⟹ h+σhσ = 2h = 0 ≠ σ）
+  R2：h(1+1′) 的取值 → 该类解个数 · 其中幂零：1 → 2 · 1 · 1′ → 2 · 1
+  B3：Nσ + σN = ((0, 0), (0, 0))（σ 不是解；按构造必过）
+
+[B1] 三条：a := im N ⊆ ker N（即 N²=0）· b := ker N ⊆ im N · c := g 传递。n = 1..5 全部双射 × {F2,F3,F5,Z/4}
+  R3 F2（abc 真值:计数）TTT:1 · TTF:3 · TFT:1 · TFF:38 · FTT:6 · FFT:26 · FFF:78
+  R3 F3（abc 真值:计数）TFT:1 · TFF:4 · FTT:2 · FFT:31 · FFF:115
+  R3 F5（abc 真值:计数）TFT:1 · TFF:4 · FTT:24 · FFT:9 · FFF:115
+  R3 Z/4（abc 真值:计数）TFT:1 · TFF:4 · FTT:6 · FFT:27 · FFF:115
+  手举例 (12)(34)/F2 只坏 c：(a,b,c) = (True, True, False) · N≠0 True · 符合
+  手举例 单点 id/F2 只坏 b：(a,b,c) = (True, False, True) · N≠0 False · 符合
+  手举例 单点 id/F3 只坏 b：(a,b,c) = (True, False, True) · N≠0 False · 符合
+  手举例 单点 id/F5 只坏 b：(a,b,c) = (True, False, True) · N≠0 False · 符合
+  手举例 单点 id/Z4 只坏 b：(a,b,c) = (True, False, True) · N≠0 False · 符合
+  手举例 3-轮换/F3 只坏 a：(a,b,c) = (False, True, True) · N≠0 True · 符合
+  手举例 4-轮换/F2 只坏 a：(a,b,c) = (False, True, True) · N≠0 True · 符合
+  「只坏 b」全部格：[(1, (1,), 'F2', False), (1, (1,), 'F3', False), (1, (1,), 'F5', False), (1, (1,), 'Z/4', False)]
+
+[B2] n = 1..4 全部自映射 g（推前），N = g − id：N² = 0 的映射是否全为双射
+  非双射自映射共 255 个（n = 1..4 合计）· N²=0（含 N=0）的 (g, 环) 数：{'Z': 4, 'F2': 17, 'F3': 4, 'Z/4': 4} · 其中非双射：0
+
+PASS  G0 存活
+PASS  G1 C1 解恰 4 个
+PASS  G2 C2 每个解 h+σhσ=σ
+PASS  G3 C3 幂零 2 · 可逆 2
+PASS  G4 B3 Nσ+σN=0（按构造必过）
+PASS  G5 B1 三手举例各只坏一条
+PASS  G6 B1 只坏 b 恰为 n=1 四例且 N=0
+PASS  G7 B2 N²=0 ⟹ 双射（按构造必过）
+合计 PASS 8 · FAIL 0 · 闸共 8（G4、G7 按构造必过；R1–R3 为读数，不计）

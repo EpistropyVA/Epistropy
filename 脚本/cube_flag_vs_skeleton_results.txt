@@ -1,0 +1,123 @@
+cube_flag_vs_skeleton.py -- measured output
+
+solid cube over F2:  dim C0..C3 = 8, 12, 6, 1
+boundary ranks: rank d1 = 7, rank d2 = 5, rank d3 = 1
+Betti over F2: H0 = 1, H1 = 0, H2 = 0, H3 = 0
+  (contractible, as expected for the solid cube)
+
+============================================================================
+PART A -- flags of individual symmetries
+============================================================================
+----------------------------------------------------------------------------
+element: rot90 about z:  (x,y,z) -> (y, 1-x, z)      ord(g) = 4
+----------------------------------------------------------------------------
+  (A) chain map  d N = N d : PASS all degrees
+
+  degree   dim    nilp k   Jordan type    dim im N^j             residue
+  0        8      4        (4, 4)         (8, 6, 4, 2, 0)        (0, 0, 0, 0, 0)
+  1        12     4        (4, 4, 4)      (12, 9, 6, 3, 0)       (0, 0, 0, 0, 0)
+  2        6      4        (4, 1, 1)      (6, 3, 2, 1, 0)        (0, 2, 2, 2, 0)
+  3        1      1        (1,)           (1, 0)                 (0, 0)
+
+  (B) each im N^j is a subcomplex, d(F^j) subset F^j : PASS
+
+----------------------------------------------------------------------------
+element: rot180 about z: (x,y,z) -> (1-x, 1-y, z)      ord(g) = 2
+----------------------------------------------------------------------------
+  (A) chain map  d N = N d : PASS all degrees
+
+  degree   dim    nilp k   Jordan type    dim im N^j             residue
+  0        8      2        (2, 2, 2, 2)   (8, 4, 0)              (0, 0, 0)
+  1        12     2        (2, 2, 2, 2, 2, 2) (12, 6, 0)             (0, 0, 0)
+  2        6      2        (2, 2, 1, 1)   (6, 2, 0)              (0, 2, 0)
+  3        1      1        (1,)           (1, 0)                 (0, 0)
+
+  (B) each im N^j is a subcomplex, d(F^j) subset F^j : PASS
+
+----------------------------------------------------------------------------
+element: mirror x:       (x,y,z) -> (1-x, y, z)      ord(g) = 2
+----------------------------------------------------------------------------
+  (A) chain map  d N = N d : PASS all degrees
+
+  degree   dim    nilp k   Jordan type    dim im N^j             residue
+  0        8      2        (2, 2, 2, 2)   (8, 4, 0)              (0, 0, 0)
+  1        12     2        (2, 2, 2, 2, 1, 1, 1, 1) (12, 4, 0)             (0, 4, 0)
+  2        6      2        (2, 1, 1, 1, 1) (6, 1, 0)              (0, 4, 0)
+  3        1      1        (1,)           (1, 0)                 (0, 0)
+
+  (B) each im N^j is a subcomplex, d(F^j) subset F^j : PASS
+
+----------------------------------------------------------------------------
+element: antipodal:      (x,y,z) -> (1-x,1-y,1-z)      ord(g) = 2
+----------------------------------------------------------------------------
+  (A) chain map  d N = N d : PASS all degrees
+
+  degree   dim    nilp k   Jordan type    dim im N^j             residue
+  0        8      2        (2, 2, 2, 2)   (8, 4, 0)              (0, 0, 0)
+  1        12     2        (2, 2, 2, 2, 2, 2) (12, 6, 0)             (0, 0, 0)
+  2        6      2        (2, 2, 2)      (6, 3, 0)              (0, 0, 0)
+  3        1      1        (1,)           (1, 0)                 (0, 0)
+
+  (B) each im N^j is a subcomplex, d(F^j) subset F^j : PASS
+
+============================================================================
+PART B -- does the flag coincide with the skeletal filtration?
+============================================================================
+skeletal filtration:  X^0 subset X^1 subset X^2 subset X^3
+  X^p is spanned by ALL cells of degree <= p.  It MIXES degrees:
+  dim X^0..X^3 (as subspaces of C_* total, dim 27) = 8, 20, 26, 27
+
+N-flag of an order-4 rotation:  F^0 = C_*, F^1 = im N, F^2 = im N^2, ...
+  measured above, DEGREE BY DEGREE. N carries C_p to C_p.
+
+Decision:
+  * N commutes with d (check A) => each F^j is a subcomplex (check B).
+    So the N-flag IS a filtration of the chain complex, same species as
+    the skeletal one.
+  * But N is DEGREE-PRESERVING while the skeletal filtration is built by
+    ADDING a degree at each step. F^j contains cells of every degree at
+    once; X^p contains all cells up to one degree.
+  * Therefore the two filtrations are TRANSVERSE, not equal: neither is a
+    reindexing of the other. A flag stage is not a skeleton.
+
+  Concretely, for rot90: F^1 = im N has dimension (per degree) listed in
+  PART A. If F^1 equalled some X^p it would have to be zero in all degrees
+  above p; the table shows it is nonzero in degrees 0,1,2 simultaneously.
+
+============================================================================
+PART C -- the degree-shifting operator: d itself, on the total complex
+============================================================================
+The skeletal tower is graded, so the operator that walks it must SHIFT
+degree. On the total complex C_* = C0 (+) C1 (+) C2 (+) C3 (dim 27) the
+operator that does this is d, and d is nilpotent: dd = 0.
+
+  total dim        : 27
+  nilpotency index : 2   (dd = 0 forces exactly 2)
+  Jordan type      : (2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1)
+  dim im d^j       : (27, 13, 0)
+  dim ker d^(k-j)  : (27, 14, 0)
+  residue          : (0, 1, 0)
+
+  residue at the middle stage = dim ker d - dim im d = 1
+  total F2 Betti number of the solid cube  = 1
+  => the residue of d's flag IS the homology. Same number, computed twice.
+
+  Jordan type of d has blocks of size 2 and size 1: the size-1 blocks are
+  the homology classes (no source, no target). Unequal block sizes, so by
+  the v2 criterion the flag of d is NOT exact -- which is the statement
+  that the complex has homology.
+
+  DEPTH IS PINNED AT 2. dd = 0 is exactly the statement that d's flag can
+  never be deeper than two stages. A tower of 'relations between relations'
+  deeper than that cannot be carried by d on a single page; that is what
+  higher differentials d_r on later pages are for. Not computed here.
+
+============================================================================
+NOT COMPUTED HERE
+============================================================================
+* the spectral sequence of either filtration; only the filtrations
+  themselves and their subcomplex property are checked.
+* whether some OTHER operator, not induced by a group element, has a
+  degree-shifting flag. A degree-shifting nilpotent operator is exactly
+  what a boundary map is; that case is d itself, not a symmetry.
+* anything about transcendence or about interfaces.

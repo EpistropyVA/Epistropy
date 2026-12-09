@@ -1,0 +1,66 @@
+1. Generating GL(3, F2) of order 168...
+   Successfully generated 168 matrices.
+
+2. Computing conjugacy classes...
+   Found 6 conjugacy classes.
+   Class 1: size = 1, element order = 1
+   Class 2: size = 21, element order = 2
+   Class 3: size = 56, element order = 3
+   Class 4: size = 42, element order = 4
+   Class 5: size = 24, element order = 7
+   Class 6: size = 24, element order = 7
+
+3. Constructing boundary operators...
+   d1 shape: (7, 21), d2 shape: (21, 7)
+   d1 * d2 = 0 matrix norm: 0.0
+   Rank(d1) = 6
+   Rank(d2) = 7
+
+4. Computing Hodge projections on C1...
+   Tr(P_im_d1_star) = 6.0000 (should be 6)
+   Tr(P_im_d2) = 7.0000 (should be 7)
+   Tr(P_H1) = 8.0000 (should be 8)
+   P_im_d1_star * P_im_d2 norm: 8.3267e-17
+   P_im_d1_star * P_H1 norm: 9.8637e-16
+   P_im_d2 * P_H1 norm: 1.8736e-16
+
+5. Constructing representations on C0, C1, C2...
+   Verifying equivariance (commutation with d1 and d2)...
+   Equivariance VERIFIED for all checked elements!
+
+6. Setting up character table of PSL(2,7)...
+   Verifying character orthonormality:
+   Orthonormality VERIFIED!
+
+7. Computing characters of C0, C1, C2, and their Hodge components...
+
+   Decomposition of C0 (Vertices, 7D):
+   Character: 7.00, 3.00, 1.00, 1.00, 0.00, 0.00
+      + 1 * rho_1
+      + 1 * rho_6
+
+   Decomposition of C2 (Faces, 7D):
+   Character: 7.00, -1.00, 1.00, -1.00, 0.00, 0.00
+      + 1 * rho_7
+
+   Decomposition of C1 (Edges, 21D):
+   Character: 21.00, 1.00, 0.00, -1.00, 0.00, 0.00
+      + 1 * rho_6
+      + 1 * rho_7
+      + 1 * rho_8
+
+   Decomposition of im(d1*) (Gradient / Source-Sink, 6D):
+   Character: 6.00, 2.00, 0.00, -0.00, -1.00, -1.00
+      + 1 * rho_6
+
+   Decomposition of im(d2) (Boundary / Potential, 7D):
+   Character: 7.00, -1.00, 1.00, -1.00, 0.00, 0.00
+      + 1 * rho_7
+
+   Decomposition of H1 (Harmonic / Cycles, 8D):
+   Character: 8.00, -0.00, -1.00, -0.00, 1.00, 1.00
+      + 1 * rho_8
+
+============================================================
+VERIFICATION COMPLETED SUCCESSFULLY!
+============================================================

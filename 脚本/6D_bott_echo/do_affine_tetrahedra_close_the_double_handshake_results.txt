@@ -1,0 +1,27 @@
+  [PASS] liveness: |U| = 26 triangles
+  [PASS] liveness: 14 affine 2-flats
+  [PASS] Y1 every triangle of U lies in exactly one flat
+  [MEASURED] Y2 flats with all 4 faces in U -- 0: []
+  [PASS] liveness: b2(U) = 6
+  [MEASURED] Y3 rank d3 of the fully present tetrahedra -- 0 (closure needs 6)
+  [MEASURED] control: rank d3 using only fully present flats through the origin -- 0
+  [MEASURED] Y4 Betti numbers of U ∪ (fully present tetrahedra) -- b0=1 b1=0 b2=6 b3=0; chi = 7
+  [FAIL] Y3 closure at the 3-cell layer: H2 dies (rank d3 = 6) -- not closed
+
+  second arm (registered after the flats reading): affinely independent 4-sets
+  [PASS] liveness: 56 affinely independent 4-sets
+  [MEASURED] Z1 independent 4-sets with all 4 faces in U -- 0: []
+  [MEASURED] Z1 rank d3 of those -- 0 (closure needs 6)
+  [FAIL] Z2 closure at the 3-cell layer by genuine 3-simplices (rank d3 = 6) -- H2 left = 6, b3 = 0
+
+  third arm: the 2-cycles of U, enumerated
+  [PASS] liveness: kernel of d2 has dim 6
+  [MEASURED] third arm: (faces, vertices, chi, every-edge-in-2-faces) -> count -- {(6, 5, 2, True): 6, (8, 6, 2, True): 7, (10, 6, 1, True): 2, (10, 7, 2, True): 2, (12, 7, 1, True): 8, (12, 7, 2, False): 6, (14, 7, 0, True): 2, (14, 7, 1, False): 12, (16, 7, 2, False): 2, (16, 8, 0, True): 2, (16, 8, 1, False): 3, (20, 8, 1, False): 4, (20, 8, 2, False): 6, (24, 8, 5, False): 1}
+    smallest cycle: 6 faces, chi 2, closed True, vertices [2, 3, 4, 6, 7], faces [[2, 3, 6], [2, 3, 7], [2, 4, 6], [2, 4, 7], [3, 4, 6], [3, 4, 7]]
+    smallest cycle: 6 faces, chi 2, closed True, vertices [2, 3, 4, 5, 6], faces [[2, 4, 5], [2, 4, 6], [2, 5, 6], [3, 4, 5], [3, 4, 6], [3, 5, 6]]
+    smallest cycle: 6 faces, chi 2, closed True, vertices [2, 3, 4, 5, 7], faces [[2, 4, 5], [2, 4, 7], [2, 5, 7], [3, 4, 5], [3, 4, 7], [3, 5, 7]]
+    smallest cycle: 6 faces, chi 2, closed True, vertices [2, 3, 5, 6, 7], faces [[2, 3, 6], [2, 3, 7], [2, 5, 6], [2, 5, 7], [3, 5, 6], [3, 5, 7]]
+    smallest cycle: 6 faces, chi 2, closed True, vertices [2, 4, 5, 6, 7], faces [[2, 4, 6], [2, 4, 7], [2, 5, 6], [2, 5, 7], [4, 6, 7], [5, 6, 7]]
+    smallest cycle: 6 faces, chi 2, closed True, vertices [3, 4, 5, 6, 7], faces [[3, 4, 6], [3, 4, 7], [3, 5, 6], [3, 5, 7], [4, 6, 7], [5, 6, 7]]
+
+  PASS: 6 | FAIL: 2 | total verdicts: 8 | MEASURED (no prediction): 7

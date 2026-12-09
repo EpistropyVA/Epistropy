@@ -1,0 +1,104 @@
+SCOPE NOTE (added when this file was first saved)
+
+Arm 4 in wu_classes_four_arms.py is the SUPERSEDED octahedral build.
+The octahedral quotient was falsified: chi = 14, codim-1 multiplicity 4,
+Poincare duality FAILS.  Its v_1 = v_2 = 0 readings are therefore NOT
+manifold readings and must not be quoted.
+
+The live arm 4 is the icosahedral build, run by
+run_arm4_with_validated_code.py -> run_arm4_with_validated_code_results.txt
+(72 vertices, 1200 top simplices, chi = 2, PD holds, v_1 = 0, v_2 = 1).
+
+Consequently the "(v_1,v_2) corners realised: 3 of 4 / corner (0,1) STILL
+OPEN" line at the bottom of this file is stale.  Corner (0,1) is filled by
+the icosahedral run.  Arms 1-3 in this file are current.
+
+Reason the two builds differ: the octahedron is S^0 * S^0 * S^0, so the
+antipodal map is the simultaneous flip of all three S^0 factors and leaves
+zero resolution margin; the quotient collapses.  Measured in
+quotient_resolution_axis.py.
+
+------------------------------------------------------------------------
+
+Wu classes solved from cochain data; pre-registration in docstring.
+
+==========================================================================
+  RP^2 x RP^2
+==========================================================================
+  simplices          : {0: 36, 1: 405, 2: 1270, 3: 1500, 4: 600}
+  chi                : 1
+  codim-1 multiplicities : [2]   (closed manifold needs [2])
+  dim H^k            : [1, 2, 3, 2, 1]
+  Poincare duality   : HOLDS
+  orientation holonomy : FLIPS
+  cup pairing H^2xH^2 nondegenerate : True
+  x -> x u x on H^2 is LINEAR       : True   (measured)
+  v_2                : NONZERO   (Sq^2 census fired on 4/7)
+  v_1 (from Bockstein on H^3) : NONZERO
+  cross-check (i)  v_1 != 0  <=>  holonomy flips : True
+  cross-check (ii) v_2 != 0  <=>  census fired   : True
+
+==========================================================================
+  S^2 x S^2
+==========================================================================
+  simplices          : {0: 36, 1: 288, 2: 832, 3: 960, 4: 384}
+  chi                : 4
+  codim-1 multiplicities : [2]   (closed manifold needs [2])
+  dim H^k            : [1, 0, 2, 0, 1]
+  Poincare duality   : HOLDS
+  orientation holonomy : closes
+  cup pairing H^2xH^2 nondegenerate : True
+  x -> x u x on H^2 is LINEAR       : True   (measured)
+  v_2                : zero   (Sq^2 census fired on 0/3)
+  v_1                : zero  (H^1 or H^3 is 0)
+  cross-check (i)  v_1 != 0  <=>  holonomy flips : True
+  cross-check (ii) v_2 != 0  <=>  census fired   : True
+
+==========================================================================
+  RP^2 x S^2
+==========================================================================
+  simplices          : {0: 36, 1: 342, 2: 1028, 3: 1200, 4: 480}
+  chi                : 2
+  codim-1 multiplicities : [2]   (closed manifold needs [2])
+  dim H^k            : [1, 1, 2, 1, 1]
+  Poincare duality   : HOLDS
+  orientation holonomy : FLIPS
+  cup pairing H^2xH^2 nondegenerate : True
+  x -> x u x on H^2 is LINEAR       : True   (measured)
+  v_2                : zero   (Sq^2 census fired on 0/3)
+  v_1 (from Bockstein on H^3) : NONZERO
+  cross-check (i)  v_1 != 0  <=>  holonomy flips : True
+  cross-check (ii) v_2 != 0  <=>  census fired   : True
+
+  [arm 4]  diagonal antipodal action strongly free : True
+
+==========================================================================
+  (S^2 x S^2) / diagonal antipodal   << arm 4, v_2 not pre-registered >>
+==========================================================================
+  simplices          : {0: 18, 1: 108, 2: 296, 3: 384, 4: 192}
+  chi                : 14
+  codim-1 multiplicities : [2, 4]   (closed manifold needs [2])
+  dim H^k            : [1, 0, 0, 0, 13]
+  Poincare duality   : *** FAILS ***
+  orientation holonomy : closes
+  cup pairing H^2xH^2 nondegenerate : True
+  x -> x u x on H^2 is LINEAR       : True   (measured)
+  v_2                : zero   (Sq^2 census fired on 0/0)
+  v_1                : zero  (H^1 or H^3 is 0)
+  cross-check (i)  v_1 != 0  <=>  holonomy flips : True
+  cross-check (ii) v_2 != 0  <=>  census fired   : True
+
+==========================================================================
+TOTAL CHECK
+==========================================================================
+  object                             v_1  v_2  PD / closed / checks
+  RP2xRP2                            1    1    PD=True closed=True (i)=True (ii)=True lin=True nondeg=True
+  S2xS2                              0    0    PD=True closed=True (i)=True (ii)=True lin=True nondeg=True
+  RP2xS2                             1    0    PD=True closed=True (i)=True (ii)=True lin=True nondeg=True
+  quot                               0    0    PD=False closed=False (i)=True (ii)=True lin=True nondeg=True
+
+  every check passed on every arm : False
+  (v_1,v_2) corners realised      : 3 of 4
+  corners                         : [(0, 0), (1, 0), (1, 1)]
+  => the missing corner (0,1) is STILL OPEN. Arm 4 did not
+     supply it; a genuinely non-spin orientable object is needed.

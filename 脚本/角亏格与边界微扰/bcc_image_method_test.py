@@ -69,8 +69,6 @@ import time
 
 import numpy as np
 
-if sys.stdout.encoding and sys.stdout.encoding.lower() not in ('utf-8', 'utf_8'):
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
 OUT_PATH = ("d:/AI thoery/.agent/scripts/"
             "有趣的拓扑和几何的互洽/角亏格与边界微扰/bcc_image_method_test_results.txt")
@@ -427,6 +425,8 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.stdout.encoding and sys.stdout.encoding.lower() not in ('utf-8', 'utf_8'):
+        sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
     try:
         main()
     finally:

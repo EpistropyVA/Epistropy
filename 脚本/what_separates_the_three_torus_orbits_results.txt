@@ -1,0 +1,108 @@
+!! AUDIT NOTE -- READ BEFORE QUOTING ANY LINE BELOW (added v494, numbers untouched)
+!! Full note lives in the .py header of the same name. Two readings in this file are dead:
+!!   (a) "the bijection would run through the point-line duality, an outer automorphism"
+!!       -- this is PROSE printed by say(), never tested by any gate, and it is FALSE.
+!!       The sides map is equivariant and bijective, 0/4704 violations.
+!!   (b) "the two sets are literally equal: False" -- compares frozenset[int] against
+!!       frozenset[tuple]. Structurally never equal; prints False for any input. Zero bits.
+!!       The conclusion still holds, but it is carried by the TYPE argument, not by this gate.
+
+==========================================================================
+WHAT SEPARATES THE THREE TORUS ORBITS
+==========================================================================
+[setup] |GL(3,2)| = 168   closed surfaces found = 120
+[setup] surfaces whose vertex links are not a single cycle: 0
+[setup] orbit sizes [8, 56, 56]   Fano-face counts [7, 1, 4]
+
+--------------------------------------------------------------------------
+GATE G1 (search): are the two order-3 stabilisers conjugate in GL(3,2)?
+--------------------------------------------------------------------------
+  f=1: |orbit|=56  |stabiliser|=3
+  f=4: |orbit|=56  |stabiliser|=3
+  f=7: |orbit|=8  |stabiliser|=21
+  stabiliser of the f=1 representative: [(1, 2, 3, 4, 5, 6, 7), (2, 3, 1, 7, 5, 4, 6), (3, 1, 2, 6, 5, 7, 4)]
+  stabiliser of the f=4 representative: [(1, 2, 3, 4, 5, 6, 7), (2, 3, 1, 6, 4, 5, 7), (3, 1, 2, 5, 6, 4, 7)]
+  conjugating element found: YES (1, 2, 3, 6, 7, 4, 5)
+  => the two size-56 orbits are isomorphic G-sets (conjugate point stabilisers)
+
+--------------------------------------------------------------------------
+GATE G2 (search): per-affine-plane distribution of the non-Fano faces
+--------------------------------------------------------------------------
+  orbit size  8, f=7, non-Fano faces 7
+      sorted per-plane counts (1, 1, 1, 1, 1, 1, 1)  x8
+      distinct distributions: 1
+  orbit size 56, f=1, non-Fano faces 13
+      sorted per-plane counts (1, 2, 2, 2, 2, 2, 2)  x56
+      distinct distributions: 1
+  orbit size 56, f=4, non-Fano faces 10
+      sorted per-plane counts (1, 1, 1, 1, 2, 2, 2)  x56
+      distinct distributions: 1
+
+--------------------------------------------------------------------------
+GATE G3 (search): projective type of the Fano lines a surface uses
+--------------------------------------------------------------------------
+  orbit size  8, f=7: distinct line-sets used = 1, each occurring [8] times
+  orbit size 56, f=1: distinct line-sets used = 7, each occurring [8] times
+      (concurrency pt of used lines, of unused lines, pts missed by all used lines) -> count
+      (3, 0, 4) -> 7
+  orbit size 56, f=4: distinct line-sets used = 28, each occurring [2] times
+      (concurrency pt of used lines, of unused lines, pts missed by all used lines) -> count
+      (0, 0, 0) -> 28
+
+  PRE-REGISTERED P1: f=4 surfaces use the four lines missing some point
+      P1 FAIL
+  PRE-REGISTERED P2: f=1 orbit splits as 7 lines x 8 surfaces
+      per-line surface counts [8, 8, 8, 8, 8, 8, 8]  distinct lines 7
+      P2 PASS
+
+--------------------------------------------------------------------------
+GATE G4 (search): does each 2-flat spend exactly two face slots?
+--------------------------------------------------------------------------
+  Each of the seven 2-dimensional subspaces of F2^3 has a linear half
+  (the Fano line, one standard face) and an affine half (its coset, four
+  candidate non-standard faces).  For every one of the 120 surfaces and
+  every one of the seven 2-flats the pair
+      (1 if the line is used else 0, number of coset faces used)
+  is tabulated.  A constant total would force |F| = 14 structurally.
+  observed (line used, coset faces used) -> count over 120 x 7 = 840:
+      (0, 2) -> 504
+      (1, 1) -> 336
+  set of per-2-flat totals observed: [2]
+  surfaces where every 2-flat totals exactly 2: 120 / 120
+  => each 2-flat spends exactly two face slots; 7 x 2 = 14 = |F|
+
+--------------------------------------------------------------------------
+GATE G5 (search): are the f=4 line-sets the complements of the 28
+triangles of lines?
+--------------------------------------------------------------------------
+  A 3-set of Fano lines is either a pencil (concurrent, 7 of them) or a
+  triangle (28 of them); 7 + 28 = 35 = C(7,3).  The 4-sets used by the
+  f=4 orbit are compared against the 28 triangle complements.
+  pencils 7, triangles 28, total 35
+  distinct 4-sets used by the f=4 orbit: 28
+  they equal the triangle complements: True
+  overlap with the pencil complements: 0
+
+--------------------------------------------------------------------------
+GATE G6 (search): is the 28 found here the registered 28, or a new one?
+--------------------------------------------------------------------------
+  The naming register already carries a 28 of Fano triangles meaning
+  three non-collinear POINTS.  The 28 produced by gate G5 is three LINES
+  with no common point.  These are different sets; the question is
+  whether they are the same GL(3,2)-set.  Orbit sizes and the multiset of
+  cycle types of the 168 permutations are compared.  A mismatch would
+  make them different objects; a match leaves them isomorphic as abstract
+  G-sets, which still does not identify them -- the bijection would run
+  through the point-line duality, an outer automorphism.
+  point-triangles: 28, orbit sizes [28]
+  line-triangles : 28, orbit sizes [28]
+  the two sets are literally equal: False
+  cycle-type multisets agree: True
+
+--------------------------------------------------------------------------
+GATE G7 (replication, shares its source with the earlier run)
+--------------------------------------------------------------------------
+    f=7: 2f+2 = 16, f-1 = 6
+    f=1: 2f+2 = 4, f-1 = 0
+    f=4: 2f+2 = 10, f-1 = 3
+  no independent recomputation is performed here, so this arm carries 0 bits of verification.

@@ -1,0 +1,18 @@
+Diagnostic: labeled-subset re-run of categories 3, 4, 5, forced by the
+swap-symmetric-partition structural issue explained in the module docstring.
+
+Category 3 (labeled 4-subsets of 8 points): enumerated 70, hits at index 2: 0
+
+Category 4 (labeled, full power set of 16 vertices): enumerated 65536 = 2^16 subsets, time=14.7s
+index-2 stabilizer hits: 2
+  kind=flip count=2 examples=[(8, [0, 3, 5, 6, 9, 10, 12, 15]), (8, [1, 2, 4, 7, 8, 11, 13, 14])]
+
+Category 5 (labeled, all 12-subsets of 24 faces): enumerated 2704156 = C(24,12), time=37.9s
+observed stabilizer-size distribution: [(1, 2482944), (2, 206016), (3, 512), (4, 12672), (6, 384), (8, 1248), (12, 128), (16, 216), (32, 12), (48, 16), (96, 8)]
+index-2 stabilizer hits: 0
+
+=== Diagnostic conclusion ===
+kinds found across labeled categories 3/4/5: {'flip'}
+flip carrier found in this diagnostic: True
+det  carrier found in this diagnostic: False
+perm carrier found in this diagnostic: False

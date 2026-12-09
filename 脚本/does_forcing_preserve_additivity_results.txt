@@ -1,0 +1,142 @@
+==========================================================================
+DOES THE FORCING THAT TRUNCATES THE NET PRESERVE ADDITIVITY?
+==========================================================================
+
+--------------------------------------------------------------------------
+GATE G1 (control): the n = 3 row against the tree
+--------------------------------------------------------------------------
+  forced   factors [7, 6, 4]  product 168
+  unforced factors [7, 6, 5]  product 210
+  |GL(3,2)| = 168 : True
+  forced ratios 7, 6, 4 : True
+  unforced ratios 7, 6, 5 : True
+G1: PASS
+
+--------------------------------------------------------------------------
+GATE G2 + G3 (search): forced vs unforced, n = 2..9, over F2
+--------------------------------------------------------------------------
+  n    forced factors                 product   sum k   k(prod) additive?
+  2    [3, 2]                         6         3       3       True     
+  3    [7, 6, 4]                      168       8       8       True     
+  4    [15, 14, 12, 8]                20160     15      15      True     
+  5    [31, 30, 28, 24, 16]           9999360   24      24      True     
+  6    [63, 62, 60, 56, 48, 32]       20158709760 35      35      True     
+  7    [127, 126, 124, 120, 112,...   163849992929280 48      48      True     
+  8    [255, 254, 252, 248, 240,...   5348063769211699200 63      63      True     
+  9    [511, 510, 508, 504, 496,...   699612310033197642547200 80      80      True     
+  -> forced: 8 / 8 additive
+
+  n    unforced factors               product   sum k   k(prod) additive?
+  2    [3, 2]                         6         3       3       True     
+  3    [7, 6, 5]                      210       9       8       False    
+  4    [15, 14, 13, 12]               32760     16      15      False    
+  5    [31, 30, 29, 28, 27]           20389320  25      25      True     
+  6    [63, 62, 61, 60, 59, 58]       48920775120 36      36      True     
+  7    [127, 126, 125, 124, 123,...   450356335506000 49      49      True     
+  8    [255, 254, 253, 252, 251,...   16001463937480560000 64      64      True     
+  9    [511, 510, 509, 508, 507,...   2213201452915999264118400 81      81      True     
+  -> unforced: 6 / 8 additive
+
+  FORCED   8/8      UNFORCED 6/8
+G2 (forcing always additive): PASS
+G3 (unforced sometimes fails): PASS
+
+--------------------------------------------------------------------------
+GATE G4 (search): the mechanism -- every forced factor is 2^i (2^m - 1)
+--------------------------------------------------------------------------
+  n    factor     = 2^i (2^m-1)  k      tax    Mersenne tax(M)    
+  2    3          2^0 (2^2-1)   2      1      3        1         
+  2    2          2^1 (2^1-1)   1      0      1        0         
+  3    7          2^0 (2^3-1)   3      1      7        1         
+  3    6          2^1 (2^2-1)   3      2      3        1         
+  3    4          2^2 (2^1-1)   2      0      1        0         
+  4    15         2^0 (2^4-1)   4      1      15       1         
+  4    14         2^1 (2^3-1)   4      2      7        1         
+  4    12         2^2 (2^2-1)   4      4      3        1         
+  4    8          2^3 (2^1-1)   3      0      1        0         
+  5    31         2^0 (2^5-1)   5      1      31       1         
+  5    30         2^1 (2^4-1)   5      2      15       1         
+  5    28         2^2 (2^3-1)   5      4      7        1         
+  5    24         2^3 (2^2-1)   5      8      3        1         
+  5    16         2^4 (2^1-1)   4      0      1        0         
+  6    63         2^0 (2^6-1)   6      1      63       1         
+  6    62         2^1 (2^5-1)   6      2      31       1         
+  6    60         2^2 (2^4-1)   6      4      15       1         
+  6    56         2^3 (2^3-1)   6      8      7        1         
+  6    48         2^4 (2^2-1)   6      16     3        1         
+  6    32         2^5 (2^1-1)   5      0      1        0         
+
+  every Mersenne part (2^m - 1, m >= 1) has tax exactly 1 : True
+
+  and that 1 is the same 1 as the Fano tax 8 - 7 = 1, which §1b.21
+  records as the additive identity, i.e. projectivisation itself.
+  k(2^i (2^m - 1)) = i + m = n for m >= 2, and = n - 1 when m = 1
+  (the last factor 2^{n-1} is an exact power, tax 0).
+  So sum k = (n-1) n + (n-1) = n^2 - 1 = k(|GL(n,2)|), exactly.
+  sum k = n^2 - 1 verified for n = 2..9 : True
+G4: PASS
+
+--------------------------------------------------------------------------
+GATE G5 (control, MUST BREAK): does it survive leaving F2?
+--------------------------------------------------------------------------
+  q    n    forced factors                     sum k   k(prod) additive?
+  2    2    [3, 2]                             3       3       True     
+  2    3    [7, 6, 4]                          8       8       True     
+  2    4    [15, 14, 12, 8]                    15      15      True     
+  q = 2 : 5 / 5 additive
+
+  3    2    [8, 6]                             6       6       True     
+  3    3    [26, 24, 18]                       15      14      False    
+  3    4    [80, 78, 72, 54]                   27      25      False    
+  q = 3 : 1 / 5 additive
+
+  4    2    [15, 12]                           8       8       True     
+  4    3    [63, 60, 48]                       18      18      True     
+  4    4    [255, 252, 240, 192]               32      32      True     
+  q = 4 : 5 / 5 additive
+
+  5    2    [24, 20]                           10      9       False    
+  5    3    [124, 120, 100]                    21      21      True     
+  5    4    [624, 620, 600, 500]               39      37      False    
+  q = 5 : 2 / 5 additive
+
+  q = 2 perfect, some q > 2 imperfect : True
+  -> the property is about base 2, i.e. about S0, not about GL in general.
+G5: PASS
+
+--------------------------------------------------------------------------
+GATE G6 (control, MUST BREAK): is 4 special, or would anything work?
+--------------------------------------------------------------------------
+  replacing the last ratio of 7 x 6 x r for r = 1..7:
+  r    product   sum k   k(prod) additive? note
+  1    42        6       6       True      
+  2    84        7       7       True      
+  3    126       8       7       False     
+  4    168       8       8       True      <- the forced value, |GL(3,2)|
+  5    210       9       8       False     <- the unforced value
+  6    252       9       8       False     
+  7    294       9       9       True      
+
+  values of r keeping additivity : [1, 2, 4, 7]
+  -> additivity does NOT single out 4 by itself; 4 of 7 values work.
+     What singles out 4 is that it is the FORCED value, and the forced
+     value happens to lie in the additive set while the unforced one (5)
+     does not.  The gate below records that this is a conjunction, not
+     an equivalence.
+G6 (4 in, 5 out, but not unique): PASS
+
+--------------------------------------------------------------------------
+SUMMARY
+--------------------------------------------------------------------------
+  G1: PASS
+  G2: PASS
+  G3: PASS
+  G4: PASS
+  G5: PASS
+  G6: PASS
+
+  READING (with its own limit stated).  The forced chain is k-additive at
+  every n over F2, with an exact mechanism, while the unforced chain is
+  not.  But G6 shows additivity alone does not pick out the forced value:
+  several ratios are additive.  So the finding is 'forcing implies
+  additive', NOT 'additive implies forced'.

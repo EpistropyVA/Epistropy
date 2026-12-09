@@ -1,0 +1,13 @@
+S1 phi maps the hub-body triangulation onto itself: True · body centre fixed: True
+failing configs 6 · their j (#faces opposite body) [1, 1, 1, 1, 1, 1]
+S2 orbits under <phi, flip>: sizes [6]
+   (1, 1, 1, -1): odd face slot 3 · failing pairs 1 · containing the odd centre 1 · containing body centre 1
+   (1, 1, -1, 1): odd face slot 2 · failing pairs 1 · containing the odd centre 1 · containing body centre 1
+   (1, -1, 1, 1): odd face slot 1 · failing pairs 1 · containing the odd centre 1 · containing body centre 1
+   (-1, 1, -1, -1): odd face slot 1 · failing pairs 1 · containing the odd centre 1 · containing body centre 1
+   (-1, -1, 1, -1): odd face slot 2 · failing pairs 1 · containing the odd centre 1 · containing body centre 1
+   (-1, -1, -1, 1): odd face slot 3 · failing pairs 1 · containing the odd centre 1 · containing body centre 1
+S3 locality (every failing pair touches the odd face centre): True
+— 补出处（v643）：failing pair (code, exact Fraction solve + LP x): for (+;+,+,-) = (1, 1, 1, -1) intersecting pairs 1: middle triangle (F(½,½,1), F(½,1,½), F(1,½,½))
+  × fan triangle ((½,½,½), (1,1,1), (0,1,1)); intersection point (3/5, 7/10, 7/10, 3/10), barycentric 2/5, 2/5, 1/5 on the middle triangle (fan side 3/5, 3/10, 1/10) · inside both: True · LP x = exact: True
+    MATCH (pairs, middle, fan, point, barycentric)

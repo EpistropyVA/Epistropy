@@ -1,0 +1,33 @@
+============================================================
+STATE AT STEP 7 (Before Step 8 closure):
+============================================================
+  Simplices: V=16, E=71, T=90, Tet=0
+  F3-Betti:  beta_0=1, beta_1=0, beta_2=34, beta_3=0
+
+============================================================
+SCANNING QUASI-K-CLOSE MINUS ONE (EXCLUDING EACH VERTEX):
+============================================================
+  Exclude v0  | Simplices: V=17, E=86 , T=152, Tet=71  | beta = (1,0,11,0)
+  Exclude v1  | Simplices: V=17, E=86 , T=152, Tet=73  | beta = (1,0,9,0)
+  Exclude v2  | Simplices: V=17, E=86 , T=152, Tet=73  | beta = (1,0,9,0)
+  Exclude v3  | Simplices: V=17, E=86 , T=152, Tet=73  | beta = (1,0,9,0)
+  Exclude v4  | Simplices: V=17, E=86 , T=152, Tet=72  | beta = (1,0,10,0)
+  Exclude v5  | Simplices: V=17, E=86 , T=151, Tet=69  | beta = (1,0,12,0)
+  Exclude v6  | Simplices: V=17, E=86 , T=151, Tet=69  | beta = (1,0,12,0)
+  Exclude v7  | Simplices: V=17, E=86 , T=155, Tet=81  | beta = (1,0,4,0)
+  Exclude v8  | Simplices: V=17, E=86 , T=153, Tet=78  | beta = (1,0,5,0)
+  Exclude v9  | Simplices: V=17, E=86 , T=153, Tet=76  | beta = (1,0,7,0)
+  Exclude v10 | Simplices: V=17, E=86 , T=154, Tet=78  | beta = (1,0,6,0)
+  Exclude v11 | Simplices: V=17, E=86 , T=153, Tet=75  | beta = (1,0,8,0)
+  Exclude v12 | Simplices: V=17, E=86 , T=151, Tet=70  | beta = (1,0,11,0)
+  Exclude v13 | Simplices: V=17, E=86 , T=150, Tet=67  | beta = (1,0,13,0)
+  Exclude v14 | Simplices: V=17, E=86 , T=152, Tet=74  | beta = (1,0,8,0)
+  Exclude v15 | Simplices: V=17, E=86 , T=151, Tet=71  | beta = (1,0,10,0)
+
+============================================================
+RESULTS WITH beta_2 = 0:
+============================================================
+  No exclusion yields beta_2 = 0!
+
+  No candidate found with beta_2 = 0 and non-zero beta_3.
+============================================================

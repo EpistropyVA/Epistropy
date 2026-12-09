@@ -1,0 +1,60 @@
+==========================================================================
+EIGHTY-FOUR LINES MEETING AT FORTY-TWO POINTS
+==========================================================================
+
+--------------------------------------------------------------------------
+GATE G1 (measure): the two signs, compared as sets
+--------------------------------------------------------------------------
+  index pairs with e_i + e_j a zero divisor : 42
+  index pairs with e_i - e_j a zero divisor : 42
+  the two sets are equal : True
+  symmetric difference : []
+  => both signs live on the SAME index pairs, so each pair carries exactly two zero-divisor elements
+
+--------------------------------------------------------------------------
+GATE G2 (measure): the signed count
+--------------------------------------------------------------------------
+  index pairs (points)      : 42
+  signed elements (lines)   : 84
+  2 x points                : 84
+  互洽矩阵 16D records       : 84
+  => the 84 and the 42 are the SAME object in different units: 84 signed elements sitting two apiece on 42 index pairs.  V's reading holds.
+
+--------------------------------------------------------------------------
+GATE G3 (measure): how many partners each element annihilates
+--------------------------------------------------------------------------
+  partner-count distribution over the 84 elements : {4: 84}
+  ordered annihilating pairs (x,y) with xy = 0 : 336
+  => uniform : True
+
+--------------------------------------------------------------------------
+GATE G4 (control, must break): the same signed search lower down
+--------------------------------------------------------------------------
+  H  : signed zero-divisor elements found : 0
+  O  : signed zero-divisor elements found : 0
+  => rejected : the signed search finds nothing on H or O
+
+--------------------------------------------------------------------------
+GATE G5 (measure): the graph on the imaginary units
+--------------------------------------------------------------------------
+  vertices in the graph : 14 ; isolated imaginary units : [8]
+  edges : 42 ; b_0 = 1 ; b_1 = 29
+  identity b_0 - b_1 = V - E : -28 = -28   holds
+  degree distribution over all 15 imaginary units : {0: 1, 6: 14}
+
+--------------------------------------------------------------------------
+GATE G6 (measure): side by side with the Klein quartic
+--------------------------------------------------------------------------
+  Klein quartic {7,3} tiling : V = 56, E = 84, F = 24, chi = -4
+  this object                : units = 15 (14 active), index pairs = 42, signed elements = 84
+  the 84s agree; the 56 and the 14 do NOT, and there is no face count
+  here at all.  ⟹ shape match on one number, registered, NOT welded.
+  A weld would need a map sending the 84 signed elements to the 84 edges
+  and carrying the incidence structure; none is constructed here.
+
+==========================================================================
+READING
+==========================================================================
+  84 signed zero-divisor elements sit two apiece on 42 index pairs,
+  on a graph with b_0 = 1 and b_1 = 29 over 14 active imaginary units,
+  with e_8 isolated.  84 and 42 are one object in two units.

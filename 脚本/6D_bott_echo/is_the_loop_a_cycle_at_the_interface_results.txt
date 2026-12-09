@@ -1,0 +1,28 @@
+  [PASS] liveness: circle {110,101,011} is a Fano line
+  [PASS] liveness: the loop closes after 6 steps
+  loop: x+ -> x- -> y+ -> y- -> z+ -> z- -> x+
+  [PASS] I1 minus-vertices of the loop = the circle -- ['x-', 'y-', 'z-']
+  [PASS] I2 every a-edge lies on a star line (third point e7)
+  [PASS] I2 every m-edge's third point is an axis point on the loop -- ['z+', 'x+', 'y+']
+  [PASS] I2 no loop edge lies on the circle line
+  [PASS] I2 e7 is the only off-loop point completing a loop edge -- ['e7']
+  [PASS] C3 liveness: W2 has 21 edges, H1 dim reported -- rank d1 6, rank d2 7, dim H1 = 8
+  [PASS] I3 registered dim H1(W2;F2) = 8
+  [PASS] I3 the loop is a 1-cycle in W2
+  [PASS] I3 the loop is NOT a boundary in W2 (nonzero class)
+  [PASS] C1 control: a Fano triangle's boundary IS a boundary in W2
+  [PASS] C2 control: the open 5-edge path is NOT a cycle
+  [PASS] liveness: the inversion twin is a Fano plane on the same 7 points (each pair once)
+  [PASS] liveness: twin shares no line with the original
+  [PASS] C3 liveness: every edge in exactly 2 faces, chi = 0, dim H1 = 2 (torus) -- dim H1 = 2
+  [MEASURED] I4 loop's class in the handshake torus -- ZERO -- the loop bounds on the torus
+    spanning chain: 4 faces, [['x-', 'y-', 'z-'], ['x+', 'x-', 'z-'], ['y-', 'z+', 'z-'], ['x-', 'y+', 'y-']]
+    spanning chain: 10 faces, [['x+', 'y+', 'z-'], ['x+', 'y-', 'z+'], ['x-', 'y+', 'z+'], ['e7', 'z+', 'z-'], ['e7', 'y+', 'y-'], ['e7', 'x+', 'x-'], ['e7', 'x-', 'z+'], ['e7', 'x+', 'y-'], ['x+', 'y+', 'z+'], ['e7', 'y+', 'z-']]
+  [PASS] liveness: 12 hub triangles = 3 coordinate squares x 4
+  [PASS] I5 the loop (a-edges routed through the hub) is a cycle in the disc complex
+  [PASS] I5 the loop bounds, with a unique spanning 2-chain -- 1 spanning chains
+    spanning chain: [['x+', 'z-'], ['x-', 'y+'], ['y-', 'z+']]
+  [PASS] I5 the spanning chain meets itself only at the hub: link of hub = 3 disjoint arcs -- 3 triangles, link vertices 6
+  [PASS] I5 the three triangles lie in three different coordinate planes -- [('x', 'z'), ('x', 'y'), ('y', 'z')]
+
+  PASS: 21 | FAIL: 0 | total verdicts: 21 | MEASURED (no prediction): 1

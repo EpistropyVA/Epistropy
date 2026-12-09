@@ -1,0 +1,36 @@
+Bypass test: replace Cl(0,8) by Cl(0,n) and see which reading moves
+
+   n  rep dim   module dim   even sweep   halves   omega central   omega^2
+   1        2            2            1        2            True      -I
+   2        4            4            2        2           False      -I
+   3        8            8            4        2            True      +I
+   4       16           16            8        2           False      +I
+   5       32           32           16        2            True      -I
+   6       64           64           32        2           False      -I
+   7      128          128           64        2            True      +I
+   8      256          256          128        2           False      +I
+   9      512          512          256        2            True      -I
+  10     1024         1024          512        2           False      -I
+
+== pre-registered predictions ==
+  O1  module dimension varies with n        : PASS  ([2, 4, 8, 16, 32, 64, 128, 256, 512, 1024])
+  O2  even part sweeps all or exactly half  : PASS  (no exceptions)
+  O3  half is 8-dimensional for exactly one n : PASS  (n = [4])
+  O4  two halves iff omega central and +I   : FAIL
+      exception at n=1 : halves 2, central True, omega^2 -I
+      exception at n=2 : halves 2, central False, omega^2 -I
+      exception at n=4 : halves 2, central False, omega^2 +I
+      exception at n=5 : halves 2, central True, omega^2 -I
+      exception at n=6 : halves 2, central False, omega^2 -I
+      exception at n=8 : halves 2, central False, omega^2 +I
+      exception at n=9 : halves 2, central True, omega^2 -I
+      exception at n=10 : halves 2, central False, omega^2 -I
+
+== reading: what the bypass shows ==
+  the module dimension and the half dimension are functions of n.
+  a statement of the form 'at least two' has no n in it at all.
+  therefore the lower bound's first half (A) and the upper bound (C) are
+  functions of different variables. The lower bound's second half (B),
+  which names Cl(0,8) in order to conclude 'Fano', moves with n exactly
+  as (C) does, and is therefore not independent of it.
+  half dimensions by n : {1: 1, 2: 2, 3: 4, 4: 8, 5: 16, 6: 32, 7: 64, 8: 128, 9: 256, 10: 512}

@@ -1,0 +1,95 @@
+============================================================================
+irreversibility_is_what_makes_the_path_count_finite.py -- measured
+============================================================================
+
+Subspace lattice of F_2^3, by dimension:
+  dim 0 : 1 subspaces
+  dim 1 : 7 subspaces
+  dim 2 : 7 subspaces
+  dim 3 : 1 subspaces
+
+----------------------------------------------------------------------------
+P74  ONE STEP AT A TIME
+----------------------------------------------------------------------------
+
+  maximal chains 0 < V1 < V2 < F_2^3 : 21
+  orbits under GL(3,2)               : 1
+  |GL(3,2)| / |Borel| = 168 / 8      : 21
+
+  verdict P74 : there are 21 such paths and they form 1 orbit.
+  So 'the path is unique' is TRUE up to symmetry and FALSE as a count.
+  Both are reported; the word 'unique' alone does not say which.
+
+----------------------------------------------------------------------------
+P75  PATHS ALLOWED TO SKIP DIMENSIONS
+----------------------------------------------------------------------------
+
+  path length (number of steps)  paths
+                             1      1
+                             2     14
+                             3     21
+  total strictly increasing paths 0 -> F_2^3 : 36
+
+----------------------------------------------------------------------------
+P76  IF A STEP MAY BE UNDONE
+----------------------------------------------------------------------------
+Walks where each step changes dimension by exactly one, up or down.
+
+  max length L   walks from 0 to F_2^3 of length <= L
+             3                                     21
+             5                                    504
+             7                                  10584
+             9                                 218757
+            11                                4512816
+            13                               93075696
+            15                             1919613045
+
+  verdict P76 : the count grows without bound in L.  Allowing a step to
+  be undone makes the number of paths infinite.  The finiteness in P74
+  and P75 comes entirely from forbidding the inverse step.
+
+----------------------------------------------------------------------------
+P77  CAN A FORWARD PATH RETURN TO 0
+----------------------------------------------------------------------------
+
+  subspaces of dim >= 1 with a strictly-increasing step back to 0 : 0
+  verdict P77 : PASS -- no forward path reaches 0.  0 occurs only as an origin, and is reachable only by using an inverse step.  That is the measurable content of '0 is produced by subtraction being invertible'.
+
+----------------------------------------------------------------------------
+P78  WHERE MULTIPLICATION STOPS BEING INVERTIBLE
+----------------------------------------------------------------------------
+
+  level  alg   dim   a tested   with ker != 0   'disguised zeros'
+      2  H        4          0               0               none
+      3  O        8          6               0               none
+      4  S       16         42              42           42 of 42
+      5  -       32        210             210         210 of 210
+
+  verdict P78 : through O every nonzero element has an invertible left
+  multiplication, so a.x = n always has exactly one solution.  From S
+  on there are nonzero elements whose equation has a whole subspace of
+  solutions.  Dividing by such an element behaves like dividing by 0:
+  the answer is not a number.
+
+============================================================================
+WHAT THIS SETTLES AND WHAT IT DOES NOT
+============================================================================
+- SETTLED, under the stated reading of 'path': there are 21 one-step
+  paths from 0D to 3D, in a single orbit.  Unique up to symmetry, not
+  unique as a count.
+- SETTLED: allowing a step to be undone makes the count infinite.  So
+  the conflict named in the proposal is real and its source is
+  identified: it is the inverse step, nothing else.
+- SETTLED: 0 is never a forward destination.
+- SETTLED: through O, division always has one answer; from S it does
+  not, and the failure is the same shape as division by zero.
+- NOT SETTLED: 'path' in any other sense.  The subspace-chain reading
+  is a choice made here.  A path of cobordisms, a path in the
+  dimension tree, or a path of algebras would each be a different
+  object with a different count.
+- NOT SETTLED: n/0 = infinity as an equation.  Nothing here assigns a
+  value to a division by zero; what is measured is the SIZE of the
+  solution set, which is a different statement.
+- NOT SETTLED: the registered open item 开放问题:14 'path uniqueness,
+  partial'.  This measures one lattice; that item is about the whole
+  cascade and is not closed by it.

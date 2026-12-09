@@ -1,0 +1,28 @@
+The +1: solving the legal eighth generators exactly
+
+== candidates tested against the anticommutant condition ==
+  Gamma_8      in the anticommutant ? True    X^2 = -1 I (dev 0.0e+00)
+  w8 = G1..G8  in the anticommutant ? True    X^2 = +1 I (dev 0.0e+00)
+  linearly independent : True
+  Gamma_8 and w8 anticommute : max|AB+BA| = 0.0e+00
+
+== the legal set  X = a*Gamma_8 + b*w8  with X^2 = -I ==
+  X^2 = (-a^2 + b^2) I  when the cross term vanishes; so the condition is
+  a^2 - b^2 = 1 : a hyperbola, not a circle.
+  (a,b)=(  1.0000,  0.0000)  a^2-b^2 = +1.0000   legal : True
+  (a,b)=( -1.0000,  0.0000)  a^2-b^2 = +1.0000   legal : True
+  (a,b)=(  1.5431,  1.1752)  a^2-b^2 = +1.0000   legal : True
+  (a,b)=( -1.5431,  1.1752)  a^2-b^2 = +1.0000   legal : True
+  (a,b)=(  3.7622, -3.6269)  a^2-b^2 = +1.0000   legal : True
+  (a,b)=(  0.0000,  1.0000)  a^2-b^2 = -1.0000   legal : False
+  (a,b)=(  1.0000,  1.0000)  a^2-b^2 = +0.0000   legal : False
+  (a,b)=(  2.0000,  0.0000)  a^2-b^2 = +4.0000   legal : False
+
+== gates ==
+  Z1 both Gamma_8 and w8 lie in the anticommutant : PASS
+  Z2 they anticommute and are independent         : PASS
+  Z3 legal  <=>  a^2 - b^2 = 1  on all 8 samples  : PASS
+  Z4 the legal set has exactly two components (a>0, a<0) : PASS
+
+  a^2 - b^2 = 1 is a hyperbola with two branches; its set of connected
+  components is S^0. Reported only because Z3 and Z4 passed.

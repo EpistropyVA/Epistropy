@@ -1,0 +1,40 @@
+========================================================================================
+ARM 1 / ARM 2 / ARM 3
+========================================================================================
+N   d^2=0?    2nd cut?    dim ker   dim im    im<=ker (A1)  im<=ker (A2) S0 vals 
+1   True      False       1         0         True          True        2       
+2   True      False       1         1         True          True        2       
+3   False     True        1         2         False         False       2       
+4   False     True        1         3         False         False       2       
+5   False     True        1         4         False         False       2       
+6   False     True        1         5         False         False       2       
+7   False     True        1         6         False         False       2       
+8   False     True        1         7         False         False       2       
+(dim reported as log2 of the subspace size, exact over F2)
+
+========================================================================================
+FALSIFICATION ARM
+========================================================================================
+P1 same threshold      : d^2=0 at N in [1, 2] ; im<=ker at N in [1, 2] -> PASS
+P2 S0 survives all N   : PASS -- two values at every N
+P3 H defined iff thin  : PASS
+ARM1 vs ARM2 agreement : exact (8/8 rows)
+
+========================================================================================
+READOUT
+========================================================================================
+1. Threshold is N = 2 on both readings. N <= 2: no second landing site, d^2 = 0,
+   im subset ker, homology defined. N >= 3: second cut lands, d^2 != 0,
+   im NOT subset ker, ker/im is not a quotient -- homology is not defined.
+2. S0 is untouched. The reduction A_N -> A_N/(x) = {0,1} exists for every N,
+   thick or thin. A thick interface does NOT cost the distinction.
+3. Therefore L377's VERDICT survives but its STATED REASON does not. What a thick
+   interface costs is not S0; it is homology -- and with homology, the whole
+   machine: chain complexes, cobordism, the d-cascade.
+4. This is the same shape as the corpus's own ruling at S0-chain 1b.15 on the
+   multiplicative side: 'the framework picks the ring; the unobservability of the
+   multiplicative side is the PRICE OF THAT CHOICE, not an accident of the carrier.'
+
+SCOPE: one family, one field, one differential. Shows L377's reason fails on a
+legal thick example. Does not show thick interfaces are usable as a carrier -- they
+are not, but for the reason in line 3, not the reason printed at L377.

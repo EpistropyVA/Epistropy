@@ -1,0 +1,5 @@
+dim V+ exact: 10 dim V- exact: 10
+exact squared Frobenius residual (T_+x on V+): 9
+sqrt: 3 3.0
+basis-free squared residual trace(P_perp Ta P Ta^T): 9/2 4.5
+sqrt: 3*sqrt(2)/2 2.1213203435596424

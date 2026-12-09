@@ -1,0 +1,8 @@
+P1 rank_F2(N) = 4 ; |ker N| = 8 ; ker = {0} u 7 line complements : True  => PASS
+P2 alternative orientations among 2^7 = 16  => PASS
+P3 e_s -> -e_s gives orientation O xor star(s): 112/112  => PASS
+P4 orbit of one alternative orientation = all 16 alternative ones : True ; stabiliser = ker N : True ; 2^7 = 16 x 8  => PASS
+C1 control (one line perturbed (1, 2, 3) -> (1, 2, 4)): alternative orientations = 0  => FAIL (expected)
+
+Reading: sign changes are algebra isomorphisms (P3), so they preserve alternativity; the 16 alternative orientations form a single sign orbit (P4) whose size is 2^rank N = 16 and whose stabiliser is ker N = {0} u 7 line complements (P1), |ker N| = 8 = 2^3. Hence 2^7 = 16 x 8 splits into the orientation side (im N) and the sign-automorphism side (ker N).
+ALL: P1-P4 PASS, C1 FAIL as expected

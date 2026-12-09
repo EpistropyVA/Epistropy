@@ -1,0 +1,65 @@
+==========================================================================
+A CANONICAL FILTRATION BUILT FROM ORBITS
+==========================================================================
+[setup] |GL(3,2)| = 168
+
+--------------------------------------------------------------------------
+GATE G1 (search): how many orbits does each layer split into?
+--------------------------------------------------------------------------
+  vertices: 1 orbit(s), sizes [7]
+  edges   : 1 orbit(s), sizes [21]
+  triples : 2 orbit(s), sizes [7, 28]
+  => the finest canonical filtration has 4 levels; the four-level construction below is the finest
+
+[setup] closed surfaces 120, orbits [(8, 7), (56, 1), (56, 4)]  (size, Fano-face count)
+
+--------------------------------------------------------------------------
+E-PAGES under the orbit filtration  (s=0 Fano faces, s=1 non-Fano,
+s=2 edges, s=3 vertices)
+--------------------------------------------------------------------------
+  full 35-face complex
+    faces  35   F2 Betti [1, 0, 20]
+    E_0  total  63   s=0:[0, 0, 7]  s=1:[0, 0, 28]  s=2:[0, 21, 0]  s=3:[7, 0, 0]
+    E_1  total  63   s=0:[0, 0, 7]  s=1:[0, 0, 28]  s=2:[0, 21, 0]  s=3:[7, 0, 0]
+    E_2  total  21   s=0:[0, 0, 7]  s=1:[0, 0, 13]  s=3:[1, 0, 0]
+    E_3  total  21   s=0:[0, 0, 7]  s=1:[0, 0, 13]  s=3:[1, 0, 0]
+    page totals (63, 63, 21, 21, 21, 21, 21, 21)   differentials that changed the page: d_[1]
+
+  torus, orbit size 8, 7 Fano faces
+    faces  14   F2 Betti [1, 2, 1]
+    E_0  total  42   s=0:[0, 0, 7]  s=1:[0, 0, 7]  s=2:[0, 21, 0]  s=3:[7, 0, 0]
+    E_1  total  42   s=0:[0, 0, 7]  s=1:[0, 0, 7]  s=2:[0, 21, 0]  s=3:[7, 0, 0]
+    E_2  total  16   s=0:[0, 0, 7]  s=2:[0, 8, 0]  s=3:[1, 0, 0]
+    E_3  total   4   s=0:[0, 0, 1]  s=2:[0, 2, 0]  s=3:[1, 0, 0]
+    page totals (42, 42, 16, 4, 4, 4, 4, 4)   differentials that changed the page: d_[1, 2]
+
+  torus, orbit size 56, 1 Fano faces
+    faces  14   F2 Betti [1, 2, 1]
+    E_0  total  42   s=0:[0, 0, 1]  s=1:[0, 0, 13]  s=2:[0, 21, 0]  s=3:[7, 0, 0]
+    E_1  total  42   s=0:[0, 0, 1]  s=1:[0, 0, 13]  s=2:[0, 21, 0]  s=3:[7, 0, 0]
+    E_2  total   4   s=0:[0, 0, 1]  s=2:[0, 2, 0]  s=3:[1, 0, 0]
+    E_3  total   4   s=0:[0, 0, 1]  s=2:[0, 2, 0]  s=3:[1, 0, 0]
+    page totals (42, 42, 4, 4, 4, 4, 4, 4)   differentials that changed the page: d_[1]
+
+  torus, orbit size 56, 4 Fano faces
+    faces  14   F2 Betti [1, 2, 1]
+    E_0  total  42   s=0:[0, 0, 4]  s=1:[0, 0, 10]  s=2:[0, 21, 0]  s=3:[7, 0, 0]
+    E_1  total  42   s=0:[0, 0, 4]  s=1:[0, 0, 10]  s=2:[0, 21, 0]  s=3:[7, 0, 0]
+    E_2  total  10   s=0:[0, 0, 4]  s=2:[0, 5, 0]  s=3:[1, 0, 0]
+    E_3  total   4   s=0:[0, 0, 1]  s=2:[0, 2, 0]  s=3:[1, 0, 0]
+    page totals (42, 42, 10, 4, 4, 4, 4, 4)   differentials that changed the page: d_[1, 2]
+
+--------------------------------------------------------------------------
+GATE G2 (search): 30 relabellings of the seven lines
+--------------------------------------------------------------------------
+  distinct profiles: 1
+    (63, 63, 21, 21, 21, 21, 21, 21)  x30
+  verdict: CANONICAL
+
+--------------------------------------------------------------------------
+GATE G3 (convergence, failure mode live)
+--------------------------------------------------------------------------
+  full 35-face complex                       n=0: 1 vs 1 | n=1: 0 vs 0 | n=2: 20 vs 20   PASS
+  torus, orbit size 8, 7 Fano faces          n=0: 1 vs 1 | n=1: 2 vs 2 | n=2: 1 vs 1   PASS
+  torus, orbit size 56, 1 Fano faces         n=0: 1 vs 1 | n=1: 2 vs 2 | n=2: 1 vs 1   PASS
+  torus, orbit size 56, 4 Fano faces         n=0: 1 vs 1 | n=1: 2 vs 2 | n=2: 1 vs 1   PASS

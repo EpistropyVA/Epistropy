@@ -1,0 +1,13 @@
+========================================================================
+is_the_octonion_associator_class_zero_in_h3.py
+========================================================================
+  [PASS] G1 CD basis products: e_a e_b = +-e_(a xor b), all 64
+  [PASS] G2 eps is not a 2-cocycle
+  [PASS] G3 delta eps == det mod 2 on all 512 triples
+  [PASS] G4 det and x1x2x3 are 3-cocycles (all 4096 quadruples)
+  rank of delta: C^2 -> C^3 = 53;  dim Z^2 = 11
+  [PASS] G5 det is a coboundary (solver, independent of eps): class in H^3 = 0
+  [PASS] G6 falsification arm: x1 cup x2 cup x3 is NOT a coboundary
+  [PASS] G7 dim Z^2 reported consistent with H^2 = 6 + B^2 = 5 (unnormalized: C^1 = 8, Z^1 = 3)
+
+  7/7 PASS

@@ -1,0 +1,24 @@
+F8 = F2[t]/(t^3+t+1), alpha = t
+  [PASS] alpha has order 7
+  [PASS] involution squares to a scalar in F8 -- c = 1
+  [PASS] involution: order 2 and det 1
+  [PASS] R1 reduced group has 168 elements (faithful) -- |G| = 168
+  [PASS] R2 all traces lie in F2 (character realisable over F2) -- traces = [0, 1]
+  [PASS] R3 reduced curve meets the Fano plane in the 3 coordinate points -- [(0, 0, 1), (0, 1, 0), (1, 0, 0)]
+  [PASS] R3 those 3 points are exactly the points fixed by the Singer generator D -- fixed by D: [(0, 0, 1), (0, 1, 0), (1, 0, 0)]
+  [PASS] R4 reduced curve has 24 points over F8 -- #X(F8) = 24
+  [PASS] R4 the orbit of a vertex (1,0,0) under the reduced group is the whole of X(F8) -- orbit size 24, equal to X(F8): True
+  [PASS] R4 vertex stabiliser in the reduced group has order 7 -- |Stab| = 7
+  orbit sizes of the reduced group on all of P^2(F8) (73 points): [7, 24, 42]
+  [PASS] R5 P D P^-1 = D^4 and P^-1 D P = D^2 (3-cycle acts on Singer by Frobenius)
+  [PASS] R6 squaring is additive on F8 (64/64 pairs)
+  [PASS] R6 control: squaring is NOT additive mod 43 (must break) -- 1764/1849 pairs fail, exactly those with 2xy != 0
+
+  post-hoc (registered after seeing 7+24+42):
+  [PASS] post-hoc: the 7-orbit is a Fano subplane (7 lines, each through exactly 3 of the 7) -- 7 lines, |L∩O7| = [3, 3, 3, 3, 3, 3, 3]
+  [PASS] post-hoc: the 7-orbit is disjoint from the curve
+  [PASS] post-hoc: the 42-orbit = the F8-points of the 7 Fano lines outside the subplane -- |union of lines| = 49
+  [PASS] post-hoc: the curve = every point of P^2(F8) on none of the cube's 7 lines
+  42-orbit point stabiliser: order 4, element orders [(1, 1), (2, 3)]
+
+  PASS: 17 | FAIL: 0 | total verdicts: 17

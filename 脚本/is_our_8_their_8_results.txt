@@ -1,0 +1,43 @@
+==========================================================================
+IS OUR EIGHT THEIR EIGHT
+==========================================================================
+[setup] orbit sizes [8, 56, 56], Fano-face counts [7, 1, 4]
+[definition used] orthogonal: every line of one meets every line of the
+                  other in exactly one point (arXiv:2408.03743 Prop 2.1)
+
+--------------------------------------------------------------------------
+GATE G1 (search): complementary half of each size-8 surface vs the Fano plane
+--------------------------------------------------------------------------
+  complementary half of size 7 : orthogonal = False
+  complementary half of size 7 : orthogonal = False
+  complementary half of size 7 : orthogonal = False
+  complementary half of size 7 : orthogonal = False
+  complementary half of size 7 : orthogonal = False
+  complementary half of size 7 : orthogonal = False
+  complementary half of size 7 : orthogonal = False
+  complementary half of size 7 : orthogonal = False
+  => 0 of 8 are orthogonal to the fixed Fano plane
+
+--------------------------------------------------------------------------
+GATE G2 (search): how many DISTINCT complementary halves
+--------------------------------------------------------------------------
+  distinct complementary halves in the size-8 orbit: 8
+  => bijection with the eight orthogonal planes is possible
+
+--------------------------------------------------------------------------
+GATE G3 (control, must break): the Fano plane against itself
+--------------------------------------------------------------------------
+  orthogonal(FANO, FANO) = False
+  => rejected : the orthogonality test has discriminating power
+
+--------------------------------------------------------------------------
+GATE G4 (search): does orthogonality also hold in the two size-56 orbits
+--------------------------------------------------------------------------
+  orbit 1 (size 56, f=1): 0 surfaces have a 7-face complement orthogonal to the Fano plane
+  orbit 2 (size 56, f=4): 0 surfaces have a 7-face complement orthogonal to the Fano plane
+
+==========================================================================
+READING
+==========================================================================
+  the identification does not close; our eight and their eight are
+  two eights until a further argument is supplied.

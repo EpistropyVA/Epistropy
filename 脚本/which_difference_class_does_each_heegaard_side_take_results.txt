@@ -1,0 +1,6 @@
+labelling p = (0, 1, 2, 3, 4, 5, 6)  (A pair as found)
+  side 0: shared-edge classes = [3, 3, 3, 3, 3, 3, 3]   phi(C_1,C_2,C_3) = 1, 2, 3
+  side 1: shared-edge classes = [2, 2, 2, 2, 2, 2, 2]   phi(C_1,C_2,C_3) = 2, -3, -1
+labelling p = (0, 3, 6, 2, 5, 1, 4)  (A pair as found)
+  side 0: shared-edge classes = [1, 1, 1, 1, 1, 1, 1]   phi(C_1,C_2,C_3) = 3, -1, 2
+  side 1: shared-edge classes = [3, 3, 3, 3, 3, 3, 3]   phi(C_1,C_2,C_3) = -1, -2, -3

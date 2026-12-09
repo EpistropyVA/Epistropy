@@ -1,0 +1,57 @@
+==========================================================================
+HOW THE S0 SUPPLY REGENERATES A LEVEL
+==========================================================================
+
+--------------------------------------------------------------------------
+GATE G1 (control, must reproduce §1b.36 on the Fano one-skeleton)
+--------------------------------------------------------------------------
+  S0 (edges) = 21   components = 1   connectivity bought = 6   capacity = 15
+  recorded: 21 = 6 + 15
+  every edge covered by the Fano lines with multiplicity: [1]  (7x3=21)
+G1: PASS
+
+--------------------------------------------------------------------------
+GATE G2 (search): adding one S0 at a time, in random orders
+--------------------------------------------------------------------------
+  seed 0 : (delta connectivity, delta capacity) per added S0 -> {(0, 1): 15, (1, 0): 6}
+  seed 1 : (delta connectivity, delta capacity) per added S0 -> {(0, 1): 15, (1, 0): 6}
+  seed 2 : (delta connectivity, delta capacity) per added S0 -> {(0, 1): 15, (1, 0): 6}
+  seed 3 : (delta connectivity, delta capacity) per added S0 -> {(0, 1): 15, (1, 0): 6}
+  seed 4 : (delta connectivity, delta capacity) per added S0 -> {(0, 1): 15, (1, 0): 6}
+  distinct step types across all orders: [(0, 1), (1, 0)]
+  every step is either 'buys connectivity' or 'adds one capacity': True
+
+--------------------------------------------------------------------------
+GATE G3 (search): seven S0, one per label, carry a Fano plane again?
+--------------------------------------------------------------------------
+  labels [1, 2, 3, 4, 5, 6, 7]  each with [3] representatives
+  systems of distinct representatives (one S0 per label): 2187 = 3^7 = True
+  sampled 200 such systems; induced label-collinearity reproduces the Fano plane in 200 of them
+  bits of gauge in choosing the representatives: log2(2187) = 11.095
+
+--------------------------------------------------------------------------
+GATE G4 (search): how many Fano planes it takes to close every S0 twice
+--------------------------------------------------------------------------
+  Steiner triple systems on the seven points: 30
+  ordered pairs of distinct systems, by (shared lines, edge multiplicities, closes?):
+    shared=0  mult=(2,)         closes=True   240
+    shared=1  mult=(2,)         closes=True   420
+    shared=3  mult=(2,)         closes=True   210
+  one system: every edge multiplicity [1] -> closes: False
+  line-disjoint unordered pairs of systems: 120
+  recorded in §4: 120 closed surfaces on the seven-point carrier
+  they agree: True
+
+--------------------------------------------------------------------------
+GATE G5 (control, must break: a repeated edge must raise capacity)
+--------------------------------------------------------------------------
+  capacity of six distinct edges: 0
+  capacity after repeating one of them: 1
+G5: PASS -- the routine measures the cycle space
+
+==========================================================================
+SUMMARY
+==========================================================================
+  G1 PASS | G5 PASS
+  capacity law: every S0 either buys connectivity (6 of them) or adds one slot (15 of them)
+  one S0 per label: 3^7 = 2187 systems, each rebuilding the plane

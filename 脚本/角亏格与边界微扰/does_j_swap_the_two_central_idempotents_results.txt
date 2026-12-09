@@ -1,0 +1,90 @@
+==============================================================================
+does_j_swap_the_two_central_idempotents
+  object: A = <T_x,T_X,T_y,T_Y,T_z,T_Z,T_0> in Mat(20), dim 200,
+          claimed  A = Mat(10,R) + Mat(10,R)
+  question: does sigma(X) = J X J swap the two central primitive
+            idempotents, or fix them?
+  PRE-REGISTERED: prediction = SWAP.  FAIL CELL = J e1 J equals e1.
+==============================================================================
+
+== G0: J is the inversion intertwiner ==
+  J^2 == I                         : PASS
+  J fixed-point-free (no diagonal) : PASS
+  10 transpositions                : 10 distinct pairs
+  T_a^T == J T_a J, six letters    : PASS
+  (reported, not a gate) same for T_0: holds
+
+== ARM-A: centre as commutant of the 7 generators in Mat(20), GF(p) ==
+  p=1000003    dim commutant = 2
+  p=998244353  dim commutant = 2
+  G1 (GF(p), both primes, dim==2)  : PASS
+
+== ARM-B: same commutant over Q, exact Fractions, no modulus ==
+  rank = 398, dim commutant over Q = 2
+  G1 (exact over Q, dim==2)        : PASS
+  commutant basis built: 2 matrices
+
+== building the two central primitive idempotents (exact over Q) ==
+  z^2 = (0) z + (4) I  : holds exactly
+  discriminant of t^2 - (0)t - (4) = 16
+  eigenvalues of z: lambda1 = 2 , lambda2 = -2
+
+== G2/G3/G4: the idempotents ==
+  e1^2 == e1, e2^2 == e2, e1 e2 == 0 : PASS
+  rank(e1) = 10 , rank(e2) = 10      : PASS
+  trace(e1) = 10 , trace(e2) = 10
+  [e1, T_a] == 0 for all 7 generators: PASS
+  (not a gate, 0 bit) e1 + e2 == I is true by construction
+
+== VERDICT: does sigma(X) = J X J swap e1 and e2? ==
+  J e1 J == e1  (FIX)   : True
+  J e1 J == e2  (SWAP)  : False
+  trace(e1 * J e1 J)    : 10   (SWAP predicts 0, FIX predicts 10)
+  VERDICT: FIX -- pre-registered prediction FALSIFIED (this is the FAIL cell)
+
+  (independent reading of the same matrix, not a second arm)
+  J z J - z  is zero : True
+
+== G5: control involution (is the verdict an artefact of 'any
+       fixed-point-free involution'?) ==
+  control K equals J : False
+  K e1 K == e1 : True    K e1 K == e2 : False
+  => K lands on the same kind of answer as J.  Taken alone this
+     control is WEAK.  G6 below resolves it: K is not random, it
+     is aligned with the face indexing, and random involutions
+     land on NEITHER idempotent.  Read G6, not this line.
+
+== G6: structure of the split, and how special J is ==
+  e1 is diagonal (the split is a partition of the 20 faces): False
+  => the 10+10 split is a genuine subspace split, NOT a partition
+     of the 20 faces.  Reporting z instead:
+     distinct entries of z            : ['-1', '0', '1', '2']
+     distinct denominators in e1      : [1, 2, 4]
+     nonzero entries of z             : 44 / 400
+     z symmetric                      : True
+     trace z                          : 0
+  specificity of the verdict, 2000 random fixed-point-free
+  involutions on the 20 faces (seed 0):
+     fix e1     : 0
+     swap e1/e2 : 0
+     neither    : 2000
+  READING: if 'neither' dominates, then landing on e1 or e2 at all
+  is the special thing, and J's FIX is a real property of J.
+  If 'fix' dominates, the verdict is generic and carries little.
+  ⚠ this is a SAMPLE (2000 of 19!! = 654729075), not an
+  enumeration; it bounds genericity, it does not prove it.
+
+==============================================================================
+SUMMARY
+==============================================================================
+  G0 J intertwiner              : PASS
+  G1 dim centre == 2 (GF(p) x2) : PASS
+  G1 dim centre == 2 (exact Q)  : PASS
+  G2 idempotent identities      : PASS
+  G3 rank split 10+10           : PASS
+  G4 e1 central in A            : PASS
+  VERDICT                       : FIX -- pre-registered prediction FALSIFIED (this is the FAIL cell)
+
+  Scope: this measures sigma(X) = J X J only.  It says nothing
+  about the anti-automorphism tau(X) = J X^T J, nor about the
+  relation between 20 = 10+10 here and 20 = 6+6+8 elsewhere.

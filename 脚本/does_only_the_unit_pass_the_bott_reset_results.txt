@@ -1,0 +1,33 @@
+ n  centre  ω²
+ 0  1       +1   
+ 1  2       -1   
+ 2  1       -1   
+ 3  2       +1   split: (1±ω)/2 central idempotents
+ 4  1       +1   
+ 5  2       -1   
+ 6  1       -1   
+ 7  2       +1   split: (1±ω)/2 central idempotents
+ 8  1       +1   
+ 9  2       -1   
+PASS n=0 centre dim 1, ω² +1
+PASS n=1 centre dim 2, ω² -1
+PASS n=2 centre dim 1, ω² -1
+PASS n=3 centre dim 2, ω² +1
+PASS n=4 centre dim 1, ω² +1
+PASS n=5 centre dim 2, ω² -1
+PASS n=6 centre dim 1, ω² -1
+PASS n=7 centre dim 2, ω² +1
+PASS n=8 centre dim 1, ω² +1
+PASS n=9 centre dim 2, ω² -1
+PASS split exactly at n ≡ 3 mod 4 within 1..9 (n=3,7)
+PASS Bott map n=1: Clifford relations & bijective on monomials
+PASS Bott map n=2: Clifford relations & bijective on monomials
+PASS Bott map n=3: Clifford relations & bijective on monomials
+PASS Bott map n=4: Clifford relations & bijective on monomials
+PASS Bott map n=5: Clifford relations & bijective on monomials
+PASS Bott map n=6: Clifford relations & bijective on monomials
+PASS Bott map n=7: Clifford relations & bijective on monomials
+PASS Bott map n=8: Clifford relations & bijective on monomials
+PASS n=3: ω_n ↦ ω_n⊗ω8 not central; ω_(n+8) ↦ ω_n⊗1 central (so p±⊗I pass)
+PASS n=7: ω_n ↦ ω_n⊗ω8 not central; ω_(n+8) ↦ ω_n⊗1 central (so p±⊗I pass)
+TOTAL 21/21

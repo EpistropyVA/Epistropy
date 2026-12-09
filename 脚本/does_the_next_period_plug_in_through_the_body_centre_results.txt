@@ -1,0 +1,10 @@
+faces 14 · blocked edges 9 · untouched triangles 4 · BASE improper pairs among them 0
+(a) shared interfaces: embedding configurations 2 / 16
+    (1, -1, -1, -1)
+    (-1, 1, 1, 1)
+(b) private interfaces: embedding configurations 0 / 512
+— 补出处（v643）：eps = 0.001 rerun (code-produced) · BASE improper pairs at this eps 0
+eps=1e-3 shared 2
+    MATCH · configs [(1, -1, -1, -1), (-1, 1, 1, 1)]
+eps=1e-3 private 0
+    MATCH

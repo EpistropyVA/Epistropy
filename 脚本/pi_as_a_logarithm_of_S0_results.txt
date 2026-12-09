@@ -1,0 +1,128 @@
+==============================================================================
+pi_as_a_logarithm_of_S0.py
+==============================================================================
+
+PRE-REGISTERED : T1..T4 agree with math.pi to 1e-12 ; T5 slope in [3.8,4.2]
+
+[A] pi = -i log(-1)
+    log(-1)      = 3.141592653589793j
+    -i log(-1)   = (3.141592653589793-0j)
+    math.pi      = 3.141592653589793
+    T1 : PASS
+
+[B] pi / ln2 = -i log_2(-1)
+    log_2(-1)        = 4.532360141827194j
+    -i log_2(-1)     = 4.532360141827194
+    math.pi / ln2    = 4.532360141827194
+    T2 : PASS
+    => pi = ln2 * 4.532360141827194   (the conversion factor between the two)
+
+[C] pi = -8i log((5+i)/(5-i)) + 2i log((239+i)/(239-i))
+    |(5+i)/(5-i)|     = 1.000000000000000   (must be 1)
+    |(239+i)/(239-i)| = 1.000000000000000   (must be 1)
+    value             = (3.141592653589793+7.091224309141442e-16j)
+    T3 : PASS
+    => pi is a Z-linear combination of logarithms of Gaussian integers.
+       (this is the shape Baker's theorem speaks about; the script does
+        not invoke or verify Baker, it only exhibits the shape.)
+
+[D] BBP, base 2 : pi = sum_k 2^{-4k} (4/(8k+1) - 2/(8k+4) - 1/(8k+5) - 1/(8k+6))
+
+      k | partial sum          | abs error   | correct binary digits
+    ------------------------------------------------------------------
+      0 |    3.133333333333333 |   8.259e-03 |   8.57
+      1 |    3.141422466422466 |   1.702e-04 |  14.17
+      2 |    3.141587390346582 |   5.263e-06 |  19.19
+      3 |    3.141592457567436 |   1.960e-07 |  23.93
+      4 |    3.141592645460336 |   8.129e-09 |  28.53
+      5 |    3.141592653228088 |   3.617e-10 |  33.02
+      6 |    3.141592653572881 |   1.691e-11 |  37.43
+      7 |    3.141592653588973 |   8.202e-13 |  41.80
+      8 |    3.141592653589752 |   4.086e-14 |  46.13
+      9 |    3.141592653589791 |   1.776e-15 |  50.65
+     13 |    3.141592653589793 |   0.000e+00 |  60.00
+    T4 : PASS
+
+    T5  pre-registered model  bits ~ a*k + c   (predicted a = 4)
+    least-squares slope a (k = 1..7) : 4.5879
+    T5 : FAIL  <== reported as failure, see T5b
+
+    diagnosis: the bracket coefficients sum to zero, 4 - 2 - 1 - 1 = 0, so
+    the bracket cancels at leading order. expanding in 1/(8k) the next
+    order is (-4 + 8 + 5 + 6)/(8k)^2 = 15/(64 k^2). hence
+        term_k ~ 2^{-4k} * 15/(64 k^2)   =>   bits ~ 4k + 2 log2 k + c
+    so the pre-registered pure-linear model was wrong: the log2 term is
+    predicted to have coefficient +2, not 0.
+
+    T5b two-parameter fit  bits ~ a*k + b*log2(k) + c   (predict a=4, b=+2)
+    fitted a = 0.0000   b = 0.0000
+    T5b : FAIL -- and the death cause is neither the model nor the window.
+          over k = 1..7 the regressors k and log2(k) are nearly collinear,
+          so the fit cannot separate them; widening the window is blocked
+          by the noise floor at k >= 8. a least-squares fit is the wrong
+          instrument here. replaced by T5c, which tests the derivation
+          directly and needs no fitting at all.
+
+    T5c direct asymptotic check, EXACT rational arithmetic
+        claim: bracket_k * 64 k^2 / 15  ->  1
+        (from 4-2-1-1 = 0 at leading order and (-4+8+5+6)/(8k)^2 next)
+
+          k |  bracket_k * 64k^2/15
+           1 |  0.5522181522
+           2 |  0.7205636194
+           5 |  0.8688082665
+          10 |  0.9303805358
+          50 |  0.9853579197
+         100 |  0.9926314566
+         500 |  0.9985186016
+        1000 |  0.9992588174
+       10000 |  0.9999258382
+
+        monotone increasing : True
+        last value within 1e-3 of 1 : True
+    T5c : PASS
+    => term_k ~ 2^{-4k} * 15/(64 k^2) confirmed. the bits bought per term
+       are 4k + 2 log2 k + c, so the pre-registered pure slope of 4 was
+       wrong from the start. T5 stays FAIL.
+
+==============================================================================
+VERDICTS
+==============================================================================
+  T1 : PASS
+  T2 : PASS
+  T3 : PASS
+  T4 : PASS
+  T5 : FAIL
+  T5b : FAIL
+  T5c : PASS
+
+==============================================================================
+READING
+==============================================================================
+
+  log(+1) = 0 and log(-1) = i pi. the two points of S^0 sit at 0 and at
+  i pi on the logarithmic side. pi is exactly the distance between the
+  two ends of S^0 as read after crossing the exp bridge, and it is
+  imaginary there because the crossing turns a sign into an angle.
+
+  in base-2 units that distance is pi/ln2 = 4.532360141827. that number is what
+  it costs, in bits, to walk from one end of S^0 to the other.
+
+  the sum form that is native to base 2 is BBP. its term k carries the
+  factor 2^{-4k}, but the bracket it multiplies has coefficients summing
+  to zero (4 - 2 - 1 - 1), so the bracket cancels at leading order and
+  contributes a further O(1/k^2). measured: 4k + 2 log2 k, not 4k. the
+  pre-registered slope of 4 FAILED and is reported as such.
+
+  CAVEAT  the corpus reading '全部超越性住在 ln2' (开放问题 §8.1d) is a
+          statement about the gamma line, where gamma_{2^m} = H_{2^m} -
+          m ln2 puts every transcendental part into ln2. pi is NOT a
+          rational multiple of ln2 -- the factor pi/ln2 above is itself
+          transcendental. do not carry that reading over to pi.
+  CAVEAT  A, B and C all route through cmath.log and are algebraic
+          rearrangements of one implementation. D is the only independent
+          arm. agreement among A/B/C is not corroboration.
+
+==============================================================================
+END
+==============================================================================

@@ -1,0 +1,100 @@
+============================================================================
+branch_law_and_subgroup_lattice.py
+============================================================================
+
+[R4] trichotomy of the 7 lines in SC labels
+     (1, 2, 3)    {x+, y+, z-    }  basis line (2 pos + 1 neg)
+     (1, 4, 5)    {x+, z+, y-    }  basis line (2 pos + 1 neg)
+     (2, 4, 6)    {y+, z+, x-    }  basis line (2 pos + 1 neg)
+     (2, 5, 7)    {y+, y-, v0    }  hub (SC axis)
+     (1, 6, 7)    {x+, x-, v0    }  hub (SC axis)
+     (3, 4, 7)    {z-, z+, v0    }  hub (SC axis)
+     (3, 5, 6)    {z-, y-, x-    }  pure-XOR line (all negative)
+     counts : {'basis line (2 pos + 1 neg)': 3, 'hub (SC axis)': 3, 'pure-XOR line (all negative)': 1}
+     three positive directions {x+,y+,z+} = (1, 2, 4) collinear? False
+     P4 : PASS
+
+[R1] subgroup lattice of Aut for a genuine octonion table
+     using CD orientation flips=(0, 0, 0, 0, 1, 0, 1), |Aut| = 21
+       subgroups of order 1   : 1
+       subgroups of order 3   : 7
+       subgroups of order 7   : 1
+       subgroups of order 21  : 1
+     P1 (1 / 7x order3 / 1x order7 / 1, i.e. C_7 : C_3) : PASS
+     the 7 order-3 subgroups are the 7 point stabilisers :
+       Stab(e1) order 3
+       Stab(e2) order 3
+       Stab(e3) order 3
+       Stab(e4) order 3
+       Stab(e5) order 3
+       Stab(e6) order 3
+       Stab(e7) order 3
+     all 7 distinct : True
+     they exhaust the order-3 subgroups : True
+
+[R2] the map p -> L(p) for the CD table
+     p    SC       orbits of Stab(p)          L(p)           p on L(p)?
+     e1   x+       [(1,), (2, 4, 7), (3, 5, 6)] (3, 5, 6)      False
+     e2   y+       [(1, 6, 7), (2,), (3, 4, 5)] (1, 6, 7)      False
+     e3   z-       [(1, 4, 6), (2, 5, 7), (3,)] (2, 5, 7)      False
+     e4   z+       [(1, 2, 3), (4,), (5, 6, 7)] (1, 2, 3)      False
+     e5   y-       [(1, 3, 7), (2, 4, 6), (5,)] (2, 4, 6)      False
+     e6   x-       [(1, 2, 5), (3, 4, 7), (6,)] (3, 4, 7)      False
+     e7   v0       [(1, 4, 5), (2, 3, 6), (7,)] (1, 4, 5)      False
+     bijection onto the 7 lines : True
+     p never on L(p)            : True
+     P2 : PASS
+
+[R3] branch table -- all 16 octonion orientations, e_7 marked
+     flips                  L_inf        other orbit  SC type of L_inf
+     (0, 0, 0, 0, 1, 0, 1)  (1, 4, 5)    (2, 3, 6)    basis line (2 pos + 1 neg)
+     (0, 0, 0, 1, 0, 1, 1)  (1, 4, 5)    (2, 3, 6)    basis line (2 pos + 1 neg)
+     (0, 0, 1, 0, 0, 0, 0)  (1, 2, 3)    (4, 5, 6)    basis line (2 pos + 1 neg)
+     (0, 0, 1, 1, 1, 1, 0)  (1, 2, 3)    (4, 5, 6)    basis line (2 pos + 1 neg)
+     (0, 1, 0, 0, 0, 1, 0)  (3, 5, 6)    (1, 2, 4)    pure-XOR line (all negative)
+     (0, 1, 0, 1, 1, 0, 0)  (3, 5, 6)    (1, 2, 4)    pure-XOR line (all negative)
+     (0, 1, 1, 0, 1, 1, 1)  (2, 4, 6)    (1, 3, 5)    basis line (2 pos + 1 neg)
+     (0, 1, 1, 1, 0, 0, 1)  (2, 4, 6)    (1, 3, 5)    basis line (2 pos + 1 neg)
+     (1, 0, 0, 0, 1, 1, 0)  (2, 4, 6)    (1, 3, 5)    basis line (2 pos + 1 neg)
+     (1, 0, 0, 1, 0, 0, 0)  (2, 4, 6)    (1, 3, 5)    basis line (2 pos + 1 neg)
+     (1, 0, 1, 0, 0, 1, 1)  (3, 5, 6)    (1, 2, 4)    pure-XOR line (all negative)
+     (1, 0, 1, 1, 1, 0, 1)  (3, 5, 6)    (1, 2, 4)    pure-XOR line (all negative)
+     (1, 1, 0, 0, 0, 0, 1)  (1, 2, 3)    (4, 5, 6)    basis line (2 pos + 1 neg)
+     (1, 1, 0, 1, 1, 1, 1)  (1, 2, 3)    (4, 5, 6)    basis line (2 pos + 1 neg)
+     (1, 1, 1, 0, 1, 0, 0)  (1, 4, 5)    (2, 3, 6)    basis line (2 pos + 1 neg)
+     (1, 1, 1, 1, 0, 1, 0)  (1, 4, 5)    (2, 3, 6)    basis line (2 pos + 1 neg)
+
+     class sizes :
+       (1, 2, 3)    basis line (2 pos + 1 neg)  count 4
+       (1, 4, 5)    basis line (2 pos + 1 neg)  count 4
+       (2, 4, 6)    basis line (2 pos + 1 neg)  count 4
+       (3, 5, 6)    pure-XOR line (all negative)  count 4
+
+     orientations selecting the pure-XOR (all-negative) line : 4
+       flips=(0, 1, 0, 0, 0, 1, 0)  L_inf={z-, y-, x-}  other={x+, y+, z+}
+       flips=(0, 1, 0, 1, 1, 0, 0)  L_inf={z-, y-, x-}  other={x+, y+, z+}
+       flips=(1, 0, 1, 0, 0, 1, 1)  L_inf={z-, y-, x-}  other={x+, y+, z+}
+       flips=(1, 0, 1, 1, 1, 0, 1)  L_inf={z-, y-, x-}  other={x+, y+, z+}
+     for those, the other orbit is exactly {x+,y+,z+} : True
+     P3 : PASS
+
+[R5] the document's own repair coset: weight -> resulting L_inf
+     |rep|  lines reversed     flips                  L_inf        SC type
+     1      [(2, 4, 6)]        (0, 0, 1, 0, 0, 0, 0)  (1, 2, 3)    basis line (2 pos + 1 neg)
+     2      [(1, 2, 3), (2, 5, 7)] (1, 0, 0, 1, 0, 0, 0)  (2, 4, 6)    basis line (2 pos + 1 neg)
+     2      [(1, 4, 5), (3, 4, 7)] (0, 1, 0, 0, 0, 1, 0)  (3, 5, 6)    pure-XOR line (all negative)
+     2      [(1, 6, 7), (3, 5, 6)] (0, 0, 0, 0, 1, 0, 1)  (1, 4, 5)    basis line (2 pos + 1 neg)
+     3      (0, 1, 6)          (1, 1, 0, 0, 0, 0, 1)  (1, 2, 3)    basis line (2 pos + 1 neg)
+     3      (0, 4, 5)          (1, 0, 0, 0, 1, 1, 0)  (2, 4, 6)    basis line (2 pos + 1 neg)
+     3      (1, 3, 4)          (0, 1, 0, 1, 1, 0, 0)  (3, 5, 6)    pure-XOR line (all negative)
+     3      (3, 5, 6)          (0, 0, 0, 1, 0, 1, 1)  (1, 4, 5)    basis line (2 pos + 1 neg)
+     4      (0, 1, 2, 4)       (1, 1, 1, 0, 1, 0, 0)  (1, 4, 5)    basis line (2 pos + 1 neg)
+     4      (0, 2, 5, 6)       (1, 0, 1, 0, 0, 1, 1)  (3, 5, 6)    pure-XOR line (all negative)
+     4      (1, 2, 3, 6)       (0, 1, 1, 1, 0, 0, 1)  (2, 4, 6)    basis line (2 pos + 1 neg)
+     4      (2, 3, 4, 5)       (0, 0, 1, 1, 1, 1, 0)  (1, 2, 3)    basis line (2 pos + 1 neg)
+     5      (0, 1, 2, 3, 5)    (1, 1, 1, 1, 0, 1, 0)  (1, 4, 5)    basis line (2 pos + 1 neg)
+     5      (0, 2, 3, 4, 6)    (1, 0, 1, 1, 1, 0, 1)  (3, 5, 6)    pure-XOR line (all negative)
+     5      (1, 2, 4, 5, 6)    (0, 1, 1, 0, 1, 1, 1)  (2, 4, 6)    basis line (2 pos + 1 neg)
+     6      (0, 1, 3, 4, 5, 6) (1, 1, 0, 1, 1, 1, 1)  (1, 2, 3)    basis line (2 pos + 1 neg)
+
+============================================================================

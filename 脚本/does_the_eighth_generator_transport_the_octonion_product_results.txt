@@ -1,0 +1,35 @@
+VERDICT F1: 命题成立 · P1 合法/反交换/送M₊→M₋ True · P2 乘法保持 True · P3 u₀ 下 Fano 且点映射(恒等)保线 True · P4 φ'=(a−b)²φ True · 臂 X_rand FAIL（预期） · X_bad=Γ₈Γ₁Γ₂ 亦保乘法 True
+F1 · 第八生成元 X 是否把 (M₊, ρ⁺, u) 的 𝕆 乘法送到 (M₋, −ρ⁻, Xu)
+参照：Cayley–Dickson 表的 Fano 线 = [[1, 2, 3], [1, 4, 5], [1, 6, 7], [2, 4, 6], [2, 5, 7], [3, 4, 7], [3, 5, 6]]
+(a,b)=(1,0) : X²=−I True · XΓᵢ=−ΓᵢX True · ω₇X=−Xω₇ True
+   u0: 乘法保持 True（失败基元对 0/64）· 线数 源/靶 7/7 · Fano 源/靶 True/True · 源=CD 表 True · 点映射 恒等 保线 True · φ'=c·φ True c=1 (a−b)²=1
+   u1: 乘法保持 True（失败基元对 0/64）· 线数 源/靶 35/35 · Fano 源/靶 False/False · 源=CD 表 False · 点映射 恒等 保线 True · φ'=c·φ True c=1 (a−b)²=1
+(a,b)=(5/4,3/4) : X²=−I True · XΓᵢ=−ΓᵢX True · ω₇X=−Xω₇ True
+   u0: 乘法保持 True（失败基元对 0/64）· 线数 源/靶 7/7 · Fano 源/靶 True/True · 源=CD 表 True · 点映射 恒等 保线 True · φ'=c·φ True c=1/4 (a−b)²=1/4
+   u1: 乘法保持 True（失败基元对 0/64）· 线数 源/靶 35/35 · Fano 源/靶 False/False · 源=CD 表 False · 点映射 恒等 保线 True · φ'=c·φ True c=1/4 (a−b)²=1/4
+(a,b)=(5/3,4/3) : X²=−I True · XΓᵢ=−ΓᵢX True · ω₇X=−Xω₇ True
+   u0: 乘法保持 True（失败基元对 0/64）· 线数 源/靶 7/7 · Fano 源/靶 True/True · 源=CD 表 True · 点映射 恒等 保线 True · φ'=c·φ True c=1/9 (a−b)²=1/9
+   u1: 乘法保持 True（失败基元对 0/64）· 线数 源/靶 35/35 · Fano 源/靶 False/False · 源=CD 表 False · 点映射 恒等 保线 True · φ'=c·φ True c=1/9 (a−b)²=1/9
+(a,b)=(5/4,-3/4) : X²=−I True · XΓᵢ=−ΓᵢX True · ω₇X=−Xω₇ True
+   u0: 乘法保持 True（失败基元对 0/64）· 线数 源/靶 7/7 · Fano 源/靶 True/True · 源=CD 表 True · 点映射 恒等 保线 True · φ'=c·φ True c=4 (a−b)²=4
+   u1: 乘法保持 True（失败基元对 0/64）· 线数 源/靶 35/35 · Fano 源/靶 False/False · 源=CD 表 False · 点映射 恒等 保线 True · φ'=c·φ True c=4 (a−b)²=4
+(a,b)=(17/15,8/15) : X²=−I True · XΓᵢ=−ΓᵢX True · ω₇X=−Xω₇ True
+   u0: 乘法保持 True（失败基元对 0/64）· 线数 源/靶 7/7 · Fano 源/靶 True/True · 源=CD 表 True · 点映射 恒等 保线 True · φ'=c·φ True c=9/25 (a−b)²=9/25
+   u1: 乘法保持 True（失败基元对 0/64）· 线数 源/靶 35/35 · Fano 源/靶 False/False · 源=CD 表 False · 点映射 恒等 保线 True · φ'=c·φ True c=9/25 (a−b)²=9/25
+(a,b)=(-1,0) : X²=−I True · XΓᵢ=−ΓᵢX True · ω₇X=−Xω₇ True
+   u0: 乘法保持 True（失败基元对 0/64）· 线数 源/靶 7/7 · Fano 源/靶 True/True · 源=CD 表 True · 点映射 恒等 保线 True · φ'=c·φ True c=1 (a−b)²=1
+   u1: 乘法保持 True（失败基元对 0/64）· 线数 源/靶 35/35 · Fano 源/靶 False/False · 源=CD 表 False · 点映射 恒等 保线 True · φ'=c·φ True c=1 (a−b)²=1
+(a,b)=(-5/4,-3/4) : X²=−I True · XΓᵢ=−ΓᵢX True · ω₇X=−Xω₇ True
+   u0: 乘法保持 True（失败基元对 0/64）· 线数 源/靶 7/7 · Fano 源/靶 True/True · 源=CD 表 True · 点映射 恒等 保线 True · φ'=c·φ True c=1/4 (a−b)²=1/4
+   u1: 乘法保持 True（失败基元对 0/64）· 线数 源/靶 35/35 · Fano 源/靶 False/False · 源=CD 表 False · 点映射 恒等 保线 True · φ'=c·φ True c=1/4 (a−b)²=1/4
+(a,b)=(-5/3,4/3) : X²=−I True · XΓᵢ=−ΓᵢX True · ω₇X=−Xω₇ True
+   u0: 乘法保持 True（失败基元对 0/64）· 线数 源/靶 7/7 · Fano 源/靶 True/True · 源=CD 表 True · 点映射 恒等 保线 True · φ'=c·φ True c=9 (a−b)²=9
+   u1: 乘法保持 True（失败基元对 0/64）· 线数 源/靶 35/35 · Fano 源/靶 False/False · 源=CD 表 False · 点映射 恒等 保线 True · φ'=c·φ True c=9 (a−b)²=9
+首版证伪臂（读数，非臂）：X_bad = Γ₈Γ₁Γ₂ —— 预注册时以为乘法会坏；实测保持（Γ₁Γ₂ ∈ Spin(7)，canon「8 维模」卡 m_{gu}(gx,gy)=g m_u(x,y)）
+   X_bad² = I · 全反交换 False · ω₇X=−Xω₇ True
+   u0: 乘法保持 True（失败基元对 0/64）· 点映射 {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7} 保线(无号) True · 带号结构常数 φ'=c·φ False
+   u1: 乘法保持 True（失败基元对 0/64）· 点映射 {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7} 保线(无号) True · 带号结构常数 φ'=c·φ False
+证伪臂（换用）：X_rand = Γ₈ ∘ (P₊ A P₊)，A 为固定随机整数阵（非 Spin(7)·标量）⟹ 乘法必须不保持
+   u0: 乘法保持 False（失败基元对 49/64）· 点映射 None 保线 False
+   u1: 乘法保持 False（失败基元对 49/64）· 点映射 None 保线 False
+另报 非合法 X = 2Γ₈ + ω₈（a²−b²=3，X² = −3I）: 乘法保持 u0 True · u1 True

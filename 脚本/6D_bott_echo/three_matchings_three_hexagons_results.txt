@@ -1,0 +1,17 @@
+  [PASS] K1 a, m, t are fixed-point-free involutions
+  [PASS] K1 the three matchings are disjoint and their union is K_{3,3} -- t pairs [('x+', 'y-'), ('x-', 'z+'), ('y+', 'z-')]
+  [PASS] K1 t = a m a = m a m (third involution of <a,m>)
+  [PASS] K2 a∪m, a∪t, m∪t are each a single hexagon
+  [PASS] K2 link of e7 on the handshake torus = a∪t -- [('x+', 'x-'), ('x+', 'y-'), ('x-', 'z+'), ('y+', 'y-'), ('y+', 'z-'), ('z+', 'z-')]
+  [PASS] K2 W2's azimuth ring (60° neighbours) = m∪t
+  [PASS] K2 pairs 180° apart in W2's azimuth = the a-edges
+  [PASS] K3 <x+1, 1/x> on P^1(F8) has order 6 with orbits {0,1,inf} and the six -- [['0', '1', 'inf'], ['2', '3', '4', '5', '6', '7']]
+  [PASS] liveness: |O| = 24
+  [PASS] K4 the (111)-axis stabiliser in O has order 6 and is regular on the six
+  [PASS] K4 it commutes with a and with m (it is inside the centraliser of <a,m>)
+  [PASS] K4 the centraliser of <a,m> in Sym(6) has order 6 and equals the (111)-stabiliser
+  [PASS] K4 control: the z-axis stabiliser (order 8) does NOT commute with <a,m>
+  [PASS] K5 Frobenius lies in the (111)-stabiliser (the 3-cycle of S3 number (3))
+  [PASS] K5 m lies in <a,m> but not in the (111)-stabiliser
+
+  PASS: 15 | FAIL: 0 | total verdicts: 15

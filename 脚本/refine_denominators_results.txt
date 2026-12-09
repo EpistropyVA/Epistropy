@@ -1,0 +1,11 @@
+n=1: cube barycenters 3 vs 3^n 3 equal=True | simplex denominators [1, 2] lcm 2
+n=2: cube barycenters 9 vs 3^n 9 equal=True | simplex denominators [1, 2, 3] lcm 6
+n=3: cube barycenters 27 vs 3^n 27 equal=True | simplex denominators [1, 2, 3, 4] lcm 12
+n=4: cube barycenters 81 vs 3^n 81 equal=True | simplex denominators [1, 2, 3, 4, 5] lcm 60
+n=5: cube barycenters 243 vs 3^n 243 equal=True | simplex denominators [1, 2, 3, 4, 5, 6] lcm 60
+n=6: cube barycenters 729 vs 3^n 729 equal=True | simplex denominators [1, 2, 3, 4, 5, 6, 7] lcm 420
+tetra-in-cube, 1-vertex faces: denominators [1] [(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))]
+tetra-in-cube, 2-vertex faces: denominators [1, 2] [(Fraction(0, 1), Fraction(1, 2), Fraction(1, 2))]
+tetra-in-cube, 3-vertex faces: denominators [3] [(Fraction(1, 3), Fraction(1, 3), Fraction(2, 3))]
+tetra-in-cube, 4-vertex faces: denominators [2] [(Fraction(1, 2), Fraction(1, 2), Fraction(1, 2))]
+gates passed

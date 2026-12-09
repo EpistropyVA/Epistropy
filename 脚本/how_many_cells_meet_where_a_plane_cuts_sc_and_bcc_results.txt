@@ -1,0 +1,9 @@
+SC  normal (1, 0, 0) generic offset 0.3711: multiplicities [4]  (4 section vertices)
+SC  normal (1, 1, 0) generic offset 0.3711: multiplicities [4]  (4 section vertices)
+SC  normal (1, 1, 1) generic offset 0.3711: multiplicities [4]  (3 section vertices)
+BCC normal (1, 0, 0) generic offset 0.3711: multiplicities [3]  (8 section vertices)
+BCC normal (1, 1, 0) generic offset 0.3711: multiplicities [3]  (8 section vertices)
+BCC normal (1, 1, 1) generic offset 0.3711: multiplicities [3]  (6 section vertices)
+special SC plane x+y+z=1.5 through a Voronoi vertex (cube corner): tie counts [8]  (measure-zero case)
+SC cut by x+y+z=0.0: polygon sizes of central cells {3: 6, 6: 1}; vertex multiplicities [4]
+vertex configurations (cyclic, analytic polygon sizes): [(3, 6, 3, 6)]  Kagome = (3, 6, 3, 6)

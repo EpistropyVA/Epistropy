@@ -1,0 +1,14 @@
+﻿  [PASS] P1 n=1: F2 Betti of the passport complex = S^0 -- [2]
+  [MEASURED] P2 n=1: sphere S^0 in R^1; cube in R^1; excess 0 -- fits
+  [PASS] P1 n=2: F2 Betti of the passport complex = S^1 -- [1, 1]
+  [MEASURED] P2 n=2: sphere S^1 in R^2; cube in R^2; excess 0 -- fits
+  [MEASURED] control n=2: only half the deck chords forbidden -> Betti -- [1, 0, 0]
+  [PASS] P1 n=3: F2 Betti of the passport complex = S^3 -- [1, 0, 0, 1]
+  [MEASURED] P2 n=3: sphere S^3 in R^4; cube in R^3; excess 1 -- does NOT fit
+  [MEASURED] control n=3: only half the deck chords forbidden -> Betti -- [1, 0, 0, 0, 0, 0]
+  [PASS] P1 n=4: F2 Betti of the passport complex = S^7 -- [1, 0, 0, 0, 0, 0, 0, 1]
+  [MEASURED] P2 n=4: sphere S^7 in R^8; cube in R^4; excess 4 -- does NOT fit
+  [MEASURED] control n=4: only half the deck chords forbidden -> Betti -- [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  [PASS] P2 first n where the passport sphere does not fit in R^n is n = 3
+
+  PASS: 5 | FAIL: 0 | total verdicts: 5 | MEASURED (no prediction): 7

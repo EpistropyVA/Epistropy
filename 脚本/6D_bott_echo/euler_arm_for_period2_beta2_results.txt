@@ -1,0 +1,70 @@
+======================================================================
+Euler second arm -- Period 2 beta_2 chain under the DOC's constraint
+======================================================================
+
+8D base: V=13 E=41 F=32 T=0
+8D base Betti: b0=1 b1=0 b2=3
+[PASS] GATE-A Euler identity on 8D base (chi == b0-b1+b2-b3): expected=4 got=4
+
+----------------------------------------------------------------------
+Constrained search: S subset of V\{8,12}, triangle-free (Tet=0)
+Maximise d(beta_2) = 1 - |S| + e(S)   [t(S)=0 enforced]
+----------------------------------------------------------------------
+
+9D (insert v13) | available=11 triangle-free subsets=2047
+  doc needs d(beta_2) = 16 - 3 = 13
+  constrained max d(beta_2) = 13  via S=(0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11)
+  subsets hitting exactly 13: 1
+[PASS] GATE-B 9D: doc increment == constrained max?: expected=13 got=13
+  after insert: V=14 E=52 F=55 T=0 | real Betti b0=1 b1=0 b2=16 b3=0
+[PASS] GATE-C 9D: Euler-predicted b2 == computed b2: expected=16 got=16
+
+10D (insert v14) | available=12 triangle-free subsets=2152
+  doc needs d(beta_2) = 24 - 16 = 8
+  constrained max d(beta_2) = 13  via S=(0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11)
+  subsets hitting exactly 8: 18
+[ANOMALY -> reachable but NOT maximal; doc's rule is not max-beta_2] GATE-B 10D: doc increment == constrained max?: expected=8 got=13
+  after insert: V=15 E=63 F=78 T=0 | real Betti b0=1 b1=0 b2=29 b3=0
+[PASS] GATE-C 10D: Euler-predicted b2 == computed b2: expected=29 got=29
+
+11D (insert v15) | available=13 triangle-free subsets=2362
+  doc needs d(beta_2) = 34 - 29 = 5
+  constrained max d(beta_2) = 13  via S=(0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11)
+  subsets hitting exactly 5: 78
+[ANOMALY -> reachable but NOT maximal; doc's rule is not max-beta_2] GATE-B 11D: doc increment == constrained max?: expected=5 got=13
+  after insert: V=16 E=74 F=101 T=0 | real Betti b0=1 b1=0 b2=42 b3=0
+[PASS] GATE-C 11D: Euler-predicted b2 == computed b2: expected=42 got=42
+
+======================================================================
+PASS: 5 | FAIL: 0 | ANOMALY: 2 | TOTAL: 7
+======================================================================
+  PASS         | GATE-A Euler identity on 8D base (chi == b0-b1+b2-b3) | expected=4 got=4
+  PASS         | GATE-B 9D: doc increment == constrained max? | expected=13 got=13
+  PASS         | GATE-C 9D: Euler-predicted b2 == computed b2 | expected=16 got=16
+  ANOMALY -> reachable but NOT maximal; doc's rule is not max-beta_2 | GATE-B 10D: doc increment == constrained max? | expected=8 got=13
+  PASS         | GATE-C 10D: Euler-predicted b2 == computed b2 | expected=29 got=29
+  ANOMALY -> reachable but NOT maximal; doc's rule is not max-beta_2 | GATE-B 11D: doc increment == constrained max? | expected=5 got=13
+  PASS         | GATE-C 11D: Euler-predicted b2 == computed b2 | expected=42 got=42
+
+======================================================================
+DOC-CHAIN pass: force each step onto the doc's value, then continue
+======================================================================
+
+9D: doc needs d(beta_2)=13 from running b2=3
+  constrained max here = 13 | subsets achieving exactly 13: 1
+  took S=(0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11) -> real Betti b0=1 b1=0 b2=16 b3=0
+[PASS] DOC-CHAIN 9D: forced b2 == doc value (F2 recompute): expected=16 got=16
+
+10D: doc needs d(beta_2)=8 from running b2=16
+  constrained max here = 13 | subsets achieving exactly 8: 18
+  took S=(0, 1, 2, 3, 4, 5, 6, 7, 11) -> real Betti b0=1 b1=0 b2=24 b3=0
+[PASS] DOC-CHAIN 10D: forced b2 == doc value (F2 recompute): expected=24 got=24
+[ANOMALY -> doc's number is reachable but its stated rule is not max-beta_2] DOC-CHAIN 10D: is doc's value the max-beta_2 choice?: expected=max=8 got=max=13
+
+11D: doc needs d(beta_2)=10 from running b2=24
+  constrained max here = 13 | subsets achieving exactly 10: 7
+  took S=(0, 1, 2, 3, 4, 5, 6, 7, 9, 10) -> real Betti b0=1 b1=0 b2=34 b3=0
+[PASS] DOC-CHAIN 11D: forced b2 == doc value (F2 recompute): expected=34 got=34
+[ANOMALY -> doc's number is reachable but its stated rule is not max-beta_2] DOC-CHAIN 11D: is doc's value the max-beta_2 choice?: expected=max=10 got=max=13
+
+DOC-CHAIN: every step of 3->16->24->34 is reachable under the doc's constraint. What fails is the STATED RULE, not the numbers.

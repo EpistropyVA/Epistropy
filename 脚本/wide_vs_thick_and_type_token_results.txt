@@ -1,0 +1,65 @@
+============================================================================
+wide_vs_thick_and_type_token.py
+============================================================================
+
+[W1] WIDE -- add axes
+     j    dim A    d^2=0    dim ker  dim im   dim H    im<=ker
+     1    2        True     1        1        0        True
+     2    4        True     2        2        0        True
+     3    8        True     4        4        0        True
+     4    16       True     8        8        0        True
+     5    32       True     16       16       0        True
+     6    64       True     32       32       0        True
+     7    128      True     64       64       0        True
+     8    256      True     128      128      0        True
+     9    512      True     256      256      0        True
+     10   1024     True     512      512      0        True
+     H1 (d^2=0 always AND dim H = 0 always) : PASS
+     -> adding axes never breaks the machine and never buys
+        homology.  Free, and produces nothing visible.
+        (visibility = nonzero homology class, per the '+1'
+        fifth reading, boundary tomography v439)
+
+[W2] THICK -- add depth
+     N    dim A    d^2=0    dim ker  dim im   im <= ker
+     1    1        True     1        0        True
+     2    2        True     1        1        True
+     3    3        False    1        2        False
+     4    4        False    1        3        False
+     5    5        False    1        4        False
+     6    6        False    1        5        False
+     H2 (d^2=0 exactly for N <= 2) : PASS
+
+[W3] type count versus token count in an L x L x L block
+     one S^0 per edge (Fano mechanism section 10:
+     'each SC edge = one S^0 = ln2 bit')
+     L      type count (dim) token count      tokens/type
+     1      3                0                0.0
+     2      3                12               4.0
+     3      3                54               18.0
+     5      3                300              100.0
+     10     3                2700             900.0
+     50     3                367500           122500.0
+     200    3                23880000         7960000.0
+     H3 (type fixed at 3, token unbounded) : PASS
+     -> 'how many S^0 are there' has two answers with
+        different units: independent directions (3, = the
+        dimension) and events (one per edge, unbounded).
+        The Cayley-Dickson ladder counts TYPES only.
+     the tiling that supplies the tokens is not imposed:
+     W2 section 4.5 -- the missing (000) breaks the self-lock,
+     the boundary of K extends outward, the Fano structure
+     copies, every copy equally incomplete, tiling without end.
+
+[W4] where the nesting question actually lives
+     ker#2 seeing im#1 is the page structure of a spectral
+     sequence: E_2 = ker d_1 / im d_1, and d_2 acts on the
+     basis that quotient supplies.  The corpus reached this
+     three times and each time
+     the load-bearing object was named d_r, not a sum.  The
+     rejected form was sigma ker#2 = ker#1 + im#1; the correct
+     identity there is ker(1-sigma) = im(1+sigma), with '='
+     and not a direct sum.  No script here builds the
+     spectral sequence; that is the open item.
+
+============================================================================

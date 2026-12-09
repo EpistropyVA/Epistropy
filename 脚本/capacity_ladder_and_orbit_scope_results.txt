@@ -1,0 +1,54 @@
+============================================================================
+capacity_ladder_and_orbit_scope.py
+============================================================================
+
+[E1] the ladder (S0-chain:1964 + Fano-mechanism section 1 +
+     S0-chain section 1b.23)
+     n    CD     dim 2^n  projective               capacity   depth    ops Sq^0..Sq^n
+     0    R      1        -                        0 bit      0        1
+     1    C      2        PG(0,F2) point           1 bit      1        2
+     2    H      4        PG(1,F2) 3-point line    2 bit      2        3
+     3    O      8        PG(2,F2) Fano            3 bit      3        4
+     4    S      16       PG(3,F2)                 4 bit      4        5
+     capacity = n bit ; depth = n ; operations = n+1
+     theta_4: at n = 0 depth is 0, only Sq^0 = id --
+     'S^0 exhausts 1's self-reference in one act'.
+     -> there is no SECOND self-reference inside 0D; the
+        second one IS the step to dimension 1.
+
+[E2] sum reading versus difference reading
+     n    capacity(n)    difference sum   cumulative sum   agree?
+     0    0              0.0              0.0              True
+     1    1              1.0              1.0              True
+     2    2              2.0              3.0              False
+     3    3              3.0              6.0              False
+     4    4              4.0              10.0             False
+     5    5              5.0              15.0             False
+     6    6              6.0              21.0             False
+     increments are all exactly 1 bit : True
+     first n where the two readings differ : 2
+     F2 (they first differ at n = 2) : PASS
+     NOTE: the registered prediction said n = 3 and the
+     narrative line printed here said 'still agree at n = 2'.
+     Both were written before the table above was run and
+     both are wrong; the table is authoritative.  Kept as a
+     record that a hardcoded narrative can contradict the
+     measurement standing directly above it.
+     -> 0 + 1 = 1 and 1 - 0 = 1 coincide at n = 1 only.
+        At n = 2 the sum gives 3 against a capacity of 2, and
+        the gap widens (n = 3: 6 against 3 bit).
+        Numerical agreement early is not a shared unit.
+
+[E3] scope of 'orbit = flag depth'
+     subgroup                         order   orbit sizes        all powers of 2?
+     Borel B (flag stabiliser)        8       [1, 2, 4]          True
+     P1 (point stabiliser)            24      [1, 6]             False
+     P2 (line stabiliser)             24      [3, 4]             False
+     Stab_Aut(e7), order 3            3       [1, 3, 3]          False
+     only the Borel gives the Schubert pattern 1,2,4 : True
+     F3 : PASS
+     -> the scope is 'relative to a Borel', not 'on the Fano
+        plane'.  A point stabiliser gives 1 + 6 and an
+        order-3 subgroup gives 1 + 3 + 3; neither is q^k.
+
+============================================================================

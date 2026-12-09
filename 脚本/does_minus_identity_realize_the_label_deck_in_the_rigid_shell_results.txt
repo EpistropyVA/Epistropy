@@ -1,0 +1,18 @@
+
+[liveness]
+  [PASS] lab linear: lab[x xor y] = lab[x] + lab[y] mod 2 (so x xor E7 flips every coordinate)
+  [PASS] B is injective per copy and uses 14 locations
+
+[P1] loc(b, x xor 111) = −loc(b, x)
+  [PASS] P1 rigid: 16/64, exactly the cells x ∈ {000, 111} -- 16/64 · labels [(0, 0, 0), (1, 1, 1)]
+  [MEASURED] P3 failing cells by label pair {x, x xor 111} -- {((0, 0, 1), (1, 1, 0)): 16, ((0, 1, 0), (1, 0, 1)): 16, ((0, 1, 1), (1, 0, 0)): 16}
+  [MEASURED] P3 failing cells by (position kind of x, of x xor 111): d corner / a axis -- {('d', 'a'): 24, ('a', 'd'): 24}
+
+[P2] −I as a deck-group element: copy σ -> copy −σ
+  [PASS] P2 rigid: loc(b xor 111, x) = −loc(b, x), 64/64 -- 64/64
+
+[control and arm]
+  [PASS] control A (cube-vertex realization): 64/64 -- 64/64
+  [PASS] arm: sign-flipped test on B gives 0/64 -- 0/64
+
+  PASS: 6 | FAIL: 0 | total verdicts: 6 | MEASURED (no prediction): 2

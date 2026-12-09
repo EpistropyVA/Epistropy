@@ -1,0 +1,45 @@
+Where the Fano structure sits inside Cl(0,8) = M_16(R)
+
+== reading 1: the group ==
+  |G| (signed monomial automorphisms of O, brute force) = 1344
+
+== reading 2: dimension check and number of constituents ==
+  space                    dim(stated)  chi(e)   <chi,chi>
+  V = R^8                       8          8      2.0000
+  V_7                           7          7      1.0000
+  Sym^2(V)                     36         36      7.0000
+  Alt^2(V) = so(8)             28         28      5.0000
+  Alt^2(V_7) = the 21          21         21      2.0000
+  Sym^2(V_7)                   28         28      3.0000
+  Sym^2(W) = 136              136        136     80.0000
+  Alt^2(W) = 120              120        120     64.0000
+  <chi,chi> counts constituents with multiplicity squared; a value of 1
+  means irreducible, 2 means two inequivalent constituents each once.
+
+== reading 3: multiplicity of the 21 and of the 7 ==
+  inside Alt^2(V) = so(8) = 28      V_7 (the 7) : 2.0000, Alt^2(V_7) (the 21) : 3.0000
+  inside Sym^2(V) = 36              V_7 (the 7) : 1.0000, Alt^2(V_7) (the 21) : 1.0000
+  inside Sym^2(W) = 136             V_7 (the 7) : 5.0000, Alt^2(V_7) (the 21) : 6.0000
+  inside Alt^2(W) = 120             V_7 (the 7) : 7.0000, Alt^2(V_7) (the 21) : 10.0000
+
+== reading 4: trivial constituent (the trace direction) ==
+  V = R^8                   multiplicity of trivial = 1.0000
+  V_7                       multiplicity of trivial = 0.0000
+  Sym^2(V)                  multiplicity of trivial = 2.0000
+  Alt^2(V) = so(8)          multiplicity of trivial = 0.0000
+  Alt^2(V_7) = the 21       multiplicity of trivial = 0.0000
+  Sym^2(V_7)                multiplicity of trivial = 1.0000
+  Sym^2(W) = 136            multiplicity of trivial = 6.0000
+  Alt^2(W) = 120            multiplicity of trivial = 2.0000
+
+== pre-registered predictions ==
+  A1  |G| = 1344                          : PASS  (1344)
+  A2  the 21 is irreducible                : FAIL  (<chi,chi> = 2.0000)
+  A3  Alt^2(V) has exactly 2 constituents  : FAIL  (<chi,chi> = 5.0000)
+  A4  the 21 occurs inside Sym^2(W) = 136  : PASS  (multiplicity = 6.0000)
+  A5  Sym^2(V) = 1 + 35 with 35 irreducible: FAIL  (trivial mult 2.0000, <35,35> = 4.0000)
+
+== reading 5: the meeting point, stated as measured ==
+  256 = dim Cl(0,8) = dim M_16(R) = 16^2 = 136 + 120
+      136 = dim Sym^2(R^16), 120 = dim Alt^2(R^16)  (arithmetic)
+  the multiplicities above locate the Fano 21 inside those two spaces.

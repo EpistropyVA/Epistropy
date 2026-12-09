@@ -1,0 +1,4 @@
+#w=0: 192 sets -> orbits (orbit size, set size): [(96, 6), (96, 10)]
+#w=1: 352 sets -> orbits (orbit size, set size): [(8, 6), (8, 10), (8, 14), (24, 8), (32, 6), (32, 8), (48, 6), (48, 8), (48, 10), (96, 8)]
+#w=3: 52 sets -> orbits (orbit size, set size): [(12, 12), (16, 12), (24, 12)]
+3-w sets whose w's form a plane: 52/52

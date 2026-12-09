@@ -1,0 +1,124 @@
+## 0 SNF self-test vs sympy: 300 random matrices, mismatches = 0
+
+## 1 N = g - id, n=1..6, R in {Z, F2, F3, F5, Z/4}
+bijections: 873
+  R=Z: #(N!=0, N^2=0) = 0
+  R=F2: #(N!=0, N^2=0) = 113
+  R=F3: #(N!=0, N^2=0) = 0
+  R=F5: #(N!=0, N^2=0) = 0
+  R=Z/4: #(N!=0, N^2=0) = 0
+  closed form (non-id involutions, only where 2=0): 113  equal to F2 hit set: True
+  ker=im over F2: 19 by n: {2: 1, 4: 3, 6: 15}  == fixed-point-free set: True
+  ... and transitive: [(1, 0)]
+
+## 2 n-cycles, (N, T=1+g+..+g^{n-1}) exact at both positions
+  n=2 R=F2: exact for 1/1 n-cycles
+  n=2 R=F3: exact for 1/1 n-cycles
+  n=2 R=F5: exact for 1/1 n-cycles
+  n=2 R=Z/4: exact for 1/1 n-cycles
+  n=3 R=F2: exact for 2/2 n-cycles
+  n=3 R=F3: exact for 2/2 n-cycles
+  n=3 R=F5: exact for 2/2 n-cycles
+  n=3 R=Z/4: exact for 2/2 n-cycles
+  n=4 R=F2: exact for 6/6 n-cycles
+  n=4 R=F3: exact for 6/6 n-cycles
+  n=4 R=F5: exact for 6/6 n-cycles
+  n=4 R=Z/4: exact for 6/6 n-cycles
+  n=5 R=F2: exact for 24/24 n-cycles
+  n=5 R=F3: exact for 24/24 n-cycles
+  n=5 R=F5: exact for 24/24 n-cycles
+  n=5 R=Z/4: exact for 24/24 n-cycles
+
+## 3 independence examples
+  3-cycle/F3: ker<=im True, N^2!=0 True, dim ker 1, rank 2
+  4-cycle/F2: ker<=im True, N^2!=0 True, dim ker 1, rank 3
+  (12)(34)/F2: N^2=0 True, dim ker 2, rank 2, ker<=im True, transitive False
+  single point: N = [[0]]
+
+## 4 two points over F2: Nh + hN = id, solved as a linear system in 4 unknowns
+  rank L = 2, rank [L|b] = 2  => #solutions = 4
+  h=[[0, 1], [0, 0]]: h+s h s = [[0, 1], [1, 0]] (==sigma True), h^2=0 True, det 0, commutes False
+  h=[[1, 1], [0, 1]]: h+s h s = [[0, 1], [1, 0]] (==sigma True), h^2=0 False, det 1, commutes False
+  h=[[0, 0], [1, 0]]: h+s h s = [[0, 1], [1, 0]] (==sigma True), h^2=0 True, det 0, commutes False
+  h=[[1, 0], [1, 1]]: h+s h s = [[0, 1], [1, 0]] (==sigma True), h^2=0 False, det 1, commutes False
+
+## 5 finite unital rings, r!=0, r^2=0, ker=im for L_r and R_r
+  Z/1: no solution
+  Z/2: no solution
+  Z/3: no solution
+  Z/4: solutions (r, ord(1+r)) = [(2, 2)]; (units, idempotents, nilpotents) = (2, 2, 2)
+  Z/5: no solution
+  Z/6: no solution
+  Z/7: no solution
+  Z/9: solutions (r, ord(1+r)) = [(3, 3), (6, 3)]; (units, idempotents, nilpotents) = (6, 2, 3)
+  brute force cyclic Z/1: unital structures (c, #sols, inv, ord(1+r)) = [(0, 0, (1, 1, 1), ())]
+  brute force cyclic Z/2: unital structures (c, #sols, inv, ord(1+r)) = [(1, 0, (1, 2, 1), ())]
+  brute force cyclic Z/3: unital structures (c, #sols, inv, ord(1+r)) = [(1, 0, (2, 2, 1), ()), (2, 0, (2, 2, 1), ())]
+  brute force cyclic Z/4: unital structures (c, #sols, inv, ord(1+r)) = [(1, 1, (2, 2, 2), (2,)), (3, 1, (2, 2, 2), (2,))]
+  brute force cyclic Z/5: unital structures (c, #sols, inv, ord(1+r)) = [(1, 0, (4, 2, 1), ()), (2, 0, (4, 2, 1), ()), (3, 0, (4, 2, 1), ()), (4, 0, (4, 2, 1), ())]
+  brute force cyclic Z/6: unital structures (c, #sols, inv, ord(1+r)) = [(1, 0, (2, 4, 1), ()), (5, 0, (2, 4, 1), ())]
+  brute force cyclic Z/7: unital structures (c, #sols, inv, ord(1+r)) = [(1, 0, (6, 2, 1), ()), (2, 0, (6, 2, 1), ()), (3, 0, (6, 2, 1), ()), (4, 0, (6, 2, 1), ()), (5, 0, (6, 2, 1), ()), (6, 0, (6, 2, 1), ())]
+  brute force cyclic Z/9: unital structures (c, #sols, inv, ord(1+r)) = [(1, 2, (6, 2, 3), (3,)), (2, 2, (6, 2, 3), (3,)), (4, 2, (6, 2, 3), (3,)), (5, 2, (6, 2, 3), (3,)), (7, 2, (6, 2, 3), (3,)), (8, 2, (6, 2, 3), (3,))]
+  F2[y]/(y^2-0y-0) [double root]: inv=(2, 2, 2), sols=[((0, 1), 2)]; iso F2[x]/(x^2)->this via x->(0, 1): True
+  F2[y]/(y^2-1y-0) [split]: inv=(1, 4, 1), sols=[]
+  F2[y]/(y^2-0y-1) [double root]: inv=(2, 2, 2), sols=[((1, 1), 2)]; iso F2[x]/(x^2)->this via x->(1, 1): True
+  F2[y]/(y^2-1y-1) [irreducible]: inv=(3, 2, 1), sols=[]
+  F3[y]/(y^2-0y-0) [double root]: inv=(6, 2, 3), sols=[((0, 1), 3), ((0, 2), 3)]; iso F3[x]/(x^2)->this via x->(0, 1): True
+  F3[y]/(y^2-1y-0) [split]: inv=(4, 4, 1), sols=[]
+  F3[y]/(y^2-2y-0) [split]: inv=(4, 4, 1), sols=[]
+  F3[y]/(y^2-0y-1) [split]: inv=(4, 4, 1), sols=[]
+  F3[y]/(y^2-1y-1) [irreducible]: inv=(8, 2, 1), sols=[]
+  F3[y]/(y^2-2y-1) [irreducible]: inv=(8, 2, 1), sols=[]
+  F3[y]/(y^2-0y-2) [irreducible]: inv=(8, 2, 1), sols=[]
+  F3[y]/(y^2-1y-2) [double root]: inv=(6, 2, 3), sols=[((1, 1), 3), ((2, 2), 3)]; iso F3[x]/(x^2)->this via x->(1, 1): True
+  F3[y]/(y^2-2y-2) [double root]: inv=(6, 2, 3), sols=[((1, 2), 3), ((2, 1), 3)]; iso F3[x]/(x^2)->this via x->(1, 2): True
+  brute force (Z/2)^2: unital associative structures = 12; with a solution = 6; all commutative: True; invariants: [(2, 2, 2)]; ord(1+r): [2]; all iso to F2[x]/(x^2): True
+  brute force (Z/3)^2: unital associative structures = 72; with a solution = 24; all commutative: True; invariants: [(6, 2, 3)]; ord(1+r): [3]; all iso to F3[x]/(x^2): True
+
+## 6 twisted circle, m vertices/edges, holonomy s on edge j
+  s=-1 R=Z/2: (|H0|,|H1|) over all m,j = {(2, 2)}; predicted (2, 2)
+  s=-1 R=Z/3: (|H0|,|H1|) over all m,j = {(1, 1)}; predicted (1, 1)
+  s=-1 R=Z/4: (|H0|,|H1|) over all m,j = {(2, 2)}; predicted (2, 2)
+  s=-1 R=Z/5: (|H0|,|H1|) over all m,j = {(1, 1)}; predicted (1, 1)
+  s=-1 R=Z/8: (|H0|,|H1|) over all m,j = {(2, 2)}; predicted (2, 2)
+  s=-1 R=Z/9: (|H0|,|H1|) over all m,j = {(1, 1)}; predicted (1, 1)
+  s=-1 R=Z: (|H0|,|H1|) over all m,j = {((2,), 0)}
+  s=+1 R=Z/2: (|H0|,|H1|) over all m,j = {(2, 2)}; predicted (2, 2)
+  s=+1 R=Z/3: (|H0|,|H1|) over all m,j = {(3, 3)}; predicted (3, 3)
+  s=+1 R=Z/4: (|H0|,|H1|) over all m,j = {(4, 4)}; predicted (4, 4)
+  s=+1 R=Z/5: (|H0|,|H1|) over all m,j = {(5, 5)}; predicted (5, 5)
+  s=+1 R=Z/8: (|H0|,|H1|) over all m,j = {(8, 8)}; predicted (8, 8)
+  s=+1 R=Z/9: (|H0|,|H1|) over all m,j = {(9, 9)}; predicted (9, 9)
+  s=+1 R=Z: (|H0|,|H1|) over all m,j = {((0,), 1)}
+  (Z rows: H0 listed as nontrivial invariant factors (0 = free Z summand), H1 as free rank)
+
+## 7 R[S^0] = im(s+1) (+) im(s-1)  <=>  2 unit, R=Z/k
+  k=2: SNF |ker J|=2, |im J|=2 | sets: |im+ cap im-|=2, |im+ + im-|=2 of 4; direct sum=False; 2 unit=False
+  k=3: SNF |ker J|=1, |im J|=9 | sets: |im+ cap im-|=1, |im+ + im-|=9 of 9; direct sum=True; 2 unit=True
+  k=4: SNF |ker J|=2, |im J|=8 | sets: |im+ cap im-|=2, |im+ + im-|=8 of 16; direct sum=False; 2 unit=False
+  k=5: SNF |ker J|=1, |im J|=25 | sets: |im+ cap im-|=1, |im+ + im-|=25 of 25; direct sum=True; 2 unit=True
+  k=8: SNF |ker J|=2, |im J|=32 | sets: |im+ cap im-|=2, |im+ + im-|=32 of 64; direct sum=False; 2 unit=False
+  k=9: SNF |ker J|=1, |im J|=81 | sets: |im+ cap im-|=1, |im+ + im-|=81 of 81; direct sum=True; 2 unit=True
+
+## 8 Tate cohomology of C2, H^0 = M^G/NM, H^-1 = ker N / (s-1)M
+  k=2: trivial |H^0|=2 (|R/2R|=2), |H^-1|=2; H^0=0 <=> 2 unit: True | free: |H^0|=1, |H^-1|=1
+  k=3: trivial |H^0|=1 (|R/2R|=1), |H^-1|=1; H^0=0 <=> 2 unit: True | free: |H^0|=1, |H^-1|=1
+  k=4: trivial |H^0|=2 (|R/2R|=2), |H^-1|=2; H^0=0 <=> 2 unit: True | free: |H^0|=1, |H^-1|=1
+  k=5: trivial |H^0|=1 (|R/2R|=1), |H^-1|=1; H^0=0 <=> 2 unit: True | free: |H^0|=1, |H^-1|=1
+  k=6: trivial |H^0|=2 (|R/2R|=2), |H^-1|=2; H^0=0 <=> 2 unit: True | free: |H^0|=1, |H^-1|=1
+  k=7: trivial |H^0|=1 (|R/2R|=1), |H^-1|=1; H^0=0 <=> 2 unit: True | free: |H^0|=1, |H^-1|=1
+  k=8: trivial |H^0|=2 (|R/2R|=2), |H^-1|=2; H^0=0 <=> 2 unit: True | free: |H^0|=1, |H^-1|=1
+  k=9: trivial |H^0|=1 (|R/2R|=1), |H^-1|=1; H^0=0 <=> 2 unit: True | free: |H^0|=1, |H^-1|=1
+  k=10: trivial |H^0|=2 (|R/2R|=2), |H^-1|=2; H^0=0 <=> 2 unit: True | free: |H^0|=1, |H^-1|=1
+  k=11: trivial |H^0|=1 (|R/2R|=1), |H^-1|=1; H^0=0 <=> 2 unit: True | free: |H^0|=1, |H^-1|=1
+  k=12: trivial |H^0|=2 (|R/2R|=2), |H^-1|=2; H^0=0 <=> 2 unit: True | free: |H^0|=1, |H^-1|=1
+
+## 9 O_h on the four body diagonals
+  |O_h| = 48
+  [tetrahedron directions] eps uniform on all 4 diagonals: 48/48; det = eps*sgn(pi): 48/48
+  [the other tetrahedron -T] eps uniform on all 4 diagonals: 48/48; det = eps*sgn(pi): 48/48
+  [NON-tetrahedron directions (control)] eps uniform on all 4 diagonals: 12/48; det = eps*sgn(pi): 12/48
+  octant pair {(1, 1, 1),(-1, -1, -1)}: |stab| = 12, (exchange <=> eps=-1) holds for 12/12
+  octant pair {(1, -1, -1),(-1, 1, 1)}: |stab| = 12, (exchange <=> eps=-1) holds for 12/12
+  octant pair {(-1, 1, -1),(1, -1, 1)}: |stab| = 12, (exchange <=> eps=-1) holds for 12/12
+  octant pair {(-1, -1, 1),(1, 1, -1)}: |stab| = 12, (exchange <=> eps=-1) holds for 12/12

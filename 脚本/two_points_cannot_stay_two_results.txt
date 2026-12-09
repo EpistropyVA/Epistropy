@@ -1,0 +1,30 @@
+Two points cannot stay two: the collinearity forcing, counted
+
+== V1: in one projective plane, are there two non-collinear points? ==
+   q   points  lines   pairs  covered  NON-collinear pairs
+   2       7      7      21       21   0
+   3      13     13      78       78   0
+   5      31     31     465      465   0
+   7      57     57    1596     1596   0
+  => zero in every case: the projective axiom leaves no pair uncombined.
+
+== V2: in F2^3 minus 0, does every pair force a distinct third point? ==
+  pairs 21 ; every pair generates a third distinct nonzero point : 21/21
+
+== V3/V4: two Fano planes, two gluing models ==
+  model I  disjoint (14 pts) : pairs 91, covered by the 14 lines 42, uncovered 49
+           uncovered = 7^2 = 49  (matches the registered 49 in S0串联:1412)
+  model II share one pt (13 pts): pairs 78, covered 42, uncovered 36
+
+== V5: minimum number of planes for two non-interfering vertices ==
+  with 1 plane : impossible (V1 gives 0 non-collinear pairs, every q)
+  with 2 planes: possible   (V3 gives 49 cross pairs on no line)
+  => the lower bound 'at least two planes' follows from the projective
+     axiom alone. No Clifford algebra, no dimension 8, no n appears.
+
+== what each axis supplies ==
+  axis 1 (projective axiom) : there must be at least TWO planes.
+                              says nothing about q, nothing about 8.
+  axis 2 (Cl(0,8) module)   : capacity is exactly TWO, each 8-dimensional.
+                              says nothing about planes.
+  joint                      : two planes, each on 8-1 = 7 points => q=2 => Fano.

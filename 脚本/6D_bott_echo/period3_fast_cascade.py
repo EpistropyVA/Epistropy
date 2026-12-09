@@ -5,7 +5,6 @@ import numpy as np
 import time
 from itertools import combinations
 
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
 
 class SimplicialComplex:
@@ -360,4 +359,5 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
     main()

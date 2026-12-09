@@ -1,0 +1,53 @@
+==============================================================================
+is_product_of_two_normal_basis_elements_a_shifted_sum
+==============================================================================
+is_field(n=2, mod=0b111) = True
+is_field(n=3, mod=0b1011) = True
+is_field(n=3, mod=0b1101) = True
+is_field(n=4, mod=0b10011) = True
+is_field(n=4, mod=0b11001) = True
+is_field(n=5, mod=0b100101) = True
+is_field(n=6, mod=0b1000011) = True
+is_field(n=7, mod=0b10000011) = True
+is_field(n=8, mod=0b100011011) = True
+
+[(a) 符号路径 · GF(8)]
+  模 x^3+x+1：正规元 [3, 5, 7]，取 beta = 3，beta^2 = 5，beta^4 = 7
+  step1: beta*beta^2 = beta^3 = 4；由 GF(2) 组合搜出 beta^3 = 1 ^ 0*beta ^ 1*beta^2
+  step2: beta^6 = (beta^3)^2 = 6   (freshman's dream: 逐项平方，c_i in GF(2) 故 c_i^2=c_i)
+  step3: beta + beta^2 = 6
+  beta^6 == beta+beta^2 : True  PASS
+  模 x^3+x^2+1：正规元 [2, 4, 7]，取 beta = 2，beta^2 = 4，beta^4 = 7
+  step1: beta*beta^2 = beta^3 = 5；由 GF(2) 组合搜出 beta^3 = 1 ^ 0*beta ^ 1*beta^2
+  step2: beta^6 = (beta^3)^2 = 6   (freshman's dream: 逐项平方，c_i in GF(2) 故 c_i^2=c_i)
+  step3: beta + beta^2 = 6
+  beta^6 == beta+beta^2 : True  PASS
+
+[(b) 穷举路径 · n = 2..8]
+  n=2 mod=       0b111  |normals|=  2  pairs/basis= 1  全对成立(平方=移位和)的正规基数=2  全对汉明重恰2的正规基数=2  (单对命中 平方 2/2 · 汉明2 2/2)
+  n=3 mod=      0b1011  |normals|=  3  pairs/basis= 3  全对成立(平方=移位和)的正规基数=3  全对汉明重恰2的正规基数=3  (单对命中 平方 9/9 · 汉明2 9/9)
+  n=3 mod=      0b1101  |normals|=  3  pairs/basis= 3  全对成立(平方=移位和)的正规基数=3  全对汉明重恰2的正规基数=3  (单对命中 平方 9/9 · 汉明2 9/9)
+  n=4 mod=     0b10011  |normals|=  8  pairs/basis= 6  全对成立(平方=移位和)的正规基数=0  全对汉明重恰2的正规基数=0  (单对命中 平方 0/48 · 汉明2 8/48)
+  n=4 mod=     0b11001  |normals|=  8  pairs/basis= 6  全对成立(平方=移位和)的正规基数=0  全对汉明重恰2的正规基数=0  (单对命中 平方 0/48 · 汉明2 8/48)
+  n=5 mod=    0b100101  |normals|= 15  pairs/basis=10  全对成立(平方=移位和)的正规基数=0  全对汉明重恰2的正规基数=5  (单对命中 平方 0/150 · 汉明2 75/150)
+  n=6 mod=   0b1000011  |normals|= 24  pairs/basis=15  全对成立(平方=移位和)的正规基数=0  全对汉明重恰2的正规基数=6  (单对命中 平方 54/360 · 汉明2 144/360)
+  n=7 mod=  0b10000011  |normals|= 49  pairs/basis=21  全对成立(平方=移位和)的正规基数=0  全对汉明重恰2的正规基数=0  (单对命中 平方 0/1029 · 汉明2 196/1029)
+  n=8 mod= 0b100011011  |normals|=128  pairs/basis=28  全对成立(平方=移位和)的正规基数=0  全对汉明重恰2的正规基数=0  (单对命中 平方 64/3584 · 汉明2 352/3584)
+
+[预注册核验]
+  Q1 n=3 mod=0b1011: 全部 i<j 成立的正规基数 3 / 正规元总数 3  PASS
+  Q1 n=3 mod=0b1101: 全部 i<j 成立的正规基数 3 / 正规元总数 3  PASS
+  Q2 n=4 mod=0b10011: 全部 i<j 成立的正规基数 0  PASS
+  Q2 n=4 mod=0b11001: 全部 i<j 成立的正规基数 0  PASS
+  Q2 n=5 mod=0b100101: 全部 i<j 成立的正规基数 0  PASS
+  Q2 n=6 mod=0b1000011: 全部 i<j 成立的正规基数 0  PASS
+  Q2 n=7 mod=0b10000011: 全部 i<j 成立的正规基数 0  PASS
+  Q2 n=8 mod=0b100011011: 全部 i<j 成立的正规基数 0  PASS
+  n=2（退化，唯一一对）参考读数：全部正规元 2 个中全部满足的 2 个（恒真，不作为 Q1/Q2 判据）
+
+汇总：Q1 PASS · Q2 PASS
+
+[证伪臂] n=3，换成多项式基 {1, x, x^2}（非正规基）
+  模 x^3+x+1：证伪臂对子 [1, 2, 4]，(P_i P_j)^2 == P_i+P_j 命中 0/3  PASS(证伪臂应反应=不再3/3)
+  模 x^3+x^2+1：x=2 恰好是正规元，换用 {1,3,x^2待定} 之外的非正规三元组代替
+  模 x^3+x^2+1：证伪臂对子 [1, 2, 3]，(P_i P_j)^2 == P_i+P_j 命中 0/3  PASS(证伪臂应反应=不再3/3)

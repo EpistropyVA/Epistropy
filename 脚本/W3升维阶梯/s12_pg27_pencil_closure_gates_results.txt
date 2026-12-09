@@ -1,0 +1,107 @@
+======================================================================
+GATE A/B/C : PG(2,7) pencil-closure falsification
+======================================================================
+
+[GATE-A] Basic incidence structure of PG(2,7)
+  Number of points: 57  (expected 57)
+  Number of lines : 57  (expected 57)
+  Every line has exactly 8 points: True (set of counts = {8})
+  Every point on exactly 8 lines: True (set of counts = {8})
+  Any two distinct lines meet in exactly 1 point: True  (checked 1596 pairs)
+  Any two distinct points lie on exactly 1 line: True  (checked 1596 pairs)
+
+  Distinguished point P0 = (0, 0, 1)
+  Pencil through P0: 8 lines (expected 8)
+  Group sizes (should all be 7): [7, 7, 7, 7, 7, 7, 7, 7]
+  Total points covered (excl P0, should be 56, no P0): 56  P0 in covered: False
+  Partition property (disjoint & union = all 56 non-P0 points): True
+
+  GATE-A VERDICT: PASS
+
+======================================================================
+[GATE-B] Conic vs pencil distribution
+======================================================================
+
+  Conic C: x^2+y^2=z^2 has 8 points (expected 8)
+  Conic points: [(0, 1, 1), (0, 1, 6), (1, 0, 1), (1, 0, 6), (1, 1, 3), (1, 1, 4), (1, 6, 3), (1, 6, 4)]
+
+  ON conic: 8 (expected 8)
+  INTERNAL (0 tangents): 21 (expected 21)
+  EXTERNAL (2 tangents): 28 (expected 28)
+  Counts 8/21/28 verified: True
+
+  Representative shapes (one point per class):
+    ON-class rep (0, 1, 1): shape = (2, 2, 2, 2, 2, 2, 2, 1)
+    INTERNAL-class rep (0, 0, 1): shape = (2, 2, 2, 2, 0, 0, 0, 0)
+    EXTERNAL-class rep (0, 1, 0): shape = (2, 2, 2, 1, 1, 0, 0, 0)
+
+  Exhaustive shape census over all 57 points:
+
+  Complete shape inventory (shape -> count of P0 achieving it):
+    (2, 2, 2, 1, 1, 0, 0, 0) : 28 points
+    (2, 2, 2, 2, 0, 0, 0, 0) : 21 points
+    (2, 2, 2, 2, 2, 2, 2, 1) : 8 points
+
+  Breakdown by class:
+    ON:
+      (2, 2, 2, 2, 2, 2, 2, 1) : 8 points
+    INTERNAL:
+      (2, 2, 2, 2, 0, 0, 0, 0) : 21 points
+    EXTERNAL:
+      (2, 2, 2, 1, 1, 0, 0, 0) : 28 points
+
+  Preregistered target shape [1,1,1,1,1,1,1,1]: achieved by 0 points
+
+  GATE-B VERDICT: counts-check=PASS; target-shape-[1]*8 NEVER ACHIEVED (as theory predicts)
+
+======================================================================
+[GATE-C] Octant group Z2^3 obstruction test in PGL(2,7)
+======================================================================
+
+  PG(1,7) points (8): [(0, 1), (1, 1), (1, 4), (1, 5), (1, 2), (1, 3), (1, 6), (1, 0)]
+
+  |PGL(2,7)| = 336 (expected 336)
+
+  Number of involutions (order 2) in PGL(2,7): 49
+  Identity element: ((1, 0), (0, 1))
+  Non-identity elements acting trivially on PG(1,7) (should be none, faithful action): 0
+
+  Order distribution in PGL(2,7): {1: 1, 2: 49, 3: 56, 4: 42, 6: 56, 7: 48, 8: 84}
+
+  Number of distinct Klein-four (Z2 x Z2) subgroups found: 56
+  Number of elementary abelian rank-3 (Z2^3, order 8) subgroups found: 0
+  Maximal elementary abelian 2-subgroup rank found: 2
+
+  Z2^3 subgroups (order 8) acting REGULARLY on the 8 pencil points: 0
+
+  Elements of order 4: 42, order 8: 84, order 16: 0
+  Total elements with 2-power order (candidates for Sylow-2 membership): 176
+
+  Sylow-2 subgroup found, order = 16 (expected 16)
+  Element order multiset in this Sylow-2: [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 8, 8, 8, 8]
+  Order distribution: {1: 1, 2: 9, 4: 2, 8: 4}
+  Sylow-2 abelian: False
+
+----------------------------------------------------------------------
+[DIAGNOSTIC] All order-8 subgroups of PGL(2,7) acting regularly on PG(1,7)
+----------------------------------------------------------------------
+
+  Total distinct order-8 subgroups found (by any generation method): 63
+
+  Regular order-8 subgroups by isomorphism type:
+    D4(order8,dihedral): 21 subgroup(s) act regularly
+    Z8: 21 subgroup(s) act regularly
+
+  Non-regular order-8 subgroup type census (all found, regular or not):
+    D4(order8,dihedral): 42 total subgroup(s) of this type found
+    Z8: 21 total subgroup(s) of this type found
+
+  GATE-C VERDICT: Z2^3-OBSTRUCTED
+  (max elementary-abelian 2-subgroup rank found: 2; Sylow-2 order: 16)
+
+======================================================================
+SUMMARY
+======================================================================
+  GATE-A (sentinels): PASS
+  GATE-B (conic target shape [1]*8 achieved): NO (as predicted)
+  GATE-C (Z2^3 regular on pencil): Z2^3-OBSTRUCTED

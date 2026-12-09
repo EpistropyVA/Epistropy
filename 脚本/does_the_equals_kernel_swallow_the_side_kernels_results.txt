@@ -1,0 +1,9 @@
+Arm A (bitmask, exhaustive m,n,p<=3): cases 348308
+  E1 |P|=|ker f||ker g||im∩|   348308/348308
+  E2 side-kernel moves keep '='  348308/348308
+  X1 drop im∩ term   FAIL 308867/348308
+  X2 drop kernels    FAIL 301137/348308
+Arm B (galois, random m,n,p in 4..8): cases 400
+  E1 dim P = dim ker f + dim ker g + dim im∩   400/400
+  X1 drop im∩ term   FAIL 124/400
+  X2 drop kernels    FAIL 400/400

@@ -1,0 +1,77 @@
+==============================================================================
+the_register_is_the_target_of_partial.py
+==============================================================================
+
+PRE-REGISTERED
+  P1 RP^2 : dim ker(d_2 mod 2) = 1
+  P2 RP^2 : every entry of d(z~) in {0,+-2}, at least one nonzero
+  P3 RP^2 : d_1 (d(z~)/2) = 0
+  P4 RP^2 : [w] != 0 in H_1(;Z)      -- delta lands in the torsion
+  P5 S^2  : [w] == 0                 -- negative control must read zero
+  P6      : verdict independent of the chosen lift orientations
+  FALSIFICATION ARM: P4 or P5 reading the other way voids the reading.
+
+------------------------------------------------------------------------------
+[ARM A] positive : RP^2, six-vertex minimal triangulation
+  dim ker(d_2 mod 2)        : 1   (top-class present iff >= 1)
+  mod-2 cycle z             : all faces
+  entries of d(z~)          : [-2, 0, 2]   (must all be even)
+  w = d(z~)/2               : entries [-1, 0, 1]
+  d_1 w = 0                 : True
+  [w] != 0 in H_1(;Z)       : True   (expected True)
+
+------------------------------------------------------------------------------
+[ARM B] negative control : octahedron = S^2, orientable, torsion-free
+  dim ker(d_2 mod 2)        : 1   (top-class present iff >= 1)
+  mod-2 cycle z             : all faces
+  entries of d(z~)          : [-2, 0, 2]   (must all be even)
+  w = d(z~)/2               : entries [-1, 0, 1]
+  d_1 w = 0                 : True
+  [w] != 0 in H_1(;Z)       : False   (expected False)
+
+------------------------------------------------------------------------------
+[P6] lift-independence : re-run ARM A with flipped face orientations
+  12 random face-orientation choices, verdict [w] != 0 held : 12/12
+
+==============================================================================
+VERDICTS
+==============================================================================
+  P1 : PASS
+  P2 : PASS
+  P3 : PASS
+  P4 : PASS
+  P5 : PASS
+  P6 : PASS
+  total : 6/6
+
+==============================================================================
+READING
+==============================================================================
+
+  delta takes a reading that lives on the F_2 side and deposits it in the
+  Z side. on RP^2 the top mod-2 class is carried to the generator of the
+  Z/2 torsion; on the orientable control it is carried to zero, because
+  there is nothing in the register to carry it to.
+
+  the map runs INTO Z. the sequence provides no map out of the Z column
+  that raises degree -- the register receives and terminates. that is the
+  content of 'the register is the target of d, not its source'.
+
+  note the failure mode the negative control rules out: a positive-only
+  run would be consistent with delta being nonzero for a reason having
+  nothing to do with torsion (e.g. an artefact of the lift). the control
+  runs the identical code on an object whose register is empty.
+
+  CAVEAT  '[w] != 0 over Z' is decided by reducing mod 2 and testing
+          membership in the image. that substitution is a universal-
+          coefficient step -- a theorem, not a second measurement. the
+          independent content of this run is ARM A vs ARM B, not either
+          arm alone.
+  CAVEAT  this is the coefficient sequence 0->Z->Z->F_2->0. the exponential
+          sequence 0->Z->C->C^x->1 is a DIFFERENT sequence with the same
+          shape. no map between the two is constructed here and none
+          should be cited from this file.
+
+==============================================================================
+END
+==============================================================================

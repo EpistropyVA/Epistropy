@@ -1,0 +1,4 @@
+m=1: subsets averaging to body center 1, of which not centrally symmetric 0
+m=2: subsets averaging to body center 3, of which not centrally symmetric 0
+m=3: subsets averaging to body center 17, of which not centrally symmetric 2
+m=4: subsets averaging to body center 647, of which not centrally symmetric 392

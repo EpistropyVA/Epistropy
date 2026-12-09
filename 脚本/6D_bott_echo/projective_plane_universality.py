@@ -8,10 +8,20 @@ Simplicial complex:
   2-faces  : ALL collinear triples
 """
 
+import sys
+import io
 import itertools
 import time
 import numpy as np
 from math import comb
+
+# Force UTF-8 encoding for standard output to support math symbols on Windows
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+else:
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+    sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
 
 # ───────────────────────────────────────────────────────────────
 #  Finite field helpers
@@ -201,7 +211,7 @@ def compute_homology(q, add, mul, elems, timeout=180):
     print(f"  q = {q}")
     print(f"{'='*60}")
 
-    print(f"  Building P²(F_{q})...", end=" ", flush=True)
+    print(f"  Building P^2(F_{q})...", end=" ", flush=True)
     points, lines = build_projective_plane(q, add, mul, elems)
     V = len(points)
     print(f"done. V={V}")

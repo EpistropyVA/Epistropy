@@ -1,0 +1,58 @@
+p=2 ms=(1,) |G|=2 closed=2 tierB=2 tierA(gens)=2 tierA(allG)=2 (0.0s)  OK
+p=2 ms=(2,) |G|=4 closed=4 tierB=4 tierA(gens)=4 tierA(allG)=4 (0.0s)  OK
+p=2 ms=(3,) |G|=8 closed=8 tierB=8 tierA(gens)=8 tierA(allG)=8 (0.0s)  OK
+p=2 ms=(1, 1) |G|=4 closed=3 tierB=3 tierA(gens)=3 tierA(allG)=3 (0.0s)  OK
+p=2 ms=(2, 1) |G|=8 closed=5 tierB=5 tierA(gens)=5 tierA(allG)=5 (0.0s)  OK
+p=2 ms=(2, 2) |G|=16 closed=7 tierB=7 tierA(gens)=7 tierA(allG)=7 (0.0s)  OK
+p=2 ms=(3, 1) |G|=16 closed=9 tierB=9 tierA(gens)=9 tierA(allG)=9 (0.0s)  OK
+p=2 ms=(3, 2) |G|=32 closed=11 tierB=11 tierA(gens)=11 tierA(allG)=11 (0.0s)  OK
+p=2 ms=(3, 3) |G|=64 closed=15 tierB=15 tierA(gens)=15 tierA(allG)=15 (0.2s)  OK
+p=2 ms=(1, 1, 1) |G|=8 closed=4 tierB=4 tierA(gens)=4 tierA(allG)=4 (0.0s)  OK
+p=2 ms=(2, 1, 1) |G|=16 closed=6 tierB=6 tierA(gens)=6 tierA(allG)=6 (0.0s)  OK
+p=2 ms=(2, 2, 1) |G|=32 closed=8 tierB=8 tierA(gens)=8 tierA(allG)=8 (0.0s)  OK
+p=2 ms=(2, 2, 2) |G|=64 closed=10 tierB=10 tierA(gens)=10 tierA(allG)=10 (0.1s)  OK
+p=2 ms=(3, 1, 1) |G|=32 closed=10 tierB=10 tierA(gens)=10 tierA(allG)=10 (0.0s)  OK
+p=2 ms=(3, 2, 1) |G|=64 closed=12 tierB=12 tierA(gens)=12 tierA(allG)=12 (0.1s)  OK
+p=2 ms=(3, 2, 2) |G|=128 closed=14 tierB=14 tierA(gens)=14 (0.0s)  OK
+p=2 ms=(3, 3, 1) |G|=128 closed=16 tierB=16 tierA(gens)=16 (0.0s)  OK
+p=2 ms=(3, 3, 2) |G|=256 closed=18 tierB=18 tierA(gens)=18 (0.3s)  OK
+p=2 ms=(3, 3, 3) |G|=512 closed=22 tierB=22 tierA(gens)=22 (2.8s)  OK
+p=3 ms=(1,) |G|=3 closed=3 tierB=3 tierA(gens)=3 tierA(allG)=3 (0.0s)  OK
+p=3 ms=(2,) |G|=9 closed=9 tierB=9 tierA(gens)=9 tierA(allG)=9 (0.0s)  OK
+p=3 ms=(3,) |G|=27 closed=27 tierB=27 tierA(gens)=27 tierA(allG)=27 (0.0s)  OK
+p=3 ms=(1, 1) |G|=9 closed=5 tierB=5 tierA(gens)=5 tierA(allG)=5 (0.0s)  OK
+p=3 ms=(2, 1) |G|=27 closed=11 tierB=11 tierA(gens)=11 tierA(allG)=11 (0.0s)  OK
+p=3 ms=(2, 2) |G|=81 closed=17 tierB=17 tierA(gens)=17 tierA(allG)=17 (0.4s)  OK
+p=3 ms=(3, 1) |G|=81 closed=29 tierB=29 tierA(gens)=29 tierA(allG)=29 (0.7s)  OK
+p=3 ms=(3, 2) |G|=243 closed=35 tierB=35 tierA(gens)=35 (0.3s)  OK
+p=3 ms=(3, 3) |G|=729 closed=53 tierB=53 tierA(gens)=53 (14.0s)  OK
+p=3 ms=(1, 1, 1) |G|=27 closed=7 tierB=7 tierA(gens)=7 tierA(allG)=7 (0.0s)  OK
+p=3 ms=(2, 1, 1) |G|=81 closed=13 tierB=13 tierA(gens)=13 tierA(allG)=13 (0.4s)  OK
+p=3 ms=(2, 2, 1) |G|=243 closed=19 tierB=19 tierA(gens)=19 (0.2s)  OK
+p=3 ms=(2, 2, 2) |G|=729 closed=25 tierB=25 tierA(gens)=25 (8.8s)  OK
+p=3 ms=(3, 1, 1) |G|=243 closed=31 tierB=31 tierA(gens)=31 (0.4s)  OK
+p=3 ms=(3, 2, 1) |G|=729 closed=37 tierB=37 tierA(gens)=37 (14.2s)  OK
+p=3 ms=(3, 2, 2) |G|=2187 closed=43 tierB=43  OK
+p=3 ms=(3, 3, 1) |G|=2187 closed=55 tierB=55  OK
+p=3 ms=(3, 3, 2) |G|=6561 closed=61 tierB=61  OK
+p=3 ms=(3, 3, 3) |G|=19683 closed=79 tierB=79  OK
+p=5 ms=(1,) |G|=5 closed=5 tierB=5 tierA(gens)=5 tierA(allG)=5 (0.0s)  OK
+p=5 ms=(2,) |G|=25 closed=25 tierB=25 tierA(gens)=25 tierA(allG)=25 (0.0s)  OK
+p=5 ms=(3,) |G|=125 closed=125 tierB=125 tierA(gens)=125 (0.2s)  OK
+p=5 ms=(1, 1) |G|=25 closed=9 tierB=9 tierA(gens)=9 tierA(allG)=9 (0.0s)  OK
+p=5 ms=(2, 1) |G|=125 closed=29 tierB=29 tierA(gens)=29 (0.1s)  OK
+p=5 ms=(2, 2) |G|=625 closed=49 tierB=49 tierA(gens)=49 (8.7s)  OK
+p=5 ms=(3, 1) |G|=625 closed=129 tierB=129 tierA(gens)=129 (20.8s)  OK
+p=5 ms=(3, 2) |G|=3125 closed=149 tierB=149  OK
+p=5 ms=(3, 3) |G|=15625 closed=249 tierB=249  OK
+p=5 ms=(1, 1, 1) |G|=125 closed=13 tierB=13 tierA(gens)=13 (0.0s)  OK
+p=5 ms=(2, 1, 1) |G|=625 closed=33 tierB=33 tierA(gens)=33 (9.1s)  OK
+p=5 ms=(2, 2, 1) |G|=3125 closed=53 tierB=53  OK
+p=5 ms=(2, 2, 2) |G|=15625 closed=73 tierB=73  OK
+p=5 ms=(3, 1, 1) |G|=3125 closed=133 tierB=133  OK
+p=5 ms=(3, 2, 1) |G|=15625 closed=153 tierB=153  OK
+p=5 ms=(3, 2, 2) |G|=78125 closed=173 tierB=173  OK
+p=5 ms=(3, 3, 1) |G|=78125 closed=253 tierB=253  OK
+p=5 ms=(3, 3, 2) |G|=390625 closed=273 tierB=273  OK
+p=5 ms=(3, 3, 3) |G|=1953125 closed=373 tierB=373  OK
+total vectors=57; agree=57; tierA-covered=43; mismatches=[]

@@ -1,0 +1,70 @@
+============================================================================
+arrival_order_and_flag_depth.py
+============================================================================
+
+[R1] arrival order as a complete gauge fixing
+     |GL(3,2)|                    = 168
+     ordered bases (a,b,c)        = 168   = 7*6*4 = 168
+     stabiliser of one ordered basis : 1
+     images of one ordered basis     : 168
+     R1 (simply transitive on ordered bases) : PASS
+     -> every arrival order is carried to every other by
+        exactly ONE automorphism.  Nothing distinguishes
+        them, and nothing is left over afterwards.
+        'whoever arrives first' is therefore a complete
+        gauge fixing, not a preference.
+
+[R2] do any three S^0 do?
+     unordered triples of points   : 35
+     spanning F_2^3 (a basis)      : 28
+     spanning only a plane         : 7
+     the flat ones are exactly the Fano lines : True
+     R2 : PASS
+     -> 7 of 35 triples fail.  Three S^0 give the plane only
+        if they are NOT already collinear; three collinear
+        S^0 give back a line and nothing more.
+
+[R3] how many S^0 does the FIRST line need?
+     span(e1, e2) = (0, 1, 2, 3)     nonzero (1, 2, 3)  -> third point e3
+     span(e1, e4) = (0, 1, 4, 5)     nonzero (1, 4, 5)  -> third point e5
+     span(e2, e4) = (0, 2, 4, 6)     nonzero (2, 4, 6)  -> third point e6
+     every pair of distinct points spans a 4-element
+     subspace with exactly 3 nonzero elements : True
+     R3 : PASS
+     -> TWO S^0 already force the third (a xor b).  The first
+        line appears at the SECOND arrival, not the third.
+        Fano mechanism section 1 says the same: 2 applications
+        of S^0 give PG(1,F_2), a 3-point line; the third gives
+        the plane.
+
+[R4] flags, the Borel, and orbit heights
+     flags (point on line)        : 21
+     flag stabiliser |B|          : 8   (168/21 = 8)
+     Borel orbits on the 7 points : [1, 2, 4]
+       size 1   (1,)
+       size 2   (2, 3)
+       size 4   (4, 5, 6, 7)
+     Borel orbits on the 7 lines  : [1, 2, 4]
+       size 1   ((1, 2, 3),)
+       size 2   ((1, 4, 5), (1, 6, 7))
+       size 4   ((2, 4, 6), (2, 5, 7), (3, 4, 7), (3, 5, 6))
+     R4 : PASS
+     sizes 1, 2, 4 = q^0, q^1, q^2 with q = 2 : the Schubert
+     cells.  THREE orbits, and the flag has THREE levels
+     (point, line, plane).  Orbit height = flag depth.
+
+[R5] the two order-24 subgroups are the two maximal parabolics
+     |P1| = Stab(point e1)        : 24
+     |P2| = Stab(line (1, 2, 3))     : 24
+     conjugate in GL(3,2)         : False
+     P1 cap P2, point ON line     : 8  (= |B| ? True)
+     e1 on (3, 5, 6) : False
+     P1 cap P2', point NOT on line: 6
+     R5 : PASS
+     -> the two 24s are the point-type and line-type maximal
+        parabolics, exchanged by point-line duality; their
+        intersection along an incident pair is the Borel.
+        Their non-conjugacy is the standard structure of a
+        rank-2 group of Lie type, not an accident.
+
+============================================================================

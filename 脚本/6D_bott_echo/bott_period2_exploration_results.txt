@@ -1,0 +1,168 @@
+=== Sanity checks ===
+  Filled triangle β=(1, 0, 0, 0) (expect (1,0,0,0))
+  Empty triangle β=(1, 1, 0, 0) (expect (1,1,0,0))
+  Hollow tetrahedron β=(1, 0, 1, 0) (expect (1,0,1,0))
+  Filled tetrahedron β=(1, 0, 0, 0) (expect (1,0,0,0))
+
+=== Part 1: 8D Base Complex ===
+  Stats: V=13, E=41, T=32, Tet=0
+  β = (1, 0, 3, 0)
+  [OK] Verified: betti=(1,0,3,0)
+
+=== Part 2: Enumerating v13 insertions (2^13 = 8192 subsets) ===
+  Enumeration time: 4.3s
+
+=== v13 Results ===
+  Total configurations: 8191
+
+  β₁ distribution:
+    β₁=0: 7411 configs
+    β₁=1: 659 configs
+    β₁=2: 93 configs
+    β₁=3: 20 configs
+    β₁=4: 7 configs
+    β₁=5: 1 configs
+
+  β₂ distribution:
+    β₂=0: 16 configs
+    β₂=1: 48 configs
+    β₂=2: 256 configs
+    β₂=3: 4061 configs
+    β₂=4: 2032 configs
+    β₂=5: 884 configs
+    β₂=6: 402 configs
+    β₂=7: 234 configs
+    β₂=8: 131 configs
+    β₂=9: 62 configs
+    β₂=10: 33 configs
+    β₂=11: 20 configs
+    β₂=12: 3 configs
+    β₂=13: 7 configs
+    β₂=14: 1 configs
+    β₂=16: 1 configs
+
+  β₃ distribution:
+    β₃=0: 8191 configs
+
+  Top 10 by β₂:
+  β                    |S|   V,E,T,Tet            S
+  β=(1, 0, 16, 0)  |S|=11  (14, 52, 55, 0)      [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11]
+  β=(1, 0, 14, 0)  |S|=10  (14, 51, 52, 0)      [0, 1, 2, 3, 4, 5, 6, 9, 10, 11]
+  β=(1, 0, 13, 0)  |S|=10  (14, 51, 51, 0)      [0, 1, 2, 3, 4, 5, 6, 7, 9, 10]
+  β=(1, 0, 13, 0)  |S|=10  (14, 51, 51, 0)      [0, 1, 2, 3, 4, 5, 6, 7, 9, 11]
+  β=(1, 0, 13, 0)  |S|=10  (14, 51, 51, 0)      [0, 1, 2, 3, 4, 5, 6, 7, 10, 11]
+  β=(1, 0, 13, 0)  |S|=10  (14, 51, 51, 0)      [0, 1, 2, 3, 5, 6, 7, 9, 10, 11]
+  β=(1, 0, 13, 0)  |S|=10  (14, 51, 51, 0)      [0, 1, 3, 4, 5, 6, 7, 9, 10, 11]
+  β=(1, 0, 13, 0)  |S|=10  (14, 51, 51, 0)      [0, 2, 3, 4, 5, 6, 7, 9, 10, 11]
+  β=(1, 0, 13, 0)  |S|=10  (14, 51, 51, 0)      [1, 2, 3, 4, 5, 6, 7, 9, 10, 11]
+  β=(1, 0, 12, 0)  |S|=10  (14, 51, 50, 0)      [0, 1, 2, 3, 4, 5, 7, 9, 10, 11]
+
+  Configs with β₁=0 AND β₂>3: 3740
+  Top 5:
+    β=(1, 0, 16, 0)  |S|=11  [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11]
+    β=(1, 0, 14, 0)  |S|=10  [0, 1, 2, 3, 4, 5, 6, 9, 10, 11]
+    β=(1, 0, 13, 0)  |S|=10  [0, 1, 2, 3, 4, 5, 6, 7, 9, 10]
+    β=(1, 0, 13, 0)  |S|=10  [0, 1, 2, 3, 4, 5, 6, 7, 9, 11]
+    β=(1, 0, 13, 0)  |S|=10  [0, 1, 2, 3, 4, 5, 6, 7, 10, 11]
+
+  Best candidate: β=(1, 0, 16, 0)  S=[0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11]
+
+=== Part 3: Enumerating v14 insertions ===
+  Starting from 13-vertex complex:
+    v13 connected to: [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11]
+    Stats: V=14, E=52, T=55, Tet=0
+    β = (1, 0, 16, 0)
+
+  Total subsets to check: 16383
+  Sampling 4096 random subsets...
+  Enumeration time: 3.5s
+
+=== v14 Results ===
+  Total configurations: 4096
+
+  β₁ distribution:
+    β₁=0: 3905 configs
+    β₁=1: 154 configs
+    β₁=2: 28 configs
+    β₁=3: 5 configs
+    β₁=4: 3 configs
+    β₁=5: 1 configs
+
+  β₂ distribution:
+    β₂=5: 2 configs
+    β₂=6: 1 configs
+    β₂=7: 2 configs
+    β₂=8: 14 configs
+    β₂=9: 7 configs
+    β₂=10: 21 configs
+    β₂=11: 36 configs
+    β₂=12: 50 configs
+    β₂=13: 93 configs
+    β₂=14: 152 configs
+    β₂=15: 347 configs
+    β₂=16: 1905 configs
+    β₂=17: 875 configs
+    β₂=18: 316 configs
+    β₂=19: 130 configs
+    β₂=20: 58 configs
+    β₂=21: 37 configs
+    β₂=22: 19 configs
+    β₂=23: 15 configs
+    β₂=24: 8 configs
+    β₂=25: 3 configs
+    β₂=26: 3 configs
+    β₂=27: 1 configs
+    β₂=29: 1 configs
+
+  β₃ distribution:
+    β₃=0: 4096 configs
+
+  Top 10 by β₂:
+  β                    |S|   V,E,T,Tet            S
+  β=(1, 0, 29, 0)  |S|=11  (15, 63, 78, 0)      [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11]
+  β=(1, 0, 27, 0)  |S|=10  (15, 62, 75, 0)      [0, 1, 2, 3, 4, 5, 6, 9, 10, 11]
+  β=(1, 0, 26, 0)  |S|=10  (15, 62, 74, 0)      [0, 1, 2, 3, 5, 6, 7, 9, 10, 11]
+  β=(1, 0, 26, 0)  |S|=10  (15, 62, 74, 0)      [0, 1, 2, 3, 4, 5, 6, 7, 9, 10]
+  β=(1, 0, 26, 0)  |S|=10  (15, 62, 74, 0)      [0, 2, 3, 4, 5, 6, 7, 9, 10, 11]
+  β=(1, 0, 25, 0)  |S|=10  (15, 62, 73, 0)      [0, 1, 2, 3, 4, 5, 7, 9, 10, 11]
+  β=(1, 0, 25, 0)  |S|=10  (15, 62, 73, 0)      [0, 1, 2, 3, 4, 6, 7, 9, 10, 11]
+  β=(1, 0, 25, 0)  |S|=10  (15, 62, 73, 0)      [0, 1, 2, 4, 5, 6, 7, 9, 10, 11]
+  β=(1, 0, 24, 0)  |S|=9   (15, 61, 71, 0)      [0, 1, 3, 4, 5, 6, 7, 9, 11]
+  β=(1, 0, 24, 0)  |S|=9   (15, 61, 71, 0)      [0, 1, 2, 3, 5, 6, 7, 9, 11]
+
+  Configs with β₁=0 AND β₂>3: 3905
+  Top 5:
+    β=(1, 0, 29, 0)  |S|=11  [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11]
+    β=(1, 0, 27, 0)  |S|=10  [0, 1, 2, 3, 4, 5, 6, 9, 10, 11]
+    β=(1, 0, 26, 0)  |S|=10  [0, 1, 2, 3, 5, 6, 7, 9, 10, 11]
+    β=(1, 0, 26, 0)  |S|=10  [0, 1, 2, 3, 4, 5, 6, 7, 9, 10]
+    β=(1, 0, 26, 0)  |S|=10  [0, 2, 3, 4, 5, 6, 7, 9, 10, 11]
+
+  Best candidate: β=(1, 0, 29, 0)  S=[0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11]
+
+=== Part 4: Pattern Analysis ===
+
+  Period 1 β₁ evolution (4D→8D):
+    4D:  β₁=0  (BCC base)
+    5D:  β₁=2  (v9 → {3,5,6}, ijk-like)
+    6D:  β₁=5  (v10 → {1,2,4,9})
+    7D:  β₁=8  (v11 → {0,3,5,6})
+    8D:  β₁=0  (v12 K-closure, β₂ jumps to 3)
+
+  Period 2 β₂ evolution (8D→10D, observed so far):
+    8D:  β₂=3  (period-2 start)
+    9D:  β₂=16  (best v13 insertion, β₁=0)
+    10D: β₂=29  (best v14 insertion, β₁=0)
+
+  β₃ presence:
+    v13 stage: max β₃=0, any β₃>0: False
+    v14 stage: max β₃=0, any β₃>0: False
+
+  Structural comparison:
+  Period 1 pattern: ijk insertions build β₁ (cycles), K-closure collapses β₁ to 0, β₂ appears
+  Period 2 expectation: insertions build β₂ (2-cycles/surfaces), K-closure collapses β₂ to 0, β₃ appears
+
+  β₂ increasing from 8D to 9D: True (3 → 16)
+  β₃=0 throughout — 3D structure not yet closing
+
+  Total runtime: 7.8s

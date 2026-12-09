@@ -1,0 +1,51 @@
+Exhaustive search for the geometric carrier of the B4 'perm' character.
+Group order = 384 (checked).
+Kernel sizes: flip=192 perm=192 det=192
+
+=== Category 1: subsets of 8 points (2^8) ===
+enumerated: 256
+index-2 stabilizer hits: 0
+
+=== Category 2: perfect matchings of 8 points ===
+enumerated: 105 (expected 105)
+index-2 stabilizer hits: 0
+
+=== Category 3: 4+4 bipartitions of 8 points ===
+enumerated: 35 (expected 35)
+index-2 stabilizer hits: 0
+
+=== Category 4: 8+8 bipartitions of the 16 cube vertices ===
+enumerated: 6435 (expected 6435)
+index-2 stabilizer hits: 0
+
+=== Category 5: 12+12 bipartitions of the 24 cube 2-faces (orbit-union scope) ===
+SCOPE CHANGE: full C(24,12)/2 = 1352078 bipartitions not enumerated (too large).
+Instead: B4-orbits on the 24 faces computed first, sizes = [24] (sum=24).
+Then all bipartitions formed as unions of these orbit-blocks summing to 12+12 enumerated exhaustively.
+enumerated (orbit-union bipartitions): 0
+index-2 stabilizer hits: 0
+
+=== Category 6a: orderings of the 4 axes (24) ===
+enumerated: 24
+observed stabilizer sizes across all orderings: [16]
+index-2 stabilizer hits: 0
+
+=== Category 6b: 2+2 pairings of the 4 axes (3) ===
+enumerated: 3
+observed stabilizer sizes across all pairings: [128]
+index-2 stabilizer hits: 0
+
+=== Category 6c: orientation assignments on the 4 axes (2^4=16) ===
+enumerated: 16
+observed stabilizer sizes across all assignments: [24]
+index-2 stabilizer hits: 0
+
+=== Totals ===
+category counts: cat1=256 cat2=105 cat3=35 cat4=6435 cat5(orbit-union)=0 cat6a=24 cat6b=3 cat6c=16
+sum of enumerated objects across all categories = 6874
+
+=== Gate 1 (survival gate) check ===
+flip carrier found: False
+det  carrier found: False
+perm carrier found: False
+unrecognized index-2 subgroup encountered: False

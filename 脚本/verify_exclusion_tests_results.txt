@@ -1,0 +1,97 @@
+﻿=================================================================
+GROUP A: Fano uniqueness -- PG(2,F3) cannot replace PG(2,F2)
+=================================================================
+[PASS] A1: PG(2,F2) has 7 points and 7 lines
+      Points=7, Lines=7 (expected 7, 7)
+[PASS] A2: PG(2,F2) has 3 points per line
+      Points per line: [3]
+[PASS] A3: PG(2,F2) incidence complex has dK != 0 (forces 3D)
+      dK has 21 nonzero edge entries -> boundary is nontrivial
+[PASS] A4: PG(2,F2) has beta1 > 0 over F2
+      beta0=1, beta1=8, beta2=0
+[PASS] A5: PG(2,F3) has 13 points and 13 lines
+      Points=13, Lines=13 (expected 13, 13)
+[PASS] A6: PG(2,F3) has 4 points per line
+      Points per line: [4]
+[PASS] A7: PG(2,F3) incidence complex has dK = 0 (does NOT force 3D)
+      dK has 0 nonzero edge entries -> boundary is trivial
+[PASS] A8: PG(2,F3) has dK=0 -- cascade-neutral (dK, not beta1, is the forcing criterion)
+      beta0=1, beta1=27, beta2=13 | dK=0 -> no forcing pressure toward 3D
+[PASS] A9: Fano uniqueness confirmed -- PG(2,F2) is the unique projective plane with dK != 0
+      F2: dK!=0, beta1=8 (cascade active) | F3: dK=0 (cascade silent, beta1=27 is irrelevant to forcing)
+
+=================================================================
+GROUP B: FCC cannot close the cascade (only BCC can)
+=================================================================
+[PASS] B1: BCC complex is connected (beta0=1) and has beta1=0 (C1 exact)
+      beta0=1, beta1=0, beta2=0
+[PASS] B2: BCC body-center (0.5,0.5,0.5) is fixed by antipodal map x->1-x
+      Antipodal of (0.5, 0.5, 0.5) = (0.5, 0.5, 0.5), fixed=True
+[PASS] B3: FCC complex is connected (beta0=1)
+      beta0=1
+[PASS] B4: FCC has beta2 > 0 -- C2 is NOT exact (cascade fails at 2-cycle level)
+      beta0=1, beta1=0, beta2=9 (BCC: beta2=0)
+[PASS] B5: FCC face-centers are NOT fixed by antipodal map (no Z2 fixed point among face-centers)
+      Fixed-point flags: [False, False, False, False, False, False]
+[PASS] B6: Cascade closure contrast -- BCC is acyclic (beta1=beta2=0), FCC has residual 2-cycles
+      BCC: beta1=0, beta2=0 (exact) | FCC: beta1=0, beta2=9 (leaks at C2)
+
+=================================================================
+GROUP C: Dimension skip impossible -- 3D is forced
+=================================================================
+[PASS] C1: Fano complex (K7 + 7 Fano faces) has beta1=8 confirming dK!=0
+      r1=6, r2=7, beta0=1, beta1=8, beta2=0
+[PASS] C2: PG(2,F2) has exactly 7 legal lines; 28 other triples on 7 vertices are NOT Fano lines
+      Total triples C(7,3)=35, Fano lines=7, non-Fano triples=28
+[PASS] C3: Only 7 Fano triangles are geometrically legal; rank(d2)=7 leaves beta1=8 uncancelled
+      rank(d2)=7 (=number of Fano lines), nullity(d1)=15, beta1=15-7=8 != 0
+[PASS] C4: 3D forcing is geometric -- adding non-Fano triangles kills beta1 (but violates PG geometry)
+      All-35 triangles: rank(d2)=15, beta1=0 (killed) -- Fano geometry forbids this: 3D is forced
+
+=================================================================
+GROUP D: beta3 explosion when 4D is blocked
+=================================================================
+  Building cascade complex simplices...
+  Cascade complex: 13 vertices, 62 edges, 154 triangles, 233 tetrahedra, 231 pentatopes
+[PASS] D1: Cascade complex WITH 4D (pentatopes) has beta3=0
+      ntet=233, r3=104, r4=129, beta3=(ntet-r3)-r4=0
+[PASS] D2: Cascade complex WITHOUT 4D (pentatopes blocked) has beta3 > 0 (beta3 explodes)
+      ntet=233, r3=104, beta3=ntet-r3=129
+[PASS] D3: 4D necessity confirmed -- blocking pentatopes causes beta3 explosion (beta3: 0 -> 129)
+      4D open: beta3=0 (healthy) | 4D blocked: beta3=129 (explosion)
+
+  --- Cascade beta3 at intermediate vertex stages ---
+    v0-v8 (BCC base)               | ntet=126 npent=126 | beta3 w/4D=  0  w/o4D= 70
+    v0-v9                          | ntet=130 npent=127 | beta3 w/4D=  0  w/o4D= 71
+    v0-v10                         | ntet=134 npent=128 | beta3 w/4D=  0  w/o4D= 72
+    v0-v11                         | ntet=150 npent=137 | beta3 w/4D=  0  w/o4D= 79
+    v0-v12 (full)                  | ntet=233 npent=231 | beta3 w/4D=  0  w/o4D=129
+
+=================================================================
+SUMMARY
+=================================================================
+Total: 22 PASS / 0 FAIL out of 22 tests
+
+  [PASS] A1: PG(2,F2) has 7 points and 7 lines
+  [PASS] A2: PG(2,F2) has 3 points per line
+  [PASS] A3: PG(2,F2) incidence complex has dK != 0 (forces 3D)
+  [PASS] A4: PG(2,F2) has beta1 > 0 over F2
+  [PASS] A5: PG(2,F3) has 13 points and 13 lines
+  [PASS] A6: PG(2,F3) has 4 points per line
+  [PASS] A7: PG(2,F3) incidence complex has dK = 0 (does NOT force 3D)
+  [PASS] A8: PG(2,F3) has dK=0 -- cascade-neutral (dK, not beta1, is the forcing criterion)
+  [PASS] A9: Fano uniqueness confirmed -- PG(2,F2) is the unique projective plane with dK != 0
+  [PASS] B1: BCC complex is connected (beta0=1) and has beta1=0 (C1 exact)
+  [PASS] B2: BCC body-center (0.5,0.5,0.5) is fixed by antipodal map x->1-x
+  [PASS] B3: FCC complex is connected (beta0=1)
+  [PASS] B4: FCC has beta2 > 0 -- C2 is NOT exact (cascade fails at 2-cycle level)
+  [PASS] B5: FCC face-centers are NOT fixed by antipodal map (no Z2 fixed point among face-centers)
+  [PASS] B6: Cascade closure contrast -- BCC is acyclic (beta1=beta2=0), FCC has residual 2-cycles
+  [PASS] C1: Fano complex (K7 + 7 Fano faces) has beta1=8 confirming dK!=0
+  [PASS] C2: PG(2,F2) has exactly 7 legal lines; 28 other triples on 7 vertices are NOT Fano lines
+  [PASS] C3: Only 7 Fano triangles are geometrically legal; rank(d2)=7 leaves beta1=8 uncancelled
+  [PASS] C4: 3D forcing is geometric -- adding non-Fano triangles kills beta1 (but violates PG geometry)
+  [PASS] D1: Cascade complex WITH 4D (pentatopes) has beta3=0
+  [PASS] D2: Cascade complex WITHOUT 4D (pentatopes blocked) has beta3 > 0 (beta3 explodes)
+  [PASS] D3: 4D necessity confirmed -- blocking pentatopes causes beta3 explosion (beta3: 0 -> 129)
+

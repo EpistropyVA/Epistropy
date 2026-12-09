@@ -1,0 +1,66 @@
+==========================================================================
+WHAT A CLOSED SELF-AVOIDING WALK REALISES
+==========================================================================
+T_odd          = (1, 2, 4, 7)   (weight odd, nonzero)
+T_even + 000   = (0, 3, 5, 6)   (weight even, includes the origin)
+circle         = (3, 5, 6)   (the unique all-even Fano line)
+Fano lines     = [(1, 2, 3), (1, 4, 5), (1, 6, 7), (2, 4, 6), (2, 5, 7), (3, 4, 7), (3, 5, 6)]
+
+--------------------------------------------------------------------------
+GATE G1 (search): every closed self-avoiding walk on the cube graph
+--------------------------------------------------------------------------
+[G1] closed walks through vertex 0 (up to starting point, both directions counted): 42
+     length 4: 6
+     length 6: 24
+     length 8: 12
+[G3] walks violating bipartite alternation or odd length: 0   PASS
+
+--------------------------------------------------------------------------
+Hamiltonian closed walks: which tetrahedron does each step sit in?
+--------------------------------------------------------------------------
+  Hamiltonian closed walks found: 12  (each visits all 8 vertices)
+    [0, 1, 3, 2, 6, 7, 5, 4]   parity pattern EOEOEOEO
+    [0, 1, 3, 7, 5, 4, 6, 2]   parity pattern EOEOEOEO
+    [0, 1, 5, 4, 6, 7, 3, 2]   parity pattern EOEOEOEO
+  every Hamiltonian walk alternates T_odd / T_even+0: True
+  => the walk visits all 4 vertices of BOTH dual tetrahedra,
+     one from each, alternately.  Neither tetrahedron's own edges
+     are ever traversed (they are Hamming distance 2).
+
+--------------------------------------------------------------------------
+The tetrahedron read through XOR
+--------------------------------------------------------------------------
+  6 edges of T_odd -> XOR values: {3: 2, 5: 2, 6: 2}
+  those XOR values as a set: (3, 5, 6)
+  equals circle (3, 5, 6): True
+  is circle a Fano line: True
+
+  4 faces of T_odd: [(1, 2, 4), (1, 2, 7), (1, 4, 7), (2, 4, 7)]
+    (1, 2, 4)  XOR = 7   Fano line: False
+    (1, 2, 7)  XOR = 4   Fano line: False
+    (1, 4, 7)  XOR = 2   Fano line: False
+    (2, 4, 7)  XOR = 1   Fano line: False
+  faces that are Fano lines: 0 of 4
+
+--------------------------------------------------------------------------
+GATE G2 (search): do the 4 tetrahedron faces live in a closed surface?
+--------------------------------------------------------------------------
+  handshake solutions re-derived: 8
+  solutions containing ALL 4 tetrahedron faces: 0  []
+  how many of the 4 faces each solution contains: {1: 8}
+
+  edge multiplicity WITHIN the 4 tetrahedron faces: {2: 6}
+  reading: in a closed Fano surface every edge already carries one Fano
+  face, so a dual face may add at most one more.  An edge carried twice
+  by the tetrahedron alone is already saturated before the Fano face is
+  counted.
+
+--------------------------------------------------------------------------
+LEDGER
+--------------------------------------------------------------------------
+  E^0  vertices realised by a Hamiltonian walk : 8 of 8
+  E^1  edges  walked                           : 8 of 12 cube edges
+  E^1  tetrahedron edges walked                : 0 of 6 (distance 2, never a single step)
+  E^2  tetrahedron faces that are Fano lines   : 0 of 4
+  E^2  tetrahedron faces inside a closed surface: no
+  E^3  tetrahedron as a filled 3-cell          : requires all 4 faces present simultaneously -> NOT available in any handshake

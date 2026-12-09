@@ -1,0 +1,8 @@
+K Betti (1, 0, 29, 0) · L_ε Betti (1, 0, 7, 0) · ℤ 挠 H₁ [] H₂ [] —— N1 PASS
+N5 对照 C 档单锥约化 Betti (0, 0, 0, 0) —— PASS
+N2 Z₂(K) 29 维 → H₂(L_ε) 像 7 维 · B 22 维全死 True —— PASS
+N3 8 条 3＋1 号胞闭链之像秩 7（取到 8 条）—— PASS
+  S₊：顶点 4 · 面 4 · 闭 True · ∈ Z₂(本类) True
+  S₋：顶点 4 · 面 4 · 闭 True · ∈ Z₂(本类) True
+N4 两条被锥面球各属一侧 —— PASS
+总判 : PASS

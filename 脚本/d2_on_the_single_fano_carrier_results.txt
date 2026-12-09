@@ -1,0 +1,72 @@
+==========================================================================
+RANK d_2 ON THE SINGLE-FANO CARRIER
+==========================================================================
+
+--------------------------------------------------------------------------
+GATE G1 (control, must reproduce the recorded closed-surface readings)
+--------------------------------------------------------------------------
+closed surfaces: 120 distinct (1488 raw appends, order-duplicates)   orbits (size, f): [(8, 7), (56, 1), (56, 4)]
+  orbit size 8   f=7  faces=14  E2=16  rank d2=6  E3=4   E4=4   | recorded (16, 6, 4) -> MATCH
+  orbit size 56  f=1  faces=14  E2=4   rank d2=0  E3=4   E4=4   | recorded (4, 0, 4) -> MATCH
+  orbit size 56  f=4  faces=14  E2=10  rank d2=3  E3=4   E4=4   | recorded (10, 3, 4) -> MATCH
+G1: PASS -- pipeline reproduces the recorded readings
+
+--------------------------------------------------------------------------
+GATE G4 (control, must break: constant filtration admits no d_2)
+--------------------------------------------------------------------------
+  flat filtration on the single-Fano carrier: E2=9 E3=9 E4=9 E5=9 rank d2=0
+G4: PASS -- no differential manufactured
+
+--------------------------------------------------------------------------
+GATE G2 (search): the single-Fano carrier, orbit filtration
+--------------------------------------------------------------------------
+  cells: 7 vertices, 21 edges, 7 faces (all Fano lines, f=7)
+  edge multiplicities: [1]
+  E_2 total = 23   cells {(0, 2): 7, (2, 1): 15, (3, 0): 1}
+  E_3 total = 9    cells {(2, 1): 8, (3, 0): 1}
+  E_4 total = 9    cells {(2, 1): 8, (3, 0): 1}
+  E_5 total = 9    cells {(2, 1): 8, (3, 0): 1}
+  rank d_2 = 7
+  rank d_3 = 0
+  rank d_4 = 0
+  parity check (E_r - E_{r+1} even at every r): True
+
+--------------------------------------------------------------------------
+GATE G3 (search): do E_2 = 2f+2 and rank d_2 = f-1 survive the carrier change?
+--------------------------------------------------------------------------
+  f = 7  ->  predicted E_2 = 16, predicted rank d_2 = 6
+  measured  E_2 = 23, measured  rank d_2 = 7
+  E_2 formula:      FAILS
+  rank d_2 formula: FAILS
+
+--------------------------------------------------------------------------
+GATE G5 (search): largest r with rank d_r nonzero on this carrier
+--------------------------------------------------------------------------
+  nonzero differentials at r = [2]
+  max r with d_r nonzero: 2
+  scope: flag depth of THIS filtration on THIS carrier. Not the max r = 2
+         of the order-4 elements in S0-chain 1b.35 -- different spectral
+         sequence, different filtration, not to be merged.
+
+--------------------------------------------------------------------------
+GATE G6 (search): plain F2 homology, checked against E_infinity
+--------------------------------------------------------------------------
+  Betti numbers of the single-Fano carrier: {0: 1, 1: 8, 2: 0}
+  sum of Betti = 9
+  E_5 total (page has stabilised: E_4 = E_5 is True) = 9
+G6: PASS -- graded pieces sum to the homology (field coefficients)
+
+--------------------------------------------------------------------------
+SIDE BY SIDE, same f = 7, two carriers
+--------------------------------------------------------------------------
+  closed surface, 14 faces : E2=16  rank d2=6  E_inf=4   Betti={0: 1, 1: 2, 2: 1}
+  single Fano,     7 faces : E2=23  rank d2=7  E_inf=9   Betti={0: 1, 1: 8, 2: 0}
+
+==========================================================================
+SUMMARY
+==========================================================================
+  G1 control  : PASS
+  G4 control  : PASS
+  G6 check    : PASS
+  measured on the single-Fano carrier: E_2=23, rank d_2=7, E_inf=9
+  the two fitted formulas: E_2=2f+2 FAILS, rank d_2=f-1 FAILS

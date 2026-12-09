@@ -5,7 +5,7 @@ Numerical falsification test: cross-parity trace prime-factor check on the
 BCC word-operator family (T_i hopping matrices, six-letter alphabet
 {x,y,z,X,Y,Z}, T_{-i} = T_i^T).
 
-CLAIM UNDER TEST (intel_theory.md sec I.c, "素数=维度协边铸币·维度阶梯",
+CLAIM UNDER TEST ("素数=维度协边铸币·维度阶梯",
 v414): "纯有理几何层应恒{2,3}-光滑,素数只能从无理/扩域侧进场——跨奇偶迹
 素因子检查是该箍最后验证点(未做,小脚本)." I.e. all nonzero exact integer
 invariants of this purely-rational hopping-matrix layer (trace of a word

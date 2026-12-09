@@ -1,0 +1,78 @@
+============================================================
+BCC Cascade — Simplicial Homology over F₂
+============================================================
+
+BCC alone (vertices 0-8):  β₀=1, β₁=0, β₂=0
+  |V|=9, |E|=20, |F|=12
+
+── Standard ordering ──────────────────────────────────────────
+After adding v9→{3,5,6}:  β₀=1, β₁=2, β₂=0
+After adding v10→{1,2,4,9}: β₀=1, β₁=5, β₂=0
+  ✓ β₁=5 verified
+
+── Exhaustive search: vertex 11 (standard ordering) ────────────
+  Searching 2047 subsets...
+
+  Max β₁ achieved: 9
+  β₁ distribution:
+    β₁=0: 8 configs
+    β₁=1: 48 configs
+    β₁=2: 105 configs
+    β₁=3: 255 configs
+    β₁=4: 466 configs
+    β₁=5: 844 configs
+    β₁=6: 272 configs
+    β₁=7: 37 configs
+    β₁=8: 10 configs
+    β₁=9: 2 configs
+
+  Configs with β₁=8: 10
+  All β₁=8 subsets S (vertex 11 neighbors):
+    S=[0, 3, 5, 6]  →  β₀=1, β₁=8, β₂=0
+    S=[1, 2, 4, 7]  →  β₀=1, β₁=8, β₂=0
+    S=[1, 2, 4, 9]  →  β₀=1, β₁=8, β₂=0
+    S=[1, 2, 7, 9]  →  β₀=1, β₁=8, β₂=0
+    S=[1, 4, 7, 9]  →  β₀=1, β₁=8, β₂=0
+    S=[2, 4, 7, 9]  →  β₀=1, β₁=8, β₂=0
+    S=[0, 3, 5, 10]  →  β₀=1, β₁=8, β₂=0
+    S=[0, 3, 6, 10]  →  β₀=1, β₁=8, β₂=0
+    S=[0, 5, 6, 10]  →  β₀=1, β₁=8, β₂=0
+    S=[3, 5, 6, 10]  →  β₀=1, β₁=8, β₂=0
+
+── Config A ordering: v9→{1,2,4}, v10→{3,5,6,9} ──────────────
+After adding v9→{1,2,4}:     β₀=1, β₁=2, β₂=0
+After adding v10→{3,5,6,9}: β₀=1, β₁=5, β₂=0
+  Searching 2047 subsets for Config A...
+
+  Max β₁ achieved (Config A): 9
+  β₁ distribution (Config A):
+    β₁=0: 8 configs
+    β₁=1: 48 configs
+    β₁=2: 105 configs
+    β₁=3: 255 configs
+    β₁=4: 466 configs
+    β₁=5: 844 configs
+    β₁=6: 272 configs
+    β₁=7: 37 configs
+    β₁=8: 10 configs
+    β₁=9: 2 configs
+
+  Configs with β₁=8 (Config A): 10
+  All β₁=8 subsets (Config A):
+    S=[0, 3, 5, 6]  →  β₀=1, β₁=8, β₂=0
+    S=[1, 2, 4, 7]  →  β₀=1, β₁=8, β₂=0
+    S=[0, 3, 5, 9]  →  β₀=1, β₁=8, β₂=0
+    S=[0, 3, 6, 9]  →  β₀=1, β₁=8, β₂=0
+    S=[0, 5, 6, 9]  →  β₀=1, β₁=8, β₂=0
+    S=[3, 5, 6, 9]  →  β₀=1, β₁=8, β₂=0
+    S=[1, 2, 4, 10]  →  β₀=1, β₁=8, β₂=0
+    S=[1, 2, 7, 10]  →  β₀=1, β₁=8, β₂=0
+    S=[1, 4, 7, 10]  →  β₀=1, β₁=8, β₂=0
+    S=[2, 4, 7, 10]  →  β₀=1, β₁=8, β₂=0
+
+── Ordering comparison ─────────────────────────────────────────
+  Standard:  max β₁=9, β₁=8 count=10
+  Config A:  max β₁=9,  β₁=8 count=10
+  Distributions IDENTICAL — ordering does not affect β₁ statistics.
+
+Done.

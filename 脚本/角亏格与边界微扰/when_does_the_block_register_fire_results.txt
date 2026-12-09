@@ -1,0 +1,105 @@
+==============================================================================
+when does the block register fire?
+  delta(w) := tr(e1 w e1) - tr(e2 w e2) = (1/2) tr(z w)
+  PRE-REGISTERED V1: delta = 0 for all words of length 1 and 2;
+                     some length-3 word fires.
+  PRE-REGISTERED V2: firing requires all THREE axes present.
+  PRE-REGISTERED V3: inserting T_0 does not change firing.
+==============================================================================
+
+== G1: delta's arithmetic ==
+  denominators in z            : [1]
+  z is integral                : True
+  delta(w) = tr(z w) / 2, so delta is a half-integer at worst
+
+== G3: re-derive the six orderings by the delta route ==
+    xyz    delta = 2   (expected 2)
+    xzy    delta = 2   (expected 2)
+    yxz    delta = 2   (expected 2)
+    yzx    delta = 2   (expected 2)
+    zxy    delta = 2   (expected 2)
+    zyx    delta = 2   (expected 2)
+  G3 : PASS
+
+== main scan: all words over the six axial letters, length <= 6 ==
+  words scanned : 55986
+  with delta != 0 : 3240
+  G2 (scan can return nonzero) : PASS
+
+  A1: profile by (length, number of distinct axes)
+    len  axes   #words   delta values (value:count)   example
+      1     1        6   0:6                           -
+      2     1       12   0:12                          -
+      2     2       24   0:24                          -
+      3     1       24   0:24                          -
+      3     2      144   0:72, 6:72                    xXy -> 6
+      3     3       48   2:48                          xyz -> 2
+      4     1       48   0:48                          -
+      4     2      672   0:672                         -
+      4     3      576   0:576                         -
+      5     1       96   0:96                          -
+      5     2     2880   0:2160, 6:480, 54:240         xXxXy -> 54
+      5     3     4800   0:2400, 2:960, 6:960, 18:480  xXxyz -> 18
+      6     1      192   0:192                         -
+      6     2    11904   0:11904                       -
+      6     3    34560   0:34560                       -
+
+== V1: is everything below length 3 silent? ==
+  length 1-2 buckets that fire : none
+  length 3 buckets that fire   : [(3, 2), (3, 3)]
+  V1 : CONFIRMED
+
+== V2: does firing require all three axes? ==
+  buckets with <3 distinct axes that fire : [(5, 2), (3, 2)]
+     (5, 2)  example ('xXxXy', Fraction(54, 1))
+     (3, 2)  example ('xXy', Fraction(6, 1))
+  V2 : FALSIFIED -- this is the FAIL cell
+
+== V3: is T_0 neutral for delta? ==
+  insertions checked : 7452
+  cases where firing changed : 6
+     word xxX, insert at 1 : delta 0 -> 72
+     word xxy, insert at 1 : delta 0 -> 8
+     word xxY, insert at 1 : delta 0 -> 8
+     word xxz, insert at 1 : delta 0 -> 8
+     word xxZ, insert at 1 : delta 0 -> 8
+     word xXx, insert at 0 : delta 0 -> 72
+  V3 : FALSIFIED -- this is the FAIL cell
+
+== A2: the value set of delta by length (carry / period reading) ==
+    len   distinct delta values
+      1   [Fraction(0, 1)]
+      2   [Fraction(0, 1)]
+      3   [Fraction(0, 1), Fraction(2, 1), Fraction(6, 1)]
+      4   [Fraction(0, 1)]
+      5   [Fraction(0, 1), Fraction(2, 1), Fraction(6, 1), Fraction(18, 1), Fraction(54, 1)]
+      6   [Fraction(0, 1)]
+  No periodicity is asserted here; the table is the measurement.
+  A 'carry' reading would need a place-value structure across
+  lengths; whether these value sets show one is a judgement, not
+  a reading, and is left to the caller.
+
+== A3: delta under reversal and under direction flip ==
+  length-3 words : 216
+  delta changes under reversal      : 0
+  delta changes under direction flip: 0
+  (reversal invariance would say delta cannot see time order,
+   consistent with the order-blindness already measured)
+
+==============================================================================
+SUMMARY
+==============================================================================
+  G2 scan returns nonzero            : PASS
+  G3 six orderings all give delta 2  : PASS
+  V1 silent below length 3           : CONFIRMED
+  V2 firing needs all three axes     : FALSIFIED
+  V3 T_0 is delta-neutral            : FALSIFIED
+  delta invariant under reversal     : True
+  delta invariant under flip         : True
+
+  Scope: one body-centred cell, 20 faces, words of length <= 6
+  over the six axial letters (plus T_0 for V3 only).  Nothing here
+  identifies delta with any named cocycle; the framework's carry
+  is recorded as a 2-cocycle and delta first fires at length 3 --
+  those two degrees are different and this script does NOT weld
+  them.

@@ -1,0 +1,12 @@
+  q  |PGL|  q+1 素数幂 | A 加法级 A 域级 | B 加法级 B 域级 | 一致
+  2      6     True |     True   True |     True   True | True
+  3     24     True |     True   True |     True   True | True
+  4     60     True |     True  False |     True  False | True
+  5    120    False |    False  False |    False  False | True
+  7    336     True |    False  False |    False  False | True
+  8    504     True |    False  False |    False  False | True
+  9    720    False |    False  False |    False  False | True
+ 11   1320    False |    False  False |    False  False | True
+ 13   2184    False |    False  False |    False  False | True
+ 16   4080     True |     True  False |     True  False | True
+两臂全一致：True

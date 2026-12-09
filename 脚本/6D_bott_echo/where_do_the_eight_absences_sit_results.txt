@@ -1,0 +1,43 @@
+﻿
+  --- A ---
+  [PASS] Q1 A: 56 visible incidences, 8 absences
+  [MEASURED] Q2 A: locations / visible vertex locations / absence locations (multiplicities) -- 8 / 8 / {1: 8}
+  [MEASURED] Q5 A: visible occupants per absence location -- {7: 8}
+  [PASS] Q2 A: 8 absence locations, one each
+  [PASS] Q5 A: each absence location is occupied by 7 visible vertices, one being the antipode's e7
+  [MEASURED] Q6 A: distinct faces / multiplicities / odd faces -- 56 / {2: 56} / 0
+
+  --- B ---
+  [PASS] Q1 B: 56 visible incidences, 8 absences
+  [MEASURED] Q2 B: locations / visible vertex locations / absence locations (multiplicities) -- 14 / 14 / {1: 8}
+  [MEASURED] Q5 B: visible occupants per absence location -- {4: 8}
+  [PASS] Q2 B: 8 absence locations, one each
+  [MEASURED] Q6 B: distinct faces / multiplicities / odd faces -- 88 / {1: 64, 2: 24} / 64
+
+  --- C ---
+  [PASS] Q1 C: 56 visible incidences, 8 absences
+  [MEASURED] Q2 C: locations / visible vertex locations / absence locations (multiplicities) -- 27 / 26 / {8: 1}
+  [MEASURED] Q5 C: visible occupants per absence location -- {0: 1}
+  [PASS] Q2 C: all 8 absences at one location with no visible vertex there
+  [PASS] Q3 C: 27 locations, 26 visible = 6 + 12 + 8 by squared distance 1, 2, 3
+  [PASS] Q3 C: squared distance from the corner = Hamming weight of the label
+  [MEASURED] Q6 C: distinct faces / multiplicities / odd faces -- 100 / {1: 88, 2: 12} / 88
+
+  --- D ---
+  [PASS] Q1 D: 56 visible incidences, 8 absences
+  [MEASURED] Q2 D: locations / visible vertex locations / absence locations (multiplicities) -- 57 / 56 / {8: 1}
+  [MEASURED] Q5 D: visible occupants per absence location -- {0: 1}
+  [PASS] Q2 D: all 8 absences at one location with no visible vertex there
+  [PASS] Q4 D: 56 visible locations + 1 invisible origin = 57
+  [MEASURED] Q6 D: distinct faces / multiplicities / odd faces -- 112 / {1: 112} / 112
+
+  --- A' (translation gluing in Z^3, before mod 2) ---
+  [PASS] R1 A' mod 2 = A at every label of every copy
+  [MEASURED] R2 A': distinct faces / multiplicities / odd faces -- 112 / {1: 112} / 112
+  [PASS] R2 A' is not closed
+  [PASS] R3 A': the shared corner is label b of copy b -- 7 visible, 1 absence -- [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7)]
+  [MEASURED] A': locations / absence locations (multiplicities) -- 27 / {1: 8}
+  [PASS] Q6 closure of the 8 T: A closed; B, C, D not closed -- {'A': True, 'B': False, 'C': False, 'D': False}
+  [PASS] control: the closure counter returns both answers
+
+  PASS: 17 | FAIL: 0 | total verdicts: 17 | MEASURED (no prediction): 14

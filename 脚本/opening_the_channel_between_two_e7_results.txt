@@ -1,0 +1,57 @@
+!! AUDIT NOTE -- READ BEFORE QUOTING ANY LINE BELOW (added v494, numbers untouched)
+!! Full note lives in the .py header of the same name. Gate G4 is dead:
+!!   "ker is constant {1} and coker is constant {2} across the three orbits" is a SYMBOLIC
+!!   IDENTITY. src, tgt, rk = f, f+1, f-1 are hardcoded from a prior run, so ker=1 and
+!!   coker=2 follow by arithmetic for any real f. Not an independent measurement.
+!!   Load-bearing measurements here are the E_2 row widths and rank d_2 themselves, and
+!!   those were computed for ONE REPRESENTATIVE PER ORBIT (3 surfaces), not for all 120.
+
+==========================================================================
+OPENING THE CHANNEL BETWEEN TWO e7 VERTICES
+==========================================================================
+--------------------------------------------------------------------------
+GATE G1 (replication, shares its source with W2 section 4.5b)
+--------------------------------------------------------------------------
+  t = 7
+  faces after pi: 14  (upstream 7 + 7 = 14, so no faces merged: True)
+  edges after pi: 27 ;  C(8,2) - 1 = 27 ;  match: True
+  missing edge(s): [(0, 7)] ;  residue A xor B = {000, t} = (0, 7)
+  degree-2 sheet label (vertex XOR sum): sheet A -> [0], sheet B -> [7]
+
+--------------------------------------------------------------------------
+GATE G2 (search): what moves when the channel is opened?
+--------------------------------------------------------------------------
+  channel closed (document state)      : F2 Betti [1, 7, 1]
+  channel open, bare edge {000,t}      : F2 Betti [1, 8, 1]
+  channel open + one face on it (0, 1, 7): F2 Betti [1, 7, 1]
+  slot that moved when the bare edge went in: [1]
+
+--------------------------------------------------------------------------
+GATE G3 (search): does any of this depend on which t?
+--------------------------------------------------------------------------
+  t=1  edges 27  missing [(0, 1)]  closed [1, 7, 1]  open [1, 8, 1]
+  t=2  edges 27  missing [(0, 2)]  closed [1, 7, 1]  open [1, 8, 1]
+  t=3  edges 27  missing [(0, 3)]  closed [1, 7, 1]  open [1, 8, 1]
+  t=4  edges 27  missing [(0, 4)]  closed [1, 7, 1]  open [1, 8, 1]
+  t=5  edges 27  missing [(0, 5)]  closed [1, 7, 1]  open [1, 8, 1]
+  t=6  edges 27  missing [(0, 6)]  closed [1, 7, 1]  open [1, 8, 1]
+  t=7  edges 27  missing [(0, 7)]  closed [1, 7, 1]  open [1, 8, 1]
+  all seven t give the same readings: True
+
+==========================================================================
+RELATIONS BETWEEN PAGE ENTRIES
+==========================================================================
+--------------------------------------------------------------------------
+GATE G4 (search): kernel and cokernel of d_2 as a map between rows
+--------------------------------------------------------------------------
+  the orbit filtration puts f standard faces in row s=0 and their
+  boundaries in row s=2; d_2 is the induced map between those rows.
+  E_2 row sizes are quoted from the earlier run (standard f, edge f+1,
+  point 1) and rank d_2 = f-1 likewise; only ker and coker are new here.
+     f=1: source row 1, target row 2, rank d_2 0 -> ker 1, coker 2
+     f=4: source row 4, target row 5, rank d_2 3 -> ker 1, coker 2
+     f=7: source row 7, target row 8, rank d_2 6 -> ker 1, coker 2
+  ker is constant {1} and coker is constant {2} across the three orbits
+  E_3 total = ker + coker + point row = [4, 4, 4]
+  => the space the entries span after d_2 is the same for all three;
+     what differs is only how many entries went in.

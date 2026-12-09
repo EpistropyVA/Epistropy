@@ -1,0 +1,13 @@
+m=3: cube-embedding extras 4
+   barycenter: {'body center': 4}
+   extras whose exposers all annihilate 1..1: 4/4
+   extra complement: [(0, 1, 1), (1, 0, 0)] pair differs by (1, 1, 1)
+   extra complement: [(0, 1, 0), (1, 0, 1)] pair differs by (1, 1, 1)
+   extra complement: [(0, 0, 1), (1, 1, 0)] pair differs by (1, 1, 1)
+   extra complement: [(0, 0, 0), (1, 1, 1)] pair differs by (1, 1, 1)
+   exposer sets: [[(0, 1, 1), (1, 0, 1), (1, 1, 0)]]
+m=4: cube-embedding extras 596
+   barycenter: {'elsewhere': 32, 'body center': 564}
+   extras whose exposers all annihilate 1..1: 204/596
+   sizes: {6: 184, 8: 200, 10: 152, 12: 52, 14: 8}
+done

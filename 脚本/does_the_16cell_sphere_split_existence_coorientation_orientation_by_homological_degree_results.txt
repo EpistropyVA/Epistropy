@@ -1,0 +1,67 @@
+==============================================================================
+§1  RESULT TABLE (by O_h conjugacy class = (cycle type of pi, eps))  -- see §2 for checks
+==============================================================================
+class(ct,eps) | |C| | det3 | eps | sgn | H0K | swap | H~0A | H1KA | H3KA | H3K | Lhopf | Lsd | dFix | chiFix | chiS^{d-1} | H0S | H2S | L_S | chiFixS
+((1, 1, 1, 1), 1) | 1 | 1 | 1 | 1 | 1 | 0 | 1 | 1 | 1 | 1 | 0 | 0 | 4 | 0 | 0 | 1 | 1 | 2 | 2
+((2, 1, 1), 1) | 6 | -1 | 1 | -1 | 1 | 0 | 1 | 1 | -1 | -1 | 2 | 2 | 3 | 2 | 2 | 1 | -1 | 0 | 0
+((2, 2), 1) | 3 | 1 | 1 | 1 | 1 | 0 | 1 | 1 | 1 | 1 | 0 | 0 | 2 | 0 | 0 | 1 | 1 | 2 | 2
+((3, 1), 1) | 8 | 1 | 1 | 1 | 1 | 0 | 1 | 1 | 1 | 1 | 0 | 0 | 2 | 0 | 0 | 1 | 1 | 2 | 2
+((4,), 1) | 6 | -1 | 1 | -1 | 1 | 0 | 1 | 1 | -1 | -1 | 2 | 2 | 1 | 2 | 2 | 1 | -1 | 0 | 0
+((1, 1, 1, 1), -1) | 1 | -1 | -1 | 1 | 1 | 1 | -1 | -1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | -1 | 0 | 0
+((2, 1, 1), -1) | 6 | 1 | -1 | -1 | 1 | 1 | -1 | -1 | -1 | -1 | 2 | 2 | 1 | 2 | 2 | 1 | 1 | 2 | 2
+((2, 2), -1) | 3 | -1 | -1 | 1 | 1 | 1 | -1 | -1 | 1 | 1 | 0 | 0 | 2 | 0 | 0 | 1 | -1 | 0 | 0
+((3, 1), -1) | 8 | -1 | -1 | 1 | 1 | 1 | -1 | -1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | -1 | 0 | 0
+((4,), -1) | 6 | 1 | -1 | -1 | 1 | 1 | -1 | -1 | -1 | -1 | 2 | 2 | 1 | 2 | 2 | 1 | 1 | 2 | 2
+
+Four sign-types (det3, eps, sgn pi), 12 elements each:
+(det3,eps,sgn) | n | H0(K) | swap K+<->K- | H1(K,A) | H3(K) | L(g) | chi(Fix) values | dim Fix values | H2(Sigma)
+(1, 1, 1) | 12 | 1 | 0 | 1 | 1 | 0 | 0 | 2/4 | 1
+(1, -1, -1) | 12 | 1 | 1 | -1 | -1 | 2 | 2 | 1 | 1
+(-1, 1, -1) | 12 | 1 | 0 | 1 | -1 | 2 | 2 | 1/3 | -1
+(-1, -1, 1) | 12 | 1 | 1 | -1 | 1 | 0 | 0 | 0/2 | -1
+
+==============================================================================
+§2  COMPLEXES, RANKS (Z unit-pivot elim | F2 bitmask), PRE-REGISTERED VERDICTS
+==============================================================================
+K=d beta4 (simplicial)     b_Z=[1, 0, 0, 1]  b_F2=[1, 0, 0, 1]  nonunit-leftover=none
+sd(K sliced)               b_Z=[1, 0, 0, 1]  b_F2=[1, 0, 0, 1]  nonunit-leftover=none
+Sigma                      b_Z=[1, 0, 1]  b_F2=[1, 0, 1]  nonunit-leftover=none
+K_+                        b_Z=[1, 0, 0, 0]  b_F2=[1, 0, 0, 0]  nonunit-leftover=none
+K_-                        b_Z=[1, 0, 0, 0]  b_F2=[1, 0, 0, 0]  nonunit-leftover=none
+A ~ K - Sigma              b_Z=[2, 0, 0, 0]  b_F2=[2, 0, 0, 0]  nonunit-leftover=none
+(K, A)                     b_Z=[0, 1, 0, 1]  b_F2=[0, 1, 0, 1]  nonunit-leftover=none
+f-vector of K simplicial: [8, 24, 32, 16]
+sliced cells by (side, dim): {(-1, 0): 4, (-1, 1): 18, (-1, 2): 28, (-1, 3): 15, (0, 0): 12, (0, 1): 24, (0, 2): 14, (1, 0): 4, (1, 1): 18, (1, 2): 28, (1, 3): 15}
+sd(K sliced) simplices per dim: [180, 1140, 1920, 960]
+Sigma f-vector: {1: 24, 0: 12, 2: 14}  2-cells by #vertices: {3: 8, 4: 6}
+Sigma vertices (x2 scale) = [(-1, 0, 0, 1), (-1, 0, 1, 0), (-1, 1, 0, 0), (0, -1, 0, 1), (0, -1, 1, 0), (0, 0, -1, 1), (0, 0, 1, -1), (0, 1, -1, 0), (0, 1, 0, -1), (1, -1, 0, 0), (1, 0, -1, 0), (1, 0, 0, -1)]  (= root system A3, e_i - e_j)
+T(Sigma vertices) in R^3: [(-2, -2, 0), (-2, 0, -2), (-2, 0, 2), (-2, 2, 0), (0, -2, -2), (0, -2, 2), (0, 2, -2), (0, 2, 2), (2, -2, 0), (2, 0, -2), (2, 0, 2), (2, 2, 0)]
+A components: 2
+[PASS] P1  b0(K)=1 and tr H0(K)=1 for 48/48
+[PASS] P2a swap <=> eps=-1 : 48/48
+[PASS] P2b tr H~0(A) = eps and tr H1(K,A) = eps, 48/48
+[PASS] P2c Sigma = cuboctahedron (12,24,14; 8 tri + 6 sq), b(Sigma)=(1,0,1)
+[PASS] P2d (K,A) relative Betti = (0,1,0,1)
+[PASS] P2e H3(K,A) char = sgn pi (not eps), 48/48
+      H3(K,A) == eps on 24/48  (the instruction's candidate reading)
+[PASS] P2f halves K_+, K_- acyclic (b=(1,0,0,0))
+[PASS] P3a deg H3(K) = sgn pi, 48/48
+      deg H3(K) == det3 on 24/48
+[PASS] P3b L(g) Hopf (K and sd) = 1 - sgn pi, 48/48
+[PASS] P3c chi(Fix) combinatorial = L(g) = chi(S^{d-1}), 48/48
+[PASS] X1  tr H0(Sigma)=1, tr H2(Sigma)=det3, 48/48
+[PASS] X2  L_Sigma = 1 + det3 = chi(Fix on Sigma), 48/48
+[PASS] X3  Thom: tr H3(K) = tr H1(K,A) * tr H2(Sigma), 48/48
+
+FALSIFICATION ARM (unsigned rho_pi):
+   swaps: 0/48 ; swap<->eps agreement 24/48 (expected 0, 24)
+   H1(K,A) chars: [1]  H3(K)=sgn: True  H2(Sigma)=sgn: True
+[PASS] ARM matches pre-registered expectation
+[PASS] ARM is live (swap<->eps NOT 48/48 under rho_pi)
+
+CENTRE CHECK: g = -I_3
+   rho_eps(-I) = -I_4: True
+   values at centre: trivial=+1, eps=-1, det3=-1, sgn pi=1
+   homological carrier (degree k): H0(K)->1, H1(K,A)->-1, H2(Sigma)->-1, H3(K)->1
+[PASS] centre value = (+,-,-,+) on (1, eps, det3, sgn): does not separate 1 from sgn pi
+   second bit needed: a T_d reflection (eps=+1, pi transposition) has sgn=-1, trivial=+1 -> (centre, T_d-reflection) = 2 bits = Hom(O_h, +-1) = (Z/2)^2

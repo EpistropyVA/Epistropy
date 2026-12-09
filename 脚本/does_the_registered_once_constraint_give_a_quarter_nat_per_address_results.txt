@@ -1,0 +1,4 @@
+control square: entropy per vertex = 0.583126140   2G/pi = 0.583121808   signs [1, 1, 1, -1]
+Kagome: entropy per vertex = 0.538444208 nat
+target 1/4 nat per vertex | free 2-bit register ln4 = 1.386294 nat
+ratios to target: square 2.3325, Kagome 2.1538

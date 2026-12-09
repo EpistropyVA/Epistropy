@@ -1,0 +1,105 @@
+flag_filtration_exploration.py -- measured output
+
+============================================================================
+EXPERIMENT 1 -- filtration longer than the degree span (2-cube)
+============================================================================
+square: dim C_0..C_2 = [4, 4, 1]   Betti(F2) = {0: 1, 1: 0, 2: 0}
+filtration length per degree: {0: 4, 1: 4, 2: 1}   degree span: 0..2
+  => the filtration reaches 4 stages while the complex is only 3 degrees deep.
+
+page totals r=0..5 : [9, 9, 3, 3, 1, 1]
+surviving cells per page:
+  r=0 : (s0,n0)=1, (s0,n1)=1, (s0,n2)=1, (s1,n0)=1, (s1,n1)=1, (s2,n0)=1, (s2,n1)=1, (s3,n0)=1, (s3,n1)=1
+  r=1 : (s0,n0)=1, (s0,n1)=1, (s0,n2)=1, (s1,n0)=1, (s1,n1)=1, (s2,n0)=1, (s2,n1)=1, (s3,n0)=1, (s3,n1)=1
+  r=2 : (s0,n0)=1, (s0,n2)=1, (s3,n1)=1
+  r=3 : (s0,n0)=1, (s0,n2)=1, (s3,n1)=1
+  r=4 : (s0,n0)=1
+  r=5 : (s0,n0)=1
+
+converged page vs Betti: {0: 1, 1: 0, 2: 0}  vs  {0: 1, 1: 0, 2: 0}   PASS
+
+Reading: d_r needs BOTH a nonzero source at (s,n) and a nonzero target at
+  (s+r, n-1). Two independent caps: the filtration length bounds s+r, and
+  the degree span bounds n-1 >= 0. On the square the degree cap binds first
+  for high r, so part of the filtration length is simply unusable -- there
+  is no lower degree left to land in.
+
+============================================================================
+EXPERIMENT 2 -- which (s, n, r) fire, surveyed
+============================================================================
+cube   element      flag len   page totals                    last firing d_r
+----------------------------------------------------------------------------------------
+2      rot_xy       4          [9, 9, 3, 3, 1, 1]             3   converge:PASS
+2      antipodal    2          [9, 5, 1, 1, 1, 1]             1   converge:PASS
+2      mirror0      2          [9, 3, 1, 1, 1, 1]             1   converge:PASS
+3      rot_xy       4          [27, 9, 3, 3, 1, 1]            3   converge:PASS
+3      antipodal    2          [27, 7, 1, 1, 1, 1]            1   converge:PASS
+3      mirror0      2          [27, 3, 1, 1, 1, 1]            1   converge:PASS
+4      rot_xy       4          [81, 9, 3, 3, 1, 1]            3   converge:PASS
+4      antipodal    2          [81, 9, 1, 1, 1, 1]            1   converge:PASS
+4      mirror0      2          [81, 3, 1, 1, 1, 1]            1   converge:PASS
+
+Reading: the last firing page index tracks the flag length minus one in
+  every row measured. No modular pattern in r appears: r is not reduced
+  mod anything here, it is simply bounded by how many stages exist.
+
+============================================================================
+EXPERIMENT 3 -- two filtrations at once on the 3-cube
+============================================================================
+bigraded dims  dim( F_rot^a cap F_antipodal^b )  in each degree
+  degree 0   (rows a = 0..4, cols b = 0..2)
+    a=0 :   8    4    0
+    a=1 :   6    3    0
+    a=2 :   4    2    0
+    a=3 :   2    1    0
+    a=4 :   0    0    0
+  degree 1   (rows a = 0..4, cols b = 0..2)
+    a=0 :  12    6    0
+    a=1 :   9    5    0
+    a=2 :   6    4    0
+    a=3 :   3    2    0
+    a=4 :   0    0    0
+  degree 2   (rows a = 0..4, cols b = 0..2)
+    a=0 :   6    3    0
+    a=1 :   3    2    0
+    a=2 :   2    2    0
+    a=3 :   1    1    0
+    a=4 :   0    0    0
+  degree 3   (rows a = 0..4, cols b = 0..2)
+    a=0 :   1    0    0
+    a=1 :   0    0    0
+    a=2 :   0    0    0
+    a=3 :   0    0    0
+    a=4 :   0    0    0
+
+  The two filtrations are compatible (both are subcomplex filtrations, and
+  the two group elements commute here: rot_xy and antipodal commute).
+  NOT COMPUTED: the double-complex spectral sequence of the pair. Only the
+  intersection dimensions above are measured.
+
+============================================================================
+EXPERIMENT 4 -- what terminates the sequence, stated exactly
+============================================================================
+On C_2 of the 3-cube, N = g - id:
+  rank N^j for j=0..5 : [6, 3, 2, 1, 0, 0]
+  nilpotency index k = 4
+
+  N != 0 and N^3 != 0, yet N * N^3 = N^4 = 0.
+  => N is literally a zero divisor in the matrix ring over F2.
+  The sequence terminates because a zero divisor exists, and the specific
+  zero divisor is N itself.
+
+  SCOPE WARNING -- this is NOT the framework's registered zero divisor.
+  The framework's table (S0-series, 'two kinds of nonempty zero') has two
+  rows: additive inverse (present from the start, any group) and the 16D
+  sedenion zero divisor (appears only after alternativity breaks, i.e.
+  after division is lost). That table carries an explicit scope line:
+  the counter is defined on the Cayley-Dickson doubling tower, dimensions
+  2^n; dimensions off the tower are out of its jurisdiction.
+  A nilpotent matrix is off that tower. It is a THIRD mechanism:
+    - not a group axiom consequence (unlike additive inverse)
+    - not a loss of division (unlike 16D)
+    - it is present in any matrix ring of size >= 2 and needs no loss
+  Whether the framework's table should gain a third row is a judgement
+  call, not a measurement, and is not made here.
+

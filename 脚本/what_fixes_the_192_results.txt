@@ -1,0 +1,109 @@
+number of no-putting-in-vector fake-half sets: 192 Counter({6: 96, 10: 96})
+[PASS] P4 hand example S in the 192
+[PASS] P1 |Stab_B4(S)| = 4 for all 192
+isomorphism types: {'(Z/2)^2': 192}
+[PASS] P2 one isomorphism type across the 192
+[PASS] P3 6-set and complement 10-set share the stabilizer
+
+Stab_B4(S0), S0 = [(0, 0, 0, 0), (0, 0, 0, 1), (0, 1, 1, 0), (1, 0, 1, 0), (1, 1, 0, 1), (1, 1, 1, 1)]
+  doubled centered points u = 2v-1: [(-1, -1, -1, -1), (-1, -1, -1, 1), (-1, 1, 1, -1), (1, -1, 1, -1), (1, 1, -1, 1), (1, 1, 1, 1)]
+  (+u1,+u2,+u3,+u4)  order 1  det 1  dim Fix 4  Fix basis ['(1,0,0,0)', '(0,1,0,0)', '(0,0,1,0)', '(0,0,0,1)']
+  (+u2,+u1,+u3,+u4)  order 2  det -1  dim Fix 3  Fix basis ['(1,1,0,0)', '(0,0,1,0)', '(0,0,0,1)']
+  (-u1,-u2,-u4,-u3)  order 2  det -1  dim Fix 1  Fix basis ['(0,0,-1,1)']
+  (-u2,-u1,-u4,-u3)  order 2  det 1  dim Fix 2  Fix basis ['(-1,1,0,0)', '(0,0,-1,1)']
+  iso type: (Z/2)^2
+  Fix(Stab) dim: 1 basis: ['(0,0,-1,1)']
+Fix(Stab) dims over the 192: {1: 192}
+[PASS] P6 one fixed-subspace dimension across the 192
+Fix(Stab) kind over the 192: {'line, 2 nonzero coords, |entries| [Fraction(1, 1)]': 192}
+  (-u1,-u2,-u4,-u3): (-1)-eigenspace dim 3 basis ['(1,0,0,0)', '(0,1,0,0)', '(0,0,1,1)']
+  (-u2,-u1,-u4,-u3): (-1)-eigenspace dim 2 basis ['(1,1,0,0)', '(0,0,1,1)']
+  (+u2,+u1,+u3,+u4): (-1)-eigenspace dim 1 basis ['(-1,1,0,0)']
+
+conjugates of Stab(S0) in B4: 24  |N_B4(Stab)| = 16
+distinct stabilizer subgroups among the 192: 24  sets per subgroup: {8: 24}
+  all 192 stabilizers in the B4-class of Stab(S0): True
+  (set-size profile per subgroup): {(6, 6, 6, 6, 10, 10, 10, 10): 24}
+order-4 subgroups of B4: 343 in 29 conjugacy classes
+  class size   3  (Z/2)^2   dim Fix 0  orders [1, 2, 2, 2]  dets [1, 1, 1, 1]
+  class size   4  (Z/2)^2   dim Fix 0  orders [1, 2, 2, 2]  dets [-1, -1, 1, 1]
+  class size   4  (Z/2)^2   dim Fix 1  orders [1, 2, 2, 2]  dets [1, 1, 1, 1]
+  class size   6  (Z/2)^2   dim Fix 0  orders [1, 2, 2, 2]  dets [-1, -1, 1, 1]
+  class size   6  (Z/2)^2   dim Fix 0  orders [1, 2, 2, 2]  dets [-1, -1, 1, 1]
+  class size   6  (Z/2)^2   dim Fix 0  orders [1, 2, 2, 2]  dets [1, 1, 1, 1]
+  class size   6  (Z/2)^2   dim Fix 2  orders [1, 2, 2, 2]  dets [-1, -1, 1, 1]
+  class size   6  (Z/2)^2   dim Fix 2  orders [1, 2, 2, 2]  dets [-1, -1, 1, 1]
+  class size   8  (Z/2)^2   dim Fix 1  orders [1, 2, 2, 2]  dets [1, 1, 1, 1]
+  class size  12  (Z/2)^2   dim Fix 0  orders [1, 2, 2, 2]  dets [-1, -1, 1, 1]
+  class size  12  (Z/2)^2   dim Fix 0  orders [1, 2, 2, 2]  dets [1, 1, 1, 1]
+  class size  12  (Z/2)^2   dim Fix 0  orders [1, 2, 2, 2]  dets [-1, -1, 1, 1]
+  class size  12  (Z/2)^2   dim Fix 1  orders [1, 2, 2, 2]  dets [-1, -1, 1, 1]
+  class size  12  (Z/2)^2   dim Fix 1  orders [1, 2, 2, 2]  dets [1, 1, 1, 1]
+  class size  12  (Z/2)^2   dim Fix 1  orders [1, 2, 2, 2]  dets [1, 1, 1, 1]
+  class size  12  (Z/2)^2   dim Fix 1  orders [1, 2, 2, 2]  dets [1, 1, 1, 1]
+  class size  12  (Z/2)^2   dim Fix 1  orders [1, 2, 2, 2]  dets [-1, -1, 1, 1]
+  class size  12  (Z/2)^2   dim Fix 2  orders [1, 2, 2, 2]  dets [-1, -1, 1, 1]
+  class size  24  (Z/2)^2   dim Fix 0  orders [1, 2, 2, 2]  dets [-1, -1, 1, 1]
+  class size  24  (Z/2)^2   dim Fix 1  orders [1, 2, 2, 2]  dets [-1, -1, 1, 1]
+  class size  24  (Z/2)^2   dim Fix 1  orders [1, 2, 2, 2]  dets [-1, -1, 1, 1]
+  class size  24  (Z/2)^2   dim Fix 1  orders [1, 2, 2, 2]  dets [-1, -1, 1, 1]  <== stabilizers of the 192
+  class size  24  (Z/2)^2   dim Fix 2  orders [1, 2, 2, 2]  dets [-1, -1, 1, 1]
+  class size   6  Z/4       dim Fix 0  orders [1, 2, 4, 4]  dets [1, 1, 1, 1]
+  class size   6  Z/4       dim Fix 0  orders [1, 2, 4, 4]  dets [1, 1, 1, 1]
+  class size   6  Z/4       dim Fix 2  orders [1, 2, 4, 4]  dets [1, 1, 1, 1]
+  class size  12  Z/4       dim Fix 1  orders [1, 2, 4, 4]  dets [-1, -1, 1, 1]
+  class size  12  Z/4       dim Fix 1  orders [1, 2, 4, 4]  dets [-1, -1, 1, 1]
+  class size  24  Z/4       dim Fix 1  orders [1, 2, 4, 4]  dets [-1, -1, 1, 1]
+
+--- 24-cell (doubled coords: half-int vertex = u in {+-1}^4, unit vertex = +-2 e_i) ---
+S0 doubled: [(-1, -1, -1, -1), (-1, -1, -1, 1), (-1, 1, 1, -1), (1, -1, 1, -1), (1, 1, -1, 1), (1, 1, 1, 1)]
+pairwise |u-u'|^2 (doubled; true distance^2 = /4): {4: 2, 8: 6, 12: 6, 16: 1}
+pairwise inner products <u,u'> (doubled^2): {2: 2, 0: 6, -2: 6, -4: 1}
+centroid of S0 (doubled): (0,0,0,0)
+linear rank of S0 (= affine-hull dim since centroid = 0): 4
+affine rank of S0: 4
+24-cell edges inside S0: 2
+  degree sequence: [0, 0, 1, 1, 1, 1]
+antipodal pairs inside S0: [((-1, -1, -1, -1), (1, 1, 1, 1))]
+  d2=4: degree seq [0, 0, 1, 1, 1, 1]
+  d2=8: degree seq [1, 1, 2, 2, 3, 3]
+  d2=12: degree seq [1, 1, 2, 2, 3, 3]
+  d2=16: degree seq [0, 0, 0, 0, 1, 1]
+16-cell membership: {'C+ (even #minus)': 4, 'C- (odd #minus)': 2}
+octahedral cells: 24, each 6 vertices = 2 unit + 4 half-int: True
+|S0 ∩ cell| distribution over 24 cells: {2: 12, 1: 12}
+|S0 ∩ (half-int part of cell)| == 4 for some cell (S0 contains a full half-int square of a cell): False
+|S0 ∩ tesseract cube-cell (u_i=s)| over 8 cells: {3: 8}
+24-cell triangles inside S0: 0
+10-set (complement in the 16 half-int vertices): edges 10  antipodal pairs 3  linear rank 4
+
+Fix(Stab(S0)) direction: (0,0,-1,1)
+  24-cell vertices on the fixed line: []
+  inner products <u, f> over S0: ['0', '2', '-2', '-2', '2', '0']
+  <v,f> profile over 24 vertices: {'0': 12, '-2': 6, '2': 6}
+  dual-24-cell vertices (octahedral cell centers) on the fixed line: ['(0,0,1,-1)', '(0,0,-1,1)']
+[PASS] P5 |W(F4)| = 1152 and preserves the 24 vertices
+|N_W(F4)(Stab)| = 32   |C_W(F4)(Stab)| = 32   |N_B4(Stab)| = 16
+W(F4)-conjugates of Stab(S0): 36 (of which inside B4: 36)
+setwise stabilizer of S0 in W(F4): order 4  (vs 4 in B4)
+W(F4)-orbit of S0: 288 six-point sets; inside the 16 half-int vertices: 96; of those in the 192 (doubled): 96
+  profile of orbit sets by #unit vertices (+-2e_i) they contain: {4: 96, 2: 96, 0: 96}
+16-cell permutations induced by N_W(Stab): {'C+->C+,C-->C-,C0->C0': 16, 'C+->C+,C-->C0,C0->C-': 16}
+16-cell permutations induced by setwise Stab_W(S0): {'C+->C+,C-->C-,C0->C0': 4}
+
+--- supplementary ---
+[PASS] S1 Stab(S0) = {1, s(e1-e2), -s(e3-e4), -s(e1-e2)s(e3-e4)}
+[PASS] S1b -1, s(e1-e2), s(e3-e4) all in W(F4)
+fixed axes of the 24 stabilizer subgroups: 12 distinct axes; subgroups per axis: {2: 12}
+  axes are long-root lines +-(e_i +- e_j): True
+  subgroup on axis (0,0,1,-1) : reflection root line(s) ['(-1,1,0,0)']  #sets with this stabilizer: 8
+  subgroup on axis (0,0,1,-1) : reflection root line(s) ['(1,1,0,0)']  #sets with this stabilizer: 8
+W(F4)-class (36) splits into B4-classes: [(12, 'other', '(1,1,0,0)'), (24, 'contains the 192-stabilizers', '(1,0,-1,0)')]
+  layer <u,f>=-2: [(-1, -1, -1, 1), (1, 1, -1, 1)]
+  layer <u,f>=0: [(-1, -1, -1, -1), (1, 1, 1, 1)]
+  layer <u,f>=2: [(-1, 1, 1, -1), (1, -1, 1, -1)]
+  cell centered on +f: |S0 ∩| = 2  cell on -f: |S0 ∩| = 2
+  equator {<v,f>=0}: 12 vertices; S0 ∩ equator: [(-1, -1, -1, -1), (1, 1, 1, 1)]
+  +f-cell pair d2 = 8 (8 = diagonal of the half-int square, 4 = side)
+  -f-cell pair d2 = 8 (8 = diagonal of the half-int square, 4 = side)
+  -f pair is the antipode of +f pair: False (False = the other diagonal)

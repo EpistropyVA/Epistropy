@@ -1,0 +1,23 @@
+n=4 f= 1: basis witnesses []
+n=4 f= 2: basis witnesses []
+n=4 f= 3: basis witnesses []
+n=4 f= 4: basis witnesses []
+n=4 f= 5: basis witnesses []
+n=4 f= 6: basis witnesses []
+n=4 f= 7: basis witnesses []
+n=4 f= 8: basis witnesses [8, -8]
+n=4 f= 9: basis witnesses [8, -8]
+n=4 f=10: basis witnesses [8, -8]
+n=4 f=11: basis witnesses [8, -8]
+n=4 f=12: basis witnesses [8, -8]
+n=4 f=13: basis witnesses [8, -8]
+n=4 f=14: basis witnesses [8, -8]
+n=4 f=15: basis witnesses [8, -8]
+n=5 f= 8: basis witnesses []
+n=5 f=16: basis witnesses [16, -16]
+n=5 f=24: basis witnesses [16, -16]
+PASS D0 n=4 f=8: w = e8 is a CD-doubling witness
+PASS ARM wrong formula fails for n=4 f=8, w=e8
+PASS D2 n=5 f=16: e16 is a witness
+FAIL D3 n=5: f=16 has a basis witness while f=8 and f=24 have none (reported)
+TOTAL 3/4

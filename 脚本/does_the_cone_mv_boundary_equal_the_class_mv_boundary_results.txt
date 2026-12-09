@@ -1,0 +1,16 @@
+复现闸：dim Z₂(K) 29 · dim Z₂(C±) 11/11 · I 的 V6 E12 F0 · H₁(I) 7 · b₂(L_ε) 7 · Z/B 7
+  —— PASS
+M1 公共面 0 · dim B 22 · dim ker Φ 22 · B ⊆ ker True · ker ⊆ B True · dim im Φ 7（Z₁(I) 7，B₁(I) 0） —— PASS
+M2 2-胞按侧划分无重叠 True · ∂_L∘j ＝ Φ 逐链 True · im j_* 7 ＝ b₂(L_ε) 7 · ker j_* ＝ B True —— PASS
+M3 3＋1 号胞 8 · I 中三角 8 · 双射 8/8 · 8 像之和 ＝ 0 · 秩 7 · 非三角像 [] —— PASS
+M4 H₂(L_ε) 基 7 条（含锥胞者 0）· ∂_L 像秩 7 · 核 0 —— PASS
+  ℤ：H₂(L_ε) 挠 无
+  × 1 ε   H₁(I)  7 · Z/B  7 · b₂(L)  7 · F(I)  0 · rank→两侧  0 · Z/B＝ker True · b₂(L)＝H₁(I) True  ← Z/B ＝ b₂(L)
+  × 4 混合  H₁(I) 17 · Z/B 13 · b₂(L) 17 · F(I) 12 · rank→两侧  4 · Z/B＝ker True · b₂(L)＝H₁(I) True
+  ×12 混合  H₁(I) 19 · Z/B 15 · b₂(L) 19 · F(I) 12 · rank→两侧  4 · Z/B＝ker True · b₂(L)＝H₁(I) True
+  ×15 混合  H₁(I) 21 · Z/B 21 · b₂(L) 21 · F(I) 16 · rank→两侧  0 · Z/B＝ker True · b₂(L)＝H₁(I) True  ← Z/B ＝ b₂(L)
+  × 3 轴对  H₁(I) 23 · Z/B 21 · b₂(L) 23 · F(I) 16 · rank→两侧  2 · Z/B＝ker True · b₂(L)＝H₁(I) True
+M5 两条恒等式全 35 种成立 True · 取到 Z/B ＝ b₂(L) 的劈法 16 种（{'混合': 15, 'ε': 1}）—— FAIL
+  断口：Z/B ＝ b₂(L) ⟺ rank[H₁(I)→H₁(C₊)⊕H₁(C₋)] ＝ 0，全 35 种逐一相符 True · 取等号的 16 种里 F(I) ＝ 0 的只有 ε 这 1 种 ⟹ ε 的唯一性在**链层公式无选择**（F(I) ＝ 0，M6），不在数值重合（16/35 都重合）
+M6 证伪臂：ε 劈分（F(I)＝0）Φ↑＝Φ↓ 逐链 True · F(I)>0 的 34 种里链层分家 34 种（公共面数 [12, 16]） · 全部劈法同调层恒同 True —— PASS
+总判 : FAIL

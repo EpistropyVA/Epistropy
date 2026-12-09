@@ -1,0 +1,57 @@
+== R1 ρ₃ 在 ℤ[θ] 上：ATLAS 3a 生成元
+[PASS] R1 表现四关系 a²=b³=(ab)⁷=[a,b]⁴=1（ℤ[θ] 精确）: got=(True, True, True, True) want=(True, True, True, True) 
+[PASS] R1 ord(a), ord(b), ord(ab), ord([a,b]): got=(2, 3, 7, 4) want=(2, 3, 7, 4) 
+[PASS] R1 |⟨a,b⟩|: got=168 want=168 
+[PASS] R1 全部 det: got={(1, 0)} want={(1, 0)} （SL(3)）
+  注：元素以 (a,b)∈ℤ² 存储，乘法在 ℤ[θ] 内封闭 ⟹「∈ ℤ[θ]」由构造成立
+
+== R2 共轭类与迹
+  类（阶, 类长, 迹）: (1,1,3), (2,21,-1), (3,56,0), (4,42,1), (7,24,θ), (7,24,θ̄)
+[PASS] R2 类数: got=6 want=6 
+[PASS] R2 类长与迹（7A := 含 ab 的类）: got={'1A': (1, '3'), '2A': (21, '-1'), '3A': (56, '0'), '7A': (24, 'θ'), '7B': (24, 'θ̄'), '4A': (42, '1')} want={'1A': (1, '3'), '2A': (21, '-1'), '3A': (56, '0'), '4A': (42, '1'), '7A': (24, 'θ'), '7B': (24, 'θ̄')} 
+
+== R3 模 𝔭 = (θ) 约化
+[PASS] R3a θ↦0 与 θ↦1 皆为环同态（|a|,|b|≤3 盒 49² 对穷举；符号上 ac−2bd ≡ ac）: got=(True, True) want=(True, True) 
+[PASS] R3a 2 ∈ (θ)：θ·θ̄ = 2: got=(2, 0) want=(2, 0) 
+[PASS] R3 |GL(3,𝔽₂)| 现算: got=168 want=168 
+[PASS] R3b 约化是同态（168² 对 φ(gh) = φ(g)φ(h)）: got=True want=True 
+[PASS] R3b 约化单射：像两两不同的个数: got=168 want=168 
+[PASS] R3b 像 ＝ GL(3,𝔽₂) 全体: got=True want=True 
+
+== R4 不可约
+[PASS] R4 不变 1 维子空间数（7 线逐一）: got=0 want=0 
+[PASS] R4 不变 2 维子空间数（7 面逐一）: got=0 want=0 
+[PASS] R4 168 个像的 𝔽₂-张成维数（Burnside：=9 ⟺ 绝对不可约）: got=9 want=9 
+
+== R5 Brauer 特征标（2-正则类）
+[PASS] R5 𝔽₈：α+α²+α⁴ ＝ 0 · α³+α⁵+α⁶ ＝ 1: got=(0, 1) want=(0, 1) 
+[PASS] R5 2-正则元个数: got=105 want=105 
+[PASS] R5 与 𝔭=(θ) 相容的 t（ζ↦α^t）: got=[1, 2, 4] want=[1, 2, 4] 
+[PASS] R5 Brauer(φ_𝔭(g)) ＝ Tr ρ₃(g)，105 个 2-正则元的不符数（t=1）: got=0 want=0 
+  7 阶元：Tr ρ₃ ↦ φ_𝔭 特征多项式 (x²系数,x系数,常数) = {'θ': [(0, 1, 1)], 'θ̄': [(1, 0, 1)]}
+[PASS] R5 Tr=θ 的 24 元 ↦ x³+x+1 · Tr=θ̄ ↦ x³+x²+1: got=({(0, 1, 1)}, {(1, 0, 1)}) want=({(0, 1, 1)}, {(1, 0, 1)}) 
+  C1 读数：t=3（ζ ↦ x³+x²+1 的根）时不符数 = 48（应为 48 = 7A+7B）
+[对照臂 FAIL（预期）] C1 不相容提升下「Brauer ＝ Tr ρ₃ 逐元」 
+
+== R6/R7 ρ₃' 给对偶
+[PASS] R6 ATLAS 3b ＝ 3a 逐元复共轭（θ ↔ θ̄）: got=(True, True) want=(True, True) 
+[PASS] R6 ρ₃ mod 𝔭̄ ＝ ρ₃' mod 𝔭（生成元逐元）: got=True want=True 
+[PASS] R6 ρ₃' mod 𝔭 ≅ (ρ₃ mod 𝔭)^∨：互缠 S 个数 >0: got=True want=True （找到 1 个）
+[PASS] R7 ρ₃' mod 𝔭 ≇ ρ₃ mod 𝔭：互缠 S 个数: got=0 want=0 
+[对照臂 FAIL（预期）] C2 「ρ₃' mod 𝔭 ≅ ρ₃ mod 𝔭（不取对偶）」 
+[PASS] R7 ρ₃ mod 𝔭 与自己的对偶互缠 S 个数（V ≇ V*）: got=0 want=0 
+
+== R8 与 ATLAS 2-模表示对账
+  对应：{'ρ₃ mod 𝔭': ['f2r3a'], "ρ₃' mod 𝔭": ['f2r3b']}
+[PASS] R8 各恰配一个且互异: got=[('f2r3a',), ('f2r3b',)] want=[('f2r3a',), ('f2r3b',)] 
+
+== R9 坐标轴 (1:0:0) 在 CP² 的轨道
+[PASS] R9 行作用 v↦vg 轨道大小: got=21 want=21 
+  列作用 v↦gv 轨道大小 = 21（另报，正文未分行／列）
+
+== R10 反向不成立
+[PASS] R10 [[1,1],[0,1]]² 在 ℤ 上: got=[[1, 2], [0, 1]] want=[[1, 2], [0, 1]] 
+  GL(3,2) 的 0/1 提升按 ℤ 乘法：168² = 28224 对中积含 ≥2 元素的对数 = 24084
+[PASS] R10 0/1 提升按 ℤ 乘法不封闭（违例对数 >0）: got=True want=True 
+
+总计：PASS 29 · FAIL 0 · 对照臂 FAIL 2/2

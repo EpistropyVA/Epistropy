@@ -1,0 +1,24 @@
+arm: min sigma on span(e1, e10) = 7.43607861800736e-34
+n=4 f=8: [('min', np.float64(1.0)), ('min', np.float64(1.0))]
+n=4 f=1: [('zd', (2, 12, 1)), ('zd', (1, 11, 1))]
+n=4 f=2: [('zd', (1, 12, 1)), ('zd', (2, 11, 1))]
+n=4 f=3: [('zd', (3, 12, 1)), ('zd', (1, 10, 1))]
+n=4 f=4: [('zd', (1, 10, 1)), ('zd', (4, 13, 1))]
+n=4 f=5: [('zd', (2, 13, 1)), ('zd', (1, 11, 1))]
+n=4 f=6: [('zd', (1, 14, 1)), ('zd', (2, 11, 1))]
+n=4 f=7: [('zd', (3, 13, 1)), ('zd', (1, 10, 1))]
+n=4 f=9: [('zd', (2, 9, 1)), ('zd', (1, 10, 1))]
+n=4 f=10: [('zd', (1, 10, 1)), ('zd', (2, 9, 1))]
+n=4 f=11: [('zd', (3, 9, 1)), ('zd', (1, 11, 1))]
+n=4 f=12: [('zd', (1, 12, 1)), ('zd', (4, 9, 1))]
+n=4 f=13: [('zd', (2, 9, 1)), ('zd', (1, 10, 1))]
+n=4 f=14: [('zd', (1, 10, 1)), ('zd', (2, 9, 1))]
+n=4 f=15: [('zd', (3, 9, 1)), ('zd', (1, 11, 1))]
+n=5 f=8: [('zd', (1, 18, 1)), ('zd', (8, 25, 1))]
+n=5 f=16: [('zd', (1, 10, 1)), ('zd', (17, 26, 1))]
+n=5 f=24: [('zd', (1, 24, 1)), ('zd', (8, 17, 1))]
+PASS ARM minimizer reaches ~0 on a known zero-divisor plane span(e1,e10)
+PASS Z1 n=4 f=8: no zero divisors in A0 or A1 (min sigma = 1)
+PASS Z2 n=4 every other f has a zero divisor in A0 or A1 -> f=8 canonical under all automorphisms
+PASS Z3 n=5 singletons under the basis-free invariant (reported)
+TOTAL 4/4  (Z3 is a report row)

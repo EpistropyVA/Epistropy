@@ -1,0 +1,2 @@
+m=3: {('affine', 4): 2} total 2
+m=4: {('affine', 4): 24, ('affine', 8): 8, ('fake, #w=0', 6): 96, ('fake, #w=0', 10): 96, ('fake, #w=1', 8): 144, ('fake, #w=3', 12): 24} total 392

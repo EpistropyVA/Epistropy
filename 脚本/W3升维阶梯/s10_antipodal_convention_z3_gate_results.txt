@@ -1,0 +1,151 @@
+======================================================================
+SECTION 0: geometry + circuit census reproduction (copied from s7/s8/s9)
+======================================================================
+Distinct circuits found: 72 (expected 72)
+
+======================================================================
+SECTION 1: baseline holonomy census + antipodal-edge localization
+======================================================================
+Antipodal (ambiguous) circuits: 24 (expected 24)
+Circuits with >1 antipodal edge (assumption check -- should be 0): 0
+
+'dirty' antipodal circuits (phi0 in pi/6-family): 16 (expected 16)
+'clean' antipodal circuits (phi0 in pi/2-family):  8 (expected 8)
+
+======================================================================
+SECTION 2: stabilizer of antipodal axes in the 11-point symmetry group
+======================================================================
+Antipodal pairs found among the 11 points: [('e7', 'f7'), ('E1', 'f1'), ('E2', 'f2'), ('E4', 'f4')]
+
+Axis d = direction(e7) [pair (e7,f7)]: rotation orders n in [2..12] preserving the 11-point set: [3]  -> stabilizer order = 3
+Axis d = direction(E1) [pair (E1,f1)]: rotation orders n in [2..12] preserving the 11-point set: []  -> stabilizer order = 1
+Axis d = direction(E2) [pair (E2,f2)]: rotation orders n in [2..12] preserving the 11-point set: []  -> stabilizer order = 1
+Axis d = direction(E4) [pair (E4,f4)]: rotation orders n in [2..12] preserving the 11-point set: []  -> stabilizer order = 1
+
+Stabilizer orders across all 4 antipodal axes: [1, 3]
+H1 stabilizer verdict: H1 STABILIZER CLAIM FALSE (found orders [1, 3], not uniformly 3)
+
+======================================================================
+SECTION 3: convention sweep phi(t), t in [0, 2*pi), 400 samples, dps=50
+======================================================================
+Sanity check: circuit_phi_at_t(cr, t=0) reproduces baseline phi0 for all 24 antipodal circuits:
+  max |phi(t=0) - phi0| over 24 circuits: 2.67276471e-51
+  sanity check: PASS
+
+Circuits where phi(t) is affine (constant dphi/dt across the sweep, tol 1e-6): 24/24
+Circuits where phi(t) is NOT affine (non-constant slope): 0/24
+  integer slope values m found among affine circuits: [-2]
+
+======================================================================
+SECTION 4: GATE-A -- phi at symmetry-equivalent t's
+======================================================================
+  # 4 ('e7', 'E1', 'E3', 'f7')  axis_pt=f7 order_actual=3  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)
+  # 8 ('e7', 'E1', 'E5', 'f7')  axis_pt=f7 order_actual=3  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)
+  #14 ('e7', 'E2', 'E3', 'f7')  axis_pt=f7 order_actual=3  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)
+  #18 ('e7', 'E2', 'E6', 'f7')  axis_pt=f7 order_actual=3  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)
+  #23 ('e7', 'E4', 'E5', 'f7')  axis_pt=f7 order_actual=3  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)
+  #24 ('e7', 'E4', 'E6', 'f7')  axis_pt=f7 order_actual=3  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)
+  #29 ('E1', 'E2', 'E6', 'f1')  axis_pt=f1 order_actual=1  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/1)=0.0 (exact-mult of 2pi/1, n=0.0)
+  #30 ('E1', 'E2', 'f2', 'E5')  axis_pt=E2 order_actual=1  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/1)=0.0 (exact-mult of 2pi/1, n=0.0)
+  #31 ('E1', 'E3', 'f4', 'E4')  axis_pt=f4 order_actual=1  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/1)=0.0 (exact-mult of 2pi/1, n=0.0)
+  #32 ('E1', 'E3', 'f4', 'f1')  axis_pt=f1 order_actual=1  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/1)=5.34552942018e-51 (exact-mult of 2pi/1, n=0.0)
+  #33 ('E1', 'E3', 'f7', 'f1')  axis_pt=f1 order_actual=1  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/1)=5.34552942018e-51 (exact-mult of 2pi/1, n=0.0)
+  #36 ('E1', 'E4', 'E6', 'f1')  axis_pt=f1 order_actual=1  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/1)=5.34552942018e-51 (exact-mult of 2pi/1, n=0.0)
+  #37 ('E1', 'E5', 'f2', 'f1')  axis_pt=f1 order_actual=1  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/1)=0.0 (exact-mult of 2pi/1, n=0.0)
+  #38 ('E1', 'E5', 'f7', 'f1')  axis_pt=f1 order_actual=1  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/1)=5.34552942018e-51 (exact-mult of 2pi/1, n=0.0)
+  #39 ('E2', 'E3', 'f4', 'E4')  axis_pt=f4 order_actual=1  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/1)=2.67276471009e-51 (exact-mult of 2pi/1, n=0.0)
+  #40 ('E2', 'E3', 'f4', 'f2')  axis_pt=f2 order_actual=1  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/1)=1.06910588404e-50 (exact-mult of 2pi/1, n=0.0)
+  #41 ('E2', 'E3', 'f7', 'f2')  axis_pt=f2 order_actual=1  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/1)=5.34552942018e-51 (exact-mult of 2pi/1, n=0.0)
+  #42 ('E2', 'E4', 'E5', 'f2')  axis_pt=f2 order_actual=1  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/1)=0.0 (exact-mult of 2pi/1, n=0.0)
+  #43 ('E2', 'E6', 'f1', 'f2')  axis_pt=f2 order_actual=1  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/1)=1.33638235505e-51 (exact-mult of 2pi/1, n=0.0)
+  #44 ('E2', 'E6', 'f7', 'f2')  axis_pt=f2 order_actual=1  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/1)=5.34552942018e-51 (exact-mult of 2pi/1, n=0.0)
+  #53 ('E4', 'E5', 'f2', 'f4')  axis_pt=f4 order_actual=1  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/1)=4.00914706514e-51 (exact-mult of 2pi/1, n=0.0)
+  #54 ('E4', 'E5', 'f7', 'f4')  axis_pt=f4 order_actual=1  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/1)=5.34552942018e-51 (exact-mult of 2pi/1, n=0.0)
+  #55 ('E4', 'E6', 'f1', 'f4')  axis_pt=f4 order_actual=1  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/1)=0.0 (exact-mult of 2pi/1, n=0.0)
+  #56 ('E4', 'E6', 'f7', 'f4')  axis_pt=f4 order_actual=1  delta(t0,t0+2pi/3)=2.09439510239 (exact-mult of 2pi/3, n=1.0)  delta(t0,t0+2pi/1)=5.34552942018e-51 (exact-mult of 2pi/1, n=0.0)
+
+GATE-A (preregistered ZZ3 assumption, step=2*pi/3): PASS  (failures: [])
+GATE-A (actual measured stabilizer order, step=2*pi/order): PASS  (failures: [])
+
+======================================================================
+SECTION 5: GATE-B -- invariant residue phi0 mod (2*pi/3) for dirty circuits
+======================================================================
+  # 4 ('e7', 'E1', 'E3', 'f7')  phi0_bucket=pi/6  phi0 mod(2pi/3) = 0.523598775598299  match=+pi/6  PASS
+  # 8 ('e7', 'E1', 'E5', 'f7')  phi0_bucket=11pi/6  phi0 mod(2pi/3) = -0.523598775598299  match=-pi/6  PASS
+  #14 ('e7', 'E2', 'E3', 'f7')  phi0_bucket=7pi/6  phi0 mod(2pi/3) = -0.523598775598299  match=-pi/6  PASS
+  #23 ('e7', 'E4', 'E5', 'f7')  phi0_bucket=5pi/6  phi0 mod(2pi/3) = 0.523598775598299  match=+pi/6  PASS
+  #32 ('E1', 'E3', 'f4', 'f1')  phi0_bucket=pi/6  phi0 mod(2pi/3) = 0.523598775598299  match=+pi/6  PASS
+  #33 ('E1', 'E3', 'f7', 'f1')  phi0_bucket=7pi/6  phi0 mod(2pi/3) = -0.523598775598299  match=-pi/6  PASS
+  #37 ('E1', 'E5', 'f2', 'f1')  phi0_bucket=11pi/6  phi0 mod(2pi/3) = -0.523598775598299  match=-pi/6  PASS
+  #38 ('E1', 'E5', 'f7', 'f1')  phi0_bucket=5pi/6  phi0 mod(2pi/3) = 0.523598775598299  match=+pi/6  PASS
+  #40 ('E2', 'E3', 'f4', 'f2')  phi0_bucket=11pi/6  phi0 mod(2pi/3) = -0.523598775598299  match=-pi/6  PASS
+  #41 ('E2', 'E3', 'f7', 'f2')  phi0_bucket=5pi/6  phi0 mod(2pi/3) = 0.523598775598299  match=+pi/6  PASS
+  #43 ('E2', 'E6', 'f1', 'f2')  phi0_bucket=pi/6  phi0 mod(2pi/3) = 0.523598775598299  match=+pi/6  PASS
+  #44 ('E2', 'E6', 'f7', 'f2')  phi0_bucket=7pi/6  phi0 mod(2pi/3) = -0.523598775598299  match=-pi/6  PASS
+  #53 ('E4', 'E5', 'f2', 'f4')  phi0_bucket=pi/6  phi0 mod(2pi/3) = 0.523598775598299  match=+pi/6  PASS
+  #54 ('E4', 'E5', 'f7', 'f4')  phi0_bucket=7pi/6  phi0 mod(2pi/3) = -0.523598775598299  match=-pi/6  PASS
+  #55 ('E4', 'E6', 'f1', 'f4')  phi0_bucket=11pi/6  phi0 mod(2pi/3) = -0.523598775598299  match=-pi/6  PASS
+  #56 ('E4', 'E6', 'f7', 'f4')  phi0_bucket=5pi/6  phi0 mod(2pi/3) = 0.523598775598299  match=+pi/6  PASS
+
+GATE-B verdict: PASS  (failures: 0/16, indices [])
+
+Invariant residue phi0 mod(2*pi/3) for the 8 'clean' antipodal circuits (pi/2-family):
+  #18 ('e7', 'E2', 'E6', 'f7')  phi0_bucket=3pi/2  phi0 mod(2pi/3) = 0.523598775598299
+  #24 ('e7', 'E4', 'E6', 'f7')  phi0_bucket=pi/2  phi0 mod(2pi/3) = -0.523598775598299
+  #29 ('E1', 'E2', 'E6', 'f1')  phi0_bucket=3pi/2  phi0 mod(2pi/3) = 0.523598775598299
+  #30 ('E1', 'E2', 'f2', 'E5')  phi0_bucket=3pi/2  phi0 mod(2pi/3) = 0.523598775598299
+  #31 ('E1', 'E3', 'f4', 'E4')  phi0_bucket=3pi/2  phi0 mod(2pi/3) = 0.523598775598299
+  #36 ('E1', 'E4', 'E6', 'f1')  phi0_bucket=pi/2  phi0 mod(2pi/3) = -0.523598775598299
+  #39 ('E2', 'E3', 'f4', 'E4')  phi0_bucket=pi/2  phi0 mod(2pi/3) = -0.523598775598299
+  #42 ('E2', 'E4', 'E5', 'f2')  phi0_bucket=3pi/2  phi0 mod(2pi/3) = 0.523598775598299
+  distinct residue values (string repr, 20 digits): ['-0.52359877559829887308', '0.52359877559829887308']
+
+======================================================================
+SECTION 6: GATE-C sentinel -- 2 sample antipodal-free circuits unaffected
+======================================================================
+  # 1 ('e7', 'E1', 'E2', 'E3')  phi0_bucket=3pi/2  exact pi/2-multiple: True
+  # 2 ('e7', 'E1', 'E2', 'E6')  phi0_bucket=pi/2  exact pi/2-multiple: True
+GATE-C verdict: PASS
+
+======================================================================
+SECTION 7: per-circuit table -- 24 antipodal circuits
+======================================================================
+  # sequence                   phi0_bucket axis_pt stab_order affine?  m      phi0 mod 2pi/3
+  4 ('e7', 'E1', 'E3', 'f7')   pi/6       f7     3          True     -2     0.523598775598299
+  8 ('e7', 'E1', 'E5', 'f7')   11pi/6     f7     3          True     -2     -0.523598775598299
+ 14 ('e7', 'E2', 'E3', 'f7')   7pi/6      f7     3          True     -2     -0.523598775598299
+ 18 ('e7', 'E2', 'E6', 'f7')   3pi/2      f7     3          True     -2     0.523598775598299
+ 23 ('e7', 'E4', 'E5', 'f7')   5pi/6      f7     3          True     -2     0.523598775598299
+ 24 ('e7', 'E4', 'E6', 'f7')   pi/2       f7     3          True     -2     -0.523598775598299
+ 29 ('E1', 'E2', 'E6', 'f1')   3pi/2      f1     1          True     -2     0.523598775598299
+ 30 ('E1', 'E2', 'f2', 'E5')   3pi/2      E2     1          True     -2     0.523598775598299
+ 31 ('E1', 'E3', 'f4', 'E4')   3pi/2      f4     1          True     -2     0.523598775598299
+ 32 ('E1', 'E3', 'f4', 'f1')   pi/6       f1     1          True     -2     0.523598775598299
+ 33 ('E1', 'E3', 'f7', 'f1')   7pi/6      f1     1          True     -2     -0.523598775598299
+ 36 ('E1', 'E4', 'E6', 'f1')   pi/2       f1     1          True     -2     -0.523598775598299
+ 37 ('E1', 'E5', 'f2', 'f1')   11pi/6     f1     1          True     -2     -0.523598775598299
+ 38 ('E1', 'E5', 'f7', 'f1')   5pi/6      f1     1          True     -2     0.523598775598299
+ 39 ('E2', 'E3', 'f4', 'E4')   pi/2       f4     1          True     -2     -0.523598775598299
+ 40 ('E2', 'E3', 'f4', 'f2')   11pi/6     f2     1          True     -2     -0.523598775598299
+ 41 ('E2', 'E3', 'f7', 'f2')   5pi/6      f2     1          True     -2     0.523598775598299
+ 42 ('E2', 'E4', 'E5', 'f2')   3pi/2      f2     1          True     -2     0.523598775598299
+ 43 ('E2', 'E6', 'f1', 'f2')   pi/6       f2     1          True     -2     0.523598775598299
+ 44 ('E2', 'E6', 'f7', 'f2')   7pi/6      f2     1          True     -2     -0.523598775598299
+ 53 ('E4', 'E5', 'f2', 'f4')   pi/6       f4     1          True     -2     0.523598775598299
+ 54 ('E4', 'E5', 'f7', 'f4')   7pi/6      f4     1          True     -2     -0.523598775598299
+ 55 ('E4', 'E6', 'f1', 'f4')   11pi/6     f4     1          True     -2     -0.523598775598299
+ 56 ('E4', 'E6', 'f7', 'f4')   5pi/6      f4     1          True     -2     0.523598775598299
+
+======================================================================
+SUMMARY
+======================================================================
+Sanity (phi(t=0) == phi0 baseline): PASS
+Stabilizer orders found (4 antipodal axes): [('e7', 3), ('E1', 1), ('E2', 1), ('E4', 1)]
+H1 stabilizer verdict (preregistered ZZ3 claim): H1 STABILIZER CLAIM FALSE (found orders [1, 3], not uniformly 3)
+phi(t) functional form: affine in t for 24/24 circuits, non-affine for 0/24
+GATE-A (preregistered step=2pi/3): PASS
+GATE-A (actual measured stabilizer step): PASS
+GATE-B (phi0 mod 2pi/3 == +/-pi/6 for all 16 dirty circuits): PASS
+GATE-C (sentinel, antipodal-free circuits unaffected): PASS
+
+phi(t) IS affine (constant slope) for all 24 antipodal circuits -- H1's functional-form premise holds at this level; see GATE-A/B for the invariance-group and residue verdicts.

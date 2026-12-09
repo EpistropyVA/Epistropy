@@ -1,0 +1,6 @@
+A 3-cycle stack    pre-close beta=(1, 1, 12, 0) Tet=  0 | close beta=(1, 0, 0, 0) | beta3(close)==Tet(pre): True
+B induced stack    pre-close beta=(1, 0, 6, 0) Tet= 18 | close beta=(1, 0, 0, 18) | beta3(close)==Tet(pre): True
+C accumulator      pre-close beta=(1, 0, 11, 2) Tet= 36 | close beta=(1, 0, 0, 36) | beta3(close)==Tet(pre): True
+
+[PASS] beta3(截断, close) == Tet(pre-close) 三格: 3/3
+[PASS] 证伪臂 beta3(close) == beta2(pre-close) 应不全等: 相等 0/3

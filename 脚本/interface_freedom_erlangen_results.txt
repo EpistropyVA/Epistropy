@@ -1,0 +1,46 @@
+================================================================================
+ARM 1 / ARM 2 / ARM 3 -- kinds of coordinate-frame interface in dimension n
+================================================================================
+n    #hyperpl   ARM1 B_n     ARM2 S_n     ARM3 fprints  
+1    1          1            1            1             
+2    4          2            3            2             
+3    9          2            3            2             
+4    16         2            3            2             
+5    25         2            3            2             
+
+================================================================================
+ARM 1 orbit representatives (what the kinds actually are)
+================================================================================
+n=1  size=1    rep=(1,)                axis cut (x_i = 0)
+
+n=2  size=2    rep=(0, 1)              axis cut (x_i = 0)
+n=2  size=2    rep=(1, -1)             bisector (x_i = +-x_j)
+
+n=3  size=3    rep=(0, 0, 1)           axis cut (x_i = 0)
+n=3  size=6    rep=(0, 1, -1)          bisector (x_i = +-x_j)
+
+n=4  size=4    rep=(0, 0, 0, 1)        axis cut (x_i = 0)
+n=4  size=12   rep=(0, 0, 1, -1)       bisector (x_i = +-x_j)
+
+================================================================================
+FALSIFICATION ARM
+================================================================================
+prediction on record : n=1 -> 1 orbit ; n>=2 -> exactly 2 orbits
+measured             : {1: 1, 2: 2, 3: 2, 4: 2, 5: 2}
+VERDICT              : PASS -- prediction held on 5/5
+
+================================================================================
+READOUT
+================================================================================
+1. The count is group-dependent: B_n gives 2 kinds for n>=2, S_n gives 3 (sign
+   flips are exactly what fuses x_i - x_j with x_i + x_j). Under a group
+   transitive on hyperplanes the count is 1 and no bisector is distinguished.
+2. At n=1 there is one hyperplane and one kind: no choice exists to be made.
+3. n=2 is the first dimension where two kinds coexist -- the first place a
+   criterion is needed to pick between 'cut along an axis' and 'cut on the
+   bisector'. This is the tested content of the claim.
+4. At n=0 the candidate set is empty: there is no hyperplane, hence no interface
+   slot. Not a degenerate value -- an empty set.
+
+SCOPE: the coordinate frame is part of the structure and is an input. Nothing here
+licenses a statement about interfaces under a frame-free group.

@@ -1,0 +1,11 @@
+H  hexagon loops (detour vertex for x+x-, y+y-, z+z-) | self-avoiding | touches 111 | winding about 111 axis
+   [(0, 0, 1), (0, 0, 1), (0, 1, 0)] | False | False | -1.0
+   [(0, 0, 1), (0, 0, 1), (1, 0, 0)] | False | False | 0.0
+   [(0, 0, 1), (1, 0, 0), (0, 1, 0)] | False | False | -2.0
+   [(0, 0, 1), (1, 0, 0), (1, 0, 0)] | False | False | -1.0
+   [(0, 1, 0), (0, 0, 1), (0, 1, 0)] | False | False | 0.0
+   [(0, 1, 0), (0, 0, 1), (1, 0, 0)] | False | False | 1.0
+   [(0, 1, 0), (1, 0, 0), (0, 1, 0)] | False | False | -1.0
+   [(0, 1, 0), (1, 0, 0), (1, 0, 0)] | False | False | 0.0
+M  mutually avoiding detour systems: 0 / 512
+M  solution set closed under coordinate permutations S3 (fix 000, 111): True · orbits [] · fixed by Frobenius (3-cycles) 0 · fixed by a mirror (swap x,y) 0

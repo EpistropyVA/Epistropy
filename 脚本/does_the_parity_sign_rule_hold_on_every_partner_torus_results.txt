@@ -1,0 +1,11 @@
+centres [('1/2', '1/2', '1/2'), ('1/2', '1/2', '1'), ('1/2', '1', '1/2'), ('1', '1/2', '1/2')] · cell dims [3, 2, 2, 2] · rule (-1, 1, 1, 1) · blocked 9
+gate: tonight's T = F ∪ m(F) is partner 2
+partner 0: zero-crossing configs 4 [(1, -1, 1, -1), (1, -1, -1, -1), (-1, 1, 1, 1), (-1, 1, -1, 1)] · rule embeds (LP) [True, True] · crossing denominators [3] · collinear overlaps 0 · A1 True A2 True A3 False
+partner 1: zero-crossing configs 4 [(1, -1, -1, 1), (1, -1, -1, -1), (-1, 1, 1, 1), (-1, 1, 1, -1)] · rule embeds (LP) [True, True] · crossing denominators [3] · collinear overlaps 0 · A1 True A2 True A3 False
+partner 2: zero-crossing configs 8 [(1, -1, 1, 1), (1, -1, 1, -1), (1, -1, -1, 1), (1, -1, -1, -1), (-1, 1, 1, 1), (-1, 1, 1, -1), (-1, 1, -1, 1), (-1, 1, -1, -1)] · rule embeds (LP) [True, True] · crossing denominators [3] · collinear overlaps 0 · A1 True A2 True A3 False
+partner 3: zero-crossing configs 8 [(1, -1, 1, 1), (1, -1, 1, -1), (1, -1, -1, 1), (1, -1, -1, -1), (-1, 1, 1, 1), (-1, 1, 1, -1), (-1, 1, -1, 1), (-1, 1, -1, -1)] · rule embeds (LP) [True, True] · crossing denominators [3] · collinear overlaps 0 · A1 True A2 True A3 False
+partner 4: zero-crossing configs 4 [(1, -1, 1, -1), (1, -1, -1, -1), (-1, 1, 1, 1), (-1, 1, -1, 1)] · rule embeds (LP) [True, True] · crossing denominators [3] · collinear overlaps 0 · A1 True A2 True A3 False
+partner 5: zero-crossing configs 4 [(1, -1, 1, -1), (1, -1, -1, -1), (-1, 1, 1, 1), (-1, 1, -1, 1)] · rule embeds (LP) [True, True] · crossing denominators [3] · collinear overlaps 0 · A1 True A2 True A3 False
+partner 6: zero-crossing configs 4 [(1, -1, -1, 1), (1, -1, -1, -1), (-1, 1, 1, 1), (-1, 1, 1, -1)] · rule embeds (LP) [True, True] · crossing denominators [3] · collinear overlaps 0 · A1 True A2 True A3 False
+partner 7: zero-crossing configs 4 [(1, -1, 1, -1), (1, -1, -1, -1), (-1, 1, 1, 1), (-1, 1, -1, 1)] · rule embeds (LP) [True, True] · crossing denominators [3] · collinear overlaps 0 · A1 True A2 True A3 False
+A1 True · A2 True · A3 False

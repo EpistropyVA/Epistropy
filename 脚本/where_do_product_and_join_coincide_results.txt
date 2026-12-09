@@ -1,0 +1,14 @@
+P1 a*b==a+b: [(2, 2)]
+P2 m=1: dim R^1, points 2, pairwise distances {1}
+P2 m=2: dim R^3, points 4, pairwise distances {2}
+P2 m=3: dim R^7, points 8, pairwise distances {4}
+P2 m=4: dim R^15, points 16, pairwise distances {8}
+P3 functionals (axes of R^3): [(0, 1), (1, 0), (1, 1)]
+   translation (0, 1): matching [[(1, 0), (1, 1)], [(0, 0), (0, 1)]] midline (Fraction(0, 1), Fraction(1, 1), Fraction(0, 1)) -> axis [1]
+   translation (1, 0): matching [[(0, 0), (1, 0)], [(0, 1), (1, 1)]] midline (Fraction(-1, 1), Fraction(0, 1), Fraction(0, 1)) -> axis [0]
+   translation (1, 1): matching [[(0, 1), (1, 0)], [(0, 0), (1, 1)]] midline (Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)) -> axis [2]
+P3 all 4-point perfect matchings: 3 (= 4!/(2!*2^2))
+P4 m=2: affine 11 sizes [1, 2, 4] | half-den (simplex code) 11 sizes [1, 2, 4] | equal=True || control cube emb half-den 11 sizes [1, 2, 4] equal_to_affine=True
+P4 m=3: affine 51 sizes [1, 2, 4, 8] | half-den (simplex code) 51 sizes [1, 2, 4, 8] | equal=True || control cube emb half-den 55 sizes [1, 2, 4, 6, 8] equal_to_affine=False
+P4 m=4: affine 307 sizes [1, 2, 4, 8, 16] | half-den (simplex code) 307 sizes [1, 2, 4, 8, 16] | equal=True || control cube emb half-den 903 sizes [1, 2, 4, 6, 8, 10, 12, 14, 16] equal_to_affine=False
+all gates passed

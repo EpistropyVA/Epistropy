@@ -1,0 +1,31 @@
+VERDICT: ALL PASS -- G1 PASS · G2 PASS · G3 PASS · G4 PASS · ARM PASS
+BCC single-wall mismatch = wall-edge incidence Gram; open face adjacency = edge-face incidence Gram
+Preregistered: G1 (E1,E2 per axis) · G2 (|S|>=2 zero) · G3 (nullity equality, L=3,4) · G4 (wall cell blocks = T_x^T T_x/3, T_x T_x^T/3) · ARM (x=1 plane must NOT match)
+L=3: n=540 edges=432 | E1 A_open+3I==N^T N: True | E2 axis0 (wall edges 36): True | E2 axis1 (wall edges 36): True | E2 axis2 (wall edges 36): True
+      |S|>=2 nnz: {(0, 1): 0, (0, 2): 0, (1, 2): 0, (0, 1, 2): 0} -> zero
+      ARM interior plane x=1: N_int^T N_int == B_x ? False (must be False)
+      G4 B_x cell blocks: near-wall == T_x^T T_x/3 and far-wall == T_x T_x^T/3 for all 9 (j,k): True
+      G3 nullity mod p: open=108 quot=108 6L^2(L-1)=108 | quot exact QQ=108
+      elapsed 1.3s
+L=4: n=1280 edges=992 | E1 A_open+3I==N^T N: True | E2 axis0 (wall edges 64): True | E2 axis1 (wall edges 64): True | E2 axis2 (wall edges 64): True
+      |S|>=2 nnz: {(0, 1): 0, (0, 2): 0, (1, 2): 0, (0, 1, 2): 0} -> zero
+      ARM interior plane x=1: N_int^T N_int == B_x ? False (must be False)
+      G4 B_x cell blocks: near-wall == T_x^T T_x/3 and far-wall == T_x T_x^T/3 for all 16 (j,k): True
+      G3 nullity mod p: open=288 quot=288 6L^2(L-1)=288
+      elapsed 1.5s
+L=5: n=2500 edges=1900 | E1 A_open+3I==N^T N: True | E2 axis0 (wall edges 100): True | E2 axis1 (wall edges 100): True | E2 axis2 (wall edges 100): True
+      |S|>=2 nnz: {(0, 1): 0, (0, 2): 0, (1, 2): 0, (0, 1, 2): 0} -> zero
+      ARM interior plane x=1: N_int^T N_int == B_x ? False (must be False)
+      G4 B_x cell blocks: near-wall == T_x^T T_x/3 and far-wall == T_x T_x^T/3 for all 25 (j,k): True
+      elapsed 0.8s
+L=6: n=4320 edges=3240 | E1 A_open+3I==N^T N: True | E2 axis0 (wall edges 144): True | E2 axis1 (wall edges 144): True | E2 axis2 (wall edges 144): True
+      |S|>=2 nnz: {(0, 1): 0, (0, 2): 0, (1, 2): 0, (0, 1, 2): 0} -> zero
+      ARM interior plane x=1: N_int^T N_int == B_x ? False (must be False)
+      G4 B_x cell blocks: near-wall == T_x^T T_x/3 and far-wall == T_x T_x^T/3 for all 36 (j,k): True
+      elapsed 1.5s
+
+VERDICT: ALL PASS -- G1 PASS · G2 PASS · G3 PASS · G4 PASS · ARM PASS
+Reading: E1,E2 hold entrywise at every tested L and axis; with |S|>=2 zero and both summands PSD,
+ker(A_quot+3I) = ker N ∩ ker M = ker N = ker(A_open+3I). E1,E2 are by construction (L enters only
+through which faces exist); the tested L check the construction, they are not the scope of the lemma.
+Total 5.2s

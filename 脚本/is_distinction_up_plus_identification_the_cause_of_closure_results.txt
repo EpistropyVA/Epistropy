@@ -1,0 +1,49 @@
+辖域：主张 W（「2=0 一刀里区分增加 ＋ 8 个中心反演并成一个对合，正是 8 份握手环面闭合的原因」）在 k=3、8 标签上的判定。
+行 ＝ 六种粘法（A A' B C D E，构造抄自 6D_bott_echo/do_the_eight_copies_share_one_deck.py）＋ A 只用 Fano ＋ A 只用孪生；
+延伸臂 ＝ A 去一面（证伪臂）· Q8 左乘 384 全穷举 · F2³ 混合线性扭 x↦M_b x+b（168×256 全穷举）。精确算术（Fraction／mod 2）。
+① 的定义是提案（树内无登记的「区分」度量）：每份 4 个 S⁰ 张成的仿射线在载体坐标域 K 的 P³(K) 中是否两两无仿射公共点。
+读数：
+- ①0（点对层）8/8 行全真，无鉴别力。① 只在 K=𝔽₂ 行为真；② 在 K=𝔽₂ 为 1，K=ℚ 为 3；③ 只在 A 系行为真；④ 只在 A·T 为真。
+- ①↔④、③↔④、(①∧③)↔④ 均在「只用 Fano」「只用孪生」两行失配（D 行 ① 为 ⬜）；8 行内 ④→①、④→③ 无反例（正例仅 1）。
+- 投影读法：ℚ 与 𝔽₂ 下 4 线两两各交一点、4 线共一点；ℚ 为有限点（立方体心），𝔽₂ 为无穷远点 [1:1:1:0]（方向 111）。
+- Q8 384：③ 全真，④ 恰 192；ℍ 嵌入下 4 条 S⁰ 线共点于 0。轨道奇偶判据（⟦锚:护照球⟧）与 ④ 逐行一致：A 系 4 行 ＋ 384。
+- 混合扭：(③,④) = (T,T)1140 · (T,F)5292 · (F,T)4824 · (F,F)31752 ⟹ 同一 𝔽₂³ 载体、全 T 面下，③ 既不充分也不必要。反例 M=[(111),(100),(010)] 列，S=60，已独立复核 odd=0 且各份甲板为 111 或 001。
+
+
+  row | ①0 | ① (K; pair-meets, common pt) | ② rank/K | ③ | ④ (odd faces)
+  A' 平移共享角点 ℤ³ · T | T | F (Q; (6, ('fin',))) | 3/Q | F | F (112)  [8 copies uniform: True]
+  B  刚性 · T | T | F (Q; (6, ('fin',))) | 3/Q | F | F (64)  [8 copies uniform: True]
+  C  反射共享角点 · T | T | F (Q; (6, ('fin',))) | 3/Q | F | F (88)  [8 copies uniform: True]
+  D  楔和 · T | T | ⬜ (None; None) | ⬜/None | F | F (112)  [8 copies uniform: True]
+  E  反射共享 e₇ 角 · T | T | F (Q; (6, ('fin',))) | 3/Q | F | F (88)  [8 copies uniform: True]
+  A  mod 2 · T（＝Fano＋乘法孪生） | T | T (F2; (6, ('inf',))) | 1/F2 | T | T (0)  [8 copies uniform: True]
+  A  mod 2 · 只用 Fano | T | T (F2; (6, ('inf',))) | 1/F2 | T | F (56)  [8 copies uniform: True]
+  A  mod 2 · 只用孪生 | T | T (F2; (6, ('inf',))) | 1/F2 | T | F (56)  [8 copies uniform: True]
+  证伪臂 A mod 2 · T 去一面 | T | T (F2; (6, ('inf',))) | 1/F2 | T | F (8)  [8 copies uniform: True]
+  [MEASURED] A 的 ℝ³ 代表（±1 立方体）: ① / ②(Q) / meets -- False / 3 / (6, ('fin',))
+  [PASS] P1 ①0 True on every row (no discrimination)
+  [PASS] P2 ① True exactly on the F2 rows; False on A', B, C, E; ⬜ on D
+  [PASS] P3 ② = 1 over F2 on A rows; = 3 over Q on A', C, E
+  [MEASURED] P3 ② on B -- 3 over Q
+  [PASS] P4 ③ True exactly on the A rows
+  [PASS] P5 ④ True only on A with T (8 rows)
+  [PASS] control: minus-one-face arm reacts (④ False, ①③ unchanged)
+  [PASS] control: ③ and ① checkers each return both values
+  [MEASURED] ① <-> ④ over 8 rows -- mismatch rows 3 (⬜ 1): ['D  楔和 · T', 'A  mod 2 · 只用 Fano', 'A  mod 2 · 只用孪生']; ④∧¬X (necessity breaks): []
+  [MEASURED] ③ <-> ④ over 8 rows -- mismatch rows 2 (⬜ 0): ['A  mod 2 · 只用 Fano', 'A  mod 2 · 只用孪生']; ④∧¬X (necessity breaks): []
+  [MEASURED] (①∧③) <-> ④ over 8 rows -- mismatch rows 3 (⬜ 1): ['D  楔和 · T', 'A  mod 2 · 只用 Fano', 'A  mod 2 · 只用孪生']; ④∧¬X (necessity breaks): []
+  [PASS] P5 ③ <-> ④ fails on A-Fano and A-twin
+  [PASS] P5 (①∧③) <-> ④ fails on A-Fano and A-twin (plus ⬜ D)
+  [PASS] P5 necessity ④ -> (①∧③) holds on the 8 rows
+  [PASS] P6 all 6 pairs meet projectively, one common point: finite over Q (A'), at infinity over F2 (A) -- Q (6, ('fin',)) | F2 (6, ('inf',))
+  [PASS] P6 over F2 the common point is [1:1:1:0] = direction 111 -- {(1, 1, 1, 0)}
+  [PASS] P8 orbit parity == ④ on A rows + minus-face arm
+  [MEASURED] P7 Q8 384: (③, ④, orbit-parity==④, ①-lines concurrent at 0 in ℍ, ② rank/Q) -> count -- {(True, False, True, True, 4): 192, (True, True, True, True, 4): 192}
+  [PASS] P7 ③ True on all 384, ④ on exactly 192
+  [PASS] P7 in ℍ embedding the 4 S⁰ lines are concurrent at 0 on all 384 (① False) while 192 close
+  [PASS] P8 orbit parity == ④ on all 384 Q8 rows
+  [PASS] liveness |GL(3,2)| = 168
+  [MEASURED] mixed twists 168*256: (③, ④) -> count -- {(True, True): 1140, (False, False): 31752, (False, True): 4824, (True, False): 5292}
+  [MEASURED] mixed twists: first config with ④ ∧ ¬③ -- ([(1, 1, 1), (1, 0, 0), (0, 1, 0)], 60)
+
+  PASS: 17 | FAIL: 0 | total verdicts: 17 | MEASURED (no prediction): 8

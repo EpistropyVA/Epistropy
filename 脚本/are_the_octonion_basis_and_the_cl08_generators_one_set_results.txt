@@ -1,0 +1,7 @@
+signed-permutation automorphisms of O: 1344 · moving e0: 0
+PASS C1 {gamma_a} over the octonion basis (unit included) satisfy Cl(0,8), 64/64 pairs
+PASS C2 gamma_i gamma_0 acts on the first half as -L_{e_i} (block diagonal)
+PASS C3 L_{e_1..e_7} satisfy Cl(0,7)
+PASS C4 signed-perm automorphisms of O never move e0, while swapping gamma_0, gamma_1 keeps Cl(0,8)
+PASS F  without the conjugate the Clifford relations fail (falsification arm)
+TOTAL 5/5
