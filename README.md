@@ -34,7 +34,7 @@ tasks:
 
 作者：人类作者（本仓库所有者）与 AI 合作者。人类作者的个人信息不公开。
 
-AI 模型使用：Claude（Anthropic）· Gemini（Google）。
+AI 模型使用：Claude（Anthropic）· Gemini（Google）· ChatGPT（OpenAI）。
 
 ---
 
