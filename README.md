@@ -34,7 +34,7 @@ tasks:
 
 作者：人类作者（本仓库所有者）与 AI 合作者。人类作者的个人信息不公开。
 
-AI 贡献者：ChatGPT（OpenAI）。
+AI 贡献者（排名不分先后）：ChatGPT（OpenAI）· Gemini（Google）。
 
 AI 模型使用（排名不分先后）：ChatGPT（OpenAI）· Claude（Anthropic）· Gemini（Google）。
 
