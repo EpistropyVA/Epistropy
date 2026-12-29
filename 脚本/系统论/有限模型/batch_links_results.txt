@@ -1,0 +1,867 @@
+{
+  "run_id": "2026-12-29 10:46:43 UTC +896.288700ms monotonic=24219880.253800ms",
+  "content_sha256": "37f6c89080da9ed60aa2651e0140d350fd92e9bf664b0793c63a112a0cb6b117",
+  "task": {
+    "goal": "同批添顶的逐批判据、终态与来源读回",
+    "scope": "五点全复形，固定七点环面三新顶，十四处二选一",
+    "method": "模二增广边界消元、相对商链、原面登记先后与逐位恢复",
+    "inputs": [],
+    "batch": null,
+    "files": [
+      {
+        "name": "batch_links.py",
+        "sha256": "a5b44f89871da84e077dfa4a6fe3699df5868b37352ca92dcb1fa7fd21de8040"
+      },
+      {
+        "name": "experiment.py",
+        "sha256": "e18caa1add4d63ea370d863ff36f122994318c05ec4de5e7e1750c27213ac146"
+      }
+    ],
+    "python": "3.14.2"
+  },
+  "plan": {
+    "small": {
+      "claim": "全部非空子批正合等价于全部共同旧链接在旧底中同调同构",
+      "keys": [
+        1,
+        2,
+        3
+      ],
+      "expect": true
+    },
+    "cases": {
+      "claim": "按所列九个复形分别预报全部非零约化同调次数",
+      "keys": [
+        "T",
+        "one",
+        "two",
+        "bare",
+        "tree",
+        "cycle",
+        "simplex",
+        "joined",
+        "stored"
+      ],
+      "expect": true
+    },
+    "lost": {
+      "claim": "撤任一最高四胞留同一三骨架，仍与原合格者同同调",
+      "keys": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "expect": false
+    },
+    "order": {
+      "claim": "三顶按序的合格前缀路数分别为四、零、六",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "pair": {
+      "claim": "环形接合的各对与整批都过检",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "schedule": {
+      "claim": "逐面先到两支全部合格且三骨架相同，逐单形恢复，终态互异",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "provenance": {
+      "claim": "8192 个边差值各有两个原像，首面一位恢复全部字",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "twins": {
+      "claim": "两套七面各使每棱都被选一次",
+      "keys": [
+        0,
+        1
+      ],
+      "expect": true
+    },
+    "connected": {
+      "claim": "每张旧面图连通就算合格，删一跨三顶四胞仍过",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "mutation": {
+      "claim": "删一跨三顶四胞只余 H3 一维，旧面图仍均为树",
+      "keys": [
+        null
+      ],
+      "expect": true
+    }
+  },
+  "sources": [],
+  "observations": [
+    {
+      "name": "small",
+      "key": 1,
+      "actual": true,
+      "evidence": {
+        "总数": 6894,
+        "逐批与链接": {
+          "(False, False)": 6780,
+          "(True, True)": 114
+        },
+        "首个不符": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "small",
+      "key": 2,
+      "actual": true,
+      "evidence": {
+        "总数": 6894,
+        "逐批与链接": {
+          "(False, False)": 6596,
+          "(True, True)": 298
+        },
+        "首个不符": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "small",
+      "key": 3,
+      "actual": true,
+      "evidence": {
+        "总数": 6894,
+        "逐批与链接": {
+          "(False, False)": 6320,
+          "(True, True)": 574
+        },
+        "首个不符": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "cases",
+      "key": "T",
+      "actual": true,
+      "evidence": {
+        "f含空面": [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            1,
+            21
+          ],
+          [
+            2,
+            14
+          ]
+        ],
+        "非零次数": [
+          1,
+          1,
+          2
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "cases",
+      "key": "one",
+      "actual": true,
+      "evidence": {
+        "f含空面": [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            1,
+            28
+          ],
+          [
+            2,
+            35
+          ],
+          [
+            3,
+            14
+          ]
+        ],
+        "非零次数": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "cases",
+      "key": "two",
+      "actual": true,
+      "evidence": {
+        "f含空面": [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            1,
+            35
+          ],
+          [
+            2,
+            56
+          ],
+          [
+            3,
+            28
+          ]
+        ],
+        "非零次数": [
+          2,
+          2,
+          3
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "cases",
+      "key": "bare",
+      "actual": true,
+      "evidence": {
+        "f含空面": [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            1,
+            36
+          ],
+          [
+            2,
+            56
+          ],
+          [
+            3,
+            28
+          ]
+        ],
+        "非零次数": [
+          1,
+          2,
+          2,
+          3
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "cases",
+      "key": "tree",
+      "actual": true,
+      "evidence": {
+        "f含空面": [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            44
+          ],
+          [
+            2,
+            91
+          ],
+          [
+            3,
+            84
+          ],
+          [
+            4,
+            28
+          ]
+        ],
+        "非零次数": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "cases",
+      "key": "cycle",
+      "actual": true,
+      "evidence": {
+        "f含空面": [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            45
+          ],
+          [
+            2,
+            98
+          ],
+          [
+            3,
+            105
+          ],
+          [
+            4,
+            42
+          ]
+        ],
+        "非零次数": [
+          3,
+          3,
+          4
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "cases",
+      "key": "simplex",
+      "actual": true,
+      "evidence": {
+        "f含空面": [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            45
+          ],
+          [
+            2,
+            99
+          ],
+          [
+            3,
+            112
+          ],
+          [
+            4,
+            63
+          ],
+          [
+            5,
+            14
+          ]
+        ],
+        "非零次数": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "cases",
+      "key": "joined",
+      "actual": true,
+      "evidence": {
+        "f含空面": [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            1,
+            36
+          ],
+          [
+            2,
+            63
+          ],
+          [
+            3,
+            49
+          ],
+          [
+            4,
+            14
+          ]
+        ],
+        "非零次数": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "cases",
+      "key": "stored",
+      "actual": true,
+      "evidence": {
+        "f含空面": [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            1,
+            36
+          ],
+          [
+            2,
+            63
+          ],
+          [
+            3,
+            49
+          ]
+        ],
+        "非零次数": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "lost",
+      "key": 0,
+      "actual": false,
+      "evidence": {
+        "全": [],
+        "同三骨架": true,
+        "缺": [
+          3
+        ],
+        "缺四胞": 395
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "lost",
+      "key": 1,
+      "actual": false,
+      "evidence": {
+        "全": [],
+        "同三骨架": true,
+        "缺": [
+          3
+        ],
+        "缺四胞": 406
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "lost",
+      "key": 2,
+      "actual": false,
+      "evidence": {
+        "全": [],
+        "同三骨架": true,
+        "缺": [
+          3
+        ],
+        "缺四胞": 428
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "lost",
+      "key": 3,
+      "actual": false,
+      "evidence": {
+        "全": [],
+        "同三骨架": true,
+        "缺": [
+          3
+        ],
+        "缺四胞": 472
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "lost",
+      "key": 4,
+      "actual": false,
+      "evidence": {
+        "全": [],
+        "同三骨架": true,
+        "缺": [
+          3
+        ],
+        "缺四胞": 433
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "lost",
+      "key": 5,
+      "actual": false,
+      "evidence": {
+        "全": [],
+        "同三骨架": true,
+        "缺": [
+          3
+        ],
+        "缺四胞": 482
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "lost",
+      "key": 6,
+      "actual": false,
+      "evidence": {
+        "全": [],
+        "同三骨架": true,
+        "缺": [
+          3
+        ],
+        "缺四胞": 453
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "lost",
+      "key": 7,
+      "actual": false,
+      "evidence": {
+        "全": [],
+        "同三骨架": true,
+        "缺": [
+          3
+        ],
+        "缺四胞": 397
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "lost",
+      "key": 8,
+      "actual": false,
+      "evidence": {
+        "全": [],
+        "同三骨架": true,
+        "缺": [
+          3
+        ],
+        "缺四胞": 410
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "lost",
+      "key": 9,
+      "actual": false,
+      "evidence": {
+        "全": [],
+        "同三骨架": true,
+        "缺": [
+          3
+        ],
+        "缺四胞": 436
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "lost",
+      "key": 10,
+      "actual": false,
+      "evidence": {
+        "全": [],
+        "同三骨架": true,
+        "缺": [
+          3
+        ],
+        "缺四胞": 488
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "lost",
+      "key": 11,
+      "actual": false,
+      "evidence": {
+        "全": [],
+        "同三骨架": true,
+        "缺": [
+          3
+        ],
+        "缺四胞": 465
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "lost",
+      "key": 12,
+      "actual": false,
+      "evidence": {
+        "全": [],
+        "同三骨架": true,
+        "缺": [
+          3
+        ],
+        "缺四胞": 419
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "lost",
+      "key": 13,
+      "actual": false,
+      "evidence": {
+        "全": [],
+        "同三骨架": true,
+        "缺": [
+          3
+        ],
+        "缺四胞": 454
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "order",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "单形": [
+          "pqr",
+          "prq",
+          "qpr",
+          "qrp",
+          "rpq",
+          "rqp"
+        ],
+        "圈": [],
+        "树": [
+          "pqr",
+          "qpr",
+          "qrp",
+          "rqp"
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "pair",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "各对": [
+          [],
+          [],
+          []
+        ],
+        "合批": [
+          3,
+          3,
+          4
+        ]
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "schedule",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "例": [],
+        "共同三骨架H3": 49,
+        "四维边界秩分布": {
+          "49": 16384
+        },
+        "完整复形数": 16384,
+        "错误数": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "provenance",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "固定面补读后错误数含展开校验": 0,
+        "边差原像大小及重数": {
+          "2": 8192
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "twins",
+      "key": 0,
+      "actual": true,
+      "evidence": {
+        "含013": true,
+        "每棱次数分布": {
+          "1": 21
+        },
+        "面数": 7
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "twins",
+      "key": 1,
+      "actual": true,
+      "evidence": {
+        "含013": false,
+        "每棱次数分布": {
+          "1": 21
+        },
+        "面数": 7
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "connected",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "原": [],
+        "各图边数": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "同三骨架": true,
+        "后": [
+          3
+        ],
+        "撤去": 899
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "mutation",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "余量次数": [
+          3
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    }
+  ],
+  "notes": [],
+  "summary": {
+    "exit_code": 0,
+    "counts": {
+      "match": 34,
+      "mismatch": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    "missing": [],
+    "errors": []
+  }
+}

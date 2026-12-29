@@ -1,0 +1,1368 @@
+{
+  "run_id": "2026-12-29 10:46:49 UTC +200.861800ms monotonic=24225184.826500ms",
+  "content_sha256": "c149b4850588b2d7768d1179d09e4663f556488733c3eafbf9c3269815bd5e29",
+  "task": {
+    "goal": "逐点收胞到两片换色，区分路序、点号、方向与共享位置",
+    "scope": "Q₃ 起点0全部简单路、八份正规基刚性坐标和7!标号置换",
+    "method": "双枚举路径，模二消元与卷积，逐棱变异，有限域运算，精确有理坐标与反查",
+    "inputs": [],
+    "batch": null,
+    "files": [
+      {
+        "name": "crown_scan.py",
+        "sha256": "c18683e1ca671694a3623594c6a05257389af22ff25fdbd9baddbc089254a493"
+      },
+      {
+        "name": "experiment.py",
+        "sha256": "e18caa1add4d63ea370d863ff36f122994318c05ec4de5e7e1750c27213ac146"
+      }
+    ],
+    "python": "3.14.2"
+  },
+  "plan": {
+    "prefix": {
+      "claim": "112路中88路可延，等价于I不重及每步余点连通或空",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "dead": {
+      "claim": "01376 逐步正合且每步只增一棱（首点除外），I 为 01241，不可遍访",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "cells": {
+      "claim": "满路144次前缀的新增胞、正合、顶点和、七项基、方向商与总和",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "opposite": {
+      "claim": "六种轴序给出对径六路及其方向集",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "onebit": {
+      "claim": "42次转移用一位逐胞重放，抹位后六例不同",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "forget": {
+      "claim": "两条对径满路的指定前缀同上一批、同下一点，所需下一批不同",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "sample": {
+      "claim": "基准的方向双序和七对",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "product": {
+      "claim": "28点对全二、三重组合乘积的重数由方向相关性分开",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "nil": {
+      "claim": "28个点对各自平方与全部不同四对的乘积均为零",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "flip": {
+      "claim": "6×12 单棱翻向各唯一补闭成零共线伙伴",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "partners": {
+      "claim": "基准补闭取t，倒序取补后取m，恰共124",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "relation": {
+      "claim": "改向后仅124三项形成非空零和",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "cycles": {
+      "claim": "三种六圈，C与H平方同为F，半转不同",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "field": {
+      "claim": "正规基、七线与孪生互不重面，均为三元系",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "centre": {
+      "claim": "两色唯一不变面、重心、半径平方、面积平方及反读",
+      "keys": [
+        "0000",
+        "0001",
+        "1000",
+        "1001",
+        "0100",
+        "0101",
+        "1100",
+        "1101",
+        "0010",
+        "0011",
+        "1010",
+        "1011",
+        "0110",
+        "0111",
+        "1110",
+        "1111"
+      ],
+      "expect": true
+    },
+    "scale": {
+      "claim": "八标号放缩与观察原点轨迹，七面中仅一面命中",
+      "keys": [
+        "000",
+        "100",
+        "010",
+        "110",
+        "001",
+        "101",
+        "011",
+        "111"
+      ],
+      "expect": true
+    },
+    "labels": {
+      "claim": "标记面可区分16份地址",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "swap": {
+      "claim": "5040个标号筛固定7换色、对合与三点配对条件",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "same": {
+      "claim": "H不断重用首次六步逐点归",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "phase": {
+      "claim": "逐份按色换片112个输入均两步归",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "rigid": {
+      "claim": "存在保全21条棱长的换色",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "glue": {
+      "claim": "000的7与011的1能在逐份固定7换色后保持同位",
+      "keys": [
+        null
+      ],
+      "expect": false
+    }
+  },
+  "sources": [],
+  "observations": [
+    {
+      "name": "prefix",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "不可延": [
+          "01376",
+          "013762",
+          "013764",
+          "0137645",
+          "01576",
+          "015762",
+          "0157623",
+          "015764",
+          "02375",
+          "023751",
+          "023754",
+          "0237546",
+          "02675",
+          "026751",
+          "0267513",
+          "026754",
+          "04573",
+          "045731",
+          "045732",
+          "0457326",
+          "04673",
+          "046731",
+          "0467315",
+          "046732"
+        ],
+        "判别失配": [],
+        "可延": 88,
+        "按点数": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            5,
+            18
+          ],
+          [
+            6,
+            30
+          ],
+          [
+            7,
+            24
+          ],
+          [
+            8,
+            18
+          ]
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "dead",
+      "key": null,
+      "actual": true,
+      "evidence": [
+        "01376",
+        "01241",
+        [
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        true,
+        false
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "cells",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "失配": [],
+        "平方理想": 16,
+        "新增棱序": {
+          "01112223": 6,
+          "01121223": 12
+        },
+        "满路前缀次数": 144
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "opposite",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "01326457": "01234657",
+        "01546237": "01452637",
+        "02315467": "02134567",
+        "02645137": "02461537",
+        "04513267": "04152367",
+        "04623157": "04261357"
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "onebit",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "失配": [],
+        "抹位失配": [
+          "0132645",
+          "0154623",
+          "0231546",
+          "0264513",
+          "0451326",
+          "0462315"
+        ],
+        "次数": 42
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "forget",
+      "key": null,
+      "actual": true,
+      "evidence": [
+        [
+          "0132",
+          [
+            "0123",
+            "02",
+            "2",
+            "23"
+          ],
+          [
+            "26",
+            "6"
+          ]
+        ],
+        [
+          "045132",
+          [
+            "0123",
+            "02",
+            "2",
+            "23"
+          ],
+          [
+            "0246",
+            "26",
+            "46",
+            "6"
+          ]
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "sample",
+      "key": null,
+      "actual": true,
+      "evidence": [
+        "01326457",
+        "01234657",
+        [
+          "01",
+          "12",
+          "13",
+          "24",
+          "05",
+          "26",
+          "07"
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "product",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "因子数、支撑大小": [
+          [
+            [
+              2,
+              0
+            ],
+            42
+          ],
+          [
+            [
+              2,
+              4
+            ],
+            336
+          ],
+          [
+            [
+              3,
+              0
+            ],
+            1484
+          ],
+          [
+            [
+              3,
+              8
+            ],
+            1792
+          ]
+        ],
+        "失配": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "nil",
+      "key": null,
+      "actual": true,
+      "evidence": [
+        {
+          "0": 20475
+        },
+        {
+          "0": 28
+        }
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "field",
+      "key": null,
+      "actual": true,
+      "evidence": [
+        [
+          0,
+          2,
+          4,
+          6,
+          7,
+          5,
+          3,
+          1
+        ],
+        [
+          "123",
+          "145",
+          "167",
+          "246",
+          "257",
+          "347",
+          "356"
+        ],
+        [
+          "124",
+          "136",
+          "157",
+          "237",
+          "256",
+          "345",
+          "467"
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "flip",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "01326457": {
+          "15": 0,
+          "23": 3,
+          "46": 3,
+          "57": 3
+        },
+        "01546237": {
+          "13": 0,
+          "26": 3,
+          "37": 3,
+          "45": 3
+        },
+        "02315467": {
+          "13": 3,
+          "26": 0,
+          "45": 3,
+          "67": 3
+        },
+        "02645137": {
+          "15": 3,
+          "23": 0,
+          "37": 3,
+          "46": 3
+        },
+        "04513267": {
+          "15": 3,
+          "23": 3,
+          "46": 0,
+          "67": 3
+        },
+        "04623157": {
+          "13": 3,
+          "26": 3,
+          "45": 0,
+          "57": 3
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "partners",
+      "key": null,
+      "actual": true,
+      "evidence": [
+        "01326457",
+        "05326147",
+        "02315467",
+        "03615427"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "relation",
+      "key": null,
+      "actual": true,
+      "evidence": [
+        [
+          "14",
+          "12",
+          "13",
+          "24",
+          "45",
+          "26",
+          "07"
+        ],
+        [
+          "124"
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "cycles",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "C": "362514",
+        "F": "246135",
+        "H": "534621",
+        "a": "654321",
+        "m": "361542",
+        "t": "532614"
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "centre",
+      "key": "0000",
+      "actual": true,
+      "evidence": [
+        "356",
+        [
+          "1/3",
+          "1/3",
+          "1/3"
+        ],
+        "2/3",
+        "3/4",
+        "0000"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "centre",
+      "key": "0001",
+      "actual": true,
+      "evidence": [
+        "124",
+        [
+          "1/3",
+          "1/3",
+          "1/3"
+        ],
+        "8/3",
+        "12",
+        "0001"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "scale",
+      "key": "000",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        {
+          "0": 7,
+          "3": 4,
+          "5": 2,
+          "6": 1
+        },
+        [
+          1,
+          2,
+          4,
+          7
+        ],
+        1
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "centre",
+      "key": "1000",
+      "actual": true,
+      "evidence": [
+        "356",
+        [
+          "-1/3",
+          "1/3",
+          "1/3"
+        ],
+        "2/3",
+        "3/4",
+        "1000"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "centre",
+      "key": "1001",
+      "actual": true,
+      "evidence": [
+        "124",
+        [
+          "-1/3",
+          "1/3",
+          "1/3"
+        ],
+        "8/3",
+        "12",
+        "1001"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "scale",
+      "key": "100",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            -1,
+            1,
+            1
+          ],
+          [
+            1,
+            -1,
+            -1
+          ],
+          [
+            -3,
+            3,
+            3
+          ]
+        ],
+        {
+          "0": 7,
+          "3": 4,
+          "5": 2,
+          "6": 1
+        },
+        [
+          1,
+          2,
+          4,
+          7
+        ],
+        1
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "centre",
+      "key": "0100",
+      "actual": true,
+      "evidence": [
+        "356",
+        [
+          "1/3",
+          "-1/3",
+          "1/3"
+        ],
+        "2/3",
+        "3/4",
+        "0100"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "centre",
+      "key": "0101",
+      "actual": true,
+      "evidence": [
+        "124",
+        [
+          "1/3",
+          "-1/3",
+          "1/3"
+        ],
+        "8/3",
+        "12",
+        "0101"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "scale",
+      "key": "010",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            -1,
+            1
+          ],
+          [
+            -1,
+            1,
+            -1
+          ],
+          [
+            3,
+            -3,
+            3
+          ]
+        ],
+        {
+          "0": 7,
+          "3": 4,
+          "5": 2,
+          "6": 1
+        },
+        [
+          1,
+          2,
+          4,
+          7
+        ],
+        1
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "centre",
+      "key": "1100",
+      "actual": true,
+      "evidence": [
+        "356",
+        [
+          "-1/3",
+          "-1/3",
+          "1/3"
+        ],
+        "2/3",
+        "3/4",
+        "1100"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "centre",
+      "key": "1101",
+      "actual": true,
+      "evidence": [
+        "124",
+        [
+          "-1/3",
+          "-1/3",
+          "1/3"
+        ],
+        "8/3",
+        "12",
+        "1101"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "scale",
+      "key": "110",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            -1,
+            -1,
+            1
+          ],
+          [
+            1,
+            1,
+            -1
+          ],
+          [
+            -3,
+            -3,
+            3
+          ]
+        ],
+        {
+          "0": 7,
+          "3": 4,
+          "5": 2,
+          "6": 1
+        },
+        [
+          1,
+          2,
+          4,
+          7
+        ],
+        1
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "centre",
+      "key": "0010",
+      "actual": true,
+      "evidence": [
+        "356",
+        [
+          "1/3",
+          "1/3",
+          "-1/3"
+        ],
+        "2/3",
+        "3/4",
+        "0010"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "centre",
+      "key": "0011",
+      "actual": true,
+      "evidence": [
+        "124",
+        [
+          "1/3",
+          "1/3",
+          "-1/3"
+        ],
+        "8/3",
+        "12",
+        "0011"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "scale",
+      "key": "001",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            1
+          ],
+          [
+            3,
+            3,
+            -3
+          ]
+        ],
+        {
+          "0": 7,
+          "3": 4,
+          "5": 2,
+          "6": 1
+        },
+        [
+          1,
+          2,
+          4,
+          7
+        ],
+        1
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "centre",
+      "key": "1010",
+      "actual": true,
+      "evidence": [
+        "356",
+        [
+          "-1/3",
+          "1/3",
+          "-1/3"
+        ],
+        "2/3",
+        "3/4",
+        "1010"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "centre",
+      "key": "1011",
+      "actual": true,
+      "evidence": [
+        "124",
+        [
+          "-1/3",
+          "1/3",
+          "-1/3"
+        ],
+        "8/3",
+        "12",
+        "1011"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "scale",
+      "key": "101",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            -1,
+            1,
+            -1
+          ],
+          [
+            1,
+            -1,
+            1
+          ],
+          [
+            -3,
+            3,
+            -3
+          ]
+        ],
+        {
+          "0": 7,
+          "3": 4,
+          "5": 2,
+          "6": 1
+        },
+        [
+          1,
+          2,
+          4,
+          7
+        ],
+        1
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "centre",
+      "key": "0110",
+      "actual": true,
+      "evidence": [
+        "356",
+        [
+          "1/3",
+          "-1/3",
+          "-1/3"
+        ],
+        "2/3",
+        "3/4",
+        "0110"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "centre",
+      "key": "0111",
+      "actual": true,
+      "evidence": [
+        "124",
+        [
+          "1/3",
+          "-1/3",
+          "-1/3"
+        ],
+        "8/3",
+        "12",
+        "0111"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "scale",
+      "key": "011",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            1,
+            1
+          ],
+          [
+            3,
+            -3,
+            -3
+          ]
+        ],
+        {
+          "0": 7,
+          "3": 4,
+          "5": 2,
+          "6": 1
+        },
+        [
+          1,
+          2,
+          4,
+          7
+        ],
+        1
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "centre",
+      "key": "1110",
+      "actual": true,
+      "evidence": [
+        "356",
+        [
+          "-1/3",
+          "-1/3",
+          "-1/3"
+        ],
+        "2/3",
+        "3/4",
+        "1110"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "centre",
+      "key": "1111",
+      "actual": true,
+      "evidence": [
+        "124",
+        [
+          "-1/3",
+          "-1/3",
+          "-1/3"
+        ],
+        "8/3",
+        "12",
+        "1111"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "scale",
+      "key": "111",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            -3,
+            -3,
+            -3
+          ]
+        ],
+        {
+          "0": 7,
+          "3": 4,
+          "5": 2,
+          "6": 1
+        },
+        [
+          1,
+          2,
+          4,
+          7
+        ],
+        1
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "labels",
+      "key": null,
+      "actual": true,
+      "evidence": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "swap",
+      "key": null,
+      "actual": true,
+      "evidence": [
+        5040,
+        42,
+        21,
+        [
+          "3615427",
+          "5346217",
+          "6523147"
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "same",
+      "key": null,
+      "actual": true,
+      "evidence": [
+        "1234567",
+        "5346217",
+        "2461357",
+        "3615427",
+        "4152637",
+        "6523147",
+        "1234567"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "phase",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "失配": [],
+        "输入": 112
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "rigid",
+      "key": null,
+      "actual": false,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "glue",
+      "key": null,
+      "actual": false,
+      "evidence": [
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          [
+            -1,
+            -1,
+            -1
+          ]
+        ],
+        [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "expect": false,
+      "status": "match"
+    }
+  ],
+  "notes": [],
+  "summary": {
+    "exit_code": 0,
+    "counts": {
+      "match": 44,
+      "mismatch": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    "missing": [],
+    "errors": []
+  }
+}

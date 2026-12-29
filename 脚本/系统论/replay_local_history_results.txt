@@ -1,0 +1,879 @@
+{
+  "run_id": "2026-12-29 10:46:48 UTC +982.295200ms monotonic=24224966.260900ms",
+  "content_sha256": "f3b11986777c8622942046cfa18f32bd92d2961a2778742f9f5f717e99ad98e3",
+  "task": {
+    "goal": "逐闭胞、逐盘与含旧承诺的合验能否互代",
+    "scope": "标准方底、王冠单壳、两次替换、径向 A 一次接任与首期变异",
+    "method": "顶集包含矩阵、带符号的整链矩阵、沿棱重建与实面第四顶。旧读数已知。",
+    "inputs": [
+      "系统论/inputs/A.json",
+      "系统论/inputs/A3.json"
+    ],
+    "batch": null,
+    "files": [
+      {
+        "name": "replay_local_history.py",
+        "sha256": "c8db6290101ef24e56b8c1509bd1e7f09e61ef6aeef04ef8f398417c82525927"
+      },
+      {
+        "name": "experiment.py",
+        "sha256": "e18caa1add4d63ea370d863ff36f122994318c05ec4de5e7e1750c27213ac146"
+      },
+      {
+        "name": "A.json",
+        "sha256": "48d3f62cf9de2876eedecdc39d9e701828bb27ae0dfe10b8feceeb300df5561c"
+      },
+      {
+        "name": "A3.json",
+        "sha256": "8374cbc8be86785df2c480569d03a447b944a62cc7c997c4b4511cb757874dcf"
+      }
+    ],
+    "python": "3.14.2"
+  },
+  "plan": {
+    "SQUARE": {
+      "claim": "方底子复形、整体验收过、逐闭胞过分别为48、17、1",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "WHOLE": {
+      "claim": "整体过可代逐闭胞验收",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "DISKS": {
+      "claim": "原界与定片使64个候选先余2再余1",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "CLOSED": {
+      "claim": "逐棱全收且合壳闭合即保证两组交原界",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "FOLD": {
+      "claim": "并极后验界可判原盘合格",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "OLD": {
+      "claim": "固定新侧时三胞二次界为零只容一个旧盘贡献",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "LIFT": {
+      "claim": "仅验商中的二次界足以确认旧接法",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "GLUE": {
+      "claim": "环链、单棱、固定15、定端依次容许720、12、2、1个双射",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "REL": {
+      "claim": "12个合格换名取商后，0、1、2枚同界三胞分别余二圈、正合、余三圈",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "MIX": {
+      "claim": "略去跨项每步错12列，正用全合，反号仅整数能识别",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "ORDER": {
+      "claim": "只交具名末复形及该收缩能区分两侧先后",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "FOUR": {
+      "claim": "两次替换的四种接法验得预期胞数和各级同调",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "A": {
+      "claim": "按棱生成及预报接入与两份具名样件点号、胞集逐一相符",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "PRED": {
+      "claim": "两标架各预报48面，接前一侧接后两侧，互换标架后同交208体",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "STALE": {
+      "claim": "八角可一直沿用准备完毕时的接面许可",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "BAD": {
+      "claim": "末层八链接仍合格可保证首期沿棱",
+      "keys": [
+        null
+      ],
+      "expect": false
+    }
+  },
+  "sources": [],
+  "observations": [
+    {
+      "name": "SQUARE",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "minimal_missing_by_vertices": {
+          "1": 52,
+          "2": 52,
+          "4": 1
+        },
+        "size_whole_local_count": [
+          [
+            0,
+            false,
+            false,
+            1
+          ],
+          [
+            1,
+            true,
+            false,
+            4
+          ],
+          [
+            2,
+            false,
+            false,
+            6
+          ],
+          [
+            3,
+            false,
+            false,
+            4
+          ],
+          [
+            3,
+            true,
+            false,
+            4
+          ],
+          [
+            4,
+            false,
+            false,
+            9
+          ],
+          [
+            5,
+            false,
+            false,
+            4
+          ],
+          [
+            5,
+            true,
+            false,
+            4
+          ],
+          [
+            6,
+            false,
+            false,
+            6
+          ],
+          [
+            7,
+            true,
+            false,
+            4
+          ],
+          [
+            8,
+            false,
+            false,
+            1
+          ],
+          [
+            9,
+            true,
+            true,
+            1
+          ]
+        ],
+        "slices": 432,
+        "totals": [
+          48,
+          17,
+          1
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "WHOLE",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "漏接且整体通过": 16
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "DISKS",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "多余棱数到指派数": {
+          "0": 2,
+          "4": 30,
+          "8": 30,
+          "12": 2
+        },
+        "指派计数": [
+          64,
+          2,
+          1
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "CLOSED",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "000007 的多余棱": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            5,
+            7
+          ]
+        ]
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "FOLD",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "原界过": 2,
+        "折后过": 64
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "OLD",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "三胞合法实界": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "全壳填 J": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "旧盘填 J": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "LIFT",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "只交新盘余下的棱": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "只验商中三胞的二次界": 64,
+        "验实际二次界": 1
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "GLUE",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "any_chain": 720,
+        "fixed": [
+          [
+            1,
+            3,
+            2,
+            6,
+            4,
+            5
+          ],
+          [
+            5,
+            4,
+            6,
+            2,
+            3,
+            1
+          ]
+        ],
+        "ordered": [
+          [
+            1,
+            3,
+            2,
+            6,
+            4,
+            5
+          ]
+        ],
+        "single": [
+          [
+            1,
+            3,
+            2,
+            6,
+            4,
+            5
+          ],
+          [
+            1,
+            5,
+            4,
+            6,
+            2,
+            3
+          ],
+          [
+            3,
+            1,
+            5,
+            4,
+            6,
+            2
+          ],
+          [
+            3,
+            2,
+            6,
+            4,
+            5,
+            1
+          ],
+          [
+            2,
+            3,
+            1,
+            5,
+            4,
+            6
+          ],
+          [
+            2,
+            6,
+            4,
+            5,
+            1,
+            3
+          ],
+          [
+            6,
+            2,
+            3,
+            1,
+            5,
+            4
+          ],
+          [
+            6,
+            4,
+            5,
+            1,
+            3,
+            2
+          ],
+          [
+            4,
+            6,
+            2,
+            3,
+            1,
+            5
+          ],
+          [
+            4,
+            5,
+            1,
+            3,
+            2,
+            6
+          ],
+          [
+            5,
+            1,
+            3,
+            2,
+            6,
+            4
+          ],
+          [
+            5,
+            4,
+            6,
+            2,
+            3,
+            1
+          ]
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "REL",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "三胞数、三秩、四级同调、双射数": [
+          [
+            0,
+            1,
+            5,
+            0,
+            0,
+            0,
+            1,
+            0,
+            12
+          ],
+          [
+            1,
+            1,
+            5,
+            1,
+            0,
+            0,
+            0,
+            0,
+            12
+          ],
+          [
+            2,
+            1,
+            5,
+            1,
+            0,
+            0,
+            0,
+            1,
+            12
+          ]
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "MIX",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "旧基数、新基数、略去／反号／正用的失败列数（模二、整数）": [
+          [
+            24,
+            16,
+            [
+              12,
+              12
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            40,
+            16,
+            [
+              12,
+              12
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "ORDER",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "不同矩阵元": 0,
+        "两个次序": [
+          "+-",
+          "-+"
+        ],
+        "同名基": 56
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "FOUR",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "保留只接、撤去只接、撤去全接、保留全接（三胞、四胞、约化−1到4级）": [
+          [
+            10,
+            2,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            10,
+            1,
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          ],
+          [
+            19,
+            6,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            19,
+            7,
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          ]
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "A",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "两份顶点数": [
+          37,
+          51
+        ],
+        "胞对称差": [
+          0,
+          0
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "PRED",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "013": [
+          [
+            0,
+            1,
+            3,
+            2,
+            6,
+            4,
+            5,
+            7
+          ],
+          [
+            7,
+            6,
+            4,
+            5,
+            1,
+            3,
+            2,
+            0
+          ]
+        ],
+        "具名": [
+          [
+            0,
+            2,
+            3,
+            1,
+            5,
+            4,
+            6,
+            7
+          ],
+          [
+            7,
+            5,
+            4,
+            6,
+            2,
+            3,
+            1,
+            0
+          ]
+        ],
+        "总胞": 208,
+        "换名后胞对称差": 0,
+        "接入前失效面": [
+          0,
+          2,
+          2,
+          4,
+          2,
+          4,
+          4,
+          6
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "STALE",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "013框第二角旧面、已有第四顶、拟接": [
+          [
+            [
+              4,
+              5034811,
+              5240080
+            ],
+            [
+              13,
+              4310385
+            ],
+            12
+          ],
+          [
+            [
+              5,
+              5034811,
+              5240080
+            ],
+            [
+              13,
+              4208319
+            ],
+            12
+          ]
+        ]
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "BAD",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "同名旧体对称差": 16,
+        "换为01234567后可能沿棱路": [],
+        "第一期原路": [
+          [
+            0,
+            1,
+            3,
+            2,
+            6,
+            4,
+            5,
+            7
+          ]
+        ],
+        "第三期逐链接原样": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "expect": false,
+      "status": "match"
+    }
+  ],
+  "notes": [],
+  "summary": {
+    "exit_code": 0,
+    "counts": {
+      "match": 16,
+      "mismatch": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    "missing": [],
+    "errors": []
+  }
+}

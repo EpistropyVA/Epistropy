@@ -1,0 +1,188 @@
+{
+  "run_id": "2026-12-29 10:46:55 UTC +42.977800ms monotonic=24231026.942400ms",
+  "content_sha256": "aadf76be758a82308fe670e4e272cd090499733fbe8f6555ebdfd4493a483d60",
+  "task": {
+    "goal": "复核两点校验及三条闭路",
+    "scope": "固定十四面，𝔽₂；对偶图逐步换框，锥顶固定",
+    "method": "边空间的方程行消元，固定起框的可达态闭包",
+    "inputs": [],
+    "batch": null,
+    "files": [
+      {
+        "name": "local_checks.py",
+        "sha256": "bd91a676ee5b76093811b27c99403cdf7cb32f1c05e9aef2300bcf2c16d0f81b"
+      },
+      {
+        "name": "experiment.py",
+        "sha256": "e18caa1add4d63ea370d863ff36f122994318c05ec4de5e7e1750c27213ac146"
+      }
+    ],
+    "python": "3.14.2"
+  },
+  "plan": {
+    "zero": {
+      "claim": "全零边通过面检及比较",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "rank": {
+      "claim": "面检秩13，并入比较秩15，顶点差空间维6且包含于联合解空间",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "redundancy": {
+      "claim": "少测任一面都会改变解空间（检验「依赖全部面检」的强读法）",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "control": {
+      "claim": "仅23边为1时，两点比较能告警",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "paths": {
+      "claim": "指定回程去向及折返校准",
+      "keys": [
+        "023 013",
+        "023 235 356 346 134 013",
+        "023 235 245 124 134 013",
+        "023 602 460 346 134 013"
+      ],
+      "expect": true
+    },
+    "closure": {
+      "claim": "所有可达闭路去向恰三种，邻面异色且对偶图连通",
+      "keys": [
+        null
+      ],
+      "expect": true
+    }
+  },
+  "sources": [],
+  "observations": [
+    {
+      "name": "zero",
+      "key": null,
+      "actual": true,
+      "evidence": 0,
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "rank",
+      "key": null,
+      "actual": true,
+      "evidence": [
+        13,
+        15,
+        6,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "redundancy",
+      "key": null,
+      "actual": false,
+      "evidence": [
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13
+      ],
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "control",
+      "key": null,
+      "actual": false,
+      "evidence": [
+        2,
+        0
+      ],
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "paths",
+      "key": "023 013",
+      "actual": true,
+      "evidence": "013",
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "paths",
+      "key": "023 235 356 346 134 013",
+      "actual": true,
+      "evidence": "013",
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "paths",
+      "key": "023 235 245 124 134 013",
+      "actual": true,
+      "evidence": "130",
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "paths",
+      "key": "023 602 460 346 134 013",
+      "actual": true,
+      "evidence": "301",
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "closure",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "closed": [
+          "013",
+          "130",
+          "301"
+        ],
+        "conflicts": 0,
+        "faces": 14,
+        "states": 42
+      },
+      "expect": true,
+      "status": "match"
+    }
+  ],
+  "notes": [],
+  "summary": {
+    "exit_code": 0,
+    "counts": {
+      "match": 9,
+      "mismatch": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    "missing": [],
+    "errors": []
+  }
+}

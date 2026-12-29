@@ -1,0 +1,516 @@
+{
+  "run_id": "2026-12-29 10:46:49 UTC +923.370200ms monotonic=24225907.336800ms",
+  "content_sha256": "bd76e517cd6afb30349d7e388fdd562e3b6cc70afb6eac05d4c2ca2de5ce7a94",
+  "task": {
+    "goal": "复验三轴计数可辨的 Q₃ 前缀与首拒，非盲",
+    "scope": "0 起自避棱路，含初态、满路。T 加三整数计数，三张任意 ±1 四格表。",
+    "method": "DFS 判可延，逐表按完整记录分组，逐个核对两种轮读及翻号",
+    "inputs": [],
+    "batch": null,
+    "files": [
+      {
+        "name": "axis_pairs.py",
+        "sha256": "6f052f665bdac2058115bc74dee5eca6b1e4b2143905efc1f5f3c2251b77e7f1"
+      },
+      {
+        "name": "experiment.py",
+        "sha256": "e18caa1add4d63ea370d863ff36f122994318c05ec4de5e7e1750c27213ac146"
+      }
+    ],
+    "python": "3.14.2"
+  },
+  "plan": {
+    "paths": {
+      "claim": "全体、可延、首拒、拒后、满路依次 112、88、6、18、18",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "cal": {
+      "claim": "01326457 正轮 G 为 (−1,1,−1)",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "tables": {
+      "claim": "枚举 4096 种，辨可延、分流、兼得、辨满路依次 16、968、16、16",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "exact": {
+      "claim": "达标表恰为正反三循环逐轴独立翻号",
+      "keys": [
+        "辨可延",
+        "兼得",
+        "辨满路"
+      ],
+      "expect": true
+    },
+    "pairs": {
+      "claim": "高正低负读单轴，可延记录类数两轮读为 88，其余为 79",
+      "keys": [
+        [
+          10,
+          10,
+          10
+        ],
+        [
+          10,
+          10,
+          12
+        ],
+        [
+          10,
+          12,
+          10
+        ],
+        [
+          10,
+          12,
+          12
+        ],
+        [
+          12,
+          10,
+          10
+        ],
+        [
+          12,
+          10,
+          12
+        ],
+        [
+          12,
+          12,
+          10
+        ],
+        [
+          12,
+          12,
+          12
+        ]
+      ],
+      "expect": true
+    },
+    "counts": {
+      "claim": "正轮可延 T、G、合读，合读含首拒及全体依次 12、40、88、94、106",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "reject": {
+      "claim": "正轮两史同读，0157326 可延，0237546 的首拒前缀是 02375",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "control": {
+      "claim": "正轮不拦首拒也可辨全部历史",
+      "keys": [
+        null
+      ],
+      "expect": false
+    }
+  },
+  "sources": [],
+  "observations": [
+    {
+      "name": "paths",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "可延按点数": {
+          "1": 1,
+          "2": 3,
+          "3": 6,
+          "4": 12,
+          "5": 12,
+          "6": 18,
+          "7": 18,
+          "8": 18
+        },
+        "规模": [
+          112,
+          88,
+          6,
+          18,
+          18
+        ],
+        "首拒": [
+          "01376",
+          "01576",
+          "02375",
+          "02675",
+          "04573",
+          "04673"
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "cal",
+      "key": null,
+      "actual": true,
+      "evidence": [
+        -1,
+        1,
+        -1
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "tables",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "表数": [
+          4096,
+          16,
+          968,
+          16,
+          16
+        ],
+        "辨可延的表号": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            12
+          ],
+          [
+            3,
+            12,
+            3
+          ],
+          [
+            3,
+            12,
+            12
+          ],
+          [
+            5,
+            5,
+            5
+          ],
+          [
+            5,
+            5,
+            10
+          ],
+          [
+            5,
+            10,
+            5
+          ],
+          [
+            5,
+            10,
+            10
+          ],
+          [
+            10,
+            5,
+            5
+          ],
+          [
+            10,
+            5,
+            10
+          ],
+          [
+            10,
+            10,
+            5
+          ],
+          [
+            10,
+            10,
+            10
+          ],
+          [
+            12,
+            3,
+            3
+          ],
+          [
+            12,
+            3,
+            12
+          ],
+          [
+            12,
+            12,
+            3
+          ],
+          [
+            12,
+            12,
+            12
+          ]
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "exact",
+      "key": "辨可延",
+      "actual": true,
+      "evidence": {
+        "多": [],
+        "少": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "exact",
+      "key": "兼得",
+      "actual": true,
+      "evidence": {
+        "多": [],
+        "少": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "exact",
+      "key": "辨满路",
+      "actual": true,
+      "evidence": {
+        "多": [],
+        "少": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "pairs",
+      "key": [
+        10,
+        10,
+        10
+      ],
+      "actual": true,
+      "evidence": {
+        "分流": true,
+        "可延类数": 88
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "pairs",
+      "key": [
+        10,
+        10,
+        12
+      ],
+      "actual": true,
+      "evidence": {
+        "分流": false,
+        "可延类数": 79
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "pairs",
+      "key": [
+        10,
+        12,
+        10
+      ],
+      "actual": true,
+      "evidence": {
+        "分流": false,
+        "可延类数": 79
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "pairs",
+      "key": [
+        10,
+        12,
+        12
+      ],
+      "actual": true,
+      "evidence": {
+        "分流": false,
+        "可延类数": 79
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "pairs",
+      "key": [
+        12,
+        10,
+        10
+      ],
+      "actual": true,
+      "evidence": {
+        "分流": false,
+        "可延类数": 79
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "pairs",
+      "key": [
+        12,
+        10,
+        12
+      ],
+      "actual": true,
+      "evidence": {
+        "分流": false,
+        "可延类数": 79
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "pairs",
+      "key": [
+        12,
+        12,
+        10
+      ],
+      "actual": true,
+      "evidence": {
+        "分流": false,
+        "可延类数": 79
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "pairs",
+      "key": [
+        12,
+        12,
+        12
+      ],
+      "actual": true,
+      "evidence": {
+        "分流": true,
+        "可延类数": 88
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "counts",
+      "key": null,
+      "actual": true,
+      "evidence": [
+        12,
+        40,
+        88,
+        94,
+        106
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "reject",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "0157326": [
+          [
+            7,
+            2
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "0237546": [
+          [
+            7,
+            2
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "后者首拒": [
+          "02375"
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "control",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "正轮全体同读组": [
+          [
+            "013764",
+            "023754"
+          ],
+          [
+            "0157326",
+            "0237546"
+          ],
+          [
+            "015762",
+            "045732"
+          ],
+          [
+            "0157623",
+            "0467513"
+          ],
+          [
+            "0237645",
+            "0467315"
+          ],
+          [
+            "026751",
+            "046731"
+          ]
+        ]
+      },
+      "expect": false,
+      "status": "match"
+    }
+  ],
+  "notes": [],
+  "summary": {
+    "exit_code": 0,
+    "counts": {
+      "match": 17,
+      "mismatch": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    "missing": [],
+    "errors": []
+  }
+}

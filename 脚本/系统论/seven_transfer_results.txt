@@ -1,0 +1,670 @@
+{
+  "run_id": "2026-12-29 10:46:55 UTC +105.856800ms monotonic=24231089.824100ms",
+  "content_sha256": "08f3f67aca68b6622043625a4058d9c48105f22754bd2edab409a4cb871b4b49",
+  "task": {
+    "goal": "核两点单向读数与七址逐期逆读的单步条件",
+    "scope": "模七 013、023 两套平移，全部 2^21 棱字，128 顶点字，六面及七面子集，N=1..4",
+    "method": "先走 01 并仿射换标，分两半作直积逐字测核，枚举顶点字及面投影，整段列消元",
+    "inputs": [],
+    "batch": null,
+    "files": [
+      {
+        "name": "seven_transfer.py",
+        "sha256": "2113e10611acfb65fecd610c0b1cea41dc6ed237754c028a3113024e53ffec39"
+      },
+      {
+        "name": "experiment.py",
+        "sha256": "e18caa1add4d63ea370d863ff36f122994318c05ec4de5e7e1750c27213ac146"
+      }
+    ],
+    "python": "3.14.2"
+  },
+  "plan": {
+    "stars": {
+      "claim": "闭字按点 0 的六棱分 64 组，每组四类；截两位与直接两棱判别相同，解互补",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "one": {
+      "claim": "上述两位只取任一位即有一种可判全体闭字",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "cross": {
+      "claim": "两处各四个星输入可交叉，16 格各一闭字且恰对角相容",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "joint": {
+      "claim": "全腿核 128 字且 P 在其上单射，指定八腿与 P 联合核只有零",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "late": {
+      "claim": "点 0 旁六棱同发与静止的面和实腿读数均相同",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "full": {
+      "claim": "全棱发令在全腿核内且逐面全翻",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "seed": {
+      "claim": "指定八棱的补字在全腿核内，两族面支撑为 023 和 346",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "direct": {
+      "claim": "直接取 A 前四、B 前三，区分全腿核内 128 字",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "paired": {
+      "claim": "六个同平移号的面和及 A₀ 区分全腿核内 128 字",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "six": {
+      "claim": "十四面中存在六个原面位区分全腿核内 128 字",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "image": {
+      "claim": "P(ker L) 恰为 A 取 023 线码、B 取 013 线码的同奇偶字对",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "split": {
+      "claim": "七面投影单射恰须 4+3，四址的补与三址各非对族线，总数和可用数符合组合式",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "family": {
+      "claim": "仅取一族在 P(ker L) 上有十六种读数，在全部可达面增量上有一百二十八种",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "wrongline": {
+      "claim": "B₂ 改取 B₃ 后仍可分清全腿核内各字",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "lost_pair": {
+      "claim": "换面后唯一与零同读的非零指令只翻 B₂,B₄,B₅,B₆，原七面可辨",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "versions": {
+      "claim": "七种读权的整段核维数符合逐期推导",
+      "keys": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "expect": true
+    }
+  },
+  "sources": [],
+  "observations": [
+    {
+      "name": "stars",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "bad": [],
+        "closed": 256,
+        "differences": [
+          [
+            4,
+            64
+          ]
+        ],
+        "lifts": true,
+        "representatives": 64
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "one",
+      "key": null,
+      "actual": false,
+      "evidence": [
+        128,
+        128
+      ],
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "cross",
+      "key": null,
+      "actual": true,
+      "evidence": [
+        [
+          [
+            true
+          ],
+          [
+            false
+          ],
+          [
+            false
+          ],
+          [
+            false
+          ]
+        ],
+        [
+          [
+            false
+          ],
+          [
+            true
+          ],
+          [
+            false
+          ],
+          [
+            false
+          ]
+        ],
+        [
+          [
+            false
+          ],
+          [
+            false
+          ],
+          [
+            true
+          ],
+          [
+            false
+          ]
+        ],
+        [
+          [
+            false
+          ],
+          [
+            false
+          ],
+          [
+            false
+          ],
+          [
+            true
+          ]
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "joint",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "P_on_kerL": 128,
+        "joint_eight_kernel": 1,
+        "kerL": 128
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "late",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "weight": 24,
+        "z": 0
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "full",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "all_pulse_face_mask": 16383
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "seed",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "excluded": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "image": 11277,
+        "source": 2075818
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "direct",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          8,
+          9
+        ],
+        "size": 128
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "paired",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "size": 128
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "six",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "histogram": [
+          [
+            16,
+            14
+          ],
+          [
+            32,
+            637
+          ],
+          [
+            64,
+            2352
+          ]
+        ]
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "image",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "families": [
+          [
+            0,
+            11,
+            22,
+            29,
+            39,
+            44,
+            49,
+            58,
+            69,
+            78,
+            83,
+            88,
+            98,
+            105,
+            116,
+            127
+          ],
+          [
+            0,
+            13,
+            23,
+            26,
+            35,
+            46,
+            52,
+            57,
+            70,
+            75,
+            81,
+            92,
+            101,
+            104,
+            114,
+            127
+          ]
+        ],
+        "images": 128
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "split",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "actual_total": 3432,
+        "actual_usable": 1568,
+        "bad": [],
+        "by_A_count_and_image_size": [
+          [
+            [
+              0,
+              16
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              32
+            ],
+            49
+          ],
+          [
+            [
+              2,
+              64
+            ],
+            441
+          ],
+          [
+            [
+              3,
+              64
+            ],
+            441
+          ],
+          [
+            [
+              3,
+              128
+            ],
+            784
+          ],
+          [
+            [
+              4,
+              64
+            ],
+            441
+          ],
+          [
+            [
+              4,
+              128
+            ],
+            784
+          ],
+          [
+            [
+              5,
+              64
+            ],
+            441
+          ],
+          [
+            [
+              6,
+              32
+            ],
+            49
+          ],
+          [
+            [
+              7,
+              16
+            ],
+            1
+          ]
+        ],
+        "predicted_total": 3432,
+        "predicted_usable": 1568
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "family",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "on_P_ker_L": [
+          16,
+          16
+        ],
+        "on_im_P": [
+          128,
+          128
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "wrongline",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "missed": [
+          [
+            [
+              "01",
+              "02",
+              "12",
+              "13",
+              "14",
+              "16",
+              "23",
+              "25",
+              "26",
+              "36",
+              "46",
+              "56"
+            ],
+            [
+              9,
+              11,
+              12,
+              13
+            ]
+          ]
+        ],
+        "selection": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          8,
+          10
+        ],
+        "size": 64
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "lost_pair",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "missed": [
+          [
+            [
+              "01",
+              "02",
+              "12",
+              "13",
+              "14",
+              "16",
+              "23",
+              "25",
+              "26",
+              "36",
+              "46",
+              "56"
+            ],
+            [
+              9,
+              11,
+              12,
+              13
+            ]
+          ]
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "versions",
+      "key": 1,
+      "actual": true,
+      "evidence": {
+        "末态": 8,
+        "末态及合腿": 0,
+        "末态及逐期八腿": 0,
+        "末态及逐期腿": 0,
+        "末态及逐期腿及中间七面": 0,
+        "逐期面": 8,
+        "逐期面及逐期八腿": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "versions",
+      "key": 2,
+      "actual": true,
+      "evidence": {
+        "末态": 29,
+        "末态及合腿": 21,
+        "末态及逐期八腿": 13,
+        "末态及逐期腿": 7,
+        "末态及逐期腿及中间七面": 0,
+        "逐期面": 16,
+        "逐期面及逐期八腿": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "versions",
+      "key": 3,
+      "actual": true,
+      "evidence": {
+        "末态": 50,
+        "末态及合腿": 42,
+        "末态及逐期八腿": 26,
+        "末态及逐期腿": 14,
+        "末态及逐期腿及中间七面": 0,
+        "逐期面": 24,
+        "逐期面及逐期八腿": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "versions",
+      "key": 4,
+      "actual": true,
+      "evidence": {
+        "末态": 71,
+        "末态及合腿": 63,
+        "末态及逐期八腿": 39,
+        "末态及逐期腿": 21,
+        "末态及逐期腿及中间七面": 0,
+        "逐期面": 32,
+        "逐期面及逐期八腿": 0
+      },
+      "expect": true,
+      "status": "match"
+    }
+  ],
+  "notes": [],
+  "summary": {
+    "exit_code": 0,
+    "counts": {
+      "match": 19,
+      "mismatch": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    "missing": [],
+    "errors": []
+  }
+}

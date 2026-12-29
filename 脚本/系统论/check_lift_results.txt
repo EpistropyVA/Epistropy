@@ -1,0 +1,2580 @@
+{
+  "run_id": "2026-12-29 10:46:57 UTC +168.821400ms monotonic=24233152.787900ms",
+  "content_sha256": "210bbab5755ae2f2f2dc12e16992e03db945953092a7a1237b62d169ccede8d5",
+  "task": {
+    "goal": "核给定增广复形的升降、联合读数与收缩",
+    "scope": "二进制模型 m=3,9。次数 -1..3。最短路只取赤道点对。",
+    "method": "映射逐基核。穷举偶面和边链核 h₁、固定原像及大层联合纤维。枚举至多两棱的边链，再从赤道偶子空间的星形基穷举线性最短路选择。C₀ 低两位为两极，其余是赤道。C₁ 低 m 位为行 0。键按 m,P,q 顺序省略不适用项。expect=false 保留反例。",
+    "inputs": [],
+    "batch": null,
+    "files": [
+      {
+        "name": "check_lift.py",
+        "sha256": "fdd28a77b99394e75e3d9d532cb9641747269d7e0fa47d9afec5b6e30d39117e"
+      },
+      {
+        "name": "experiment.py",
+        "sha256": "e18caa1add4d63ea370d863ff36f122994318c05ec4de5e7e1750c27213ac146"
+      }
+    ],
+    "python": "3.14.2"
+  },
+  "plan": {
+    "chain": {
+      "claim": "d²=0，增广列正合，全体边之和的边界恰为两极",
+      "keys": [
+        3,
+        9
+      ],
+      "expect": true
+    },
+    "maps": {
+      "claim": "F、i、r 为链映射，i、r 与 F 交换，ri=I",
+      "keys": [
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "expect": true
+    },
+    "ir": {
+      "claim": "ir 在大层边链上恒等",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "fiber": {
+      "claim": "联合像秩 12，每对可达的 (r₁x,d₁x) 有 64 条边链",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "even": {
+      "claim": "h₁ 给出唯一偶面解",
+      "keys": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ]
+      ],
+      "expect": true
+    },
+    "contract": {
+      "claim": "dh+hd=I 且 h²=0",
+      "keys": [
+        [
+          3,
+          0,
+          -1
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          2
+        ],
+        [
+          3,
+          0,
+          3
+        ],
+        [
+          3,
+          1,
+          -1
+        ],
+        [
+          3,
+          1,
+          0
+        ],
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          9,
+          0,
+          -1
+        ],
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          1
+        ],
+        [
+          9,
+          0,
+          2
+        ],
+        [
+          9,
+          0,
+          3
+        ],
+        [
+          9,
+          1,
+          -1
+        ],
+        [
+          9,
+          1,
+          0
+        ],
+        [
+          9,
+          1,
+          1
+        ],
+        [
+          9,
+          1,
+          2
+        ],
+        [
+          9,
+          1,
+          3
+        ]
+      ],
+      "expect": true
+    },
+    "tower": {
+      "claim": "同一 P 下 h 与 i、r 交换",
+      "keys": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "expect": true
+    },
+    "moving": {
+      "claim": "Fh_P=h_(1-P)F",
+      "keys": [
+        [
+          3,
+          0,
+          -1
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          2
+        ],
+        [
+          3,
+          0,
+          3
+        ],
+        [
+          3,
+          1,
+          -1
+        ],
+        [
+          3,
+          1,
+          0
+        ],
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          9,
+          0,
+          -1
+        ],
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          1
+        ],
+        [
+          9,
+          0,
+          2
+        ],
+        [
+          9,
+          0,
+          3
+        ],
+        [
+          9,
+          1,
+          -1
+        ],
+        [
+          9,
+          1,
+          0
+        ],
+        [
+          9,
+          1,
+          1
+        ],
+        [
+          9,
+          1,
+          2
+        ],
+        [
+          9,
+          1,
+          3
+        ]
+      ],
+      "expect": true
+    },
+    "fixed": {
+      "claim": "固定 P 满足 Fh_P=h_PF",
+      "keys": [
+        [
+          3,
+          0,
+          -1
+        ],
+        [
+          3,
+          0,
+          2
+        ],
+        [
+          3,
+          0,
+          3
+        ],
+        [
+          3,
+          1,
+          -1
+        ],
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          9,
+          0,
+          -1
+        ],
+        [
+          9,
+          0,
+          2
+        ],
+        [
+          9,
+          0,
+          3
+        ],
+        [
+          9,
+          1,
+          -1
+        ],
+        [
+          9,
+          1,
+          2
+        ],
+        [
+          9,
+          1,
+          3
+        ]
+      ],
+      "expect": true
+    },
+    "fixed_fail": {
+      "claim": "固定 P 满足 Fh_P=h_PF",
+      "keys": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          3,
+          1,
+          0
+        ],
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          1
+        ],
+        [
+          9,
+          1,
+          0
+        ],
+        [
+          9,
+          1,
+          1
+        ]
+      ],
+      "expect": false
+    },
+    "obstruction": {
+      "claim": "B₀+B₁ 有 F^m 固定的边链原像",
+      "keys": [
+        3,
+        9
+      ],
+      "expect": false
+    },
+    "mutant": {
+      "claim": "将 r 换作截取前三列仍同时满足 ri=I 和 d₁r₁=r₀d₁",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "short": {
+      "claim": "每对赤道点有两条最短路，在赤道偶子空间上同时取最短路的线性选择恰为共极的两种",
+      "keys": [
+        3,
+        9
+      ],
+      "expect": true
+    },
+    "mixed": {
+      "claim": "指定一对经极 1、其余经极 0 的逐对最短选择能线性延拓",
+      "keys": [
+        3,
+        9
+      ],
+      "expect": false
+    }
+  },
+  "sources": [],
+  "observations": [
+    {
+      "name": "chain",
+      "key": 3,
+      "actual": true,
+      "evidence": {
+        "all_edges_boundary": 3,
+        "d_squared_failures": [
+          0,
+          0,
+          0
+        ],
+        "dim_H_minus1_to_3": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank_d0_to_d3": [
+          1,
+          4,
+          2,
+          1
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "even",
+      "key": [
+        3,
+        0
+      ],
+      "actual": true,
+      "evidence": {
+        "edges": 64,
+        "even_faces": 4,
+        "failed": 0,
+        "images": 4
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "even",
+      "key": [
+        3,
+        1
+      ],
+      "actual": true,
+      "evidence": {
+        "edges": 64,
+        "even_faces": 4,
+        "failed": 0,
+        "images": 4
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "obstruction",
+      "key": 3,
+      "actual": false,
+      "evidence": {
+        "cycle": 12,
+        "edges": 64,
+        "fixed_boundaries": [
+          [
+            0,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "fixed_lifts": 0
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "short",
+      "key": 3,
+      "actual": true,
+      "evidence": {
+        "basis_images": [
+          [
+            3,
+            5
+          ],
+          [
+            24,
+            40
+          ]
+        ],
+        "candidates": 4,
+        "failures_per_candidate": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "lengths": [
+          [
+            [
+              2,
+              2
+            ],
+            3
+          ]
+        ],
+        "pairs": 3,
+        "passed": 2
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "mixed",
+      "key": 3,
+      "actual": false,
+      "evidence": {
+        "checked_pairs": 3,
+        "triangle_01_02_12": [
+          24,
+          5,
+          6
+        ],
+        "xor": 27
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "chain",
+      "key": 9,
+      "actual": true,
+      "evidence": {
+        "all_edges_boundary": 3,
+        "d_squared_failures": [
+          0,
+          0,
+          0
+        ],
+        "dim_H_minus1_to_3": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank_d0_to_d3": [
+          1,
+          10,
+          8,
+          1
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "even",
+      "key": [
+        9,
+        0
+      ],
+      "actual": true,
+      "evidence": {
+        "edges": 262144,
+        "even_faces": 256,
+        "failed": 0,
+        "images": 256
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "even",
+      "key": [
+        9,
+        1
+      ],
+      "actual": true,
+      "evidence": {
+        "edges": 262144,
+        "even_faces": 256,
+        "failed": 0,
+        "images": 256
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "obstruction",
+      "key": 9,
+      "actual": false,
+      "evidence": {
+        "cycle": 12,
+        "edges": 262144,
+        "fixed_boundaries": [
+          [
+            0,
+            256
+          ],
+          [
+            3,
+            256
+          ]
+        ],
+        "fixed_lifts": 0
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "short",
+      "key": 9,
+      "actual": true,
+      "evidence": {
+        "basis_images": [
+          [
+            3,
+            5,
+            9,
+            17,
+            33,
+            65,
+            129,
+            257
+          ],
+          [
+            1536,
+            2560,
+            4608,
+            8704,
+            16896,
+            33280,
+            66048,
+            131584
+          ]
+        ],
+        "candidates": 256,
+        "failures_per_candidate": [
+          [
+            0,
+            2
+          ],
+          [
+            7,
+            16
+          ],
+          [
+            12,
+            56
+          ],
+          [
+            15,
+            112
+          ],
+          [
+            16,
+            70
+          ]
+        ],
+        "lengths": [
+          [
+            [
+              2,
+              2
+            ],
+            36
+          ]
+        ],
+        "pairs": 36,
+        "passed": 2
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "mixed",
+      "key": 9,
+      "actual": false,
+      "evidence": {
+        "checked_pairs": 36,
+        "triangle_01_02_12": [
+          1536,
+          5,
+          6
+        ],
+        "xor": 1539
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "maps",
+      "key": -1,
+      "actual": true,
+      "evidence": {
+        "Fi=iF": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "Fr=rF": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "dF=Fd_3": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "dF=Fd_9": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "di=id": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "dr=rd": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "ri=I": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "maps",
+      "key": 0,
+      "actual": true,
+      "evidence": {
+        "Fi=iF": {
+          "basis": 5,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "Fr=rF": {
+          "basis": 11,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "dF=Fd_3": {
+          "basis": 5,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "dF=Fd_9": {
+          "basis": 11,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "di=id": {
+          "basis": 5,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "dr=rd": {
+          "basis": 11,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "ri=I": {
+          "basis": 5,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "maps",
+      "key": 1,
+      "actual": true,
+      "evidence": {
+        "Fi=iF": {
+          "basis": 6,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "Fr=rF": {
+          "basis": 18,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "dF=Fd_3": {
+          "basis": 6,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "dF=Fd_9": {
+          "basis": 18,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "di=id": {
+          "basis": 6,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "dr=rd": {
+          "basis": 18,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "ri=I": {
+          "basis": 6,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "maps",
+      "key": 2,
+      "actual": true,
+      "evidence": {
+        "Fi=iF": {
+          "basis": 3,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "Fr=rF": {
+          "basis": 9,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "dF=Fd_3": {
+          "basis": 3,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "dF=Fd_9": {
+          "basis": 9,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "di=id": {
+          "basis": 3,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "dr=rd": {
+          "basis": 9,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "ri=I": {
+          "basis": 3,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "maps",
+      "key": 3,
+      "actual": true,
+      "evidence": {
+        "Fi=iF": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "Fr=rF": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "dF=Fd_3": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "dF=Fd_9": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "di=id": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "dr=rd": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "ri=I": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "ir",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "basis": 18,
+        "failed": 18,
+        "first": {
+          "input": 1,
+          "left": 73,
+          "right": 1
+        },
+        "rank": 12
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "mutant",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "d1": {
+          "basis": 18,
+          "failed": 12,
+          "first": {
+            "input": 8,
+            "left": 0,
+            "right": 1
+          },
+          "rank": 2
+        },
+        "ri": {
+          "basis": 6,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "fiber",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "compatible": 4096,
+        "difference": 0,
+        "edges": 262144,
+        "edges_pair": [
+          262143,
+          257526
+        ],
+        "free": 6,
+        "obs": [
+          [
+            63,
+            3
+          ],
+          [
+            63,
+            3
+          ]
+        ],
+        "rank": 12,
+        "sizes": [
+          [
+            64,
+            4096
+          ]
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "contract",
+      "key": [
+        3,
+        0,
+        -1
+      ],
+      "actual": true,
+      "evidence": {
+        "identity": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "square": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "moving",
+      "key": [
+        3,
+        0,
+        -1
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 1,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "fixed",
+      "key": [
+        3,
+        0,
+        -1
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 1,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "contract",
+      "key": [
+        3,
+        0,
+        0
+      ],
+      "actual": true,
+      "evidence": {
+        "identity": {
+          "basis": 5,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "square": {
+          "basis": 5,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "moving",
+      "key": [
+        3,
+        0,
+        0
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 5,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "fixed_fail",
+      "key": [
+        3,
+        0,
+        0
+      ],
+      "actual": false,
+      "evidence": {
+        "basis": 5,
+        "failed": 3,
+        "first": {
+          "input": 4,
+          "left": 40,
+          "right": 5
+        },
+        "rank": 2
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "contract",
+      "key": [
+        3,
+        0,
+        1
+      ],
+      "actual": true,
+      "evidence": {
+        "identity": {
+          "basis": 6,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "square": {
+          "basis": 6,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "moving",
+      "key": [
+        3,
+        0,
+        1
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 6,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "fixed_fail",
+      "key": [
+        3,
+        0,
+        1
+      ],
+      "actual": false,
+      "evidence": {
+        "basis": 6,
+        "failed": 6,
+        "first": {
+          "input": 1,
+          "left": 0,
+          "right": 3
+        },
+        "rank": 2
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "contract",
+      "key": [
+        3,
+        0,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "identity": {
+          "basis": 3,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "square": {
+          "basis": 3,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "moving",
+      "key": [
+        3,
+        0,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 3,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "fixed",
+      "key": [
+        3,
+        0,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 3,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "contract",
+      "key": [
+        3,
+        0,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "identity": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "square": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "moving",
+      "key": [
+        3,
+        0,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 1,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "fixed",
+      "key": [
+        3,
+        0,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 1,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "contract",
+      "key": [
+        3,
+        1,
+        -1
+      ],
+      "actual": true,
+      "evidence": {
+        "identity": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "square": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "moving",
+      "key": [
+        3,
+        1,
+        -1
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 1,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "fixed",
+      "key": [
+        3,
+        1,
+        -1
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 1,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "contract",
+      "key": [
+        3,
+        1,
+        0
+      ],
+      "actual": true,
+      "evidence": {
+        "identity": {
+          "basis": 5,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "square": {
+          "basis": 5,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "moving",
+      "key": [
+        3,
+        1,
+        0
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 5,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "fixed_fail",
+      "key": [
+        3,
+        1,
+        0
+      ],
+      "actual": false,
+      "evidence": {
+        "basis": 5,
+        "failed": 3,
+        "first": {
+          "input": 4,
+          "left": 5,
+          "right": 40
+        },
+        "rank": 2
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "contract",
+      "key": [
+        3,
+        1,
+        1
+      ],
+      "actual": true,
+      "evidence": {
+        "identity": {
+          "basis": 6,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "square": {
+          "basis": 6,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "moving",
+      "key": [
+        3,
+        1,
+        1
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 6,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "fixed_fail",
+      "key": [
+        3,
+        1,
+        1
+      ],
+      "actual": false,
+      "evidence": {
+        "basis": 6,
+        "failed": 6,
+        "first": {
+          "input": 1,
+          "left": 3,
+          "right": 0
+        },
+        "rank": 2
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "contract",
+      "key": [
+        3,
+        1,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "identity": {
+          "basis": 3,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "square": {
+          "basis": 3,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "moving",
+      "key": [
+        3,
+        1,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 3,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "fixed",
+      "key": [
+        3,
+        1,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 3,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "contract",
+      "key": [
+        3,
+        1,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "identity": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "square": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "moving",
+      "key": [
+        3,
+        1,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 1,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "fixed",
+      "key": [
+        3,
+        1,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 1,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "contract",
+      "key": [
+        9,
+        0,
+        -1
+      ],
+      "actual": true,
+      "evidence": {
+        "identity": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "square": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "moving",
+      "key": [
+        9,
+        0,
+        -1
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 1,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "fixed",
+      "key": [
+        9,
+        0,
+        -1
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 1,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "contract",
+      "key": [
+        9,
+        0,
+        0
+      ],
+      "actual": true,
+      "evidence": {
+        "identity": {
+          "basis": 11,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "square": {
+          "basis": 11,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "moving",
+      "key": [
+        9,
+        0,
+        0
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 11,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "fixed_fail",
+      "key": [
+        9,
+        0,
+        0
+      ],
+      "actual": false,
+      "evidence": {
+        "basis": 11,
+        "failed": 9,
+        "first": {
+          "input": 4,
+          "left": 260608,
+          "right": 509
+        },
+        "rank": 8
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "contract",
+      "key": [
+        9,
+        0,
+        1
+      ],
+      "actual": true,
+      "evidence": {
+        "identity": {
+          "basis": 18,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "square": {
+          "basis": 18,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "moving",
+      "key": [
+        9,
+        0,
+        1
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 18,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "fixed_fail",
+      "key": [
+        9,
+        0,
+        1
+      ],
+      "actual": false,
+      "evidence": {
+        "basis": 18,
+        "failed": 18,
+        "first": {
+          "input": 1,
+          "left": 0,
+          "right": 340
+        },
+        "rank": 8
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "contract",
+      "key": [
+        9,
+        0,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "identity": {
+          "basis": 9,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "square": {
+          "basis": 9,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "moving",
+      "key": [
+        9,
+        0,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 9,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "fixed",
+      "key": [
+        9,
+        0,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 9,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "contract",
+      "key": [
+        9,
+        0,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "identity": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "square": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "moving",
+      "key": [
+        9,
+        0,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 1,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "fixed",
+      "key": [
+        9,
+        0,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 1,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "contract",
+      "key": [
+        9,
+        1,
+        -1
+      ],
+      "actual": true,
+      "evidence": {
+        "identity": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "square": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "moving",
+      "key": [
+        9,
+        1,
+        -1
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 1,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "fixed",
+      "key": [
+        9,
+        1,
+        -1
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 1,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "contract",
+      "key": [
+        9,
+        1,
+        0
+      ],
+      "actual": true,
+      "evidence": {
+        "identity": {
+          "basis": 11,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "square": {
+          "basis": 11,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "moving",
+      "key": [
+        9,
+        1,
+        0
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 11,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "fixed_fail",
+      "key": [
+        9,
+        1,
+        0
+      ],
+      "actual": false,
+      "evidence": {
+        "basis": 11,
+        "failed": 9,
+        "first": {
+          "input": 4,
+          "left": 509,
+          "right": 260608
+        },
+        "rank": 8
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "contract",
+      "key": [
+        9,
+        1,
+        1
+      ],
+      "actual": true,
+      "evidence": {
+        "identity": {
+          "basis": 18,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "square": {
+          "basis": 18,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "moving",
+      "key": [
+        9,
+        1,
+        1
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 18,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "fixed_fail",
+      "key": [
+        9,
+        1,
+        1
+      ],
+      "actual": false,
+      "evidence": {
+        "basis": 18,
+        "failed": 18,
+        "first": {
+          "input": 1,
+          "left": 340,
+          "right": 0
+        },
+        "rank": 8
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "contract",
+      "key": [
+        9,
+        1,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "identity": {
+          "basis": 9,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "square": {
+          "basis": 9,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "moving",
+      "key": [
+        9,
+        1,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 9,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "fixed",
+      "key": [
+        9,
+        1,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 9,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "contract",
+      "key": [
+        9,
+        1,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "identity": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "square": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "moving",
+      "key": [
+        9,
+        1,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 1,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "fixed",
+      "key": [
+        9,
+        1,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "basis": 1,
+        "failed": 0,
+        "first": null,
+        "rank": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "tower",
+      "key": [
+        0,
+        -1
+      ],
+      "actual": true,
+      "evidence": {
+        "i": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "r": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "tower",
+      "key": [
+        0,
+        0
+      ],
+      "actual": true,
+      "evidence": {
+        "i": {
+          "basis": 5,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "r": {
+          "basis": 11,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "tower",
+      "key": [
+        0,
+        1
+      ],
+      "actual": true,
+      "evidence": {
+        "i": {
+          "basis": 6,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "r": {
+          "basis": 18,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "tower",
+      "key": [
+        0,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "i": {
+          "basis": 3,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "r": {
+          "basis": 9,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "tower",
+      "key": [
+        0,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "i": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "r": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "tower",
+      "key": [
+        1,
+        -1
+      ],
+      "actual": true,
+      "evidence": {
+        "i": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "r": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "tower",
+      "key": [
+        1,
+        0
+      ],
+      "actual": true,
+      "evidence": {
+        "i": {
+          "basis": 5,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "r": {
+          "basis": 11,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "tower",
+      "key": [
+        1,
+        1
+      ],
+      "actual": true,
+      "evidence": {
+        "i": {
+          "basis": 6,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "r": {
+          "basis": 18,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "tower",
+      "key": [
+        1,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "i": {
+          "basis": 3,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "r": {
+          "basis": 9,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "tower",
+      "key": [
+        1,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "i": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        },
+        "r": {
+          "basis": 1,
+          "failed": 0,
+          "first": null,
+          "rank": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    }
+  ],
+  "notes": [],
+  "summary": {
+    "exit_code": 0,
+    "counts": {
+      "match": 90,
+      "mismatch": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    "missing": [],
+    "errors": []
+  }
+}

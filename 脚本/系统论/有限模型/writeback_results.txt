@@ -1,0 +1,691 @@
+{
+  "run_id": "2026-12-29 10:46:44 UTC +967.355500ms monotonic=24220951.319200ms",
+  "content_sha256": "9640b585950c160ffc20a9aaed2f92239d5653d3fd65267c3e4d1f2cc5295065",
+  "task": {
+    "goal": "核最小接合的检查与写回区别，非盲",
+    "scope": "固定七旧三新顶，十四面字的全部有序对，21条单棱变动",
+    "method": "从四单形独立取全体四顶子面，用布尔列位图逐对核包含，再与面邻接条件比较",
+    "inputs": [],
+    "batch": null,
+    "files": [
+      {
+        "name": "writeback.py",
+        "sha256": "5b3e50de05c7c2497d99bc7e09537e40e2519080a35859ee3c4a3da6025d3446"
+      },
+      {
+        "name": "experiment.py",
+        "sha256": "e18caa1add4d63ea370d863ff36f122994318c05ec4de5e7e1750c27213ac146"
+      }
+    ],
+    "python": "3.14.2"
+  },
+  "plan": {
+    "criterion": {
+      "claim": "骨架包含与终字孤立面恰等价",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "wide": {
+      "claim": "严格终字仅容本字",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "full": {
+      "claim": "五顶胞包含恒迫字同",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "single": {
+      "claim": "单棱加入后 epr 从骨架消失，且没有别的四顶面消失",
+      "keys": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "expect": true
+    },
+    "any": {
+      "claim": "已有全零骨架可无删写入某一单棱变动",
+      "keys": [
+        null
+      ],
+      "expect": false
+    }
+  },
+  "sources": [],
+  "observations": [
+    {
+      "name": "criterion",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "fail": [],
+        "histogram": [
+          [
+            1,
+            3796
+          ],
+          [
+            2,
+            3556
+          ],
+          [
+            4,
+            4998
+          ],
+          [
+            8,
+            2380
+          ],
+          [
+            16,
+            882
+          ],
+          [
+            32,
+            476
+          ],
+          [
+            64,
+            140
+          ],
+          [
+            128,
+            84
+          ],
+          [
+            256,
+            42
+          ],
+          [
+            1024,
+            28
+          ],
+          [
+            16384,
+            2
+          ]
+        ],
+        "inclusions": 171188,
+        "tested": 268435456
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "wide",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "fail": [],
+        "from_zero": 1,
+        "inclusions": 3796,
+        "strict": 3796
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "full",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "fail": [],
+        "inclusions": 16384,
+        "tested": 268435456
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single",
+      "key": [
+        0,
+        1
+      ],
+      "actual": true,
+      "evidence": {
+        "lost": [
+          [
+            0,
+            1,
+            7,
+            9
+          ]
+        ],
+        "z": 4097
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single",
+      "key": [
+        0,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "lost": [
+          [
+            0,
+            2,
+            7,
+            9
+          ]
+        ],
+        "z": 192
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single",
+      "key": [
+        0,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "lost": [
+          [
+            0,
+            3,
+            7,
+            9
+          ]
+        ],
+        "z": 129
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single",
+      "key": [
+        0,
+        4
+      ],
+      "actual": true,
+      "evidence": {
+        "lost": [
+          [
+            0,
+            4,
+            7,
+            9
+          ]
+        ],
+        "z": 2064
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single",
+      "key": [
+        0,
+        5
+      ],
+      "actual": true,
+      "evidence": {
+        "lost": [
+          [
+            0,
+            5,
+            7,
+            9
+          ]
+        ],
+        "z": 4112
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single",
+      "key": [
+        0,
+        6
+      ],
+      "actual": true,
+      "evidence": {
+        "lost": [
+          [
+            0,
+            6,
+            7,
+            9
+          ]
+        ],
+        "z": 2112
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single",
+      "key": [
+        1,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "lost": [
+          [
+            1,
+            2,
+            7,
+            9
+          ]
+        ],
+        "z": 8194
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single",
+      "key": [
+        1,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "lost": [
+          [
+            1,
+            3,
+            7,
+            9
+          ]
+        ],
+        "z": 257
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single",
+      "key": [
+        1,
+        4
+      ],
+      "actual": true,
+      "evidence": {
+        "lost": [
+          [
+            1,
+            4,
+            7,
+            9
+          ]
+        ],
+        "z": 258
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single",
+      "key": [
+        1,
+        5
+      ],
+      "actual": true,
+      "evidence": {
+        "lost": [
+          [
+            1,
+            5,
+            7,
+            9
+          ]
+        ],
+        "z": 4128
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single",
+      "key": [
+        1,
+        6
+      ],
+      "actual": true,
+      "evidence": {
+        "lost": [
+          [
+            1,
+            6,
+            7,
+            9
+          ]
+        ],
+        "z": 8224
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single",
+      "key": [
+        2,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "lost": [
+          [
+            2,
+            3,
+            7,
+            9
+          ]
+        ],
+        "z": 132
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single",
+      "key": [
+        2,
+        4
+      ],
+      "actual": true,
+      "evidence": {
+        "lost": [
+          [
+            2,
+            4,
+            7,
+            9
+          ]
+        ],
+        "z": 514
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single",
+      "key": [
+        2,
+        5
+      ],
+      "actual": true,
+      "evidence": {
+        "lost": [
+          [
+            2,
+            5,
+            7,
+            9
+          ]
+        ],
+        "z": 516
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single",
+      "key": [
+        2,
+        6
+      ],
+      "actual": true,
+      "evidence": {
+        "lost": [
+          [
+            2,
+            6,
+            7,
+            9
+          ]
+        ],
+        "z": 8256
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single",
+      "key": [
+        3,
+        4
+      ],
+      "actual": true,
+      "evidence": {
+        "lost": [
+          [
+            3,
+            4,
+            7,
+            9
+          ]
+        ],
+        "z": 264
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single",
+      "key": [
+        3,
+        5
+      ],
+      "actual": true,
+      "evidence": {
+        "lost": [
+          [
+            3,
+            5,
+            7,
+            9
+          ]
+        ],
+        "z": 1028
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single",
+      "key": [
+        3,
+        6
+      ],
+      "actual": true,
+      "evidence": {
+        "lost": [
+          [
+            3,
+            6,
+            7,
+            9
+          ]
+        ],
+        "z": 1032
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single",
+      "key": [
+        4,
+        5
+      ],
+      "actual": true,
+      "evidence": {
+        "lost": [
+          [
+            4,
+            5,
+            7,
+            9
+          ]
+        ],
+        "z": 528
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single",
+      "key": [
+        4,
+        6
+      ],
+      "actual": true,
+      "evidence": {
+        "lost": [
+          [
+            4,
+            6,
+            7,
+            9
+          ]
+        ],
+        "z": 2056
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single",
+      "key": [
+        5,
+        6
+      ],
+      "actual": true,
+      "evidence": {
+        "lost": [
+          [
+            5,
+            6,
+            7,
+            9
+          ]
+        ],
+        "z": 1056
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "any",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "n": 0
+      },
+      "expect": false,
+      "status": "match"
+    }
+  ],
+  "notes": [],
+  "summary": {
+    "exit_code": 0,
+    "counts": {
+      "match": 25,
+      "mismatch": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    "missing": [],
+    "errors": []
+  }
+}

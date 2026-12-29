@@ -1,0 +1,617 @@
+{
+  "run_id": "2026-12-29 10:46:50 UTC +654.218500ms monotonic=24226638.182900ms",
+  "content_sha256": "de84fbf6994ef4fde2a997d3874a8c2ba6077f5b8d967073e5e879af15d9a2b7",
+  "task": {
+    "goal": "复算首期截断顶维及下期唯一性",
+    "scope": "F₂，d=1,2，K 顶点固定 1..n，1≤n≤4，dim K≤d，L 和下期 M 为含顶点子复形",
+    "method": "逐面增列所有子复形，顶点边组合计数核覆盖，按相对边界矩阵秩判两期合法",
+    "inputs": [],
+    "batch": null,
+    "files": [
+      {
+        "name": "links.py",
+        "sha256": "9cd377bdc7ea7d2e3001456fdc37419527c41465a7c94c395475dfd4caac4f50"
+      },
+      {
+        "name": "experiment.py",
+        "sha256": "e18caa1add4d63ea370d863ff36f122994318c05ec4de5e7e1750c27213ac146"
+      }
+    ],
+    "python": "3.14.2"
+  },
+  "plan": {
+    "control": {
+      "claim": "单边校准",
+      "keys": [
+        "全边",
+        "单端",
+        "仅两端应拒"
+      ],
+      "expect": true
+    },
+    "coverage": {
+      "claim": "K、L、M 各域无重复且独立计数相符，所有全接均合法",
+      "keys": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "expect": true
+    },
+    "H": {
+      "claim": "对每个合法 L，dim H_d(X)=f_d(L)",
+      "keys": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "expect": true
+    },
+    "unique": {
+      "claim": "对每个合法 L，下期仅全接合法 ⇔ L=K 且 K 纯 d 维",
+      "keys": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "expect": true
+    }
+  },
+  "sources": [],
+  "observations": [
+    {
+      "name": "control",
+      "key": "全边",
+      "actual": true,
+      "evidence": {
+        "X": 126,
+        "合法下期": [
+          126
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "control",
+      "key": "单端",
+      "actual": true,
+      "evidence": {
+        "X": 62,
+        "合法下期": [
+          2,
+          4,
+          14,
+          16,
+          50,
+          62
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "control",
+      "key": "仅两端应拒",
+      "actual": true,
+      "evidence": {
+        "K": 14,
+        "L": 6,
+        "合法": false
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": [
+        1,
+        1
+      ],
+      "actual": true,
+      "evidence": {
+        "异常": [],
+        "计数": {
+          "K": 1,
+          "L": 1,
+          "M": 4,
+          "合法L": 1,
+          "合法M": 3,
+          "唯一": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "H",
+      "key": [
+        1,
+        1
+      ],
+      "actual": true,
+      "evidence": {
+        "合法L": 1,
+        "失配 K,L,X,h,f": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "unique",
+      "key": [
+        1,
+        1
+      ],
+      "actual": true,
+      "evidence": {
+        "合法L": 1,
+        "唯一": 0,
+        "失配 K,L,X,实测唯一,合法M前二": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": [
+        1,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "异常": [],
+        "计数": {
+          "K": 2,
+          "L": 7,
+          "M": 53,
+          "合法L": 4,
+          "合法M": 19,
+          "唯一": 1
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "H",
+      "key": [
+        1,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "合法L": 4,
+        "失配 K,L,X,h,f": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "unique",
+      "key": [
+        1,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "合法L": 4,
+        "唯一": 1,
+        "失配 K,L,X,实测唯一,合法M前二": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": [
+        1,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "异常": [],
+        "计数": {
+          "K": 8,
+          "L": 87,
+          "M": 1289,
+          "合法L": 29,
+          "合法M": 186,
+          "唯一": 4
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "H",
+      "key": [
+        1,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "合法L": 29,
+        "失配 K,L,X,h,f": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "unique",
+      "key": [
+        1,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "合法L": 29,
+        "唯一": 4,
+        "失配 K,L,X,实测唯一,合法M前二": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": [
+        1,
+        4
+      ],
+      "actual": true,
+      "evidence": {
+        "异常": [],
+        "计数": {
+          "K": 64,
+          "L": 2425,
+          "M": 57025,
+          "合法L": 320,
+          "合法M": 2513,
+          "唯一": 41
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "H",
+      "key": [
+        1,
+        4
+      ],
+      "actual": true,
+      "evidence": {
+        "合法L": 320,
+        "失配 K,L,X,h,f": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "unique",
+      "key": [
+        1,
+        4
+      ],
+      "actual": true,
+      "evidence": {
+        "合法L": 320,
+        "唯一": 41,
+        "失配 K,L,X,实测唯一,合法M前二": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": [
+        2,
+        1
+      ],
+      "actual": true,
+      "evidence": {
+        "异常": [],
+        "计数": {
+          "K": 1,
+          "L": 1,
+          "M": 4,
+          "合法L": 1,
+          "合法M": 3,
+          "唯一": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "H",
+      "key": [
+        2,
+        1
+      ],
+      "actual": true,
+      "evidence": {
+        "合法L": 1,
+        "失配 K,L,X,h,f": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "unique",
+      "key": [
+        2,
+        1
+      ],
+      "actual": true,
+      "evidence": {
+        "合法L": 1,
+        "唯一": 0,
+        "失配 K,L,X,实测唯一,合法M前二": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": [
+        2,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "异常": [],
+        "计数": {
+          "K": 2,
+          "L": 7,
+          "M": 54,
+          "合法L": 4,
+          "合法M": 28,
+          "唯一": 0
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "H",
+      "key": [
+        2,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "合法L": 4,
+        "失配 K,L,X,h,f": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "unique",
+      "key": [
+        2,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "合法L": 4,
+        "唯一": 0,
+        "失配 K,L,X,实测唯一,合法M前二": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": [
+        2,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "异常": [],
+        "计数": {
+          "K": 9,
+          "L": 105,
+          "M": 2385,
+          "合法L": 39,
+          "合法M": 789,
+          "唯一": 1
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "H",
+      "key": [
+        2,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "合法L": 39,
+        "失配 K,L,X,h,f": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "unique",
+      "key": [
+        2,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "合法L": 39,
+        "唯一": 1,
+        "失配 K,L,X,实测唯一,合法M前二": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": [
+        2,
+        4
+      ],
+      "actual": true,
+      "evidence": {
+        "异常": [],
+        "计数": {
+          "K": 113,
+          "L": 6614,
+          "M": 1255414,
+          "合法L": 1151,
+          "合法M": 159976,
+          "唯一": 11
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "H",
+      "key": [
+        2,
+        4
+      ],
+      "actual": true,
+      "evidence": {
+        "合法L": 1151,
+        "失配 K,L,X,h,f": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "unique",
+      "key": [
+        2,
+        4
+      ],
+      "actual": true,
+      "evidence": {
+        "合法L": 1151,
+        "唯一": 11,
+        "失配 K,L,X,实测唯一,合法M前二": []
+      },
+      "expect": true,
+      "status": "match"
+    }
+  ],
+  "notes": [
+    {
+      "finding": "合计按 (d,n,K)、(d,n,K,L)、(d,n,K,L,M) 分别计数，唯一按合法 L 计",
+      "evidence": {
+        "K": 200,
+        "L": 9247,
+        "M": 1316228,
+        "合法L": 1549,
+        "合法M": 163517,
+        "唯一": 58
+      }
+    }
+  ],
+  "summary": {
+    "exit_code": 0,
+    "counts": {
+      "match": 27,
+      "mismatch": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    "missing": [],
+    "errors": []
+  }
+}

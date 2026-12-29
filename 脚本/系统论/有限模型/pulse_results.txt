@@ -1,0 +1,948 @@
+{
+  "run_id": "2026-12-29 10:46:56 UTC +513.319800ms monotonic=24232497.286900ms",
+  "content_sha256": "a7e734bc1c4b70ec36c192768c97a77b322f4aac229f1ca5840fdb578d24aa58",
+  "task": {
+    "goal": "正负两手的 K 首圈实提升和固定收听规则，非盲",
+    "scope": "同层格点，三个正轴对，模二及七址；广播约束另计模三和模七周期",
+    "method": "真实共同邻点生成四圈和两步路径，逐支取剩余实点和两种地址。冲突染色精确求解",
+    "inputs": [],
+    "batch": null,
+    "files": [
+      {
+        "name": "pulse.py",
+        "sha256": "7554bd00fb4315e7b2110eea95c0513bdcca2308de1d9e2069dcb6c92ba45bb9"
+      },
+      {
+        "name": "experiment.py",
+        "sha256": "e18caa1add4d63ea370d863ff36f122994318c05ec4de5e7e1750c27213ac146"
+      }
+    ],
+    "python": "3.14.2"
+  },
+  "plan": {
+    "P": {
+      "claim": "走法、双齐、上下面向及校准",
+      "keys": [
+        0,
+        1,
+        2
+      ],
+      "expect": true
+    },
+    "R": {
+      "claim": "固定上/下或仅看源平行类不够，共端一位充分",
+      "keys": [
+        0,
+        1,
+        2
+      ],
+      "expect": true
+    },
+    "B": {
+      "claim": "共享三角形时两源反号，不能在共享接收棱上共用一次提升",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "C": {
+      "claim": "真三色传递可判共端；模二商和七址商的各自消息数独立记录",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "W": {
+      "claim": "一处静态实棱周界可辨去回",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "Z": {
+      "claim": "所有完整层的手性与翻向规则，共 196×3 个接收位置",
+      "keys": [
+        null
+      ],
+      "expect": true
+    }
+  },
+  "sources": [],
+  "observations": [
+    {
+      "name": "P",
+      "key": 0,
+      "actual": true,
+      "evidence": {
+        "flags": [
+          [
+            [
+              false,
+              false,
+              false
+            ],
+            5
+          ],
+          [
+            [
+              false,
+              false,
+              true
+            ],
+            2
+          ],
+          [
+            [
+              true,
+              false,
+              false
+            ],
+            5
+          ],
+          [
+            [
+              true,
+              false,
+              true
+            ],
+            2
+          ],
+          [
+            [
+              true,
+              true,
+              false
+            ],
+            1
+          ],
+          [
+            [
+              true,
+              true,
+              true
+            ],
+            1
+          ]
+        ],
+        "negative": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            -1
+          ],
+          [
+            1,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "path": "13762045",
+        "positive": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            -1
+          ],
+          [
+            0,
+            1,
+            -1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "simple": [
+          "15762045",
+          "15762640",
+          "15762645",
+          "15732045",
+          "15732640",
+          "15732645",
+          "13762045",
+          "13762640",
+          "13762645"
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "R",
+      "key": 0,
+      "actual": true,
+      "evidence": {
+        "demands": [
+          [
+            "42",
+            true,
+            true
+          ],
+          [
+            "41",
+            false,
+            false
+          ],
+          [
+            "27",
+            true,
+            true
+          ],
+          [
+            "17",
+            false,
+            false
+          ]
+        ],
+        "receiver": "21"
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "P",
+      "key": 1,
+      "actual": true,
+      "evidence": {
+        "flags": [
+          [
+            [
+              false,
+              false,
+              false
+            ],
+            5
+          ],
+          [
+            [
+              false,
+              false,
+              true
+            ],
+            2
+          ],
+          [
+            [
+              true,
+              false,
+              false
+            ],
+            5
+          ],
+          [
+            [
+              true,
+              false,
+              true
+            ],
+            2
+          ],
+          [
+            [
+              true,
+              true,
+              false
+            ],
+            1
+          ],
+          [
+            [
+              true,
+              true,
+              true
+            ],
+            1
+          ]
+        ],
+        "negative": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            -1,
+            1,
+            1
+          ],
+          [
+            -1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "path": "26754013",
+        "positive": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            -1,
+            1,
+            1
+          ],
+          [
+            -1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "simple": [
+          "23754013",
+          "23754510",
+          "23754513",
+          "23764013",
+          "23764510",
+          "23764513",
+          "26754013",
+          "26754510",
+          "26754513"
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "R",
+      "key": 1,
+      "actual": true,
+      "evidence": {
+        "demands": [
+          [
+            "74",
+            true,
+            true
+          ],
+          [
+            "72",
+            false,
+            false
+          ],
+          [
+            "41",
+            true,
+            true
+          ],
+          [
+            "21",
+            false,
+            false
+          ]
+        ],
+        "receiver": "42"
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "P",
+      "key": 2,
+      "actual": true,
+      "evidence": {
+        "flags": [
+          [
+            [
+              false,
+              false,
+              false
+            ],
+            5
+          ],
+          [
+            [
+              false,
+              false,
+              true
+            ],
+            2
+          ],
+          [
+            [
+              true,
+              false,
+              false
+            ],
+            5
+          ],
+          [
+            [
+              true,
+              false,
+              true
+            ],
+            2
+          ],
+          [
+            [
+              true,
+              true,
+              false
+            ],
+            1
+          ],
+          [
+            [
+              true,
+              true,
+              true
+            ],
+            1
+          ]
+        ],
+        "negative": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            -1,
+            1
+          ],
+          [
+            0,
+            -1,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "path": "45731026",
+        "positive": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            -1,
+            1
+          ],
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "simple": [
+          "46731026",
+          "46731320",
+          "46731326",
+          "46751026",
+          "46751320",
+          "46751326",
+          "45731026",
+          "45731320",
+          "45731326"
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "R",
+      "key": 2,
+      "actual": true,
+      "evidence": {
+        "demands": [
+          [
+            "42",
+            false,
+            false
+          ],
+          [
+            "47",
+            false,
+            false
+          ],
+          [
+            "21",
+            true,
+            true
+          ],
+          [
+            "71",
+            true,
+            true
+          ]
+        ],
+        "receiver": "41"
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "B",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "dot_shared_conflicts_real_edges_vertices_xor": [
+          [
+            [
+              -2,
+              0,
+              0,
+              0,
+              1,
+              16
+            ],
+            2
+          ],
+          [
+            [
+              -1,
+              1,
+              0,
+              2,
+              3,
+              12
+            ],
+            4
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              2,
+              5,
+              12
+            ],
+            4
+          ]
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "C",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "mod2": {
+          "colors": [
+            [
+              [
+                1,
+                2
+              ],
+              5
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              4
+            ],
+            [
+              [
+                1,
+                7
+              ],
+              3
+            ],
+            [
+              [
+                2,
+                4
+              ],
+              2
+            ],
+            [
+              [
+                2,
+                7
+              ],
+              1
+            ],
+            [
+              [
+                4,
+                7
+              ],
+              0
+            ]
+          ],
+          "minimum": 6
+        },
+        "mod3": {
+          "colors": [
+            [
+              [
+                0,
+                1
+              ],
+              2
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ]
+          ],
+          "minimum": 3,
+          "rule": true
+        },
+        "mod7": {
+          "colors": [
+            [
+              [
+                0,
+                1
+              ],
+              5
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              5
+            ],
+            [
+              [
+                0,
+                3
+              ],
+              1
+            ],
+            [
+              [
+                0,
+                4
+              ],
+              5
+            ],
+            [
+              [
+                0,
+                5
+              ],
+              2
+            ],
+            [
+              [
+                0,
+                6
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              4
+            ],
+            [
+              [
+                1,
+                3
+              ],
+              4
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              3
+            ],
+            [
+              [
+                1,
+                5
+              ],
+              4
+            ],
+            [
+              [
+                1,
+                6
+              ],
+              3
+            ],
+            [
+              [
+                2,
+                3
+              ],
+              4
+            ],
+            [
+              [
+                2,
+                4
+              ],
+              1
+            ],
+            [
+              [
+                2,
+                5
+              ],
+              0
+            ],
+            [
+              [
+                2,
+                6
+              ],
+              0
+            ],
+            [
+              [
+                3,
+                4
+              ],
+              2
+            ],
+            [
+              [
+                3,
+                5
+              ],
+              2
+            ],
+            [
+              [
+                3,
+                6
+              ],
+              1
+            ],
+            [
+              [
+                4,
+                5
+              ],
+              3
+            ],
+            [
+              [
+                4,
+                6
+              ],
+              0
+            ],
+            [
+              [
+                5,
+                6
+              ],
+              0
+            ]
+          ],
+          "minimum": 6
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "W",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "forward": "13762045",
+        "reverse": "15402673"
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "Z",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "errors": [],
+        "hands": 2,
+        "positions": 588
+      },
+      "expect": true,
+      "status": "match"
+    }
+  ],
+  "notes": [],
+  "summary": {
+    "exit_code": 0,
+    "counts": {
+      "match": 10,
+      "mismatch": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    "missing": [],
+    "errors": []
+  }
+}

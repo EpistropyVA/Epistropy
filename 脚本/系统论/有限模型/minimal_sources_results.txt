@@ -1,0 +1,233 @@
+{
+  "run_id": "2026-12-29 10:46:56 UTC +389.433000ms monotonic=24232373.400100ms",
+  "content_sha256": "19623acc69b65d3733f3d3ed6138bd56bad2bd53b06e4d7388e9ffc3e48de750",
+  "task": {
+    "goal": "检验最少四胞与实选的读回",
+    "scope": "T₇ 三顶，固定 qr 的 16384 个字及允许增加的低维列型",
+    "method": "逐字生成下闭包，增广边界列消元，三骨架分组与解码，相对列计数",
+    "inputs": [],
+    "batch": null,
+    "files": [
+      {
+        "name": "minimal_sources.py",
+        "sha256": "dbdfa89e2d36f7039365d9656d8794993be732c2cf20477e650c6d5abb0683ab"
+      },
+      {
+        "name": "experiment.py",
+        "sha256": "e18caa1add4d63ea370d863ff36f122994318c05ec4de5e7e1750c27213ac146"
+      }
+    ],
+    "python": "3.14.2"
+  },
+  "plan": {
+    "base": {
+      "claim": "每个最小下闭包约化同调全零且有 28+|Dz| 个四单形",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "decode": {
+      "claim": "两种解码均恢复，唯两套七面同读，对应49个四单形",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "shadows": {
+      "claim": "三骨架数16383，恰有一个双解",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "extra": {
+      "claim": "每个实选的可选低维非零列均为预期的图关联列",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "trees": {
+      "claim": "按树编码加权求和与闭式逐型一致",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "raw": {
+      "claim": "给全一字加01pr及其子面，按图边数仍读出零边差",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "fix": {
+      "claim": "变异后仍正合，完整边界测试读回原字",
+      "keys": [
+        null
+      ],
+      "expect": true
+    }
+  },
+  "sources": [],
+  "observations": [
+    {
+      "name": "base",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "四胞数分布": {
+          "28": 2,
+          "31": 28,
+          "32": 42,
+          "33": 84,
+          "34": 392,
+          "35": 1008,
+          "36": 1722,
+          "37": 2310,
+          "38": 2604,
+          "39": 2604,
+          "40": 2310,
+          "41": 1722,
+          "42": 1008,
+          "43": 392,
+          "44": 84,
+          "45": 42,
+          "46": 28,
+          "49": 2
+        },
+        "首错": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "decode",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "字数": 16384,
+        "错误数": 0,
+        "首错": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "shadows",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "双解": [
+          [
+            127,
+            16256
+          ]
+        ],
+        "骨架数": 16383
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "extra",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "同色星顶数分布": {
+          "0": 13316,
+          "1": 2660,
+          "2": 336,
+          "3": 42,
+          "4": 28,
+          "7": 2
+        },
+        "错误数": 0,
+        "首错": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "trees",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "可行扩充总数": 1039844,
+        "逐型计数与闭式": {
+          "0": [
+            1,
+            1
+          ],
+          "1": [
+            8,
+            8
+          ],
+          "2": [
+            61,
+            61
+          ],
+          "3": [
+            441,
+            441
+          ],
+          "4": [
+            2993,
+            2993
+          ],
+          "7": [
+            441213,
+            441213
+          ]
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "raw",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "多出单形": [
+          "01pr",
+          "0pr",
+          "1pr",
+          "pr"
+        ],
+        "误报棱": [
+          "01"
+        ]
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "fix",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "判变化数": 0,
+        "约化同调总维": 0,
+        "解": [
+          16383
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    }
+  ],
+  "notes": [],
+  "summary": {
+    "exit_code": 0,
+    "counts": {
+      "match": 7,
+      "mismatch": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    "missing": [],
+    "errors": []
+  }
+}

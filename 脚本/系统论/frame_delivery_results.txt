@@ -1,0 +1,352 @@
+{
+  "run_id": "2026-12-29 10:46:56 UTC +173.708100ms monotonic=24232157.672600ms",
+  "content_sha256": "1889460f34229d795e22c6eb91c4667f390079cf3daeccc147505cd96309a6b8",
+  "task": {
+    "goal": "交付的框号、父体、批史能否用较短的记录替代",
+    "scope": "单位立方体，首剖四子体，三棱独立换号，同步四路前四轮的逐轮分批",
+    "method": "传框闭包，坐标行列式，按非空首批递归，模二边界列消元",
+    "inputs": [],
+    "batch": null,
+    "files": [
+      {
+        "name": "frame_delivery.py",
+        "sha256": "4ae4dd6bc4ccaffcbf795dfa241ceb704b859c87d63c20b78d0e03ea91596003"
+      },
+      {
+        "name": "experiment.py",
+        "sha256": "e18caa1add4d63ea370d863ff36f122994318c05ec4de5e7e1750c27213ac146"
+      }
+    ],
+    "python": "3.14.2"
+  },
+  "plan": {
+    "frame": {
+      "claim": "起框固定后每条末跨均有六种返回框，十二条有向接口都异侧",
+      "keys": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "expect": true
+    },
+    "chain": {
+      "claim": "两边三棱号任取，转号后删顶相容",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "face": {
+      "claim": "面号唯一决定三棱上的边界系数",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "round": {
+      "claim": "初始同父异顶，第三轮异父同顶，各轮分批同终态且计数合式",
+      "keys": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "expect": true
+    },
+    "omit": {
+      "claim": "第二轮少剖一个仍能由几何和链验收推出四路齐备",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "repeat": {
+      "claim": "首轮按路剖四次均命中现役父体",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "wrong": {
+      "claim": "第三轮按对顶合并仍能逐路正确派发",
+      "keys": [
+        null
+      ],
+      "expect": false
+    }
+  },
+  "sources": [],
+  "observations": [
+    {
+      "name": "chain",
+      "key": null,
+      "actual": true,
+      "evidence": 64,
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "face",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "正面号所容边界": 4
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "frame",
+      "key": 0,
+      "actual": true,
+      "evidence": [
+        12,
+        24,
+        [
+          6,
+          6,
+          6
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "frame",
+      "key": 1,
+      "actual": true,
+      "evidence": [
+        12,
+        24,
+        [
+          6,
+          6,
+          6
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "frame",
+      "key": 2,
+      "actual": true,
+      "evidence": [
+        12,
+        24,
+        [
+          6,
+          6,
+          6
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "frame",
+      "key": 3,
+      "actual": true,
+      "evidence": [
+        12,
+        24,
+        [
+          6,
+          6,
+          6
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "repeat",
+      "key": null,
+      "actual": false,
+      "evidence": [
+        [
+          1,
+          2,
+          4,
+          7
+        ],
+        [
+          1,
+          2,
+          4,
+          7
+        ],
+        [
+          1,
+          2,
+          4,
+          7
+        ],
+        [
+          1,
+          2,
+          4,
+          7
+        ]
+      ],
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "round",
+      "key": 1,
+      "actual": true,
+      "evidence": {
+        "按批数分档": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "本轮父体、对顶、累计实际替换": [
+          1,
+          4,
+          1
+        ],
+        "终态种数": 1
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "omit",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "已替换": 3,
+        "未剖": [
+          [
+            0,
+            1,
+            2,
+            4
+          ]
+        ]
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "round",
+      "key": 2,
+      "actual": true,
+      "evidence": {
+        "按批数分档": [
+          1,
+          14,
+          36,
+          24
+        ],
+        "本轮父体、对顶、累计实际替换": [
+          4,
+          4,
+          5
+        ],
+        "终态种数": 1
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "wrong",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "对顶": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "父体": [
+          [
+            2,
+            4,
+            7,
+            8
+          ],
+          [
+            1,
+            4,
+            7,
+            8
+          ],
+          [
+            1,
+            2,
+            7,
+            8
+          ],
+          [
+            1,
+            2,
+            4,
+            8
+          ]
+        ]
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "round",
+      "key": 3,
+      "actual": true,
+      "evidence": {
+        "按批数分档": [
+          1,
+          14,
+          36,
+          24
+        ],
+        "本轮父体、对顶、累计实际替换": [
+          4,
+          1,
+          9
+        ],
+        "终态种数": 1
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "round",
+      "key": 4,
+      "actual": true,
+      "evidence": {
+        "按批数分档": [
+          1,
+          14,
+          36,
+          24
+        ],
+        "本轮父体、对顶、累计实际替换": [
+          4,
+          4,
+          13
+        ],
+        "终态种数": 1
+      },
+      "expect": true,
+      "status": "match"
+    }
+  ],
+  "notes": [],
+  "summary": {
+    "exit_code": 0,
+    "counts": {
+      "match": 13,
+      "mismatch": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    "missing": [],
+    "errors": []
+  }
+}

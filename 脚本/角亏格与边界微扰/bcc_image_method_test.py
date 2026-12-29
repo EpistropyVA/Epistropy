@@ -70,8 +70,8 @@ import time
 import numpy as np
 
 
-OUT_PATH = ("d:/AI thoery/.agent/scripts/"
-            "有趣的拓扑和几何的互洽/角亏格与边界微扰/bcc_image_method_test_results.txt")
+from pathlib import Path
+OUT_PATH = Path(__file__).with_name("bcc_image_method_test_results.txt")
 
 _LOG_LINES = []
 

@@ -1,0 +1,729 @@
+{
+  "run_id": "2026-12-29 10:46:45 UTC +326.604700ms monotonic=24221310.567600ms",
+  "content_sha256": "9cac5c0be827c178c92b361302c8112f86b3c769f6ba8524c9ca76a4723bafa6",
+  "task": {
+    "goal": "四胞环先行与实体棱路，手算见证非盲，计数探索",
+    "scope": "2×2×1 共竖棱，顶点合并，有向满路，所有起点，局部按固定几何编号",
+    "method": "全排列局部路按共享面序连接。消源、弦环检验、首点递推和整图棱路枚举",
+    "inputs": [],
+    "batch": null,
+    "files": [
+      {
+        "name": "ring.py",
+        "sha256": "637544e3ded7aa1a5a162bdeaacc682dab768bbcc01094fe8025b1555fde9f19"
+      },
+      {
+        "name": "experiment.py",
+        "sha256": "e18caa1add4d63ea370d863ff36f122994318c05ec4de5e7e1750c27213ac146"
+      }
+    ],
+    "python": "3.14.2"
+  },
+  "plan": {
+    "two": {
+      "claim": "与双胞既有读数及独立消源一致",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "test": {
+      "claim": "真子集可合验，相邻二及三胞唯一串走，四胞双环失效",
+      "keys": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expect": true
+    },
+    "weak": {
+      "claim": "手算见证所有非空真子集均能串走",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "closed": {
+      "claim": "所有相邻同序四胞上的环检测等价于消源",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "pairs": {
+      "claim": "存在六对全串走的四元组",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "triple": {
+      "claim": "三胞各自可串及整体无环足以串走",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "graph": {
+      "claim": "全局棱路投影通过数恰为串走数",
+      "keys": [
+        null
+      ],
+      "expect": true
+    }
+  },
+  "sources": [],
+  "observations": [
+    {
+      "name": "two",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "conflicts": 0,
+        "local": 144,
+        "same": 2080,
+        "serial": 960
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "test",
+      "key": [
+        0
+      ],
+      "actual": true,
+      "evidence": {
+        "cycles": [],
+        "example": [
+          1,
+          5,
+          2,
+          0,
+          9,
+          11,
+          14,
+          10
+        ],
+        "serial": 1,
+        "ways": 1
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "test",
+      "key": [
+        1
+      ],
+      "actual": true,
+      "evidence": {
+        "cycles": [],
+        "example": [
+          2,
+          6,
+          3,
+          0,
+          9,
+          12,
+          15,
+          11
+        ],
+        "serial": 1,
+        "ways": 1
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "test",
+      "key": [
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "cycles": [],
+        "example": [
+          3,
+          7,
+          4,
+          0,
+          9,
+          13,
+          16,
+          12
+        ],
+        "serial": 1,
+        "ways": 1
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "test",
+      "key": [
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "cycles": [],
+        "example": [
+          4,
+          8,
+          1,
+          0,
+          9,
+          10,
+          17,
+          13
+        ],
+        "serial": 1,
+        "ways": 1
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "test",
+      "key": [
+        0,
+        1
+      ],
+      "actual": true,
+      "evidence": {
+        "cycles": [],
+        "example": [
+          1,
+          5,
+          2,
+          6,
+          3,
+          0,
+          9,
+          12,
+          15,
+          11,
+          14,
+          10
+        ],
+        "serial": 1,
+        "ways": 1
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "test",
+      "key": [
+        0,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "cycles": [],
+        "example": [],
+        "serial": 0,
+        "ways": 400
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "test",
+      "key": [
+        0,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "cycles": [],
+        "example": [
+          4,
+          8,
+          1,
+          5,
+          2,
+          0,
+          9,
+          11,
+          14,
+          10,
+          17,
+          13
+        ],
+        "serial": 1,
+        "ways": 1
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "test",
+      "key": [
+        1,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "cycles": [],
+        "example": [
+          2,
+          6,
+          3,
+          7,
+          4,
+          0,
+          9,
+          13,
+          16,
+          12,
+          15,
+          11
+        ],
+        "serial": 1,
+        "ways": 1
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "test",
+      "key": [
+        1,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "cycles": [],
+        "example": [],
+        "serial": 0,
+        "ways": 400
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "test",
+      "key": [
+        2,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "cycles": [],
+        "example": [
+          3,
+          7,
+          4,
+          8,
+          1,
+          0,
+          9,
+          10,
+          17,
+          13,
+          16,
+          12
+        ],
+        "serial": 1,
+        "ways": 1
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "test",
+      "key": [
+        0,
+        1,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "cycles": [],
+        "example": [
+          1,
+          5,
+          2,
+          6,
+          3,
+          7,
+          4,
+          0,
+          9,
+          13,
+          16,
+          12,
+          15,
+          11,
+          14,
+          10
+        ],
+        "serial": 1,
+        "ways": 1
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "test",
+      "key": [
+        0,
+        1,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "cycles": [],
+        "example": [
+          4,
+          8,
+          1,
+          5,
+          2,
+          6,
+          3,
+          0,
+          9,
+          12,
+          15,
+          11,
+          14,
+          10,
+          17,
+          13
+        ],
+        "serial": 1,
+        "ways": 1
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "test",
+      "key": [
+        0,
+        2,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "cycles": [],
+        "example": [
+          3,
+          7,
+          4,
+          8,
+          1,
+          5,
+          2,
+          0,
+          9,
+          11,
+          14,
+          10,
+          17,
+          13,
+          16,
+          12
+        ],
+        "serial": 1,
+        "ways": 1
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "test",
+      "key": [
+        1,
+        2,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "cycles": [],
+        "example": [
+          2,
+          6,
+          3,
+          7,
+          4,
+          8,
+          1,
+          0,
+          9,
+          10,
+          17,
+          13,
+          16,
+          12,
+          15,
+          11
+        ],
+        "serial": 1,
+        "ways": 1
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "test",
+      "key": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "actual": true,
+      "evidence": {
+        "cycles": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            4,
+            4,
+            4
+          ]
+        ],
+        "example": [],
+        "serial": 0,
+        "ways": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "weak",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "serial": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "closed",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "errors": [],
+        "statuses": {
+          "0": 1888,
+          "1": 78352,
+          "2": 13072
+        },
+        "table": [
+          {
+            "adjacent_serial": false,
+            "min_triple": 1,
+            "n": 1792,
+            "opposite_serial": false,
+            "sample": [
+              "01326754",
+              "01326754",
+              "01326754",
+              "02673154"
+            ],
+            "status": 0
+          },
+          {
+            "adjacent_serial": false,
+            "min_triple": 1,
+            "n": 78352,
+            "opposite_serial": false,
+            "sample": [
+              "01326457",
+              "01326754",
+              "01326754",
+              "02315467"
+            ],
+            "status": 1
+          },
+          {
+            "adjacent_serial": false,
+            "min_triple": 1,
+            "n": 5584,
+            "opposite_serial": false,
+            "sample": [
+              "01326754",
+              "01326754",
+              "01375462",
+              "02645137"
+            ],
+            "status": 2
+          },
+          {
+            "adjacent_serial": true,
+            "min_triple": 1,
+            "n": 32,
+            "opposite_serial": false,
+            "sample": [
+              "04513762",
+              "20451376",
+              "23104576",
+              "31045762"
+            ],
+            "status": 0
+          },
+          {
+            "adjacent_serial": true,
+            "min_triple": 1,
+            "n": 7488,
+            "opposite_serial": false,
+            "sample": [
+              "01326754",
+              "01375462",
+              "37620451",
+              "57310264"
+            ],
+            "status": 2
+          },
+          {
+            "adjacent_serial": true,
+            "min_triple": 2,
+            "n": 64,
+            "opposite_serial": false,
+            "sample": [
+              "01326754",
+              "01326754",
+              "01326754",
+              "01326754"
+            ],
+            "status": 0
+          }
+        ],
+        "total": 93312
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "pairs",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "n": 0
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "triple",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "cycle_ambiguous_serial": [
+          64,
+          0,
+          0
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "graph",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "all": 33760,
+        "projections_pass": 13072
+      },
+      "expect": true,
+      "status": "match"
+    }
+  ],
+  "notes": [],
+  "summary": {
+    "exit_code": 0,
+    "counts": {
+      "match": 21,
+      "mismatch": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    "missing": [],
+    "errors": []
+  }
+}

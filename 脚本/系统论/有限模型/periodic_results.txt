@@ -1,0 +1,635 @@
+{
+  "run_id": "2026-12-29 10:46:56 UTC +764.686500ms monotonic=24232748.651300ms",
+  "content_sha256": "ac75a2c589a0adc2e438b263b07d81dd6ec7ab30033c5d5fe23963eac3749e9e",
+  "task": {
+    "goal": "周期三角格的联合核、逐源支路与三骨架补读，非盲",
+    "scope": "r=1,2,3,6。每源取全部两步路，非实体同时通行。整星与方程均模二。全零起态、固定最小下闭包",
+    "method": "从整格构造实腿，独立由面关联造虚棱算子。位串消元得小核与见证，再实际造最坏同读三骨架",
+    "inputs": [],
+    "batch": null,
+    "files": [
+      {
+        "name": "periodic.py",
+        "sha256": "444e625a417e5250a3a958cecc03f0730ee36af56b9ada49045b650c2992f3d9"
+      },
+      {
+        "name": "experiment.py",
+        "sha256": "e18caa1add4d63ea370d863ff36f122994318c05ec4de5e7e1750c27213ac146"
+      }
+    ],
+    "python": "3.14.2"
+  },
+  "plan": {
+    "F": {
+      "claim": "面数棱数腿数，双图连通，Dᵀ像为偶字",
+      "keys": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "expect": true
+    },
+    "L": {
+      "claim": "双齐唯一，回投符合 K",
+      "keys": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "expect": true
+    },
+    "K": {
+      "claim": "联合核与三相位，核上 z 常值",
+      "keys": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "expect": true
+    },
+    "N": {
+      "claim": "最坏原像数、上下同骨架与固定附位可辨",
+      "keys": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "expect": true
+    },
+    "B": {
+      "claim": "三角三色可传恰当三整除",
+      "keys": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "expect": true
+    },
+    "wide": {
+      "claim": "r=2 下三骨架与实腿可读回全部棱字",
+      "keys": [
+        null
+      ],
+      "expect": false
+    }
+  },
+  "sources": [],
+  "observations": [
+    {
+      "name": "F",
+      "key": 1,
+      "actual": true,
+      "evidence": {
+        "connected": 14,
+        "edges": 21,
+        "faces": 14,
+        "legs": 42,
+        "n": 7,
+        "rank_Dt": 13
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "L",
+      "key": 1,
+      "actual": true,
+      "evidence": {
+        "K_diff": 0,
+        "errors": 0,
+        "lifts": 672
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "K",
+      "key": 1,
+      "actual": true,
+      "evidence": {
+        "K_L_nullity": 1,
+        "K_rank": 12,
+        "L_rank": 14,
+        "kernel_weights_s_z": [
+          [
+            0,
+            0
+          ],
+          [
+            21,
+            14
+          ]
+        ],
+        "z_L_nullity": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "N",
+      "key": 1,
+      "actual": true,
+      "evidence": {
+        "anchors": [],
+        "bits": 0,
+        "reachable_A": false,
+        "skeleton_tetrahedra": 84,
+        "witness_weight_s_z_record": [
+          [
+            0,
+            0,
+            []
+          ]
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "B",
+      "key": 1,
+      "actual": true,
+      "evidence": {
+        "conflict": [
+          0,
+          5,
+          4,
+          0,
+          1
+        ],
+        "seen": 14
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "F",
+      "key": 2,
+      "actual": true,
+      "evidence": {
+        "connected": 56,
+        "edges": 84,
+        "faces": 56,
+        "legs": 168,
+        "n": 28,
+        "rank_Dt": 55
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "L",
+      "key": 2,
+      "actual": true,
+      "evidence": {
+        "K_diff": 0,
+        "errors": 0,
+        "lifts": 2688
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "K",
+      "key": 2,
+      "actual": true,
+      "evidence": {
+        "K_L_nullity": 1,
+        "K_rank": 54,
+        "L_rank": 71,
+        "kernel_weights_s_z": [
+          [
+            0,
+            0
+          ],
+          [
+            84,
+            56
+          ]
+        ],
+        "z_L_nullity": 0
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "N",
+      "key": 2,
+      "actual": true,
+      "evidence": {
+        "anchors": [
+          [
+            0,
+            2
+          ]
+        ],
+        "bits": 1,
+        "reachable_A": true,
+        "skeleton_tetrahedra": 448,
+        "witness_weight_s_z_record": [
+          [
+            28,
+            28,
+            [
+              0
+            ]
+          ],
+          [
+            56,
+            28,
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "B",
+      "key": 2,
+      "actual": true,
+      "evidence": {
+        "conflict": [
+          20,
+          22,
+          17,
+          2,
+          0
+        ],
+        "seen": 56
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "wide",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "same_N_L_records": [
+          [
+            28,
+            28,
+            [
+              0
+            ]
+          ],
+          [
+            56,
+            28,
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "F",
+      "key": 3,
+      "actual": true,
+      "evidence": {
+        "connected": 126,
+        "edges": 189,
+        "faces": 126,
+        "legs": 378,
+        "n": 63,
+        "rank_Dt": 125
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "L",
+      "key": 3,
+      "actual": true,
+      "evidence": {
+        "K_diff": 0,
+        "errors": 0,
+        "lifts": 6048
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "K",
+      "key": 3,
+      "actual": true,
+      "evidence": {
+        "K_L_nullity": 3,
+        "K_rank": 124,
+        "L_rank": 180,
+        "kernel_weights_s_z": [
+          [
+            0,
+            0
+          ],
+          [
+            63,
+            126
+          ],
+          [
+            63,
+            126
+          ],
+          [
+            63,
+            126
+          ],
+          [
+            126,
+            0
+          ],
+          [
+            126,
+            0
+          ],
+          [
+            126,
+            0
+          ],
+          [
+            189,
+            126
+          ]
+        ],
+        "z_L_nullity": 2
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "N",
+      "key": 3,
+      "actual": true,
+      "evidence": {
+        "anchors": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "bits": 2,
+        "reachable_A": false,
+        "skeleton_tetrahedra": 756,
+        "witness_weight_s_z_record": [
+          [
+            0,
+            0,
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            126,
+            0,
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            126,
+            0,
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            126,
+            0,
+            [
+              1,
+              0
+            ]
+          ]
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "B",
+      "key": 3,
+      "actual": true,
+      "evidence": {
+        "conflict": null,
+        "seen": 126
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "F",
+      "key": 6,
+      "actual": true,
+      "evidence": {
+        "connected": 504,
+        "edges": 756,
+        "faces": 504,
+        "legs": 1512,
+        "n": 252,
+        "rank_Dt": 503
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "L",
+      "key": 6,
+      "actual": true,
+      "evidence": {
+        "K_diff": 0,
+        "errors": 0,
+        "lifts": 24192
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "K",
+      "key": 6,
+      "actual": true,
+      "evidence": {
+        "K_L_nullity": 3,
+        "K_rank": 502,
+        "L_rank": 737,
+        "kernel_weights_s_z": [
+          [
+            0,
+            0
+          ],
+          [
+            252,
+            504
+          ],
+          [
+            252,
+            504
+          ],
+          [
+            252,
+            504
+          ],
+          [
+            504,
+            0
+          ],
+          [
+            504,
+            0
+          ],
+          [
+            504,
+            0
+          ],
+          [
+            756,
+            504
+          ]
+        ],
+        "z_L_nullity": 2
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "N",
+      "key": 6,
+      "actual": true,
+      "evidence": {
+        "anchors": [
+          [
+            0,
+            6
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            12,
+            18
+          ]
+        ],
+        "bits": 3,
+        "reachable_A": true,
+        "skeleton_tetrahedra": 4032,
+        "witness_weight_s_z_record": [
+          [
+            252,
+            252,
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          [
+            420,
+            252,
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          [
+            420,
+            252,
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          [
+            420,
+            252,
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          [
+            336,
+            252,
+            [
+              1,
+              0,
+              1
+            ]
+          ],
+          [
+            336,
+            252,
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            336,
+            252,
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          [
+            504,
+            252,
+            [
+              1,
+              1,
+              0
+            ]
+          ]
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "B",
+      "key": 6,
+      "actual": true,
+      "evidence": {
+        "conflict": null,
+        "seen": 504
+      },
+      "expect": true,
+      "status": "match"
+    }
+  ],
+  "notes": [],
+  "summary": {
+    "exit_code": 0,
+    "counts": {
+      "match": 21,
+      "mismatch": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    "missing": [],
+    "errors": []
+  }
+}

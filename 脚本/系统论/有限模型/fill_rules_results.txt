@@ -1,0 +1,263 @@
+{
+  "run_id": "2026-12-29 10:46:47 UTC +837.247500ms monotonic=24223821.216700ms",
+  "content_sha256": "bfcdf8597f196c4b2c42605b5fd2dfbb605c98f54f899bd769edacfcd17daf84",
+  "task": {
+    "goal": "核三新顶闭边的最小性与误添四圈",
+    "scope": "固定T，三顶两支14位全字，单棱与双棱",
+    "method": "直接检查每个候选的真边界，另按旧网算换色，增广模二边界消元",
+    "inputs": [],
+    "batch": null,
+    "files": [
+      {
+        "name": "fill_rules.py",
+        "sha256": "9a6993762265ba34d0e507e55213d07cf0eedc81d0bc04103aa48f4d9e6d85c7"
+      },
+      {
+        "name": "experiment.py",
+        "sha256": "e18caa1add4d63ea370d863ff36f122994318c05ec4de5e7e1750c27213ac146"
+      }
+    ],
+    "python": "3.14.2"
+  },
+  "plan": {
+    "all": {
+      "claim": "满联四骨架63个四单形，恰14个四维类",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "restricted": {
+      "claim": "只补含三新顶者逐字得最小下闭包且正合",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "wide": {
+      "claim": "放宽同骨架四维候选后误添者恰三邻全异，独立且只留四维类",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "lower": {
+      "claim": "连低维也一律添总得满联四骨架",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "single_face": {
+      "claim": "翻一面放宽仍正合",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "single_edge": {
+      "claim": "单源均无误添",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "double_edge": {
+      "claim": "双源有42种误添两胞，其余168种无误添",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "extreme": {
+      "claim": "常字不添，棋盘色误添14个",
+      "keys": [
+        null
+      ],
+      "expect": true
+    }
+  },
+  "sources": [],
+  "observations": [
+    {
+      "name": "all",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "满联四单形": 63,
+        "约化维数自负一次": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          14
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "restricted",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "偶字H4分布": {
+          "0": 1934,
+          "1": 1624,
+          "2": 2716,
+          "3": 1176,
+          "4": 182,
+          "5": 448,
+          "6": 84,
+          "10": 28
+        },
+        "奇字H4分布": {
+          "0": 1862,
+          "1": 1932,
+          "2": 2282,
+          "3": 1204,
+          "4": 700,
+          "5": 28,
+          "6": 56,
+          "7": 84,
+          "8": 42,
+          "14": 2
+        },
+        "错误数": 0,
+        "首例": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "wide",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "偶字H4分布": {
+          "0": 1934,
+          "1": 1624,
+          "2": 2716,
+          "3": 1176,
+          "4": 182,
+          "5": 448,
+          "6": 84,
+          "10": 28
+        },
+        "奇字H4分布": {
+          "0": 1862,
+          "1": 1932,
+          "2": 2282,
+          "3": 1204,
+          "4": 700,
+          "5": 28,
+          "6": 56,
+          "7": 84,
+          "8": 42,
+          "14": 2
+        },
+        "错误数": 0,
+        "首例": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "lower",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "偶字H4分布": {
+          "0": 1934,
+          "1": 1624,
+          "2": 2716,
+          "3": 1176,
+          "4": 182,
+          "5": 448,
+          "6": 84,
+          "10": 28
+        },
+        "奇字H4分布": {
+          "0": 1862,
+          "1": 1932,
+          "2": 2282,
+          "3": 1204,
+          "4": 700,
+          "5": 28,
+          "6": 56,
+          "7": 84,
+          "8": 42,
+          "14": 2
+        },
+        "错误数": 0,
+        "首例": []
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "single_face",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "翻面": "013",
+        "额外四胞": 1
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "single_edge",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "0": 21
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "double_edge",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "01和03所翻": [
+          "023",
+          "015"
+        ],
+        "双源H4分布": {
+          "0": 168,
+          "2": 42
+        },
+        "该例H4": 2
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "extreme",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "A": 14,
+        "B": 14,
+        "常字": 0
+      },
+      "expect": true,
+      "status": "match"
+    }
+  ],
+  "notes": [],
+  "summary": {
+    "exit_code": 0,
+    "counts": {
+      "match": 8,
+      "mismatch": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    "missing": [],
+    "errors": []
+  }
+}

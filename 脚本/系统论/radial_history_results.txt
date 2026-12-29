@@ -1,0 +1,180 @@
+{
+  "run_id": "2026-12-29 10:46:54 UTC +466.247200ms monotonic=24230450.210400ms",
+  "content_sha256": "807cb3981ef2c1316d76c740ba93b36c31ac1b0b8a76eb11e36bb93f8faa208a",
+  "task": {
+    "goal": "沿棱实序、可见面、交接与回读",
+    "scope": "八角满路全体，初层半棱2，另续两层，对径接任条件另列",
+    "method": "三维行列式可见性造体，旧早邻沿补位造梯形分片，独立比胞集与径向链接",
+    "inputs": [],
+    "batch": null,
+    "files": [
+      {
+        "name": "radial_history.py",
+        "sha256": "1379bad2e575ec632f69814cdda6f880cc36a8e2db657300758f17fcdde758f5"
+      },
+      {
+        "name": "experiment.py",
+        "sha256": "e18caa1add4d63ea370d863ff36f122994318c05ec4de5e7e1750c27213ac146"
+      }
+    ],
+    "python": "3.14.2"
+  },
+  "plan": {
+    "ROOT": {
+      "claim": "全144路的首层各64体，外皮相同，逐层链接判序",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "HAND": {
+      "claim": "每路各接两次均增72体、14点，旧体保留，两种造法同交，三层可读",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "ENDS": {
+      "claim": "旧末为新首批六体的唯一共有旧角当且仅当首末对径，48路可反复承接",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "LENGTH": {
+      "claim": "第二层仅用八根链接的边数能辨实序",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "STALE": {
+      "claim": "01326457 的后七角都可沿用初始旧角名单",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "TURN": {
+      "claim": "在相同点号下，对径接任也能倒序交出",
+      "keys": [
+        null
+      ],
+      "expect": false
+    }
+  },
+  "sources": [],
+  "observations": [
+    {
+      "name": "ROOT",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "初层体数": 64,
+        "路数": 144
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "HAND",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "体": [
+          64,
+          136,
+          208
+        ],
+        "新增体": 72,
+        "每路两次": 288,
+        "点": [
+          23,
+          37,
+          51
+        ],
+        "路例": [
+          "01326457",
+          "76451320",
+          "01326457"
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "ENDS",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "其余": 96,
+        "首末对径": 48
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "LENGTH",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "第二层边数列": [
+          [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ]
+        ]
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "STALE",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "应换面数": [
+          0,
+          2,
+          2,
+          4,
+          2,
+          4,
+          4,
+          6
+        ]
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "TURN",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "相同的路": [],
+        "路数": 144
+      },
+      "expect": false,
+      "status": "match"
+    }
+  ],
+  "notes": [],
+  "summary": {
+    "exit_code": 0,
+    "counts": {
+      "match": 6,
+      "mismatch": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    "missing": [],
+    "errors": []
+  }
+}

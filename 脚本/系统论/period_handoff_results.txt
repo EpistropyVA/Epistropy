@@ -1,0 +1,3152 @@
+{
+  "run_id": "2026-12-29 10:46:52 UTC +526.901000ms monotonic=24228510.863700ms",
+  "content_sha256": "5160b0864a202e5e5a37379800a75ecb919b790a16bafd9c2237bb6023abda39",
+  "task": {
+    "goal": "同一批四子在临时验收与累积验收中的交付",
+    "scope": "两侧任取 1..4 次的全部 30 个非空前缀；另有一次首顶扰动",
+    "method": "从单形子集构造增广边界消元，从实点行列式量体积，逐一删掉强制旧体",
+    "inputs": [],
+    "batch": null,
+    "files": [
+      {
+        "name": "period_handoff.py",
+        "sha256": "1f615b02e67a5660025fb29515d2b1eef9488786df30a44c0a27383deb99f901"
+      },
+      {
+        "name": "experiment.py",
+        "sha256": "e18caa1add4d63ea370d863ff36f122994318c05ec4de5e7e1750c27213ac146"
+      }
+    ],
+    "python": "3.14.2"
+  },
+  "plan": {
+    "coherence": {
+      "claim": "实心和两种合验正合，累积三骨架为历史，三圈与体积计次",
+      "keys": [
+        "0",
+        "1",
+        "00",
+        "01",
+        "10",
+        "11",
+        "000",
+        "001",
+        "010",
+        "011",
+        "100",
+        "101",
+        "110",
+        "111",
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "expect": true
+    },
+    "local": {
+      "claim": "只接实剖父体的临时验收保留此前全部三圈",
+      "keys": [
+        "0",
+        "1",
+        "00",
+        "01",
+        "10",
+        "11",
+        "000",
+        "001",
+        "010",
+        "011",
+        "100",
+        "101",
+        "110",
+        "111",
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "expect": true
+    },
+    "coverage": {
+      "claim": "接旧四单形的面和实剖父体通过，逐删非父体顶项均失败",
+      "keys": [
+        "0",
+        "1",
+        "00",
+        "01",
+        "10",
+        "11",
+        "000",
+        "001",
+        "010",
+        "011",
+        "100",
+        "101",
+        "110",
+        "111",
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "expect": true
+    },
+    "overlap": {
+      "claim": "旧四链全部保留再把旧三维历史整体锥起，第四同调秩为此前替换数",
+      "keys": [
+        "0",
+        "1",
+        "00",
+        "01",
+        "10",
+        "11",
+        "000",
+        "001",
+        "010",
+        "011",
+        "100",
+        "101",
+        "110",
+        "111",
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "expect": true
+    },
+    "extra": {
+      "claim": "首期包含最小合格链接就合格",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "traces": {
+      "claim": "第二次替换后分别检查实际交付、累计验收和临时整锥三骨架",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "trim": {
+      "claim": "第二次临时验收的整个三骨架就是交付的三维历史",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "free": {
+      "claim": "自由接连两次剖同侧仍须全接旧两侧",
+      "keys": [
+        null
+      ],
+      "expect": false
+    },
+    "fault": {
+      "claim": "同一拓扑与活动体积计次能保证等权重心",
+      "keys": [
+        null
+      ],
+      "expect": false
+    }
+  },
+  "sources": [],
+  "observations": [
+    {
+      "name": "coherence",
+      "key": "0",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        "1/12",
+        "1/6"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "0",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "0",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "0",
+      "actual": true,
+      "evidence": [
+        1,
+        0,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "1",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        "1/3",
+        "1/24"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "1",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "1",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "1",
+      "actual": true,
+      "evidence": [
+        1,
+        0,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "00",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ]
+        ],
+        "1/48",
+        "1/6"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "00",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "00",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "00",
+      "actual": true,
+      "evidence": [
+        5,
+        4,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "01",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ]
+        ],
+        "1/12",
+        "1/24"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "01",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "01",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "01",
+      "actual": true,
+      "evidence": [
+        6,
+        5,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "10",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ]
+        ],
+        "1/12",
+        "1/24"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "10",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "10",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "10",
+      "actual": true,
+      "evidence": [
+        6,
+        5,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "11",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ]
+        ],
+        "1/3",
+        "1/96"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "11",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "11",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "11",
+      "actual": true,
+      "evidence": [
+        5,
+        4,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "000",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ]
+        ],
+        "1/192",
+        "1/6"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "000",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "000",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "000",
+      "actual": true,
+      "evidence": [
+        9,
+        8,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "001",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ]
+        ],
+        "1/48",
+        "1/24"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "001",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "001",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "001",
+      "actual": true,
+      "evidence": [
+        10,
+        9,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "010",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ]
+        ],
+        "1/48",
+        "1/24"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "010",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "010",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "010",
+      "actual": true,
+      "evidence": [
+        10,
+        9,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "011",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ]
+        ],
+        "1/12",
+        "1/96"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "011",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "011",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "011",
+      "actual": true,
+      "evidence": [
+        10,
+        9,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "100",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ]
+        ],
+        "1/48",
+        "1/24"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "100",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "100",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "100",
+      "actual": true,
+      "evidence": [
+        10,
+        9,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "101",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ]
+        ],
+        "1/12",
+        "1/96"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "101",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "101",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "101",
+      "actual": true,
+      "evidence": [
+        10,
+        9,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "110",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ]
+        ],
+        "1/12",
+        "1/96"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "110",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "110",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "110",
+      "actual": true,
+      "evidence": [
+        10,
+        9,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "111",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ]
+        ],
+        "1/3",
+        "1/384"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "111",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "111",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "111",
+      "actual": true,
+      "evidence": [
+        9,
+        8,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "0000",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ]
+        ],
+        "1/768",
+        "1/6"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "0000",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "0000",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "0000",
+      "actual": true,
+      "evidence": [
+        13,
+        12,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "0001",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ]
+        ],
+        "1/192",
+        "1/24"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "0001",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "0001",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "0001",
+      "actual": true,
+      "evidence": [
+        14,
+        13,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "0010",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ]
+        ],
+        "1/192",
+        "1/24"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "0010",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "0010",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "0010",
+      "actual": true,
+      "evidence": [
+        14,
+        13,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "0011",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ]
+        ],
+        "1/48",
+        "1/96"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "0011",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "0011",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "0011",
+      "actual": true,
+      "evidence": [
+        14,
+        13,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "0100",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ]
+        ],
+        "1/192",
+        "1/24"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "0100",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "0100",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "0100",
+      "actual": true,
+      "evidence": [
+        14,
+        13,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "0101",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ]
+        ],
+        "1/48",
+        "1/96"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "0101",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "0101",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "0101",
+      "actual": true,
+      "evidence": [
+        14,
+        13,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "0110",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ]
+        ],
+        "1/48",
+        "1/96"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "0110",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "0110",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "0110",
+      "actual": true,
+      "evidence": [
+        14,
+        13,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "0111",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ]
+        ],
+        "1/12",
+        "1/384"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "0111",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "0111",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "0111",
+      "actual": true,
+      "evidence": [
+        14,
+        13,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "1000",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ]
+        ],
+        "1/192",
+        "1/24"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "1000",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "1000",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "1000",
+      "actual": true,
+      "evidence": [
+        14,
+        13,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "1001",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ]
+        ],
+        "1/48",
+        "1/96"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "1001",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "1001",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "1001",
+      "actual": true,
+      "evidence": [
+        14,
+        13,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "1010",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ]
+        ],
+        "1/48",
+        "1/96"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "1010",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "1010",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "1010",
+      "actual": true,
+      "evidence": [
+        14,
+        13,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "1011",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ]
+        ],
+        "1/12",
+        "1/384"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "1011",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "1011",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "1011",
+      "actual": true,
+      "evidence": [
+        14,
+        13,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "1100",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ]
+        ],
+        "1/48",
+        "1/96"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "1100",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "1100",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "1100",
+      "actual": true,
+      "evidence": [
+        14,
+        13,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "1101",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ]
+        ],
+        "1/12",
+        "1/384"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "1101",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "1101",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "1101",
+      "actual": true,
+      "evidence": [
+        14,
+        13,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "1110",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ]
+        ],
+        "1/12",
+        "1/384"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "1110",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "1110",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "1110",
+      "actual": true,
+      "evidence": [
+        14,
+        13,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coherence",
+      "key": "1111",
+      "actual": true,
+      "evidence": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ]
+        ],
+        "1/3",
+        "1/1536"
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "local",
+      "key": "1111",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "overlap",
+      "key": "1111",
+      "actual": true,
+      "evidence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "coverage",
+      "key": "1111",
+      "actual": true,
+      "evidence": [
+        13,
+        12,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "extra",
+      "key": null,
+      "actual": false,
+      "evidence": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "traces",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "交付与核验": [
+          8,
+          10,
+          19,
+          2,
+          6
+        ],
+        "多接孤顶": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "trim",
+      "key": null,
+      "actual": false,
+      "evidence": [
+        19,
+        10,
+        [
+          0,
+          0,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      ],
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "free",
+      "key": null,
+      "actual": false,
+      "evidence": [
+        5,
+        6,
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "fault",
+      "key": null,
+      "actual": false,
+      "evidence": {
+        "前缀数": 30,
+        "四子": [
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "3/16",
+            "3/16",
+            "1/4",
+            "3/8"
+          ]
+        ],
+        "扰动点": [
+          "5/8",
+          "7/16",
+          "7/16"
+        ]
+      },
+      "expect": false,
+      "status": "match"
+    }
+  ],
+  "notes": [],
+  "summary": {
+    "exit_code": 0,
+    "counts": {
+      "match": 125,
+      "mismatch": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    "missing": [],
+    "errors": []
+  }
+}

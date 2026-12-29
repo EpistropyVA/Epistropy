@@ -1,0 +1,1436 @@
+{
+  "run_id": "2026-12-29 10:46:55 UTC +323.276100ms monotonic=24231307.244200ms",
+  "content_sha256": "c1dec6ae2830361349b6dca2a868cfe33ea4e1981dda410d889114f47e359808",
+  "task": {
+    "goal": "单源实走的双覆盖及两种读权，旧计数非盲",
+    "scope": "固定中层源 u,v 及其相邻两层，原手整格输出取 56 个代表",
+    "method": "单位步生成圈，按全域逐对判真值，逐组搜沿途同读异答的输入",
+    "inputs": [],
+    "batch": null,
+    "files": [
+      {
+        "name": "dual_coverage.py",
+        "sha256": "adead860e69818cbdfba879e90e9b73f9186282ce1009c391352bcd140a044a0"
+      },
+      {
+        "name": "experiment.py",
+        "sha256": "e18caa1add4d63ea370d863ff36f122994318c05ec4de5e7e1750c27213ac146"
+      }
+    ],
+    "python": "3.14.2"
+  },
+  "plan": {
+    "REP": {
+      "claim": "正向输出各对一次，与逆读吻合，单层只占四支",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "GEO": {
+      "claim": "计数和唯一中转分配，换手四处翻转",
+      "keys": [
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          4,
+          2
+        ]
+      ],
+      "expect": true
+    },
+    "RX": {
+      "claim": "共端选路可行，固定接收棱上平行源要求相反",
+      "keys": [
+        null
+      ],
+      "expect": true
+    },
+    "FULL": {
+      "claim": "分读可判恰在双齐，逐路搜同读异答",
+      "keys": [
+        "UUUU",
+        "UUUD",
+        "UUDU",
+        "UUDD",
+        "UDUU",
+        "UDUD",
+        "UDDU",
+        "UDDD",
+        "DUUU",
+        "DUUD",
+        "DUDU",
+        "DUDD",
+        "DDUU",
+        "DDUD",
+        "DDDU",
+        "DDDD"
+      ],
+      "expect": true
+    },
+    "ONLY": {
+      "claim": "只读相符位可判全域相符",
+      "keys": [
+        "UUUU",
+        "UUUD",
+        "UUDU",
+        "UUDD",
+        "UDUU",
+        "UDUD",
+        "UDDU",
+        "UDDD",
+        "DUUU",
+        "DUUD",
+        "DUDU",
+        "DUDD",
+        "DDUU",
+        "DDUD",
+        "DDDU",
+        "DDDD"
+      ],
+      "expect": false
+    },
+    "ADD": {
+      "claim": "双齐圈只给相符位时最少添七个原表单项，最小集有 3×2⁶ 个",
+      "keys": [
+        null
+      ],
+      "expect": true
+    }
+  },
+  "sources": [],
+  "observations": [
+    {
+      "name": "REP",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "中层": 28,
+        "中层支号": [
+          0,
+          3,
+          5,
+          6
+        ],
+        "整格": 56
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "GEO",
+      "key": [
+        1,
+        2,
+        4
+      ],
+      "actual": true,
+      "evidence": {
+        "位置": [
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              -1
+            ],
+            [
+              0,
+              1,
+              -1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        ],
+        "全、单、单八、单七、全七": [
+          16,
+          9,
+          2,
+          3,
+          5
+        ],
+        "双齐": [
+          "UDDU"
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "GEO",
+      "key": [
+        1,
+        4,
+        2
+      ],
+      "actual": true,
+      "evidence": {
+        "位置": [
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              -1
+            ],
+            [
+              1,
+              1,
+              -1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "全、单、单八、单七、全七": [
+          16,
+          9,
+          2,
+          3,
+          5
+        ],
+        "双齐": [
+          "DUUD"
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "RX",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "接收12的上行要求": {
+          "14": false,
+          "17": false,
+          "24": true,
+          "27": true
+        }
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "FULL",
+      "key": "UDDU",
+      "actual": true,
+      "evidence": {
+        "七色": [
+          1,
+          3,
+          6,
+          5,
+          2,
+          0,
+          4,
+          5
+        ],
+        "原址": [
+          1,
+          3,
+          7,
+          6,
+          2,
+          0,
+          4,
+          5
+        ],
+        "可判": true,
+        "同读异答": null,
+        "观测数": 32768
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "ONLY",
+      "key": "UDDU",
+      "actual": false,
+      "evidence": {
+        "七色": [
+          1,
+          3,
+          6,
+          5,
+          2,
+          0,
+          4,
+          5
+        ],
+        "原址": [
+          1,
+          3,
+          7,
+          6,
+          2,
+          0,
+          4,
+          5
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          384
+        ],
+        "观测数": 256
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "ADD",
+      "key": null,
+      "actual": true,
+      "evidence": {
+        "按位数列可判子集数": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          192,
+          768,
+          1360,
+          1392,
+          900,
+          376,
+          99,
+          15,
+          1
+        ],
+        "相符位全对仍有冲突的表数": 126,
+        "翻支7和色0": true,
+        "肯定表": [
+          0,
+          32767
+        ]
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "FULL",
+      "key": "UDDD",
+      "actual": true,
+      "evidence": {
+        "七色": [
+          1,
+          3,
+          6,
+          5,
+          2,
+          0,
+          4,
+          0
+        ],
+        "原址": [
+          1,
+          3,
+          7,
+          6,
+          2,
+          0,
+          4,
+          0
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          2
+        ],
+        "观测数": 16384
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "ONLY",
+      "key": "UDDD",
+      "actual": false,
+      "evidence": {
+        "七色": [
+          1,
+          3,
+          6,
+          5,
+          2,
+          0,
+          4,
+          0
+        ],
+        "原址": [
+          1,
+          3,
+          7,
+          6,
+          2,
+          0,
+          4,
+          0
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          2
+        ],
+        "观测数": 128
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "FULL",
+      "key": "UDUU",
+      "actual": true,
+      "evidence": {
+        "七色": [
+          1,
+          3,
+          6,
+          5,
+          2,
+          6,
+          4,
+          5
+        ],
+        "原址": [
+          1,
+          3,
+          7,
+          6,
+          2,
+          6,
+          4,
+          5
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          128
+        ],
+        "观测数": 8192
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "ONLY",
+      "key": "UDUU",
+      "actual": false,
+      "evidence": {
+        "七色": [
+          1,
+          3,
+          6,
+          5,
+          2,
+          6,
+          4,
+          5
+        ],
+        "原址": [
+          1,
+          3,
+          7,
+          6,
+          2,
+          6,
+          4,
+          5
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          128
+        ],
+        "观测数": 256
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "FULL",
+      "key": "UDUD",
+      "actual": true,
+      "evidence": {
+        "七色": [
+          1,
+          3,
+          6,
+          5,
+          2,
+          6,
+          4,
+          0
+        ],
+        "原址": [
+          1,
+          3,
+          7,
+          6,
+          2,
+          6,
+          4,
+          0
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          2
+        ],
+        "观测数": 16384
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "ONLY",
+      "key": "UDUD",
+      "actual": false,
+      "evidence": {
+        "七色": [
+          1,
+          3,
+          6,
+          5,
+          2,
+          6,
+          4,
+          0
+        ],
+        "原址": [
+          1,
+          3,
+          7,
+          6,
+          2,
+          6,
+          4,
+          0
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          2
+        ],
+        "观测数": 256
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "FULL",
+      "key": "UUDU",
+      "actual": true,
+      "evidence": {
+        "七色": [
+          1,
+          3,
+          6,
+          3,
+          2,
+          0,
+          4,
+          5
+        ],
+        "原址": [
+          1,
+          3,
+          7,
+          3,
+          2,
+          0,
+          4,
+          5
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          16
+        ],
+        "观测数": 16384
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "ONLY",
+      "key": "UUDU",
+      "actual": false,
+      "evidence": {
+        "七色": [
+          1,
+          3,
+          6,
+          3,
+          2,
+          0,
+          4,
+          5
+        ],
+        "原址": [
+          1,
+          3,
+          7,
+          3,
+          2,
+          0,
+          4,
+          5
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          16
+        ],
+        "观测数": 128
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "FULL",
+      "key": "UUDD",
+      "actual": true,
+      "evidence": {
+        "七色": [
+          1,
+          3,
+          6,
+          3,
+          2,
+          0,
+          4,
+          0
+        ],
+        "原址": [
+          1,
+          3,
+          7,
+          3,
+          2,
+          0,
+          4,
+          0
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          2
+        ],
+        "观测数": 4096
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "ONLY",
+      "key": "UUDD",
+      "actual": false,
+      "evidence": {
+        "七色": [
+          1,
+          3,
+          6,
+          3,
+          2,
+          0,
+          4,
+          0
+        ],
+        "原址": [
+          1,
+          3,
+          7,
+          3,
+          2,
+          0,
+          4,
+          0
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          2
+        ],
+        "观测数": 64
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "FULL",
+      "key": "UUUU",
+      "actual": true,
+      "evidence": {
+        "七色": [
+          1,
+          3,
+          6,
+          3,
+          2,
+          6,
+          4,
+          5
+        ],
+        "原址": [
+          1,
+          3,
+          7,
+          3,
+          2,
+          6,
+          4,
+          5
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          128
+        ],
+        "观测数": 8192
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "ONLY",
+      "key": "UUUU",
+      "actual": false,
+      "evidence": {
+        "七色": [
+          1,
+          3,
+          6,
+          3,
+          2,
+          6,
+          4,
+          5
+        ],
+        "原址": [
+          1,
+          3,
+          7,
+          3,
+          2,
+          6,
+          4,
+          5
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          128
+        ],
+        "观测数": 128
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "FULL",
+      "key": "UUUD",
+      "actual": true,
+      "evidence": {
+        "七色": [
+          1,
+          3,
+          6,
+          3,
+          2,
+          6,
+          4,
+          0
+        ],
+        "原址": [
+          1,
+          3,
+          7,
+          3,
+          2,
+          6,
+          4,
+          0
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          2
+        ],
+        "观测数": 8192
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "ONLY",
+      "key": "UUUD",
+      "actual": false,
+      "evidence": {
+        "七色": [
+          1,
+          3,
+          6,
+          3,
+          2,
+          6,
+          4,
+          0
+        ],
+        "原址": [
+          1,
+          3,
+          7,
+          3,
+          2,
+          6,
+          4,
+          0
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          2
+        ],
+        "观测数": 128
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "FULL",
+      "key": "DDDU",
+      "actual": true,
+      "evidence": {
+        "七色": [
+          1,
+          4,
+          6,
+          5,
+          2,
+          0,
+          4,
+          5
+        ],
+        "原址": [
+          1,
+          5,
+          7,
+          6,
+          2,
+          0,
+          4,
+          5
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          4
+        ],
+        "观测数": 8192
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "ONLY",
+      "key": "DDDU",
+      "actual": false,
+      "evidence": {
+        "七色": [
+          1,
+          4,
+          6,
+          5,
+          2,
+          0,
+          4,
+          5
+        ],
+        "原址": [
+          1,
+          5,
+          7,
+          6,
+          2,
+          0,
+          4,
+          5
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          4
+        ],
+        "观测数": 256
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "FULL",
+      "key": "DDDD",
+      "actual": true,
+      "evidence": {
+        "七色": [
+          1,
+          4,
+          6,
+          5,
+          2,
+          0,
+          4,
+          0
+        ],
+        "原址": [
+          1,
+          5,
+          7,
+          6,
+          2,
+          0,
+          4,
+          0
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          4
+        ],
+        "观测数": 8192
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "ONLY",
+      "key": "DDDD",
+      "actual": false,
+      "evidence": {
+        "七色": [
+          1,
+          4,
+          6,
+          5,
+          2,
+          0,
+          4,
+          0
+        ],
+        "原址": [
+          1,
+          5,
+          7,
+          6,
+          2,
+          0,
+          4,
+          0
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          4
+        ],
+        "观测数": 128
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "FULL",
+      "key": "DDUU",
+      "actual": true,
+      "evidence": {
+        "七色": [
+          1,
+          4,
+          6,
+          5,
+          2,
+          6,
+          4,
+          5
+        ],
+        "原址": [
+          1,
+          5,
+          7,
+          6,
+          2,
+          6,
+          4,
+          5
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          4
+        ],
+        "观测数": 2048
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "ONLY",
+      "key": "DDUU",
+      "actual": false,
+      "evidence": {
+        "七色": [
+          1,
+          4,
+          6,
+          5,
+          2,
+          6,
+          4,
+          5
+        ],
+        "原址": [
+          1,
+          5,
+          7,
+          6,
+          2,
+          6,
+          4,
+          5
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          4
+        ],
+        "观测数": 256
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "FULL",
+      "key": "DDUD",
+      "actual": true,
+      "evidence": {
+        "七色": [
+          1,
+          4,
+          6,
+          5,
+          2,
+          6,
+          4,
+          0
+        ],
+        "原址": [
+          1,
+          5,
+          7,
+          6,
+          2,
+          6,
+          4,
+          0
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          4
+        ],
+        "观测数": 8192
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "ONLY",
+      "key": "DDUD",
+      "actual": false,
+      "evidence": {
+        "七色": [
+          1,
+          4,
+          6,
+          5,
+          2,
+          6,
+          4,
+          0
+        ],
+        "原址": [
+          1,
+          5,
+          7,
+          6,
+          2,
+          6,
+          4,
+          0
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          4
+        ],
+        "观测数": 256
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "FULL",
+      "key": "DUDU",
+      "actual": true,
+      "evidence": {
+        "七色": [
+          1,
+          4,
+          6,
+          3,
+          2,
+          0,
+          4,
+          5
+        ],
+        "原址": [
+          1,
+          5,
+          7,
+          3,
+          2,
+          0,
+          4,
+          5
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          16
+        ],
+        "观测数": 16384
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "ONLY",
+      "key": "DUDU",
+      "actual": false,
+      "evidence": {
+        "七色": [
+          1,
+          4,
+          6,
+          3,
+          2,
+          0,
+          4,
+          5
+        ],
+        "原址": [
+          1,
+          5,
+          7,
+          3,
+          2,
+          0,
+          4,
+          5
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          16
+        ],
+        "观测数": 256
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "FULL",
+      "key": "DUDD",
+      "actual": true,
+      "evidence": {
+        "七色": [
+          1,
+          4,
+          6,
+          3,
+          2,
+          0,
+          4,
+          0
+        ],
+        "原址": [
+          1,
+          5,
+          7,
+          3,
+          2,
+          0,
+          4,
+          0
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          16
+        ],
+        "观测数": 8192
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "ONLY",
+      "key": "DUDD",
+      "actual": false,
+      "evidence": {
+        "七色": [
+          1,
+          4,
+          6,
+          3,
+          2,
+          0,
+          4,
+          0
+        ],
+        "原址": [
+          1,
+          5,
+          7,
+          3,
+          2,
+          0,
+          4,
+          0
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          16
+        ],
+        "观测数": 128
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "FULL",
+      "key": "DUUU",
+      "actual": true,
+      "evidence": {
+        "七色": [
+          1,
+          4,
+          6,
+          3,
+          2,
+          6,
+          4,
+          5
+        ],
+        "原址": [
+          1,
+          5,
+          7,
+          3,
+          2,
+          6,
+          4,
+          5
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          128
+        ],
+        "观测数": 8192
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "ONLY",
+      "key": "DUUU",
+      "actual": false,
+      "evidence": {
+        "七色": [
+          1,
+          4,
+          6,
+          3,
+          2,
+          6,
+          4,
+          5
+        ],
+        "原址": [
+          1,
+          5,
+          7,
+          3,
+          2,
+          6,
+          4,
+          5
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          128
+        ],
+        "观测数": 256
+      },
+      "expect": false,
+      "status": "match"
+    },
+    {
+      "name": "FULL",
+      "key": "DUUD",
+      "actual": true,
+      "evidence": {
+        "七色": [
+          1,
+          4,
+          6,
+          3,
+          2,
+          6,
+          4,
+          0
+        ],
+        "原址": [
+          1,
+          5,
+          7,
+          3,
+          2,
+          6,
+          4,
+          0
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          8192
+        ],
+        "观测数": 16384
+      },
+      "expect": true,
+      "status": "match"
+    },
+    {
+      "name": "ONLY",
+      "key": "DUUD",
+      "actual": false,
+      "evidence": {
+        "七色": [
+          1,
+          4,
+          6,
+          3,
+          2,
+          6,
+          4,
+          0
+        ],
+        "原址": [
+          1,
+          5,
+          7,
+          3,
+          2,
+          6,
+          4,
+          0
+        ],
+        "可判": false,
+        "同读异答": [
+          0,
+          384
+        ],
+        "观测数": 256
+      },
+      "expect": false,
+      "status": "match"
+    }
+  ],
+  "notes": [],
+  "summary": {
+    "exit_code": 0,
+    "counts": {
+      "match": 37,
+      "mismatch": 0,
+      "extra": 0,
+      "missing": 0
+    },
+    "missing": [],
+    "errors": []
+  }
+}
